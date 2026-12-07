@@ -50,6 +50,7 @@ namespace Game.Sim
         public BreakableSystem Breakables;
         public readonly DigSystem Dig;
         public readonly RightClickSystem Rc;
+        public readonly MinimapModel Minimap;
         public static bool TrapsDisabled, BreakablesDisabled;
         (Vec a, Vec b)? portalSpots;
         public double? ChannelStart;
@@ -135,6 +136,7 @@ namespace Game.Sim
             World.PlayerDamaged += _ => { if (ChannelStart != null) CancelChannel("피격 — 탈출 취소"); };
             SyncEquipCards();
             lastMain = Weapons.MainSkillOf(Run.Equipment);
+            Minimap = new MinimapModel(this);
         }
 
         /// <summary>시작 배너 (Runtime이 첫 프레임에 부른다)</summary>
@@ -250,6 +252,25 @@ namespace Game.Sim
 
         public (int n, int rare) Leftover() => Core.Portals.LeftoverSummary(Loot.Items.Select(g => { var c = Loot.Candidate(g); return new LeftoverCandidate { Rank = c.Rank, Kind = c.Kind }; }));
 
+        /// <summary>확인창 정보 (web openZoneGate · openPortal이 만드는 GateInfo)</summary>
+        public GateInfo BuildGateInfo(string mode)
+        {
+            var left = Leftover();
+            var g = new GateInfo { Mode = mode, Depth = Run.Depth, LeftN = left.n, LeftRare = left.rare };
+            if (mode == "zone")
+            {
+                var m = World.Map; var next = Run.MapIndex + 1;
+                g.OnlyRare = Profile.Settings.ExitConfirm == "rare";
+                g.HasZone = true;
+                g.ZoneRareObjects = Breakables?.RareLeft().Count ?? 0;
+                g.ZoneElites = World.Monsters.Count(o => !o.Dead && o.IsElite && o.Breakable == null);
+                g.ZoneExplored = Run.Revealed != null ? Core.Portals.ExploredPct(Run.Revealed.Select(b => (double)b).ToList(), i => m.IsFloor(i % m.Width, i / m.Width)) : 0;
+                g.ZoneNextName = next < MAP_NAMES.Length ? MAP_NAMES[next] : "다음 구역"; g.ZoneBoss = next == BOSS_MAP;
+            }
+            else if (mode == "extract") g.Summary = Extraction.SummarizeHaul(Run.RunHaul());
+            else { var nd = GameData.GetDepth(Run.Depth + 1); g.NextDepth = Run.Depth + 1; g.NextMonsterMul = nd.MonsterMul; g.NextUnlockText = nd.UnlockText; }
+            return g;
+        }
         /// <summary>확인창이 필요하면 GateRequested, 아니면 바로 다음 구역</summary>
         public event Action<string> GateRequested;   // 'zone' | 'extract' | 'deeper'
         public void OpenZoneGate()
@@ -533,6 +554,7 @@ namespace Game.Sim
                 Dig.Update(ldt);   // v0.19.1 발굴 바늘은 실시간 — 히트스톱 중에도 멈추지 않는다
                 CheckTutorials();
             }
+            Minimap.Update(dtReal);
             Loot.Update(Math.Min(0.1, dtReal));
             if (!Modal && !Gate) UpdateChannel();
         }

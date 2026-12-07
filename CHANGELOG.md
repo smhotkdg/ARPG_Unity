@@ -5,6 +5,63 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.5.0] — 2026-12-07 — U3a UI 기반·HUD·전투 UI
+
+### 요청 배경
+- U3a 범위 (claude-code-prompt-unity-U2-U4.md):
+  - UI Toolkit 기반(테마·PanelSettings·글꼴)과 UiStack 이식
+  - HUD: 구슬·스킬 칸·우클릭 칸·경험치·미니맵·알림·저체력 비네트
+  - 전투 UI: 레벨업 카드·보스 체력바·결과 화면
+
+### 바뀐 것
+- **UI 기반**:
+  - `UI/Common/theme.uss`: 웹 ui.css 변수·버튼·오버레이
+  - `UI/Common/RuntimeTheme.tss`
+  - `Runtime/UI/UiRoot.cs`: PanelSettings를 코드로 만들고(기준 1280×720) 층 4개를 둔다(월드·HUD·오버레이·알림). 마우스가 UI 위인지 판정하고 ESC를 처리한다.
+  - `UiAssets` 목록: `Editor/UiAssetsBuilder.cs`가 `UI/**`의 UXML·USS와 글꼴을 모아 `Resources/UiAssets.asset`을 자동으로 만든다.
+  - 글꼴: `Assets/_Project/Fonts/` (Noto Sans KR · Galmuri, OFL)
+- **Sim**:
+  - `UiStack.cs`: 웹 UiStack 이식. [Ignore]돼 있던 테스트 3개를 다시 켰다.
+  - `MinimapModel.cs`: 밝히기·아이콘·진행 방향 (web Minimap.ts 로직, GameScene.minimapIcons)
+  - `GameSession.BuildGateInfo`: 확인창 정보 (web openZoneGate·openPortal)
+- **HUD** (`UI/Hud/Hud.uxml·uss` + `Runtime/UI/HudView.cs`), web Hud.ts 그대로:
+  - 체력·기력 구슬, 경험치
+  - 칸: 우클릭·좌클릭·스킬 4칸·구르기. 재사용 대기는 부채꼴 `CooldownElement`(Painter2D)로 그린다.
+  - 충전 수, 잠금, 기력 부족, 쓸 수 있게 될 때 테두리 강조(+mana_ready 소리)
+  - 버프, 대상 프레임, 보스 체력바·경직 바, 맵 정보, 스킬 실패 문구, 벨트 구급 상자, 저체력 비네트(박동)
+- **알림** (`NotifyView`): 배너(하나만), 토스트(쌓임)
+- **오버레이** (`OverlayViews`):
+  - 레벨업 3지선다: 새로고침·슬롯 교체·장비 시너지 배지·숫자키, 0.9초 잠금 규칙
+  - 포탈·출구 확인창: 탈출·더 깊이·구역, '희귀 이상일 때만 묻기' 체크
+  - 결과 화면(ResultScene)
+  - ESC 일시정지 메뉴(계속·포기)
+- **미니맵** (`MinimapView`): 밝힌 칸을 텍스처에 한 번씩 찍는다. 아이콘 11종과 플레이어 화살촉, 휠 확대, M 큰 지도.
+- GameRunner에 연결:
+  - 배너·토스트·레벨업·확인창·결과·스킬 실패·스킬 사용·기력 반짝임 이벤트
+  - UI 위 클릭은 월드에 전달하지 않음
+  - ESC → UiStack → 일시정지
+- 디버그 HUD의 레벨업·결과 창은 UI 자산이 없을 때만 나온다.
+
+### 구현 메모
+- USS에 그라데이션·keyframes가 없어 다음과 같이 대체했다:
+  - 스킬 칸 바탕: radial-gradient → 스킬 색과 바탕색을 섞은 단색
+  - 재사용 대기: conic-gradient → Painter2D 부채꼴
+  - 비네트 박동: C#에서 sin
+- 글자의 HTML 태그는 UI Toolkit 리치 텍스트(`<color>`·`<b>`·`<size>`)로 옮겼다.
+- 결과 화면의 '감정하기'(Identify)와 '일괄 정리'는 U3b·U3c 범위다. 지금은 '베이스캠프로' 버튼이 새 판을 시작한다.
+- 장비 강화 출처(⚙ 배지)는 U3b의 아이템 UI와 함께 붙인다.
+
+### 검증
+- `build.sh`(Core+Sim) · `build-runtime.sh`(runtime ok / editor ok) · `build-tests.sh` 컴파일 통과
+- 테스트 추가:
+  - Sim: 미니맵 밝히기·아이콘, 확인창 정보
+  - Core: UiStack ESC, 공격 중 방향 고정, 우클릭 자세 표
+- 실행은 하지 못했다:
+  - 테스트 DLL 실행은 V3가 막았다 (blocked #3).
+  - 에디터 MCP가 연결되지 않아 화면을 확인하지 못했다 (blocked #1).
+
+---
+
 ## [u0.4.0] — 2026-12-07 — U2b 스킬·우클릭·탐험·사운드·탈출 흐름
 
 ### 요청 배경

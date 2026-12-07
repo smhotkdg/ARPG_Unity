@@ -203,10 +203,28 @@ namespace Game.Core.Tests.Ported
             var got = Dig.DigNoiseTargets(ms, new Vec(0, 0), m => (m.x, m.y, m.dead, m.br)).Select(m => m.id).OrderBy(x => x).ToArray();
             T.Eq(new[] { 1, 5 }, got);
         }
-        [Test, Ignore("U1 범위 밖: src/view/animRules (AttackFacingLock) — U2에서 뷰 계층과 함께 이식")]
-        public void 공격_중_방향_고정() { }
-        [Test, Ignore("U1 범위 밖: src/view/animRules (RC_POSES) — U2에서 뷰 계층과 함께 이식")]
-        public void 우클릭_자세_표() { }
+        [Test] public void 공격_중_방향_고정()
+        {
+            var L = new Game.Sim.AttackFacingLock();
+            object sw1 = new object(), sw2 = new object();
+            void Eq(Vec a, double x, double y) { Assert.That(a.X, Is.EqualTo(x)); Assert.That(a.Y, Is.EqualTo(y)); }
+            Eq(L.Update(null, null, new Vec(1, 0)), 1, 0);
+            Eq(L.Update(sw1, new Vec(0, 1), new Vec(1, 0)), 0, 1);
+            Eq(L.Update(sw1, new Vec(9, 9), new Vec(-1, 0)), 0, 1);   // 진행 중: 시작 방향 그대로
+            Assert.That(L.Locked, Is.True); Assert.That(L.Ignored, Is.GreaterThan(0));
+            Eq(L.Update(null, null, new Vec(-1, 0)), -1, 0);           // 끝: 원하는 방향
+            Assert.That(L.Locked, Is.False);
+            Eq(L.Update(sw2, new Vec(-1, 0), new Vec(0, -1)), -1, 0);  // 새 공격
+            L.Release(); Assert.That(L.Locked, Is.False);
+        }
+        [Test] public void 우클릭_자세_표()
+        {
+            var P = Game.Sim.AnimRules.RC_POSES;
+            Assert.That((P["block"].Anim, P["block"].Frame), Is.EqualTo(("cast", 1))); Assert.That((P["light"].Anim, P["light"].Frame), Is.EqualTo(("cast", 1)));
+            Assert.That((P["charge"].Anim, P["charge"].Frame), Is.EqualTo(("heavy", 0))); Assert.That(P["charge"].Shake, Is.GreaterThan(0));
+            Assert.That((P["aim"].Anim, P["aim"].Frame), Is.EqualTo(("shoot", 1))); Assert.That(P["pull"].Anim, Is.EqualTo("thrust"));
+            Assert.That(P["dig"].Anim, Is.EqualTo("heavy")); Assert.That(P["dig"].LoopFps, Is.GreaterThan(0));
+        }
         [Test] public void 키_설정_우클릭()
         {
             CollectionAssert.Contains(Keybinds.BIND_ACTIONS, "rightClick");

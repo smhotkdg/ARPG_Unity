@@ -1,0 +1,62 @@
+/* web ui.css HUD 부분 */
+.hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hud-bar { position: absolute; left: 0; right: 0; bottom: 6px; flex-direction: row; justify-content: center; align-items: flex-end; }
+.orb { width: 112px; height: 112px; border-radius: 56px; overflow: hidden; border-width: 3px; border-color: #4a3d2a; background-color: #120c0c; margin: 0 7px; }
+.orb-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transition-property: height; transition-duration: 0.12s; }
+.orb-hp .orb-fill { background-color: #b01818; border-top-width: 2px; border-color: #ff5a4a; }
+.orb-mp .orb-fill { background-color: #1e44b0; border-top-width: 2px; border-color: #6aa0ff; }
+.orb-mp.mp-gain { border-color: #9fc8ff; }
+.orb-shine { position: absolute; left: 22%; top: 10%; width: 40%; height: 26%; border-radius: 30px; background-color: rgba(255, 255, 255, 0.14); }
+.orb-text { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 13px; -unity-font-style: bold; text-shadow: 0 0 3px rgb(0, 0, 0); }
+.hud-mid { flex-direction: column; align-items: center; padding-bottom: 6px; margin: 0 7px; }
+.xp-bar { width: 352px; height: 10px; background-color: #15110d; border-width: 1px; border-color: #4a3d2a; margin-bottom: 4px; }
+.xp-fill { height: 100%; width: 0; background-color: #c8a440; }
+.xp-text { position: absolute; left: 0; right: 0; top: -3px; font-size: 9px; -unity-text-align: middle-center; text-shadow: 0 0 2px rgb(0, 0, 0); }
+.skill-row { flex-direction: row; padding: 6px; background-color: rgba(10, 8, 10, 0.85); border-width: 1px; border-color: #4a3d2a; }
+.skill-slot { width: 60px; height: 60px; border-width: 2px; border-color: #6a5636; background-color: #1a1418; overflow: hidden; margin: 0 3px; }
+.skill-slot.lmb { background-color: #3e3a3c; }
+.skill-slot.dash { width: 44px; background-color: #2e3c52; }
+.skill-slot.no-mana { opacity: 0.55; }
+.skill-slot.locked { opacity: 0.45; }
+.skill-slot.sk-ready { border-color: #ffe08a; }
+.skill-slot.sk-cast { border-color: #ffffff; }
+.skill-slot.sk-fail { border-color: #ff5040; }
+.skill-slot.rc-slot { background-color: #2a2420; }
+.skill-slot.rc-active { border-color: #ffd25a; }
+.sk-glyph { position: absolute; left: 0; right: 0; top: 4px; font-size: 26px; -unity-text-align: upper-center; text-shadow: 0 0 6px rgb(0, 0, 0); }
+.sk-name { position: absolute; left: 0; right: 0; bottom: 1px; font-size: 10px; -unity-text-align: lower-center; text-shadow: 0 0 3px rgb(0, 0, 0); white-space: nowrap; overflow: hidden; }
+.sk-key { position: absolute; left: 3px; top: 0; font-size: 11px; -unity-font-style: bold; color: #f0d890; text-shadow: 0 0 3px rgb(0, 0, 0); }
+.dash .sk-key { left: 0; right: 0; top: auto; bottom: 2px; -unity-text-align: lower-center; font-size: 9px; color: #e8e0cc; }
+.sk-rank { position: absolute; right: 3px; top: 0; font-size: 10px; color: #9fe39f; text-shadow: 0 0 3px rgb(0, 0, 0); }
+.sk-eqb { position: absolute; right: 2px; bottom: 12px; font-size: 9px; color: #9fd0ff; }
+.sk-lock { position: absolute; left: 0; right: 0; top: 18px; -unity-text-align: middle-center; font-size: 16px; }
+.sk-charges { position: absolute; right: 3px; bottom: 12px; font-size: 11px; color: #ffe08a; -unity-font-style: bold; }
+.rc-bar-bg { position: absolute; left: 3px; right: 3px; bottom: 14px; height: 4px; background-color: rgba(0, 0, 0, 0.6); }
+.rc-bar { height: 100%; background-color: #ffd080; }
+.rc-bar.rc-mana { background-color: #6aa0ff; }
+.rc-bar.rc-charge { background-color: #ff8a30; }
+.rc-res { position: absolute; left: 0; right: 0; top: 30px; font-size: 9px; -unity-text-align: middle-center; color: #ffe0a0; text-shadow: 0 0 2px rgb(0, 0, 0); }
+.buff-row { position: absolute; top: -26px; left: -200px; right: -200px; flex-direction: row; justify-content: center; }
+.buff { font-size: 11px; padding: 2px 6px; margin: 0 3px; background-color: rgba(60, 45, 10, 0.9); border-width: 1px; border-color: #c9a227; color: #ffd870; }
+.buff.rage { background-color: rgba(70, 20, 10, 0.9); border-color: #c0502a; color: #ff9a70; }
+.inactive-cards { font-size: 11px; color: #9a917e; }
+.hud-info { position: absolute; left: 14px; top: 10px; font-size: 13px; text-shadow: 0 0 3px rgb(0, 0, 0); }
+.target-frame { position: absolute; top: 10px; left: 490px; width: 300px; display: none; }
+.target-name { font-size: 15px; -unity-text-align: middle-center; text-shadow: 0 0 3px rgb(0, 0, 0); }
+.target-name.elite { color: #8fb4ff; }
+.target-bar { height: 10px; background-color: #1a0a0a; border-width: 1px; border-color: #5a3a2a; margin-top: 2px; }
+.target-fill { height: 100%; background-color: #b02828; }
+.boss-frame { position: absolute; top: 14px; left: 360px; width: 560px; display: none; }
+.boss-name { font-size: 20px; color: #e0c0ff; letter-spacing: 4px; -unity-text-align: middle-center; text-shadow: 0 0 6px #7d2fd0; }
+.boss-bar { height: 16px; background-color: #120818; border-width: 2px; border-color: #6d5f8f; margin-top: 3px; }
+.boss-fill { height: 100%; background-color: #8a2ab8; transition-property: width; transition-duration: 0.1s; }
+.boss-stagger { height: 5px; margin: 2px 60px 0 60px; background-color: rgba(0, 0, 0, 0.6); }
+.boss-stagger-fill { height: 100%; width: 0; background-color: #e8c060; }
+.boss-stagger.active .boss-stagger-fill { background-color: #ffffff; }
+.lowhp-vignette { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; border-width: 70px; border-color: rgba(160, 0, 0, 0.55); }
+.skill-fail-msg { position: absolute; left: 340px; right: 340px; bottom: 150px; font-size: 15px; -unity-text-align: middle-center; color: #ffb0a0; text-shadow: 0 0 3px rgb(0, 0, 0); opacity: 0; transition-property: opacity; transition-duration: 0.15s; }
+.skill-fail-msg.show { opacity: 1; }
+.potion-belt { position: absolute; left: 160px; bottom: 14px; flex-direction: row; align-items: center; display: none; }
+.pt { width: 14px; height: 18px; margin: 0 2px; border-width: 1px; border-color: #6a5636; background-color: #20181a; }
+.pt.full { background-color: #c03030; border-color: #ff8a7a; }
+.pt-key { font-size: 11px; color: #f0d890; margin-left: 4px; }

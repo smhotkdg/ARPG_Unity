@@ -153,5 +153,32 @@ namespace Game.Sim.Tests
                 Assert.That(s.Rc.C.Kicks, Is.EqualTo(1));
             }
         }
+            // ---------------- u0.5.0 미니맵·확인창 ----------------
+        [Test]
+        public void 미니맵_밝히기와_아이콘()
+        {
+            var s = Session(1, 7);
+            s.Minimap.Update(0.2);
+            var n = 0; foreach (var b in s.Run.Revealed) n += b;
+            Assert.That(n, Is.GreaterThan(20), "시작 지점 주변이 밝혀진다");
+            Assert.That(s.Minimap.NewTiles.Count, Is.EqualTo(n));
+            var p = s.World.Player;
+            Assert.That(s.Minimap.IsRevealed(p.X, p.Y), Is.True);
+            Assert.That(s.Minimap.Icons(), Is.Not.Null);
+        }
+
+        [Test]
+        public void 확인창_정보()
+        {
+            var s = Session(1, 7);
+            var z = s.BuildGateInfo("zone");
+            Assert.That(z.HasZone, Is.True);
+            Assert.That(z.ZoneNextName, Is.EqualTo(GameSession.MAP_NAMES[1]));
+            var d = s.BuildGateInfo("deeper");
+            Assert.That(d.NextDepth, Is.EqualTo(2));
+            Assert.That(d.NextMonsterMul, Is.GreaterThan(1));
+            var e = s.BuildGateInfo("extract");
+            Assert.That(e.Summary, Is.Not.Null);
+        }
     }
 }

@@ -23,7 +23,7 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | game/profile.ts | Runtime/GameRunner (Profile + FileSaveStore) | ✅ |
 | game/keys.ts | Runtime/InputBridge.cs | ✅ |
 | scenes/GameScene.ts | Sim/GameSession.cs (흐름) · Runtime/GameRunner.cs (화면) | ✅ UI는 U3 |
-| scenes/TownScene.ts · ResultScene.ts | U3c | — |
+| scenes/TownScene.ts | U3c | — |
 | view/textures.ts | Art/Textures.cs + Art/Raster.cs (같은 그리기 명령) → Runtime/ArtLib | ✅ |
 | view/ActorView.ts | Runtime/ActorView.cs | ✅ |
 | view/HandRig.ts · handAnims.ts · rigTypes.ts | Runtime/HandRigView.cs (+ Core/HandAnims.cs) | ✅ |
@@ -34,6 +34,12 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | view/icons.ts | U3b | — |
 | audio/zzfx.ts | Art/Zzfx.cs | ✅ (blocked #5) |
 | audio/sfx.ts | Runtime/AudioBank.cs | ✅ 효과음. 환경음은 U2b |
-| ui/* | U3 (UI Toolkit, `Assets/_Project/UI/<화면>/`) | — |
+| ui/UiStack.ts | Sim/UiStack.cs | ✅ |
+| ui/Hud.ts | UI/Hud/Hud.uxml·uss + Runtime/UI/HudView.cs | ✅ |
+| ui/Notify.ts | Runtime/UI/NotifyView.cs + UI/Notify/Notify.uss | ✅ |
+| ui/Overlays.ts · scenes/ResultScene.ts | Runtime/UI/OverlayViews.cs + UI/Overlays/Overlays.uss | ✅ (감정·일괄 정리 버튼은 U3b·c) |
+| ui/Minimap.ts | Sim/MinimapModel.cs (로직) + Runtime/UI/MinimapView.cs (그리기) | ✅ |
+| ui/dom.ts | Runtime/UI/UiRoot.cs (El 헬퍼) | ✅ |
+| ui/* 나머지 | U3b·U3c | — |
 | (봇) scripts/bot-combat.mjs | Sim/Bot.cs · BotRunner.cs · tools/simcheck | ✅ |
 | (디버그 훅) | Runtime/Debug/DebugHud.cs | ✅ |

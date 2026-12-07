@@ -98,7 +98,8 @@ namespace Game.Runtime
             GUILayout.EndArea();
 
             // 레벨업 선택
-            if (g.PendingChoices != null)
+            var uiReady = g.Ui != null && g.Ui.Ready;   // U3 UI가 있으면 레벨업·결과는 그쪽이 그린다
+            if (g.PendingChoices != null && !uiReady)
             {
                 choiceRect = new Rect(Screen.width / 2f - 220, Screen.height / 2f - 120, 440, 60 + g.PendingChoices.Count * 34 + 34);
                 rects.Add(choiceRect);
@@ -119,7 +120,7 @@ namespace Game.Runtime
                 GUILayout.EndArea();
             }
             // 판 결과
-            if (g.LastResult != null)
+            if (g.LastResult != null && !uiReady)
             {
                 var r = g.LastResult;
                 resultRect = new Rect(Screen.width / 2f - 180, Screen.height / 2f - 90, 360, 180); rects.Add(resultRect);

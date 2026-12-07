@@ -225,7 +225,18 @@ namespace Game.Core.Tests.Ported
             var r = Controls.SortNearby(new List<PickCandidate> { C(1, 1, 1), C(2, 2, 8), C(3, 3, 9), C(4, 0.5, 4) }, new Vec(0, 0));
             T.Eq(new[] { 2, 4, 1 }, r.Select(x => x.Id).ToArray());
         }
-        [Test, Ignore("U1 범위 밖: src/ui/UiStack (UI 계층) — U2에서 UI와 함께 이식")]
-        public void UI_스택_ESC() { }
+        [Test] public void UI_스택_ESC()
+        {
+            var st = new Game.Sim.UiStack(); var closed = new List<string>();
+            st.Push(new Game.Sim.UiEntry { Id = "inventory", Close = () => closed.Add("inventory") });
+            st.Push(new Game.Sim.UiEntry { Id = "codex", Close = () => closed.Add("codex") });
+            Assert.That(st.CloseTop(), Is.True); T.Eq(new[] { "codex" }, closed.ToArray()); T.Eq(new[] { "inventory" }, st.Ids().ToArray());
+            st.Push(new Game.Sim.UiEntry { Id = "codex", Close = () => closed.Add("codex") });
+            st.Push(new Game.Sim.UiEntry { Id = "inventory", Close = () => closed.Add("inventory") });   // 다시 열면 맨 위로
+            T.Eq(new[] { "codex", "inventory" }, st.Ids().ToArray());
+            st.CloseTop(); st.CloseTop();
+            T.Eq(new[] { "codex", "inventory", "codex" }, closed.ToArray());
+            Assert.That(st.CloseTop(), Is.False);   // 아무것도 없으면 false → 일시정지 메뉴
+        }
     }
 }

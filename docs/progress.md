@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.4.0 완료 → u0.5.0 (U3a UI 기반·HUD·전투 UI) 작업 중
+## 지금 버전: u0.5.0 완료 → u0.6.0 (U3b 가방·창고·아이템 UI) 작업 중
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -25,8 +25,13 @@
 - Runtime: HazardView·Gfx, 전리품 라벨 배치, 환경음·심장 박동, 우클릭 입력·리그 자세
 - 막힘: #3(새 DLL 실행 차단 — V3), #6(봇 비교), #7(프로파일링·영상)
 
-## 다음 할 일 (U3a, u0.5.0)
-1. UI Toolkit 기반: `Assets/_Project/UI/Common/theme.uss`, PanelSettings 코드 생성, 글꼴(blocked이면 시스템 글꼴)
-2. UiStack 이식 (web src/ui/UiStack.ts) + [Ignore]된 UiStack 테스트 살리기
-3. HUD: 체력·마나 구슬, 스킬 칸, 우클릭 칸, 경험치, 미니맵, 알림·배너·토스트, 저체력 비네트
-4. 전투 UI: 레벨업 선택 카드, 보스 체력바, 결과 화면
+## u0.5.0 (U3a) 완료 — 컴파일만 확인
+- UI 기반: UiRoot(PanelSettings 코드 생성), theme.uss, UiAssetsBuilder(Resources/UiAssets.asset 자동), 글꼴
+- Sim UiStack · MinimapModel · BuildGateInfo
+- HudView · NotifyView · OverlayViews(레벨업·확인창·결과·일시정지) · MinimapView · GameUi(연결)
+
+## 다음 할 일 (U3b, u0.6.0)
+1. 아이템 아이콘(web view/icons.ts) → Art/Runtime
+2. ItemBoard(격자 가방·창고) · Tooltip(비교) · InventoryPanel(I) · ContextMenu · SocketOverlay · Identify · BulkCleanup
+3. 주변 아이템 패널(TAB) · 줍기 피드
+4. 결과 화면 '감정하기' 연결

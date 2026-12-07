@@ -30,6 +30,7 @@ namespace Game.Runtime
         /// <summary>저체력 정도 0~1 (붉은 비네트 — U3 HUD)</summary>
         public double LowHp;
         public AudioBank Audio;
+        public UI.GameUi Ui;
         Transform worldRoot;
         bool nextMap;
         public RunResultData LastResult;
@@ -55,7 +56,10 @@ namespace Game.Runtime
             Audio = new AudioBank(transform);
             Input.Build(Profile.Settings);
             Input.Pressed += OnPressed; Input.Released += OnReleased;
+            Ui = new UI.GameUi(UI.UiRoot.Create(transform), this);
         }
+        /// <summary>마우스가 UI(디버그 HUD 포함) 위인가 — 월드 클릭을 막는다</summary>
+        public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());
         void OnDestroy() { Input.Dispose(); if (Instance == this) Instance = null; }
 
         void Start() { NewRun(); }
@@ -85,12 +89,12 @@ namespace Game.Runtime
             var s = Session;
             s.Persist = Persist;
             s.NextMap += () => nextMap = true;
-            s.Finished += r => { LastResult = r; Persist(); };
-            s.LevelUpRequested += (lvl, ch) => { PendingLevel = lvl; PendingChoices = ch; };
-            s.Banner += (t, sub, ms, c) => Status = $"{t} {sub}";
-            s.Toast += (t, ms) => Status = t;
+            s.Finished += r => { LastResult = r; Persist(); Ui?.ShowResult(r); };
+            s.LevelUpRequested += (lvl, ch) => { PendingLevel = lvl; PendingChoices = ch; Ui?.ShowLevelUp(lvl, ch); };
+            s.Banner += (t, sub, ms, c) => { Status = $"{t} {sub}"; Ui?.Notify.Banner(t, sub, ms, c); };
+            s.Toast += (t, ms) => { Status = t; Ui?.Notify.Toast(t, ms); };
             s.EquipmentChanged += SyncEquipment;
-            s.GateRequested += kind => { if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
+            s.GateRequested += kind => { if (Ui != null) Ui.ShowGate(kind); else if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
             s.OnEquipmentChanged();
             worldRoot = new GameObject("World").transform;
             Map = new MapView(s.World, Grid, worldRoot);
@@ -111,6 +115,7 @@ namespace Game.Runtime
             s.Ctrl.InputBlocked = () => Session.Modal || Session.Gate || PendingChoices != null;
             CameraRig.Snap();
             rigInit = false;
+            Ui?.OnSession(s);
             s.Announce();
         }
 
@@ -159,7 +164,9 @@ namespace Game.Runtime
         int SkillIndex(string action) => action.StartsWith("skill") ? int.Parse(action.Substring(5)) - 1 : -1;
         void OnPressed(string action, string key)
         {
-            if (Session == null || DebugHud.PointerOverHud) return;
+            if (Session == null) return;
+            if (action == "map") { Ui?.Minimap?.ToggleBig(); return; }
+            if (PointerOverUi && key != null && key.StartsWith("MOUSE")) return;
             var c = Session.Ctrl; var interactKey = Input.Keymap.Get("interact");
             var si = SkillIndex(action);
             if (si >= 0) { c.SkillDown(si, key == interactKey ? "interact" : key); return; }
@@ -185,7 +192,7 @@ namespace Game.Runtime
             c.MoveKeys["W"] = Input.MoveW.IsPressed(); c.MoveKeys["A"] = Input.MoveA.IsPressed();
             c.MoveKeys["S"] = Input.MoveS.IsPressed(); c.MoveKeys["D"] = Input.MoveD.IsPressed();
             c.ShiftDown = Input.Shift.IsPressed();
-            if (DebugHud.PointerOverHud) { if (Input.Click.WasReleasedThisFrame()) c.PointerUpEvent(); return; }
+            if (PointerOverUi) { if (Input.Click.WasReleasedThisFrame()) c.PointerUpEvent(); return; }
             if (Input.Click.WasPressedThisFrame()) c.PointerDownEvent(c.ShiftDown);
             if (Input.Click.WasReleasedThisFrame()) c.PointerUpEvent();
             Entities.ShowAllLabels = Keyboard.current != null && Keyboard.current.altKey.isPressed;
@@ -195,6 +202,7 @@ namespace Game.Runtime
         void Update()
         {
             if (Session == null) return;
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
             var dtReal = Time.deltaTime * TimeScale;
             if (LastResult == null)
             {
@@ -216,6 +224,7 @@ namespace Game.Runtime
                 Audio.SetHeartbeat(Session.Paused ? 0 : k > 0 ? 0.2 + k * 0.8 : 0, (double)lh["heartbeatMin"], (double)lh["heartbeatMax"]);
                 Audio.Update(dtReal, Profile.Settings);
             }
+            Ui?.Update();
             CameraRig.Follow(PlayerView.Root.transform.position + new Vector3(0, -Coords.U(PlayerView.Height * 0.3), 0), Time.deltaTime, PendingChoices != null);
             if (nextMap) { nextMap = false; BuildSession(); }
         }
