@@ -187,6 +187,7 @@ namespace Game.Runtime
         public void Anim(string name, double ms)
         {
             if (name == "spin") { var d = Body.flipX ? -1 : 1; Add(ms, Lin, k => angle = 360 * k * d, done: () => angle = 0); }
+            else if (name == "wobble") Add(ms, Lin, k => angle = 5 * Math.Sin(k * Math.PI * 6), done: () => angle = 0);   // web Breakables 위험 단서 (±5°, 70ms 왕복 3번)
             else if (name == "knockup") Add(ms / 2, QuadOut, k => Lift = 40 * k, yoyo: true, done: () => Lift = 0);
         }
 

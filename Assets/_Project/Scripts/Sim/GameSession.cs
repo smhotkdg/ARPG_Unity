@@ -45,6 +45,12 @@ namespace Game.Sim
         public ExitPortal Exit;
         public SealedExit Sealed;
         public readonly List<BossPortal> Portals = new List<BossPortal>();
+        /// <summary>v0.10.0 함정·파괴 오브젝트 (보스방 없음), v0.18.0 발굴·우클릭</summary>
+        public TrapSystem Traps;
+        public BreakableSystem Breakables;
+        public readonly DigSystem Dig;
+        public readonly RightClickSystem Rc;
+        public static bool TrapsDisabled, BreakablesDisabled;
         (Vec a, Vec b)? portalSpots;
         public double? ChannelStart;
         public int PendingLevelUps;
@@ -92,7 +98,23 @@ namespace Game.Sim
                 Spawner.PopulateField(World);
                 Exit = new ExitPortal { X = map.Exit.X, Y = map.Exit.Y, Open = true, Boss = Run.MapIndex + 1 == BOSS_MAP };
                 if (map.Extract != null) Sealed = new SealedExit { X = map.Extract.X, Y = map.Extract.Y };
+                if (!TrapsDisabled) Traps = new TrapSystem(World, run.Depth);
+                if (!BreakablesDisabled) Breakables = new BreakableSystem(World, run.Depth);
             }
+            // v0.18.0 발굴 흔적: 층마다 정한 개수를 필드 구역 3곳에 나눈다 (보스방 없음)
+            if (run.DigPlan == null || run.DigPlan.Depth != run.Depth) run.DigPlan = new DigPlan { Depth = run.Depth, Zones = Game.Core.Dig.DigPlanForFloor(rng, run.Depth) };
+            Dig = new DigSystem(World, IsBossMap ? 0 : (int)(run.MapIndex < run.DigPlan.Zones.Count ? run.DigPlan.Zones[run.MapIndex] : 0));
+            Dig.Opts = () =>
+            {
+                var st = World.Player.Stats;
+                return new DigSystem.DigOpts { Assist = profile.Settings.DigAssist, Pickaxe = Weapons.WeaponTypeOf(run.Equipment.Weapon) == "pickaxe", LuckPct = st.DigLuckPct, MagicFind = st.MagicFind, GoldFind = st.GoldFind, Depth = run.Depth };
+            };
+            Dig.OnReward = (at, drops) => { if (drops.Count > 0) Loot.SpawnDrops(at.X, at.Y, drops); };
+            Dig.OnFinished = (succ, _) => { run.DigsTried++; if (succ > 0) run.DigsDone++; };
+            Dig.OnFirstSeen = () => Tutorial?.Invoke("first_dig");
+            Rc = new RightClickSystem(World, Ctrl, Dig, run);
+            Rc.RevealTraps = (from, dir, range, half) => Traps?.RevealInCone(from, dir, range, half) ?? 0;
+            World.BreakableBroken += OnBreakableBroken;
             run.Revealed = new byte[map.Width * map.Height];
             Loot.OnAutoPickup = gi => TryPickup(gi, "bag", true);
             Loot.OnGlobe = StoreGlobe;
@@ -265,6 +287,29 @@ namespace Game.Sim
         }
 
         // ---------------- 전투 결과 ----------------
+        int tutT = 0;
+        /// <summary>근처에 처음 나타난 것에 대한 튜토리얼 (무너진 갱·함정·파괴 오브젝트)</summary>
+        void CheckTutorials()
+        {
+            tutT -= 1; if (tutT > 0) return; tutT = 20;
+            var p = World.Player; bool Near(double x, double y, double r) => JsMath.Hypot(x - p.X, y - p.Y) <= r;
+            if (Sealed != null && Near(Sealed.X, Sealed.Y, 6)) Tutorial?.Invoke("sealed");
+            if (Traps != null && Traps.Defs.Any(d => d.Kind == "boulder" ? Near((d.From.X + d.To.X) / 2, (d.From.Y + d.To.Y) / 2, 5) : Near(d.At.X, d.At.Y, 5))) Tutorial?.Invoke("trap");
+            if (Breakables != null && Breakables.Objects.Any(m => !m.Dead && Near(m.X, m.Y, 4))) Tutorial?.Invoke("breakable");
+        }
+
+        // ---------------- v0.10.0 파괴 오브젝트 ----------------
+        void OnBreakableBroken(Monster m)
+        {
+            if (Breakables == null) return;
+            var s = World.Player.Stats;
+            var drops = Breakables.OnBroken(m, s.MagicFind, s.GoldFind);
+            Run.BreakablesBroken += 1;
+            if (m.Breakable?.Tier == "rare" && m.Breakable.Hazard == null) Run.RareOpened += 1;
+            if (drops.Count > 0) Loot.SpawnDrops(m.X, m.Y, drops);
+            if (m.Breakable?.Hazard == null && RightClick.OffhandKind(Run.Equipment.Shield) == "lantern") { var oil = Rc.RollBarrel(m.Breakable?.Tier ?? "common"); if (oil > 0) Rc.AddOil(oil); }
+        }
+
         void OnMonsterKilled(Monster m)
         {
             Procs.Trigger("kill", m);
@@ -480,7 +525,14 @@ namespace Game.Sim
         {
             if (Paused) return;
             MaybeShowLevelUp();
-            if (!Modal && !Gate) World.Update(dtReal, dt => Ctrl.Update(dt));
+            if (!Modal && !Gate)
+            {
+                World.Update(dtReal, dt => Ctrl.Update(dt));
+                var ldt = Math.Min(dtReal, 0.05);
+                if (!World.Frozen) { Traps?.Update(ldt); Breakables?.Update(ldt); Rc.Update(ldt); }
+                Dig.Update(ldt);   // v0.19.1 발굴 바늘은 실시간 — 히트스톱 중에도 멈추지 않는다
+                CheckTutorials();
+            }
             Loot.Update(Math.Min(0.1, dtReal));
             if (!Modal && !Gate) UpdateChannel();
         }

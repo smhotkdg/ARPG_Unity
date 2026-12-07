@@ -26,6 +26,9 @@ namespace Game.Runtime
         public FxView Fx;
         public ActorView PlayerView;
         public HandRigView Rig;
+        public HazardView Hazards;
+        /// <summary>저체력 정도 0~1 (붉은 비네트 — U3 HUD)</summary>
+        public double LowHp;
         public AudioBank Audio;
         Transform worldRoot;
         bool nextMap;
@@ -93,9 +96,12 @@ namespace Game.Runtime
             Map = new MapView(s.World, Grid, worldRoot);
             Entities = new EntityViews(s, worldRoot);
             Fx = new FxView(worldRoot) { Cam = CameraRig, Settings = Profile.Settings, ViewOf = a => a == s.World.Player ? PlayerView : Entities.ViewOf(a) };
-            Fx.OnSfx = (n, v, p) => Audio.Play(n, v, p, Profile.Settings);
+            Fx.OnSfx = (n, v, p, bus, delay) => Audio.Play(n, v, p, Profile.Settings, bus, delay);
+            Audio.StartAmbient(JsFmt.Num(Math.Min(4, Run.Depth)), Profile.Settings);
             Fx.OnRigPlay = (a, ms) => Rig?.Play(a, ms.HasValue ? ms.Value / 1000 : (double?)null);
             Fx.OnRigFire = () => Rig?.Fire();
+            Fx.OnRigPlayRc = k => Rig?.PlayRc(k);
+            Hazards = new HazardView(s, worldRoot);
             Fx.LootAt = (x, y) => { foreach (var g in s.Loot.Items) if (Math.Abs(g.X - x) < 0.05 && Math.Abs(g.Y - y) < 0.05) return true; return false; };
             MakePlayerView();
             var w = s.World;
@@ -138,7 +144,7 @@ namespace Game.Runtime
             Fx?.Clear();
             Rig?.Destroy(); Rig = null;
             if (worldRoot) Destroy(worldRoot.gameObject);
-            Map = null; Entities = null; PlayerView = null;
+            Map = null; Entities = null; PlayerView = null; Hazards = null;
             PendingChoices = null;
         }
 
@@ -163,12 +169,14 @@ namespace Game.Runtime
                 case "dash": c.DashKey(); break;
                 case "potion": Session.UsePotion(); break;
                 case "pickup": Session.QuickPickup(); break;
+                case "rightClick": Session.Rc.Down(); break;
             }
         }
         void OnReleased(string action, string key)
         {
             if (Session == null) return;
             var si = SkillIndex(action); if (si >= 0) Session.Ctrl.SkillUp(si);
+            if (action == "rightClick") Session.Rc.Up();
         }
 
         void PollInput()
@@ -198,6 +206,16 @@ namespace Game.Runtime
             Entities.Sync(dtReal, Fx);
             Fx.Update(dtReal, w.Fx, w);
             Map.Update();
+            Hazards.Update(dtReal);
+            {
+                // v0.15.0 저체력 심장 박동 (설정에서 끔)
+                var lh = Combat.COMBAT_CFG["lowHp"]; var pl = w.Player;
+                var r = pl.Dead ? 1 : pl.Hp / pl.MaxHp; var th = (double)lh["threshold"];
+                var k = Profile.Settings.LowHpFx && r <= th ? 1 - r / th : 0;
+                LowHp = k;
+                Audio.SetHeartbeat(Session.Paused ? 0 : k > 0 ? 0.2 + k * 0.8 : 0, (double)lh["heartbeatMin"], (double)lh["heartbeatMax"]);
+                Audio.Update(dtReal, Profile.Settings);
+            }
             CameraRig.Follow(PlayerView.Root.transform.position + new Vector3(0, -Coords.U(PlayerView.Height * 0.3), 0), Time.deltaTime, PendingChoices != null);
             if (nextMap) { nextMap = false; BuildSession(); }
         }
@@ -225,6 +243,10 @@ namespace Game.Runtime
                     st.AttackAnim = Rig.AttackAnim; st.AttackProgress = Math.Min(1, sw.T / sw.Total); st.AttackTotal = sw.Total; st.AttackImpact = sw.ImpactAt;
                 }
                 if (p.Motion != null) { var ms = Iso.TileToScreen(p.Motion.ToX - p.Motion.FromX, p.Motion.ToY - p.Motion.FromY); if (JsMath.Hypot(ms.X, ms.Y) > 0.01) rigFace = ms; }
+                // v0.18.0 우클릭 자세: 바라볼 방향 · 손 자세(hold)
+                var rc = sw == null && p.Motion == null && !p.Dead ? w.RcPoseFn?.Invoke() : null;
+                if (rc?.Face != null) { rigFace = rc.Face; aim = rc.Face; }
+                if (rc != null) { st.RcKind = rc.Kind; st.RcStage = rc.Stage; }
                 st.Aiming = aim != null || sw != null;
                 st.Rolling = p.Motion != null && p.Motion.Arc > 0;
                 st.RollProgress = p.Motion != null ? Math.Min(1, p.Motion.T / Math.Max(1e-6, p.Motion.Dur)) : (double?)null;

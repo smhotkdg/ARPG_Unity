@@ -21,9 +21,15 @@
 - **지금**: `Runtime/WorldText.cs`가 기본 `TextMesh` + 검은 그림자 1벌로 그린다. 피해 숫자·라벨·전리품 이름 전부 이 한 파일을 거친다.
 - **풀기**: Package Manager에서 `com.unity.ugui`를 추가한 뒤 WorldText 내부만 TMP로 바꾼다. 부르는 쪽은 고치지 않아도 된다.
 
-## 3. 헤드리스 NUnit 테스트 DLL 로드 거부 (u0.3.0)
+## 3. 새로 컴파일한 DLL을 열 수 없음 — AhnLab V3 추정 (u0.3.0~, u0.4.0에서 넓어짐)
 - **증상**: `bash tools/simcheck/build-tests.sh`는 컴파일까지 된다. 그런데 만든 `simtests.dll`을 열면 `FileLoadException: 액세스가 거부되었습니다`가 나고, 만든 직후부터 같은 사용자도 그 파일을 읽을 수 없다. 같은 방법으로 만든 `simcheck.dll`은 정상이다.
 - **추정**: 보안 소프트웨어(실시간 검사)가 파일을 잡고 있다. 우회는 시도하지 않았다.
+- **u0.4.0 추가**: 2026-12-07 18:24 이후로는 `simcheck.dll`도 새로 빌드하면 같은 이유로 열리지 않는다.
+  - 파일 ACL에는 사용자 FullControl이 있다. 그래도 읽기가 거부된다.
+  - 실행 중인 보안 서비스는 `ASDSvc`(AhnLab V3)다.
+  - 180초를 기다려도 풀리지 않았다.
+  - 그래서 u0.4.0의 Sim 변경(함정, 파괴 오브젝트, 발굴, 우클릭)은 **컴파일까지만** 확인했다(`build.sh`, `build-runtime.sh`, `build-tests.sh`가 모두 오류 0). 실행 확인(봇, smoke, NUnit)은 하지 못했다.
+- **풀기 (사용자)**: V3의 검사 예외에 `ARPG_Unity	ools\simcheck\out` 폴더를 넣는다. 아니면 에디터 Test Runner로 확인한다.
 - **대안**: `simcheck.dll smoke`가 SimTests의 핵심(4개 층 세션, 봇 결정성, 색 변환, 파일 세이브·백업)을 NUnit 없이 확인한다. 최종 검증은 에디터 Test Runner(EditMode)로 한다.
 - **재현**: `bash tools/simcheck/build-tests.sh` → `dotnet tools/simcheck/out/simtests.dll`
 
@@ -36,3 +42,14 @@
 - 노이즈가 있는 51개는 `sin(i^5)`처럼 아주 큰 인수에서 V8과 .NET의 sin 결과가 마지막 자리에서 달라지고, 그 차이가 위상에 쌓인다. 길이는 같고, 둘 다 같은 성격의 잡음이다.
 - 게임 로직에는 영향이 없다(소리는 화면 쪽). 맞추려면 fdlibm sin을 이식해야 한다(U4 후보).
 - **확인**: `node tools/node_modules/tsx/dist/cli.mjs tools/golden/zzfx-check.ts > out.json` → `simcheck.dll zzfx out.json`
+
+## 6. 웹 봇과 ±10% 비교 (u0.4.0)
+- **막힌 이유 1**: 웹 봇(`scripts/bot-combat.mjs`)을 돌리려면 웹 저장소 안에 `npm install`(Playwright, Vite)과 `dist` 빌드가 필요하다. 그러면 웹 저장소에 파일이 생기는데, 이것은 규칙 위반이다(AGENTS §1).
+- **막힌 이유 2**: 웹 저장소에 남아 있는 봇 결과(`docs/bot/v015-after.json`, `v016-*.jsonl`)는 v0.15~v0.16 것이고 v0.19.1 결과가 아니다. 버전마다 수치가 크게 다르다(kit 1층 처치: v0.15 평균 114, v0.16 37~94).
+- **막힌 이유 3**: Unity 쪽 simcheck도 지금 실행할 수 없다(#3).
+- **참고 수치**: u0.3.0 simcheck(함정 없음, kit 1층 시드 1)는 레벨 8, 처치 105, 맵 시간 169초·118초였다. v0.15 웹(함정 있음)은 레벨 9, 처치 114, 맵 108~119초였다.
+- **풀기**: 웹 저장소를 **별도 폴더에 복제**(`../ARPG_web_bot`)해서 거기서 `npm ci && npx playwright install chromium && npm run build && node scripts/bot-combat.mjs --weapons kit,cleaver,pickaxe,harpoon,firearm --depths 1,2,3 --seeds 1,2,3` → 결과 JSON을 `simcheck`와 비교한다. #3이 풀린 뒤에 할 것.
+
+## 7. 프로파일링·영상 (u0.4.0)
+- 프로파일링은 에디터 Profiler나 헤드리스 Sim 시간 재기가 필요하다. 둘 다 #1·#3 때문에 할 수 없다.
+- `docs/videos/u2b/` 영상은 에디터 Play 화면을 녹화해야 한다(#1). ffmpeg는 준비돼 있다(`-threads 2`).

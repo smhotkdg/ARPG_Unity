@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.3.0 완료 → u0.4.0 (U2b) 작업 중
+## 지금 버전: u0.4.0 완료 → u0.5.0 (U3a UI 기반·HUD·전투 UI) 작업 중
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -20,10 +20,13 @@
 - Art(코드 그림·ZzFX·PNG/WAV 굽기), Runtime 전체(GameRunner, MapView, ActorView, HandRigView, FxView, EntityViews, CameraRig, InputBridge, AudioBank, DebugHud), Editor GameSceneSetup(자동 생성)
 - 검사 도구: build-runtime.sh(컴파일 검사) · simcheck smoke/preview/atlas/bake/zzfx · build-tests.sh(로드 막힘 — blocked #3)
 
-## 다음 할 일 (U2b, u0.4.0)
-1. 우클릭(6행동 + 밀기) · 발굴 · 랜턴 — Core RightClick/Dig는 있음, Sim 연결 + Runtime rcPose
-2. 덫·파괴 오브젝트·보스·도굴꾼 확인, 전리품 라벨(LabelLayout)
-3. 탈출 흐름(정신 집중·포털) Runtime 표시
-4. 환경음, 세이브(완료: FileSaveStore) — 웹 세이브 가져오기
-5. 봇 비교 ±10% (웹 bot-combat.mjs 결과 vs simcheck), 프로파일링(헤드리스 Sim 시간)
-6. 영상 docs/videos/u2b/ — 에디터 필요(blocked #1)
+## u0.4.0 (U2b) 완료 — 컴파일만 확인 (실행 막힘: blocked #3)
+- Sim: Hazards(TrapSystem·BreakableSystem), DigSystem, RightClickSystem, GameSession 연결
+- Runtime: HazardView·Gfx, 전리품 라벨 배치, 환경음·심장 박동, 우클릭 입력·리그 자세
+- 막힘: #3(새 DLL 실행 차단 — V3), #6(봇 비교), #7(프로파일링·영상)
+
+## 다음 할 일 (U3a, u0.5.0)
+1. UI Toolkit 기반: `Assets/_Project/UI/Common/theme.uss`, PanelSettings 코드 생성, 글꼴(blocked이면 시스템 글꼴)
+2. UiStack 이식 (web src/ui/UiStack.ts) + [Ignore]된 UiStack 테스트 살리기
+3. HUD: 체력·마나 구슬, 스킬 칸, 우클릭 칸, 경험치, 미니맵, 알림·배너·토스트, 저체력 비네트
+4. 전투 UI: 레벨업 선택 카드, 보스 체력바, 결과 화면

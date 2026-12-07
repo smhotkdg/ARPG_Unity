@@ -98,5 +98,60 @@ namespace Game.Sim.Tests
             Assert.That(a.Length, Is.EqualTo((int)(9 + 0.1 * Zzfx.RATE)));
             Assert.That(a, Is.EqualTo(b));
         }
+    
+        static GameSession Session(int depth, double seed, int mapIndex = 0)
+        {
+            var profile = Save.DefaultProfile(); var run = Departure.Depart(profile, out _);
+            GlobalRng.Instance.Reseed(seed); run.Depth = depth; run.MapIndex = mapIndex;
+            return new GameSession(run, profile);
+        }
+
+        [Test]
+        public void 필드엔_함정과_파괴_오브젝트_보스방엔_없음()
+        {
+            var s = Session(2, 11);
+            Assert.That(s.Traps, Is.Not.Null); Assert.That(s.Breakables, Is.Not.Null);
+            Assert.That(s.Traps.Defs.Count, Is.GreaterThan(0));
+            Assert.That(s.Breakables.Objects.Count, Is.GreaterThan(0));
+            var b = Session(2, 11, GameSession.BOSS_MAP);
+            Assert.That(b.Traps, Is.Null); Assert.That(b.Breakables, Is.Null); Assert.That(b.Dig.Sites.Count, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void 함정은_작동하면_경고_뒤_피해를_준다()
+        {
+            var s = Session(1, 5); s.World.Monsters.Clear();
+            s.Traps.TriggerAll();
+            for (int i = 0; i < 300; i++) s.Update(1.0 / 60);
+            Assert.That(s.Traps.Pits.Any(p => p.State != "armed") || s.Traps.Boulders.Any(b => b.State != "idle") || s.Traps.Holes.Count > 0, Is.True);
+        }
+
+        [Test]
+        public void 발굴은_3회_뒤_끝나고_결과가_나온다()
+        {
+            var s = Session(1, 9); s.World.Monsters.Clear();
+            var p = s.World.Player; var site = s.Dig.Add(p.X, p.Y, false);
+            for (int r = 0; r < 3; r++)
+            {
+                s.Dig.Press(site); s.Dig.Update(0.02); s.Dig.Release();
+                for (int i = 0; i < 40 && !site.Done; i++) s.Dig.Update(0.05);
+            }
+            Assert.That(site.Done, Is.True);
+            Assert.That(site.Results.Count, Is.EqualTo(3));
+            Assert.That(s.Dig.Log.Finished.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void 우클릭_행동은_장비로_정해지고_밀쳐내기는_쿨다운()
+        {
+            var s = Session(1, 4);
+            var a = s.Rc.EquipAction();
+            Assert.That(RightClick.RC_NAMES.ContainsKey(a), Is.True);
+            if (a == "kick")
+            {
+                s.Rc.Down(); s.Rc.Down();
+                Assert.That(s.Rc.C.Kicks, Is.EqualTo(1));
+            }
+        }
     }
 }

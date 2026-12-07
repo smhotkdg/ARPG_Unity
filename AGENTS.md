@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.3.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.4.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -127,3 +127,6 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.3.0 | 글꼴: Noto Sans KR · Galmuri(OFL)를 `Assets/_Project/Fonts/`에 라이선스와 함께, 못 받으면 시스템 글꼴 + blocked.md | 지시서 |
 | u0.3.0 | 손 리그 조정값 덮어쓰기는 `Assets/_Project/Data/Overrides/handAnims.json` | 동기화본(Data/)을 직접 고치지 않으려고 |
 | u0.3.0 | 봇은 판마다 `World.MathRandom`(연출용 무작위)도 다시 시드 | 같은 프로세스에서 다시 돌려도 같은 결과 |
+| u0.4.0 | 함정·오브젝트·발굴·우클릭 그림은 Runtime이 Sim 상태를 매 프레임 읽어 다시 그린다 (`HazardView` + `Gfx` 즉시 모드 메시) | Sim에 엔진 의존을 넣지 않으려고 |
+| u0.4.0 | 환경음은 4초 반복 클립을 미리 계산 (LFO·웅웅 주파수를 4초 주기에 맞춤) | WebAudio 그래프를 그대로 옮기지 않고 이음매 없이 |
+| u0.4.0 | 웹 봇은 웹 저장소가 아니라 별도 복제본에서 돌린다 | 웹 저장소에 node_modules·dist를 만들지 않으려고 |

@@ -183,26 +183,120 @@ namespace Game.Runtime
                 }
                 else { lv.Sprite.transform.position = Coords.Screen(p.X, p.Y); lv.Sprite.transform.rotation = ActorView.Rot(g.Rot * 180 / Math.PI); }
                 lv.Sprite.sortingOrder = Coords.Order(Iso.DepthOf(g.X, g.Y, 0.2));
-                if (lv.Label != null)
-                {
-                    var near = Iso.Dist(player.Pos, new Vec(g.X, g.Y)) < 2.5;
-                    var show = g.Landed && !string.IsNullOrEmpty(g.Text) && (g.Notable || ShowAllLabels || near || s.Profile.Settings.AlwaysLabels);
-                    lv.Label.gameObject.SetActive(show); lv.LabelBg.enabled = show;
-                    if (show)
-                    {
-                        lv.Label.transform.position = Coords.Screen(p.X, p.Y - 30);
-                        var b = lv.Label.GetComponent<MeshRenderer>().bounds;
-                        lv.LabelBg.transform.position = new Vector3(b.center.x, b.center.y, 0);
-                        lv.LabelBg.transform.localScale = new Vector3(b.size.x + Coords.U(10), b.size.y + Coords.U(4), 1);
-                    }
-                }
             }
             foreach (var k in Loot.Keys.Where(k => !seen.Contains(k)).ToList())
             {
                 var lv = Loot[k]; if (lv.Sprite) UnityEngine.Object.Destroy(lv.Sprite.gameObject); if (lv.Label) UnityEngine.Object.Destroy(lv.Label.gameObject); if (lv.LabelBg) UnityEngine.Object.Destroy(lv.LabelBg.gameObject);
                 Loot.Remove(k);
             }
+            Labels(dt);
         }
+
+        // ---------------- 전리품 라벨 배치 (web Loot.ts relayout · updateReveal) ----------------
+        public int? Revealed; double hideT; LayoutResult layout = new LayoutResult { Piles = new List<Pile>(), Labels = new List<PlacedLabel>(), Collapsed = new List<PlacedLabel>() };
+        readonly Dictionary<int, int> pileOf = new Dictionary<int, int>();
+        readonly Dictionary<int, (TextMesh t, SpriteRenderer bg)> collapsedTexts = new Dictionary<int, (TextMesh, SpriteRenderer)>();
+        Gfx labelLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; string lastSig = "";
+        public int LayoutCount;
+        public LayoutResult Layout => layout;
+
+        static Rect4 Viewport()
+        {
+            var cam = Camera.main; if (cam == null) return new Rect4(-1e6, -1e6, 2e6, 2e6);
+            var c = Coords.ToScreen(cam.transform.position); double h = cam.orthographicSize * 2 * Coords.PPU, w = h * cam.aspect;
+            return new Rect4(c.X - w / 2, c.Y - h / 2, w, h);
+        }
+        void Labels(double dt)
+        {
+            var showAll = ShowAllLabels || s.Profile.Settings.AlwaysLabels;
+            if (showAll != lastShowAll) { lastShowAll = showAll; labelsDirty = true; }
+            var sig = string.Join(",", Loot.Values.Where(v => v.G.Landed).Select(v => v.G.Id));
+            if (sig != lastSig) { lastSig = sig; labelsDirty = true; }
+            UpdateReveal(dt);
+            var v0 = Viewport();
+            if (!(JsMath.Hypot(v0.X - layoutCam.X, v0.Y - layoutCam.Y) < LabelLayout.LABELS.RelayoutCameraPx)) labelsDirty = true;
+            if (labelsDirty) Relayout(v0);
+        }
+        void UpdateReveal(double dt)
+        {
+            var R = LabelLayout.LABELS.RevealRadius; var c = s.Ctrl.PointerWorld;
+            GroundItem near = null; var bd = R * R;
+            foreach (var lv in Loot.Values)
+            {
+                var gi = lv.G; if (!gi.Landed || gi.Drop.Type == "globe" || gi.Drop.Type == "crystal") continue;
+                var p = Iso.TileToScreen(gi.X, gi.Y); double dx = p.X - c.X, dy = p.Y - c.Y; var d = dx * dx + dy * dy;
+                if (d < bd) { bd = d; near = gi; }
+            }
+            int? pile = near != null && pileOf.TryGetValue(near.Id, out var pid) ? pid : (int?)null;
+            if (pile != null && pile != Revealed) { Revealed = pile; hideT = 0; labelsDirty = true; return; }
+            if (Revealed == null) return;
+            if (pile == Revealed) { hideT = 0; return; }
+            var pad = LabelLayout.LABELS.HidePad;
+            var inside = layout.Labels.Any(l => l.Pile == Revealed && c.X >= l.X - pad && c.X <= l.X + l.W + pad && c.Y >= l.Y - pad && c.Y <= l.Y + l.H + pad);
+            if (inside) { hideT = 0; return; }
+            hideT += dt;
+            if (hideT >= LabelLayout.LABELS.HideDelay) { Revealed = null; hideT = 0; labelsDirty = true; }
+        }
+        static (double w, double h) LabelSize(TextMesh t) { var b = t.GetComponent<MeshRenderer>().bounds; return (b.size.x * Coords.PPU + 10, b.size.y * Coords.PPU + 4); }
+        void Relayout(Rect4 v)
+        {
+            labelsDirty = false; LayoutCount++;
+            layoutCam = new Vec(v.X, v.Y);
+            var inputs = new List<LabelInput>();
+            foreach (var lv in Loot.Values)
+            {
+                var gi = lv.G; if (!gi.Landed || gi.Drop.Type == "globe" || lv.Label == null) continue;
+                var p = Iso.TileToScreen(gi.X, gi.Y); var (w, h) = LabelSize(lv.Label);
+                inputs.Add(new LabelInput { Id = gi.Id, Tx = gi.X, Ty = gi.Y, Sx = p.X, Sy = p.Y, W = w, H = h, Rank = s.Loot.Candidate(gi).Rank, Notable = gi.Notable });
+            }
+            var res = LabelLayout.LayoutLabels(inputs, new LabelOptions { ShowAll = lastShowAll, Revealed = Revealed, CollapsedSize = new Rect4(0, 0, 150, 19), Viewport = v });
+            layout = res;
+            pileOf.Clear(); foreach (var pl in res.Piles) foreach (var m in pl.Members) pileOf[m] = pl.Id;
+            if (Revealed != null && !res.Piles.Any(pl => pl.Id == Revealed)) Revealed = null;
+            var pos = res.Labels.ToDictionary(l => l.Id);
+            foreach (var lv in Loot.Values)
+            {
+                if (lv.Label == null) continue;
+                var show = pos.TryGetValue(lv.G.Id, out var l);
+                lv.Label.gameObject.SetActive(show); lv.LabelBg.enabled = show;
+                if (!show) continue;
+                // 라벨 상자 (l.X,l.Y 왼쪽 위, 크기 l.W×l.H) — 글자는 가운데
+                lv.LabelBg.transform.position = Coords.Screen(l.X + l.W / 2, l.Y + l.H / 2);
+                lv.LabelBg.transform.localScale = new Vector3(Coords.U(l.W), Coords.U(l.H), 1);
+                lv.Label.transform.position = Coords.Screen(l.X + l.W / 2, l.Y + l.H / 2);
+            }
+            var keep = new HashSet<int>(res.Collapsed.Select(c => c.Id));
+            foreach (var id in collapsedTexts.Keys.Where(id => !keep.Contains(id)).ToList()) { var (t, bg) = collapsedTexts[id]; if (t) UnityEngine.Object.Destroy(t.gameObject); if (bg) UnityEngine.Object.Destroy(bg.gameObject); collapsedTexts.Remove(id); }
+            foreach (var c in res.Collapsed)
+            {
+                var text = $"유물 더미 · {JsFmt.Num(c.Count ?? 0)}개{(c.Notable > 0 ? $" (희귀 {JsFmt.Num(c.Notable.Value)})" : "")} ▾";
+                if (!collapsedTexts.TryGetValue(c.Id, out var ct))
+                {
+                    var t = WorldText.Make(root, text, 13, Coords.Css("#e8d8b0"), 30500, shadow: false);
+                    var bg = Img("px", "pileBg"); bg.sprite = ActorView.White; bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = 30499;
+                    collapsedTexts[c.Id] = ct = (t, bg);
+                }
+                WorldText.Set(ct.t, text);
+                ct.t.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2);
+                ct.bg.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
+            }
+            if (labelLines == null) labelLines = new Gfx(root, "labelLines", 30498);
+            labelLines.Clear();
+            foreach (var l in res.Labels.Concat(res.Collapsed))
+            {
+                double fx = l.X + l.W / 2, fy = l.Y + l.H;
+                if (JsMath.Hypot(fx - l.AnchorX, fy - l.AnchorY) > 16) labelLines.Line(fx, fy, l.AnchorX, l.AnchorY - 4, 1, 0xd8c8a0, 0.45);
+            }
+            labelLines.Apply();
+        }
+        /// <summary>접힌 더미 라벨 아래의 더미 (클릭 → 공개)</summary>
+        public Pile PileAtScreen(double sx, double sy)
+        {
+            var pad = LabelLayout.LABELS.ClickPadY;
+            foreach (var c in layout.Collapsed) if (sx >= c.X && sx <= c.X + c.W && sy >= c.Y - pad && sy <= c.Y + c.H + pad) return layout.Piles.FirstOrDefault(p => p.Id == c.Id);
+            return null;
+        }
+
         LootView MakeLoot(GroundItem g)
         {
             var type = g.Drop.Type;

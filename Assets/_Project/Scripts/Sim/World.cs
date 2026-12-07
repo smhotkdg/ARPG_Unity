@@ -75,6 +75,8 @@ namespace Game.Sim
         /// <summary>v0.18.0 정조준 보너스 (RightClickSystem이 연결)</summary>
         public class RcAimBonus { public double RangeMul = 1, CritBonus, SpreadMul = 1, CritDamagePct; }
         public Func<RcAimBonus> RcAim;
+        /// <summary>v0.18.0 우클릭 자세 (RightClickSystem이 연결) — 리그 hold·바라볼 방향</summary>
+        public Func<RcPoseOut> RcPoseFn;
         /// <summary>손 분리형 리그(기본) — 초승달 베기 대신 무기 궤적</summary>
         public bool HandArt => (Settings.PlayerArt ?? "hand") == "hand";
         /// <summary>보이는 소품: 포탑·소환수 (Runtime이 그림)</summary>

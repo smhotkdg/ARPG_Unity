@@ -14,7 +14,7 @@ namespace Game.Sim
         // 소리
         Sfx,
         // 리그 (몸체 동작 재생)
-        RigPlay, RigFire,
+        RigPlay, RigFire, RigPlayRc,
     }
 
     public class FxEvent
@@ -98,5 +98,6 @@ namespace Game.Sim
         }
         public void RigPlay(string anim, double? dur = null) { var e = E(FxKind.RigPlay); e.Text = anim; e.Ms = dur ?? -1; }
         public void RigFire() { E(FxKind.RigFire); }
+        public void RigPlayRc(string kind) { var e = E(FxKind.RigPlayRc); e.Text = kind; }
     }
 }

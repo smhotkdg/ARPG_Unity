@@ -23,9 +23,10 @@ namespace Game.Runtime
         readonly Dictionary<int, TextMesh> numbers = new Dictionary<int, TextMesh>();
         public readonly Dictionary<FxKind, int> Counts = new Dictionary<FxKind, int>();
         public Func<Actor, ActorView> ViewOf;
-        public Action<string, double, double> OnSfx;
+        public Action<string, double, double, string, double> OnSfx;
         public Action<string, double?> OnRigPlay;
         public Action OnRigFire;
+        public Action<string> OnRigPlayRc;
         public CameraRig Cam;
         public Settings Settings;
         double now;
@@ -266,9 +267,10 @@ namespace Game.Runtime
                 case FxKind.Windup: ViewOf?.Invoke(e.Actor)?.Windup(e.Ms); break;
                 case FxKind.ViewAnim: ViewOf?.Invoke(e.Actor)?.Anim(e.Text, e.Ms); break;
                 case FxKind.Corpse: case FxKind.Rubble: Corpses.Add(e); break;
-                case FxKind.Sfx: OnSfx?.Invoke(e.Text, e.Vol, e.Pitch); break;
+                case FxKind.Sfx: OnSfx?.Invoke(e.Text, e.Vol, e.Pitch, e.Bus, e.Delay); break;
                 case FxKind.RigPlay: OnRigPlay?.Invoke(e.Text, e.Ms >= 0 ? e.Ms : (double?)null); break;
                 case FxKind.RigFire: OnRigFire?.Invoke(); break;
+                case FxKind.RigPlayRc: OnRigPlayRc?.Invoke(e.Text); break;
             }
         }
         /// <summary>시체·잔해 이벤트 — 엔티티 뷰가 몬스터 뷰를 치울 때 꺼내 쓴다</summary>

@@ -61,11 +61,16 @@ namespace Game.Runtime
                 sb.AppendLine($"리그 {r.Mode} dir={r.Dir8}→{r.Draw}{(r.Flip ? "(반전)" : "")} 조준 {r.Aim:0}° {(r.Front ? "앞" : "뒤")} {(r.Mirrored ? "거울" : "")} carry {r.Carry:0.00}");
                 sb.AppendLine($"  {r.FacingKey} 회전 {r.Counters["turns"]} 층 {r.Counters["layerSwaps"]} 거울 {r.Counters["flips"]} 사격 {r.Counters["shots"]}");
             }
+            {
+                var rh = s.Rc.Hud(); var c = s.Rc.C;
+                sb.AppendLine($"우클릭 {rh.Glyph}{rh.Name}{(rh.Active ? "(누름)" : "")} {rh.Text}  패링 {c.Parries} 막기 {c.Blocks} 밀기 {c.Kicks} 당기기 {c.Pulls} 차지 {c.Charges.Count}  기름 {run.Oil:0}");
+                sb.AppendLine($"함정 {(s.Traps != null ? $"{s.Traps.Defs.Count}(드러남 {s.Traps.RevealedCount})" : "-")}  오브젝트 {(s.Breakables != null ? $"{s.Breakables.Objects.Count(m => !m.Dead)}/{s.Breakables.Objects.Count}" : "-")}  발굴 {s.Dig.Sites.Count(x => x.Done)}/{s.Dig.Sites.Count} (드러남 {s.Dig.Sites.Count(x => x.Revealed)})  라벨 배치 {g.Entities.LayoutCount}");
+            }
             sb.AppendLine($"소리 {g.Audio.Played} (건너뜀 {g.Audio.Skipped})  줌 펀치 {g.CameraRig.ZoomPunches}");
             if (!string.IsNullOrEmpty(g.Status)) sb.AppendLine($"<color=#ffe080>{g.Status}</color>");
             if (s.ChannelProgress.HasValue) sb.AppendLine($"탈출 정신 집중 {s.ChannelProgress.Value * 100:0}%");
             var text = sb.ToString();
-            var h = small.CalcHeight(new GUIContent(text), panel.width - 12) + 160;
+            var h = small.CalcHeight(new GUIContent(text), panel.width - 12) + 190;
             panel.height = h; rects.Add(panel);
             GUI.Box(panel, GUIContent.none);
             GUILayout.BeginArea(new Rect(panel.x + 6, panel.y + 4, panel.width - 12, panel.height - 8));
@@ -84,6 +89,8 @@ namespace Game.Runtime
             if (g.Rig != null && GUILayout.Button(g.Rig.DebugBodyOnly ? "손 보이기" : "몸만")) g.Rig.DebugBodyOnly = !g.Rig.DebugBodyOnly;
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
+            if (s.Traps != null && GUILayout.Button("함정 작동")) s.Traps.TriggerAll();
+            if (GUILayout.Button("기름 +50")) s.Rc.AddOil(50);
             if (GUILayout.Button("회복")) { p.Hp = p.MaxHp; p.Mana = p.Stats?.MaxMana ?? p.Mana; }
             if (GUILayout.Button("저장")) { g.Persist(); g.Status = "저장함: " + g.Store.Dir; }
             if (GUILayout.Button(g.Profile.Settings.ControlMode == "classic" ? "조작: 클래식" : "조작: 액션")) { g.Profile.Settings.ControlMode = g.Profile.Settings.ControlMode == "classic" ? "action" : "classic"; g.RebuildInput(); g.Persist(); }
