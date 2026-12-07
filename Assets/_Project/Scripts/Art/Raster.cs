@@ -92,6 +92,21 @@ namespace Game.Art
                 }
         }
 
+        /// <summary>Ctx2D용: inside 표본 비율 × 점마다의 색(그라데이션)</summary>
+        public void Shade(double x0, double y0, double x1, double y1, Func<double, double, bool> inside, Func<double, double, Rgba> color)
+        {
+            int ix0 = Math.Max(0, (int)Math.Floor(x0)), iy0 = Math.Max(0, (int)Math.Floor(y0));
+            int ix1 = Math.Min(W - 1, (int)Math.Ceiling(x1)), iy1 = Math.Min(H - 1, (int)Math.Ceiling(y1));
+            for (int y = iy0; y <= iy1; y++)
+                for (int x = ix0; x <= ix1; x++)
+                {
+                    int n = 0;
+                    for (int sy = 0; sy < SS; sy++) for (int sx = 0; sx < SS; sx++)
+                            if (inside(x + (sx + 0.5) / SS, y + (sy + 0.5) / SS)) n++;
+                    if (n > 0) Blend(x, y, color(x + 0.5, y + 0.5), n / (float)(SS * SS));
+                }
+        }
+
         // ---------------- 채우기 ----------------
         public void FillRect(double x, double y, double w, double h) => Cover(x, y, x + w, y + h, (px, py) => px >= x && px < x + w && py >= y && py < y + h, fill);
         public void FillCircle(double cx, double cy, double r) => Cover(cx - r, cy - r, cx + r, cy + r, (px, py) => (px - cx) * (px - cx) + (py - cy) * (py - cy) <= r * r, fill);

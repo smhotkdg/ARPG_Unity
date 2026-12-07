@@ -5,6 +5,63 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.6.0] — 2026-12-07 — U3b 가방·창고·아이템 UI
+
+### 요청 배경
+- U3b 범위: 아이템 아이콘, ItemBoard(격자 끌어다 놓기), Tooltip(비교), InventoryPanel, ContextMenu, SocketOverlay, Identify, BulkCleanup
+
+### 바뀐 것
+- **Art**:
+  - `Ctx2D.cs`: HTML Canvas2D의 일부를 흉내 낸다.
+    - 경로: moveTo·lineTo·quadraticCurveTo·arc·ellipse·rect·roundRect
+    - 채우기는 nonzero, 선은 거리 기반으로 그린다.
+    - 선형·원형 그라데이션을 지원한다.
+    - 글자는 Texts로 모은다.
+  - `Icons.cs`: web view/icons.ts의 아이템 아이콘을 그리기 명령 그대로 옮겼다 (장비 40여 종, 석판, 소모품).
+  - `Canvas.Shade`: 점마다 색을 정해 채운다 (그라데이션용).
+- **Sim** `ItemActions.cs`:
+  - `EquipRules.EquipFrom`·`UnequipTo`·`CanTakeRune` (web ItemBoard 장착 규칙)
+  - GameSession:
+    - `Socket`(석판·현장 감정 키트), `CelebrateRuneword`, `CheckResonances`, `OnCodexGrew`
+    - `NearbyRows`·`NearbyClick`·`PickAllNearby`·`EquipFromGround`, `WeaponSwapLines`
+  - 장비가 바뀌면 공명을 확인한다 (web onEquipmentChanged와 같다).
+  - 줍기에서 빌드 연결 장비 토스트·FeedLine 이벤트를 웹과 같게 했다.
+- **Runtime UI**:
+  - `ItemIcons`: 텍스처 캐시, 아이콘 요소(문양 글자·각인 홈 레이어·고대 주문 금색 선·잠금), 바닥 아이템 스프라이트
+  - `ItemTooltip`:
+    - 웹 툴팁의 모든 줄: 주력, 품질, 베이스, 옵션, 발동·변환·변형, 유니크, 석판, 고대 주문 범위·완벽, 공명, 연결 스킬·우클릭
+    - 장착 비교, 무기 교체 미리보기
+    - `TooltipView`가 위치를 잡는다.
+  - `ItemBoard`: 장비 10칸 배치(웹 SLOT_LAYOUT)와 격자를 지원한다.
+    - 끌기: 유령 그림, 놓을 자리 초록·빨강
+    - 석판 끌기 미리보기: 다음 홈 번호, 주문 진행도, 박을 수 없으면 붉은 테
+    - 우클릭: 장착·해제·메뉴
+    - 밖으로 끌기: 버리기
+    - 바닥 '주변' 목록에서 끌어오기
+  - `InventoryPanel` (I·TAB): 주변 목록(클릭·Shift·Ctrl·모두 줍기·장비 제외), 장비, 안전 주머니, 가방, 스탯
+  - `Menus`: 우클릭 메뉴, 확인 창
+  - `IdentifyView`: 감정 카드 연출, 건너뛰기, ESC
+  - `BulkCleanupView`: 조건, 미리보기, 판매·분해
+  - 머리 위 줍기 피드
+  - HUD 칸 마우스 툴팁
+  - 결과 화면에서 미감정 장비가 있으면 감정 연출로 넘어간다.
+- 바닥 아이템이 아이템 아이콘으로 보인다 (이전에는 색을 입힌 조각 그림).
+- `UI/Items/Items.uss`
+
+### 구현 메모
+- 아이콘의 글자(석판 문양 등)는 Canvas에 그리지 않고 UI Label로 겹친다.
+  - 글꼴 그리기를 엔진 비의존 코드로 옮기지 않으려고 이렇게 했다.
+  - 그래서 바닥 아이템 스프라이트에는 석판 문양 글자가 없다. 판 위에서는 라벨이 이름을 보여 준다.
+- 원형 그라데이션은 끝 원 중심으로부터의 거리 비율로 근사했다. 웹 아이콘은 두 원의 중심이 같거나 가까워 차이가 작다.
+- shadowBlur(석판 문양 빛)는 Label textShadow로 대신했다.
+
+### 검증
+- `build.sh` · `build-runtime.sh`(runtime ok / editor ok) · `build-tests.sh` 컴파일 통과
+- 테스트 추가: 양손 무기·보조구 규칙, 바닥 장비 바로 장착·주변 목록, 석판 박기, 모든 베이스 아이콘이 그려지는지, Ctx2D 원·반원 면적
+- 실행은 막혀 있다 (blocked #1·#3).
+
+---
+
 ## [u0.5.0] — 2026-12-07 — U3a UI 기반·HUD·전투 UI
 
 ### 요청 배경

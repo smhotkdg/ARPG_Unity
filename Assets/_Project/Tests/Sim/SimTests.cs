@@ -1,3 +1,4 @@
+using System;
 // U2 Sim(EditMode): 세션 생성·결정성·봇 진행·세이브 저장소·그림/소리 생성기.
 using System.IO;
 using System.Linq;
@@ -179,6 +180,83 @@ namespace Game.Sim.Tests
             Assert.That(d.NextMonsterMul, Is.GreaterThan(1));
             var e = s.BuildGateInfo("extract");
             Assert.That(e.Summary, Is.Not.Null);
+        }
+            // ---------------- u0.6.0 아이템 규칙·아이콘 ----------------
+        [Test]
+        public void 양손_무기_장착시_보조구는_가방으로()
+        {
+            var eq = new Equipment(); var inv = new Inventory(10, 6);
+            eq["weapon"] = Items.CreateItem("rusty_machete");
+            eq["shield"] = Items.CreateItem("leather_shield");
+            var cleaver = Items.CreateItem("rusty_cleaver");
+            Assert.That(inv.Add(cleaver), Is.True);
+            var g = new BoardGrid { Id = "bag", Inv = inv };
+            Assert.That(EquipRules.EquipFrom(eq, g, cleaver, null), Is.True);
+            Assert.That(eq.Get("weapon"), Is.SameAs(cleaver));
+            Assert.That(eq.Get("shield"), Is.Null);
+            Assert.That(inv.Entries.Count, Is.EqualTo(2), "보조구와 이전 무기가 가방에");
+            // 양손 무기를 든 상태로 보조구 장착은 거부
+            var sh = (EquipItem)inv.Entries.First(e => e.Item is EquipItem ei && ei.BaseId == "leather_shield").Item;
+            var msg = "";
+            Assert.That(EquipRules.EquipFrom(eq, g, sh, t => msg = t), Is.False);
+            Assert.That(msg, Does.Contain("양손"));
+            Assert.That(EquipRules.UnequipTo(eq, "weapon", g), Is.True);
+            Assert.That(eq.Get("weapon"), Is.Null);
+        }
+
+        [Test]
+        public void 바닥_장비_바로_장착과_주변_목록()
+        {
+            var s = Session(1, 7);
+            var p = s.World.Player;
+            var it = Items.CreateItem("field_machete");
+            var gi = s.Loot.Spawn(Drop.Of("item", it), new Vec(p.X + 0.3, p.Y));
+            gi.Landed = true;
+            var rows = s.NearbyRows();
+            Assert.That(rows.Any(r => r.Id == gi.Id && r.Equip), Is.True);
+            Assert.That(s.EquipFromGroundId(gi.Id), Is.True);
+            Assert.That(s.Run.Equipment.Get("weapon"), Is.SameAs(it));
+            Assert.That(s.Loot.ById(gi.Id), Is.Null);
+        }
+
+        [Test]
+        public void 석판_박기()
+        {
+            var s = Session(1, 7);
+            var it = Items.CreateItem("rusty_machete", "normal", 2);
+            var ok = s.Socket(new RuneItem { RuneId = "scarab" }, it);
+            Assert.That(ok, Is.True);
+            Assert.That(it.Socketed.Count, Is.EqualTo(1));
+            var magic = Items.CreateItem("rusty_machete", "magic");
+            Assert.That(s.Socket(new RuneItem { RuneId = "scarab" }, magic), Is.False);
+        }
+
+        [Test]
+        public void 아이콘_모든_베이스_그려짐()
+        {
+            foreach (var b in GameData.BASES)
+            {
+                var art = Game.Art.Icons.Of(Items.CreateItem(b.Id));
+                Assert.That(art.Canvas.W, Is.EqualTo(b.W * Game.Art.Icons.CELL));
+                double alpha = 0; for (int i = 3; i < art.Canvas.Px.Length; i += 4) alpha += art.Canvas.Px[i];
+                Assert.That(alpha, Is.GreaterThan(10), b.Id + " 아이콘이 비었다");
+            }
+            var rune = Game.Art.Icons.Of(new RuneItem { RuneId = "scarab" });
+            Assert.That(rune.Texts.Count, Is.EqualTo(1), "석판 문양은 글자로");
+        }
+
+        [Test]
+        public void Ctx2D_원_채우기_면적()
+        {
+            var c = new Game.Art.Canvas(40, 40); var x = new Game.Art.Ctx2D(c);
+            x.FillStyle = "#ff0000"; x.BeginPath(); x.Arc(20, 20, 10, 0, Math.PI * 2); x.Fill();
+            double a = 0; for (int i = 3; i < c.Px.Length; i += 4) a += c.Px[i];
+            Assert.That(a, Is.EqualTo(Math.PI * 100).Within(8));
+            // 반원 (π → 0, 시계 방향 = 위쪽 반)
+            var c2 = new Game.Art.Canvas(40, 40); var y = new Game.Art.Ctx2D(c2);
+            y.FillStyle = "#00ff00"; y.BeginPath(); y.Ellipse(20, 20, 10, 10, 0, Math.PI, 0); y.Fill();
+            Assert.That(c2.Px[(15 * 40 + 20) * 4 + 3], Is.GreaterThan(0.9f), "위쪽");
+            Assert.That(c2.Px[(25 * 40 + 20) * 4 + 3], Is.LessThan(0.1f), "아래쪽은 비어야");
         }
     }
 }

@@ -93,6 +93,13 @@ namespace Game.Runtime.UI
             b.AddToClassList("btn"); if (!string.IsNullOrEmpty(cls)) foreach (var c in cls.Split(' ')) if (c.Length > 0) b.AddToClassList(c);
             parent?.Add(b); return b;
         }
+        /// <summary>요소의 tooltip 글자를 마우스를 올렸을 때 TooltipView로 보여준다 (런타임 패널은 기본 툴팁이 없다)</summary>
+        public static void HoverTip(VisualElement e)
+        {
+            e.RegisterCallback<PointerEnterEvent>(ev => { if (!string.IsNullOrEmpty(e.tooltip)) { var l = new Label(e.tooltip) { enableRichText = true, pickingMode = PickingMode.Ignore }; TooltipView.Instance?.Show(l, ev.position); } });
+            e.RegisterCallback<PointerMoveEvent>(ev => TooltipView.Instance?.Move(ev.position));
+            e.RegisterCallback<PointerLeaveEvent>(_ => TooltipView.Instance?.Hide());
+        }
         public static Color Css(string css, float a = 1) { if (string.IsNullOrEmpty(css)) css = "#ffffff"; return Coords.Css(css, a); }
         /// <summary>웹 radial-gradient(색 → #1a1418) 대신: 색과 바탕을 섞은 단색</summary>
         public static Color SkillBg(string css) => Color.Lerp(Css(css), new Color32(0x1a, 0x14, 0x18, 255), 0.45f);

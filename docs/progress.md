@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.5.0 완료 → u0.6.0 (U3b 가방·창고·아이템 UI) 작업 중
+## 지금 버전: u0.6.0 완료 → u0.7.0 (U3c 베이스캠프·아웃게임·튜토리얼) 작업 중
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -30,8 +30,11 @@
 - Sim UiStack · MinimapModel · BuildGateInfo
 - HudView · NotifyView · OverlayViews(레벨업·확인창·결과·일시정지) · MinimapView · GameUi(연결)
 
-## 다음 할 일 (U3b, u0.6.0)
-1. 아이템 아이콘(web view/icons.ts) → Art/Runtime
-2. ItemBoard(격자 가방·창고) · Tooltip(비교) · InventoryPanel(I) · ContextMenu · SocketOverlay · Identify · BulkCleanup
-3. 주변 아이템 패널(TAB) · 줍기 피드
-4. 결과 화면 '감정하기' 연결
+## u0.6.0 (U3b) 완료 — 컴파일만 확인
+- Art Ctx2D·Icons, Sim ItemActions(EquipRules·소켓·주변·바닥 장착), Runtime ItemIcons·ItemTooltip·ItemBoard·InventoryPanel·Menus·IdentifyView·BulkCleanupView
+
+## 다음 할 일 (U3c, u0.7.0)
+1. 베이스캠프 씬(Town): HideoutPanels(창고·상점·대장간·도박·박물관·수집가·의뢰), 출발 화면
+2. PauseMenu(설정·키 설정), CodexPanel(K), SkillInfo(C), Tutorial
+3. 웹 세이브 가져오기(개발 메뉴)
+4. 결과 화면 → 베이스캠프 연결

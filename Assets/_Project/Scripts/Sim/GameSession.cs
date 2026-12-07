@@ -25,7 +25,7 @@ namespace Game.Sim
         public bool JunkCart;
     }
 
-    public class GameSession
+    public partial class GameSession
     {
         public static readonly string[] MAP_NAMES = { "유적 1구역", "유적 2구역", "유적 3구역", "대제사장의 방" };
         public const int BOSS_MAP = 3;
@@ -173,6 +173,7 @@ namespace Game.Sim
                 p.Combo = 0;
             }
             lastMain = main;
+            CheckResonances();
             EquipmentChanged?.Invoke();
         }
         bool StoreGlobe()
@@ -462,6 +463,12 @@ namespace Game.Sim
             var d = gi.Drop;
             if (d.Type == "item" && d.Item is EquipItem ei && ei.Rarity == "normal" && ei.Sockets > 0) Tutorial?.Invoke("socket");
             if (d.Type == "item" && d.Item is EquipItem ej && ej.Unid == true) Tutorial?.Invoke("unid");
+            if (d.Type == "item" || d.Type == "rune" || d.Type == "consumable") FeedLine?.Invoke(Items.ItemDisplayName(d.Item), LootModel.RarityCss(Items.ItemColorKey(d.Item)));
+            if (d.Type == "item")
+            {
+                var bl = ItemSkills.BuildLinks(d.Item, Weapons.MainSkillOf(Run.Equipment), Run.Skills);
+                if (bl.Count > 0) Toast?.Invoke($"★ {string.Join(" · ", bl.Select(l => GameData.GetSkill(l.Skill).Name).Distinct())} 강화 장비", 2400);
+            }
             if (d.Type == "rune" && d.Item is RuneItem ri) { Run.RunesFound.Add(ri.RuneId); Toast?.Invoke($"{GameData.GetRune(ri.RuneId).Glyph} {GameData.GetRune(ri.RuneId).Name} 석판 획득", 2000); }
             World.Fx.Sfx("pickup");
             Loot.Remove(gi);

@@ -302,9 +302,10 @@ namespace Game.Runtime
             var type = g.Drop.Type;
             var tex = type == "gold" ? "gold" : type == "globe" ? "globe" : type == "crystal" ? "shard" : type == "item" || type == "rune" ? "fragment" : "fragment";
             var sr = Img(tex, "loot");
-            sr.transform.localScale = Vector3.one * (float)(type == "item" || type == "rune" ? 1 : g.Scale);
+            // 장비·석판·소모품은 아이템 아이콘 그대로 (web ensureIconTexture)
+            if ((type == "item" || type == "rune" || type == "consumable") && g.Drop.Item != null) sr.sprite = UI.ItemIcons.Sprite(g.Drop.Item);
+            sr.transform.localScale = Vector3.one * (float)g.Scale;
             if (type == "crystal") sr.color = Coords.Col(0xb080ff);
-            if (type == "item" || type == "rune") sr.color = Coords.Css(g.Css ?? "#ffffff");
             var lv = new LootView { G = g, Sprite = sr };
             if (!string.IsNullOrEmpty(g.Text))
             {

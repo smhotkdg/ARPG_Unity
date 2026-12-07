@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.5.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.6.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -136,3 +136,5 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.5.0 | UI 자산은 `Resources/UiAssets.asset` 하나로 찾는다 (에디터 `UiAssetsBuilder`가 `UI/**`를 모아 자동 갱신). PanelSettings는 실행 중 코드로 (기준 1280×720) | 씬에 참조를 걸지 않고, 웹 #ui-root와 같은 좌표 |
 | u0.5.0 | 미니맵 로직(밝히기·아이콘)은 Sim `MinimapModel`, 그리기는 텍스처 + Painter2D | 헤드리스 테스트 가능 |
 | u0.5.0 | CSS 그라데이션은 단색 섞기, conic(재사용)은 Painter2D 부채꼴, HTML은 리치 텍스트 태그 | USS에 없는 기능 |
+| u0.6.0 | 아이템 아이콘은 Game.Art가 web icons.ts와 같은 Canvas2D 명령으로 그린다 (`Ctx2D`). 글자는 UI Label로 겹친다 | 엔진 비의존 + 같은 그림, 글꼴은 엔진에 맡김 |
+| u0.6.0 | 장착 규칙은 Sim `EquipRules` (UI ItemBoard와 바닥 장착·테스트가 공유) | 헤드리스 테스트 |

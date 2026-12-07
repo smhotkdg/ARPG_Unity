@@ -72,6 +72,7 @@ namespace Game.Runtime.UI
             El.Text("sk-glyph", dashBox, "»"); El.Text("sk-key", dashBox, KeyOf("dash"));
             dashBox.tooltip = "회피 구르기 (무적)";
             dashCd = new CooldownElement(); dashBox.Add(dashCd);
+            El.HoverTip(rcBox); El.HoverTip(lmb); El.HoverTip(dashBox); foreach (var sl in slots) El.HoverTip(sl.Box);
         }
 
         JsDict<string> Keymap => g.Input.Keymap ?? Keybinds.KeymapOf(g.Profile.Settings.ControlMode ?? "action", g.Profile.Settings.Keybinds);

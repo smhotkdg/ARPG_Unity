@@ -166,6 +166,7 @@ namespace Game.Runtime
         {
             if (Session == null) return;
             if (action == "map") { Ui?.Minimap?.ToggleBig(); return; }
+            if (action == "inventory" || action == "nearby") { if (!Session.Modal && !Session.Gate && LastResult == null) Ui?.Inventory?.Toggle(); return; }
             if (PointerOverUi && key != null && key.StartsWith("MOUSE")) return;
             var c = Session.Ctrl; var interactKey = Input.Keymap.Get("interact");
             var si = SkillIndex(action);
