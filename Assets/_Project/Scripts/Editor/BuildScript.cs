@@ -44,8 +44,7 @@ namespace Game.EditorTools
             try
             {
                 copied = CopyStreaming(Log);
-                PlayerSettings.productName = "ARPG";
-                PlayerSettings.companyName = "ARPG";
+                // 회사·제품 이름은 바꾸지 않는다 (persistentDataPath = 세이브 위치가 이 이름을 따른다 — 에디터와 빌드가 같은 세이브를 쓰게)
                 PlayerSettings.defaultScreenWidth = 1280; PlayerSettings.defaultScreenHeight = 720;
                 PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
                 PlayerSettings.resizableWindow = true;
