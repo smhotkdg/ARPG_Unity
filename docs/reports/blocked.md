@@ -48,8 +48,17 @@
 - **막힌 이유 2**: 웹 저장소에 남아 있는 봇 결과(`docs/bot/v015-after.json`, `v016-*.jsonl`)는 v0.15~v0.16 것이고 v0.19.1 결과가 아니다. 버전마다 수치가 크게 다르다(kit 1층 처치: v0.15 평균 114, v0.16 37~94).
 - **막힌 이유 3**: Unity 쪽 simcheck도 지금 실행할 수 없다(#3).
 - **참고 수치**: u0.3.0 simcheck(함정 없음, kit 1층 시드 1)는 레벨 8, 처치 105, 맵 시간 169초·118초였다. v0.15 웹(함정 있음)은 레벨 9, 처치 114, 맵 108~119초였다.
+- **u0.8.0 추가**: 빌드한 실행 파일로도 돌릴 수 있다: `ARPG.exe -botcompare -seeds 3 -batchmode -nographics` → `bot.json` (무기 5 × 층 1~3 × 시드 3).
 - **풀기**: 웹 저장소를 **별도 폴더에 복제**(`../ARPG_web_bot`)해서 거기서 `npm ci && npx playwright install chromium && npm run build && node scripts/bot-combat.mjs --weapons kit,cleaver,pickaxe,harpoon,firearm --depths 1,2,3 --seeds 1,2,3` → 결과 JSON을 `simcheck`와 비교한다. #3이 풀린 뒤에 할 것.
 
 ## 7. 프로파일링·영상 (u0.4.0)
 - 프로파일링은 에디터 Profiler나 헤드리스 Sim 시간 재기가 필요하다. 둘 다 #1·#3 때문에 할 수 없다.
 - `docs/videos/u2b/` 영상은 에디터 Play 화면을 녹화해야 한다(#1). ffmpeg는 준비돼 있다(`-threads 2`).
+
+## 8. Windows 빌드·자동 확인을 실제로 돌리지 못함 (u0.8.0)
+- 빌드 스크립트(`Tools/Build/Windows (IL2CPP x64)`, `-executeMethod Game.EditorTools.BuildScript.BuildWindows`)는 컴파일만 확인했다. 에디터가 열려 있어 배치 모드를 띄울 수 없고(AGENTS §5), MCP가 붙지 않아(#1) 메뉴도 부를 수 없었다.
+- IL2CPP가 되는지(Windows Build Support (IL2CPP) 모듈 + Visual Studio "C++를 사용한 데스크톱 개발")도 확인하지 못했다. 실패하면 스크립트가 Mono로 다시 빌드하고 이유를 `Build/build-report.txt`에 남긴다.
+- **풀기**: 에디터 메뉴 `Tools/Build/Windows (IL2CPP x64)` → `Build/Win64/ARPG.exe -smoke -batchmode -nographics` → `Build/Win64/smoke.json`의 `"ok":true` 확인.
+
+## 9. 성능 전후 비교표 (u0.8.0)
+- Profiler 수치가 필요하지만 #1·#3으로 측정하지 못했다. 바꾼 곳과 기대 효과만 보고서에 적었다(u0.8.0.md). 측정은 F1 HUD의 FPS·이펙트 수·풀 재사용 수와 Profiler `GC.Alloc`으로 한다.

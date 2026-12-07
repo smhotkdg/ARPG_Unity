@@ -1,5 +1,5 @@
 /* web ui.css: 베이스캠프 · 시설 · 도감 · 스킬 정보 · 일시정지 설정 · 튜토리얼 · 잭팟 */
-.town { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(20, 16, 14); }
+.town { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .town-title { position: absolute; left: 0; right: 0; top: 8px; -unity-text-align: upper-center; font-size: 28px; color: #d4af37; letter-spacing: 4px; text-shadow: 0 0 12px rgba(212, 175, 55, 0.4); }
 .town-stats { position: absolute; left: 0; right: 0; top: 70px; -unity-text-align: upper-center; }
 .town-stash { position: absolute; left: 14px; top: 96px; width: 600px; bottom: 14px; padding: 8px 10px; }
@@ -139,3 +139,5 @@
 .jp-text { position: absolute; left: 0; right: 0; top: 240px; align-items: center; }
 .jp-big { font-size: 56px; color: #ffd84a; -unity-font-style: bold; text-shadow: 0 0 18px rgba(255, 160, 40, 0.9); }
 .jp-sub { font-size: 20px; color: #fff0c0; }
+.cursor-legend { flex-direction: row; flex-wrap: wrap; width: 520px; }
+.cursor-item { flex-direction: row; align-items: center; width: 255px; font-size: 12px; }

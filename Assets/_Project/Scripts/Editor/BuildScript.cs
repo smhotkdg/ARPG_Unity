@@ -1,0 +1,113 @@
+// u0.8.0 Windows 빌드: 메뉴 Tools/Build/Windows (IL2CPP x64) · 배치 모드 -executeMethod Game.EditorTools.BuildScript.BuildWindows
+//   Unity.exe -batchmode -quit -projectPath . -executeMethod Game.EditorTools.BuildScript.BuildWindows [-mono] [-buildOut Build/Win64]
+// Data/·Art/ 동기화본을 StreamingAssets 로 복사(빌드가 끝나면 지운다) → Build/Win64/ARPG.exe
+// IL2CPP 백엔드가 설치되지 않았으면 Mono로 다시 시도하고 그 이유를 Build/build-report.txt 에 남긴다.
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace Game.EditorTools
+{
+    public static class BuildScript
+    {
+        const string Boot = "Assets/_Project/Scenes/Boot.unity";
+        const string Streaming = "Assets/StreamingAssets";
+
+        [MenuItem("Tools/Build/Windows (IL2CPP x64)")]
+        public static void MenuBuild() => Build(false, "Build/Win64");
+        [MenuItem("Tools/Build/Windows (Mono x64)")]
+        public static void MenuBuildMono() => Build(true, "Build/Win64-Mono");
+
+        /// <summary>-executeMethod 진입점. 실패하면 종료 코드 1</summary>
+        public static void BuildWindows()
+        {
+            var args = Environment.GetCommandLineArgs();
+            var mono = args.Contains("-mono");
+            var i = Array.IndexOf(args, "-buildOut");
+            var outDir = i >= 0 && i + 1 < args.Length ? args[i + 1] : mono ? "Build/Win64-Mono" : "Build/Win64";
+            var ok = Build(mono, outDir);
+            if (Application.isBatchMode) EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        public static bool Build(bool mono, string outDir)
+        {
+            var log = new System.Text.StringBuilder();
+            void Log(string s) { Debug.Log("[Build] " + s); log.AppendLine(s); }
+            if (!File.Exists(Boot)) ProjectTools.CreateBootScene();
+            var target = NamedBuildTarget.Standalone;
+            var prevBackend = PlayerSettings.GetScriptingBackend(target);
+            bool copied = false;
+            try
+            {
+                copied = CopyStreaming(Log);
+                PlayerSettings.productName = "ARPG";
+                PlayerSettings.companyName = "ARPG";
+                PlayerSettings.defaultScreenWidth = 1280; PlayerSettings.defaultScreenHeight = 720;
+                PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
+                PlayerSettings.resizableWindow = true;
+                PlayerSettings.runInBackground = true;
+                PlayerSettings.SetArchitecture(target, 1);   // x64
+                var result = Run(mono ? ScriptingImplementation.Mono2x : ScriptingImplementation.IL2CPP, outDir, Log);
+                if (!result && !mono)
+                {
+                    Log("IL2CPP 빌드 실패 → Mono로 다시 시도 (IL2CPP 모듈 또는 Visual Studio C++ 도구가 없을 수 있음)");
+                    result = Run(ScriptingImplementation.Mono2x, outDir + "-Mono", Log);
+                }
+                return result;
+            }
+            catch (Exception e) { Log("예외: " + e); return false; }
+            finally
+            {
+                PlayerSettings.SetScriptingBackend(target, prevBackend);
+                if (copied) { FileUtil.DeleteFileOrDirectory(Streaming); FileUtil.DeleteFileOrDirectory(Streaming + ".meta"); AssetDatabase.Refresh(); }
+                Directory.CreateDirectory("Build");
+                File.WriteAllText("Build/build-report.txt", log.ToString());
+            }
+        }
+
+        static bool Run(ScriptingImplementation backend, string outDir, Action<string> Log)
+        {
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, backend);
+            Log($"백엔드 {backend} → {outDir}");
+            var opt = new BuildPlayerOptions
+            {
+                scenes = new[] { Boot },
+                locationPathName = Path.Combine(outDir, "ARPG.exe"),
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None,
+            };
+            var rep = BuildPipeline.BuildPlayer(opt);
+            var s = rep.summary;
+            Log($"결과 {s.result} · {s.totalSize / 1048576.0:0.0} MB · {s.totalTime.TotalSeconds:0}초 · 오류 {s.totalErrors} · 경고 {s.totalWarnings}");
+            foreach (var st in rep.steps) foreach (var m in st.messages) if (m.type == LogType.Error || m.type == LogType.Exception) Log("  " + m.content);
+            return s.result == BuildResult.Succeeded;
+        }
+
+        /// <summary>동기화본을 StreamingAssets 로 (실행 파일은 이 사본을 읽는다). 이미 StreamingAssets가 있으면 건드리지 않는다</summary>
+        static bool CopyStreaming(Action<string> Log)
+        {
+            if (Directory.Exists(Streaming)) { Log("Assets/StreamingAssets 가 이미 있어 그대로 씀 (복사 생략)"); return false; }
+            CopyDir("Assets/_Project/Data", Path.Combine(Streaming, "Data"));
+            CopyDir("Assets/_Project/Art", Path.Combine(Streaming, "Art"));
+            AssetDatabase.Refresh();
+            Log("Data·Art → StreamingAssets 복사");
+            return true;
+        }
+        static void CopyDir(string from, string to)
+        {
+            Directory.CreateDirectory(to);
+            foreach (var f in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
+            {
+                if (f.EndsWith(".meta")) continue;
+                var rel = f.Substring(from.Length + 1);
+                var dst = Path.Combine(to, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(dst));
+                File.Copy(f, dst, true);
+            }
+        }
+    }
+}

@@ -50,6 +50,7 @@ namespace Game.Runtime.UI
             Hud?.Root.RemoveFromHierarchy(); Hud = null; Minimap?.Destroy(); Minimap = null; Inventory?.Destroy(); Inventory = null; SkillInfo?.Destroy(); SkillInfo = null;
             Menus.Close(); Tooltip.Hide(); Pause?.Close(); Pause = null; Tutorials.ClearQueue();
             foreach (var f in feed) f.L.RemoveFromHierarchy(); feed.Clear();
+            if (rangeText != null) rangeText.style.display = DisplayStyle.None;
             Overlays.CloseLevelUp(); Overlays.CloseGate(); Overlays.CloseResult();
             Codex.Toggle(false);
             UiStack.Instance.Clear();
@@ -131,6 +132,18 @@ namespace Game.Runtime.UI
             });
         }
 
+        Label rangeText;
+        /// <summary>web rangeText: 커서가 사거리 밖 적 위면 '사거리 밖'</summary>
+        void UpdateRangeText()
+        {
+            if (rangeText == null) { rangeText = El.Text("range-text", Root.WorldLayer, "사거리 밖"); rangeText.style.color = El.Css((string)Controls.CONTROLS["range"]["outColor"]); }
+            var on = s.Ctrl.RangeOut && Mouse.current != null;
+            rangeText.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!on) return;
+            var pp = RuntimePanelUtils.ScreenToPanel(Root.Root.panel, new Vector2(Mouse.current.position.ReadValue().x, Screen.height - Mouse.current.position.ReadValue().y));
+            rangeText.style.left = pp.x + 14; rangeText.style.top = pp.y - 20;
+        }
+
         /// <summary>주운 결과: 머리 위 정해진 칸에 한 줄씩 (web pushFeed)</summary>
         void PushFeed(string text, string color)
         {
@@ -192,6 +205,7 @@ namespace Game.Runtime.UI
             Minimap?.Update();
             Inventory?.RefreshNearby();
             UpdateFeed();
+            UpdateRangeText();
         }
     }
 }

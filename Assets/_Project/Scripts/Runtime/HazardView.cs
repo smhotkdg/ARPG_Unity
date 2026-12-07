@@ -13,7 +13,7 @@ namespace Game.Runtime
         readonly GameSession s; readonly Transform root;
         readonly Dictionary<object, SpriteRenderer> imgs = new Dictionary<object, SpriteRenderer>();
         readonly HashSet<object> seen = new HashSet<object>();
-        readonly Gfx floorG, rcG, gaugeG;
+        readonly Gfx floorG, rcG, gaugeG, rangeG;
         double clock;
 
         public HazardView(GameSession s, Transform parent)
@@ -23,6 +23,7 @@ namespace Game.Runtime
             floorG = new Gfx(root, "gas", Coords.Order(-3400));
             rcG = new Gfx(root, "rc", Coords.Order(-3320));
             gaugeG = new Gfx(root, "digGauge", Coords.Order(1e7 - 40));
+            rangeG = new Gfx(root, "range", Coords.Order(-3310));
         }
 
         static Vec S(double tx, double ty) => Iso.TileToScreen(tx, ty);
@@ -42,11 +43,36 @@ namespace Game.Runtime
             sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
         }
 
+        /// <summary>web PlayerController.drawRange: 주력 사거리 (근접 원 · 근접 부채꼴 · 총기 긴 원), 사거리 밖 적 위면 붉게</summary>
+        void DrawRange()
+        {
+            var c = s.Ctrl; if (!c.RangeShown) return;
+            var R = (Newtonsoft.Json.Linq.JObject)Controls.CONTROLS["range"];
+            var outR = c.RangeOut; var p = s.World.Player;
+            var color = (uint)Game.Art.ColorUtil.Hex(outR ? (string)R["outColor"] : (string)R["color"]);
+            var reach = c.Runner.MainReach(); var id = c.Runner.MainId();
+            if (id == null) return;
+            var def = GameData.GetSkill(id); var q = c.Runner.Params(id);
+            var pts = new System.Collections.Generic.List<Vector2>();
+            void At(double x, double y) { var sp = S(x, y); pts.Add(new Vector2((float)sp.X, (float)sp.Y)); }
+            var h = c.Hovered != null && !c.Hovered.Dead ? c.Hovered : null;
+            if (def.Shape == "cone" && def.Tag != "ranged")
+            {
+                var dir = h != null ? SkillRunner.NormDir(p.Pos, h.Pos) : c.AimDir(); var a0 = System.Math.Atan2(dir.Y, dir.X); var half = q.Get("angle", 0) / 2 * System.Math.PI / 180;
+                At(p.X, p.Y);
+                for (int k = 0; k <= 16; k++) { var a = a0 - half + 2 * half * k / 16; At(p.X + System.Math.Cos(a) * reach, p.Y + System.Math.Sin(a) * reach); }
+            }
+            else for (int k = 0; k <= 48; k++) { var a = k / 48.0 * System.Math.PI * 2; At(p.X + System.Math.Cos(a) * reach, p.Y + System.Math.Sin(a) * reach); }
+            rangeG.FillPoly(pts, color, (double)R["fillAlpha"]);
+            rangeG.StrokePoly(pts, true, outR ? 2 : 1.5, color, outR ? 0.85 : (double)R["alpha"]);
+        }
+
         public void Update(double dt)
         {
             clock += dt; seen.Clear();
-            floorG.Clear(); rcG.Clear(); gaugeG.Clear();
+            floorG.Clear(); rcG.Clear(); gaugeG.Clear(); rangeG.Clear();
             var w = s.World;
+            DrawRange();
             // ---- 함정 ----
             var tr = s.Traps;
             if (tr != null)
@@ -129,7 +155,7 @@ namespace Game.Runtime
             var drop = new List<object>();
             foreach (var kv in imgs) if (!seen.Contains(kv.Key)) { if (kv.Value) UnityEngine.Object.Destroy(kv.Value.gameObject); drop.Add(kv.Key); }
             foreach (var k in drop) imgs.Remove(k);
-            floorG.Apply(); rcG.Apply(); gaugeG.Apply();
+            floorG.Apply(); rangeG.Apply(); rcG.Apply(); gaugeG.Apply();
         }
 
         void DrawGauge(DigSystem.DigRun r, World w)

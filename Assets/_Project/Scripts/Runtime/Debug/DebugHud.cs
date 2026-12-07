@@ -109,7 +109,7 @@ namespace Game.Runtime
             if (s.Traps != null && GUILayout.Button("함정 작동")) s.Traps.TriggerAll();
             if (GUILayout.Button("기름 +50")) s.Rc.AddOil(50);
             if (GUILayout.Button("회복")) { p.Hp = p.MaxHp; p.Mana = p.Stats?.MaxMana ?? p.Mana; }
-            if (GUILayout.Button("저장")) { g.Persist(); g.Status = "저장함: " + g.Store.Dir; }
+            if (GUILayout.Button("저장")) { g.Persist(); g.Status = "저장함: " + (g.Store is FileSaveStore fs ? fs.Dir : "메모리"); }
             if (GUILayout.Button(g.Profile.Settings.ControlMode == "classic" ? "조작: 클래식" : "조작: 액션")) { g.Profile.Settings.ControlMode = g.Profile.Settings.ControlMode == "classic" ? "action" : "classic"; g.RebuildInput(); g.Persist(); }
             GUILayout.EndHorizontal();
             GUILayout.EndArea();

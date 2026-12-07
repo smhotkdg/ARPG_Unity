@@ -36,6 +36,14 @@ namespace Game.Runtime
             var mr = go.GetComponent<MeshRenderer>(); mr.sharedMaterial = Font.material; mr.sortingOrder = order;
             return tm;
         }
+        /// <summary>풀에서 다시 쓸 때: 크기·색·순서를 Make와 같게 되돌린다</summary>
+        public static void Reset(TextMesh tm, string text, double px, Color color, int order)
+        {
+            tm.transform.localScale = Vector3.one * (float)(px / 64f * 10f / FS * Scale);
+            tm.GetComponent<MeshRenderer>().sortingOrder = order;
+            if (tm.transform.childCount > 0) tm.transform.GetChild(0).GetComponent<MeshRenderer>().sortingOrder = order - 1;
+            Set(tm, text, color);
+        }
         /// <summary>글자와 그림자를 함께 바꾼다</summary>
         public static void Set(TextMesh tm, string text, Color? color = null)
         {

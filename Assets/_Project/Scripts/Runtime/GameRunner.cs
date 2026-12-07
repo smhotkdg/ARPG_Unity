@@ -19,7 +19,7 @@ namespace Game.Runtime
         public Profile Profile;
         public RunState Run;
         public GameSession Session;
-        public FileSaveStore Store;
+        public ISaveStore Store;
         public InputBridge Input = new InputBridge();
         public MapView Map;
         public EntityViews Entities;
@@ -48,7 +48,7 @@ namespace Game.Runtime
 #if !UNITY_EDITOR
             Db.DataDir = Path.Combine(Application.streamingAssetsPath, "Data");
 #endif
-            Store = new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));
+            Store = SmokeTest.Requested ? (ISaveStore)new MemorySaveStore() : new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));   // 자동 확인은 실제 세이브를 건드리지 않는다
             Profile = Save.LoadProfile(Store);
             if (CameraRig == null) CameraRig = (Camera.main != null ? Camera.main : new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>()).gameObject.GetComponent<CameraRig>() ?? Camera.main.gameObject.AddComponent<CameraRig>();
             CameraRig.Setup();
@@ -57,6 +57,7 @@ namespace Game.Runtime
             Input.Build(Profile.Settings);
             Input.Pressed += OnPressed; Input.Released += OnReleased;
             Ui = new UI.GameUi(UI.UiRoot.Create(transform), this);
+            if (SmokeTest.Requested) { UI.Tutorials.Disabled = true; gameObject.AddComponent<SmokeTest>(); }
         }
         /// <summary>마우스가 UI(디버그 HUD 포함) 위인가 — 월드 클릭을 막는다</summary>
         public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());
@@ -82,8 +83,11 @@ namespace Game.Runtime
             Audio.SetHeartbeat(0, 1, 1);
             Audio.StartAmbient("town", Profile.Settings);
             Status = "베이스캠프";
+            if (townBackdrop == null) townBackdrop = TownBackdrop.Create(transform);
+            TownBackdrop.CenterCamera(CameraRig);
             Ui?.ShowTown(openBulk);
         }
+        TownBackdrop townBackdrop;
 
         /// <summary>베이스캠프의 출발 버튼 (web TownScene.depart)</summary>
         public void Depart()
@@ -121,6 +125,7 @@ namespace Game.Runtime
             var run = Departure.Depart(Profile, out var autoKit);
             if (run == null) { Status = "출발할 수 없습니다 (임시 보관함)"; return; }
             if (autoKit) Ui?.Notify.Toast("반입 장비가 없어 기본 보급을 장착했습니다");
+            if (townBackdrop != null) { Destroy(townBackdrop.gameObject); townBackdrop = null; }
             if (weaponBase != null) Departure.EquipWeapon(run, weaponBase);
             Run = run; LastResult = null;
             Persist();
@@ -158,10 +163,66 @@ namespace Game.Runtime
             w.GripWorld = () => Rig?.GripWorld();
             s.Ctrl.UpdatePointerHook = UpdatePointer;
             s.Ctrl.InputBlocked = () => Session.Modal || Session.Gate || PendingChoices != null;
+            s.Ctrl.ClickResolver = ResolveClick;
+            dragPicked.Clear();
             CameraRig.Snap();
             rigInit = false;
             Ui?.OnSession(s);
             s.Announce();
+        }
+
+        // ---------------- 클릭 대상 (web GameScene clickResolver · interactAt) ----------------
+        readonly HashSet<int> dragPicked = new HashSet<int>();
+        Action ResolveClick(double wx, double wy, bool hidden)
+        {
+            var s = Session;
+            if (hidden) { var h = Entities.ItemAtScreen(wx, wy, "sprite"); return h != null ? () => s.WalkPickup(h) : (Action)null; }
+            var gi = Entities.ItemAtScreen(wx, wy, "label");
+            if (gi != null) return () => { dragPicked.Clear(); dragPicked.Add(gi.Id); s.WalkPickup(gi); };
+            // 접힌 더미 라벨: 걸어가서 주변 패널을 연다
+            var pile = Entities.PileAtScreen(wx, wy);
+            if (pile != null) return () =>
+            {
+                var p = s.World.Player; Action open = () => { if (Ui?.Inventory != null && !Ui.Inventory.IsOpen) Ui.Inventory.Toggle(true); };
+                if (JsMath.Hypot(pile.Cx - p.X, pile.Cy - p.Y) <= LabelLayout.LABELS.ReachRadius) open(); else s.Ctrl.MoveTo(new Vec(pile.Cx, pile.Cy), open, 1.4);
+            };
+            return InteractAt(wx, wy);
+        }
+        /// <summary>커서 아래 출구 · 보스 포탈 · 무너진 갱</summary>
+        Action InteractAt(double wx, double wy)
+        {
+            var s = Session;
+            var ex = s.Exit;
+            if (ex != null && ex.Open) { var sp = Iso.TileToScreen(ex.X, ex.Y); if (JsMath.Hypot(sp.X - wx, sp.Y - 40 - wy) < 40) return () => s.WalkThen(new Vec(ex.X, ex.Y), s.OpenZoneGate); }
+            foreach (var po in s.Portals) { var sp = Iso.TileToScreen(po.X, po.Y); if (JsMath.Hypot(sp.X - wx, sp.Y - 40 - wy) < 40) { var k = po.Kind; return () => s.WalkThen(new Vec(po.X, po.Y), () => s.OpenPortal(k)); } }
+            var se = s.Sealed;
+            if (se != null) { var sp = Iso.TileToScreen(se.X, se.Y); if (JsMath.Hypot(sp.X - wx, sp.Y - wy) < 36) return () => { if (Iso.Dist(s.World.Player.Pos, new Vec(se.X, se.Y)) <= 1.2) s.StartChannel(); else s.Ctrl.MoveTo(new Vec(se.X, se.Y), s.StartChannel); }; }
+            return null;
+        }
+        /// <summary>연속 줍기: 라벨을 누른 채 다른 라벨 위로 끌면 범위 안의 것을 차례로 (web v0.13.0)</summary>
+        void UpdateDragPickup()
+        {
+            var c = Session.Ctrl;
+            if (c.PointerDown && c.PressKind == "item")
+            {
+                var over = Entities.ItemAtScreen(c.PointerWorld.X, c.PointerWorld.Y, "label");
+                if (over != null && dragPicked.Add(over.Id) && Iso.Dist(Session.World.Player.Pos, new Vec(over.X, over.Y)) <= LabelLayout.LABELS.ReachRadius) Session.TryPickup(over, "bag", true);
+            }
+            else if (!c.PointerDown) dragPicked.Clear();
+        }
+        /// <summary>web updateCursor: 라벨(손) → 상호작용(문) → 몬스터(검) → 숨은 아이템(손) → 기본</summary>
+        void UpdateCursor()
+        {
+            var c = Session.Ctrl; double wx = c.PointerWorld.X, wy = c.PointerWorld.Y;
+            var k = "default";
+            if (!Session.Modal && !Session.Paused && !PointerOverUi)
+            {
+                if (Entities.ItemAtScreen(wx, wy, "label") != null || Entities.PileAtScreen(wx, wy) != null) k = "item";
+                else if (InteractAt(wx, wy) != null || Session.Dig?.SiteUnder(c.PointerTile) != null) k = "interact";
+                else if (c.Hovered != null) k = "attack";
+                else if (Entities.ItemAtScreen(wx, wy, "sprite") != null) k = "item";
+            }
+            CursorArt.Set(k);
         }
 
         void MakePlayerView()
@@ -252,12 +313,14 @@ namespace Game.Runtime
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
             if (Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) Screen.fullScreen = !Screen.fullScreen;
-            if (Session == null) { Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
+            Platform.PlatformServices.Current.Tick();
+            if (Session == null) { CursorArt.Set("default"); Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
             var dtReal = Session.Paused ? 0 : Time.deltaTime * TimeScale;
             if (LastResult == null)
             {
                 PollInput();
                 Session.Update(dtReal);
+                if (Session != null && Entities != null) { UpdateDragPickup(); UpdateCursor(); }
             }
             var w = Session.World;
             SyncPlayer(dtReal);

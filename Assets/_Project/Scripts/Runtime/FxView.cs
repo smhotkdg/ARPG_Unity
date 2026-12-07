@@ -32,14 +32,15 @@ namespace Game.Runtime
         double now;
         double lastShakeAt = -1, lastShakeK; double lastZoom = -1;
 
-        public FxView(Transform parent) { root = new GameObject("Fx").transform; root.SetParent(parent, false); }
+        public readonly FxPool Pool;
+        public FxView(Transform parent) { root = new GameObject("Fx").transform; root.SetParent(parent, false); Pool = new FxPool(root); }
         public int Live => pieces.Count;
 
         // ---------------- 도구 ----------------
         SpriteRenderer Img(string key, double sx, double sy, uint tint, int order, double alpha = 1)
         {
-            var go = new GameObject(key); go.transform.SetParent(root, false); go.transform.position = Coords.Screen(sx, sy);
-            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ArtLib.Code(key); sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
+            var sr = Pool.Sprite(key); sr.transform.position = Coords.Screen(sx, sy);
+            sr.sprite = ArtLib.Code(key); sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
             return sr;
         }
         void Run(GameObject go, Func<double, bool> step) { pieces.Add(new Piece { Go = go, Step = step }); }
@@ -67,7 +68,7 @@ namespace Game.Runtime
                 var p = pieces[i]; p.T += dt;
                 bool alive;
                 if (!p.Go) alive = false; else alive = p.Step(p.T);
-                if (!alive) { if (p.Go) UnityEngine.Object.Destroy(p.Go); pieces.RemoveAt(i); }
+                if (!alive) { Pool.Release(p.Go); pieces.RemoveAt(i); }
             }
         }
 
@@ -282,7 +283,7 @@ namespace Game.Runtime
             var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
             var color = e.Css ?? (e.Flag2 ? "#ff4040" : crit ? "#ffe14a" : "#ffffff");
             double x0 = p.X + Random.Range(-10, 11), y0 = p.Y - e.H - (reaction ? 18 : 6);
-            var t = WorldText.Make(root, $"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? 32 : crit ? 36 : 22, Coords.Css(color), FXO + 10);
+            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? 32 : crit ? 36 : 22, Coords.Css(color), FXO + 10);
             if (e.Key != 0) numbers[e.Key] = t;
             var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-14, 15), rise = big ? 52 : 38, dur = big ? 0.9 : 0.7, delay = big ? 0.12 : 0;
             double s0 = big ? 0.4 : 0.6, s1 = big ? 1.3 : 1.05, sd = big ? 0.12 : 0.09; var key = e.Key;
@@ -298,13 +299,13 @@ namespace Game.Runtime
         }
         void Floating(double tx, double ty, double h, string text, string color, double size)
         {
-            var p = S(tx, ty); var t = WorldText.Make(root, text, size, Coords.Css(color), FXO + 11);
+            var p = S(tx, ty); var t = Pool.Text(text, size, Coords.Css(color), FXO + 11);
             double y0 = p.Y - h - 10;
             Run(t.gameObject, tt => { var k = Math.Min(1, tt / 1.1); var c = CubicOut(k); t.transform.position = Coords.Screen(p.X, y0 - 40 * c); var col = t.color; col.a = (float)(1 - c); WorldText.Set(t, t.text, col); return k < 1; });
         }
         void Callout(FxEvent e)
         {
-            var p = S(e.X, e.Y); var t = WorldText.Make(root, e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), FXO + 12);
+            var p = S(e.X, e.Y); var t = Pool.Text(e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), FXO + 12);
             var baseS = t.transform.localScale.x; double y0 = p.Y - e.H - 28;
             Run(t.gameObject, tt =>
             {
@@ -393,7 +394,7 @@ namespace Game.Runtime
 
         public void Clear()
         {
-            foreach (var p in pieces) if (p.Go) UnityEngine.Object.Destroy(p.Go);
+            foreach (var p in pieces) Pool.Release(p.Go);
             pieces.Clear();
             foreach (var t in telegraphs.Values) if (t) UnityEngine.Object.Destroy(t);
             telegraphs.Clear(); numbers.Clear(); Corpses.Clear();

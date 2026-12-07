@@ -36,6 +36,7 @@ namespace Game.Sim
         public readonly Settings Settings;
         public Player Player;
         public List<Monster> Monsters = new List<Monster>();
+        readonly List<Monster> monsterSnap = new List<Monster>();
         public List<Projectile> Projectiles = new List<Projectile>();
         public List<PlayerProjectile> PlayerProjectiles = new List<PlayerProjectile>();
         public List<GroundField> Fields = new List<GroundField>();
@@ -216,13 +217,18 @@ namespace Game.Sim
             for (int i = scheduled.Count - 1; i >= 0; i--)
                 if (i < scheduled.Count && scheduled[i].at <= Time) { var s = scheduled[i]; scheduled.RemoveAt(i); s.fn(); }
             playerUpdate?.Invoke(dt);
-            foreach (var m in Monsters.ToList()) if (!m.Dead) MonsterAI.UpdateMonster(this, m, dt);
+            // u0.8.0: 매 프레임 ToList 대신 재사용 버퍼에 복사 (순서·내용 같음)
+            monsterSnap.Clear(); monsterSnap.AddRange(Monsters);
+            foreach (var m in monsterSnap) if (!m.Dead) MonsterAI.UpdateMonster(this, m, dt);
+            monsterSnap.Clear();
             UpdateProjectiles(dt);
             UpdatePlayerProjectiles(dt);
             UpdateFields(dt);
             UpdateDots(dt);
             Separate();
-            Monsters = Monsters.Where(m => !m.Dead).ToList();
+            // u0.8.0: 죽은 몬스터가 있을 때만 새 목록 (LINQ 없이, 순서 그대로)
+            var anyDead = false; foreach (var m in Monsters) if (m.Dead) { anyDead = true; break; }
+            if (anyDead) { var alive = new List<Monster>(Monsters.Count); foreach (var m in Monsters) if (!m.Dead) alive.Add(m); Monsters = alive; }
             foreach (var m in Monsters) if (m.Stagger != null) Combat.DecayStagger(m.Stagger, Time, dt);
             var chain = Massacre.Expire(Time);
             if (chain != null)

@@ -84,6 +84,14 @@ namespace Game.Runtime.UI
             rows.Add(("Alt (누르고 있기)", "바닥 아이템 이름 모두 보기")); rows.Add(("Esc", "맨 위 창 닫기 · 일시정지"));
             var t = new ScrollView(); t.AddToClassList("guide-table"); box.Add(t);
             foreach (var (k, v) in rows) { var r = El.Div("guide-row", t); El.Text("kbd", r, k); El.Text("", r, v); }
+            El.Text("town-sec", box, "커서");
+            var cur = El.Div("cursor-legend", box);
+            foreach (var (k, n) in new[] { ("default", "기본"), ("attack", "몬스터·파괴 오브젝트 위 (공격)"), ("item", "바닥 아이템 위 (줍기)"), ("interact", "출구·무너진 갱 위 (상호작용)") })
+            {
+                var it = El.Div("cursor-item", cur);
+                var img = new Image { image = CursorArt.Texture(k), scaleMode = ScaleMode.ScaleToFit }; img.style.width = 24; img.style.height = 24; it.Add(img);
+                El.Text("", it, n);
+            }
             El.Text("hint", box, "클릭 우선순위: 바닥 아이템 라벨 → 출구·무너진 갱 → 몬스터·파괴 오브젝트 → 빈 바닥. 누른 순간 정해지고 뗄 때까지 바뀌지 않는다.");
         }
 

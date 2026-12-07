@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.7.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.8.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -141,3 +141,8 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.7.0 | 베이스캠프는 씬 전환 없이 같은 Boot 씬에서 UI 화면으로 (`GameRunner.GoTown` ↔ `Depart`) | 씬을 코드로 하나만 유지, 세션 정리는 TearDown 한 곳 |
 | u0.7.0 | 튜토리얼 대상은 웹 CSS 선택자를 UI Toolkit 클래스 조회로 바꿔 찾는다 | tutorials.json을 그대로 쓰려고 |
 | u0.7.0 | 웹 세이브 가져오기 = `persistentDataPath/import/v3.json`(localStorage 값 그대로) → 기존 LoadProfile 마이그레이션 | 형식 변환 코드를 따로 두지 않으려고 |
+| u0.8.0 | 패리티 기준표는 `docs/parity.md` 하나 (웹 버전별 기능 → Unity 상태·확인 방법·차이) | 다음 작업자가 빠진 기능을 한 곳에서 보도록 |
+| u0.8.0 | 연출 풀링은 `FxPool`(스프라이트·월드 글자)만. 자식·부품이 붙은 오브젝트는 풀에 넣지 않고 지운다 | 동작을 바꾸지 않는 범위에서 가장 많이 생기는 것만 |
+| u0.8.0 | 빌드 = `Editor/BuildScript` (IL2CPP x64, 실패 시 Mono + 이유 기록), Data·Art는 빌드 때만 StreamingAssets로 복사 후 삭제, 출력 `Build/`(커밋 안 함) | 동기화본을 두 벌 커밋하지 않으려고 |
+| u0.8.0 | 빌드 자동 확인 = 실행 인자 `-smoke`(봇 5판 + 원정 5초 + 복귀) · `-botcompare`, 세이브는 메모리 | 실제 세이브를 건드리지 않고 같은 실행 파일로 확인 |
+| u0.8.0 | 플랫폼 기능은 `IPlatformServices`(업적·통계·클라우드) + `NullPlatformServices`. 세이브 폴더 `saves/*.json`이 Steam Auto-Cloud 패턴 하나로 맞는다 | Steamworks 패키지 없이 자리만 |

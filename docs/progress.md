@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.7.0 완료 → u0.8.0 (U4a 패리티 점검·성능·Windows 빌드) 작업 중
+## 지금 버전: u0.8.0 완료 → u0.9.0 (U4b TS 이식 버그 수정) 작업 중
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -36,8 +36,13 @@
 ## u0.7.0 (U3c) 완료 — 컴파일만 확인
 - TownView·HideoutPanels·PauseMenu·CodexPanel·SkillInfoPanel·Tutorials(+잭팟)·웹 세이브 가져오기·결과 → 감정 → 베이스캠프
 
-## 다음 할 일 (U4a, u0.8.0)
-1. docs/parity.md: 웹 기능 목록 대 Unity 상태 표
-2. 봇 매트릭스(무기 6 × 층 4) — 실행이 막혀 있으면 명령과 기대치를 문서로
-3. 풀링(피해 숫자·이펙트·투사체 뷰), 베이스캠프 배경
-4. Windows IL2CPP 빌드 스크립트(StreamingAssets 데이터 복사), Steam 스텁
+## u0.8.0 (U4a) 완료 — 컴파일만 확인
+- docs/parity.md (64항목: ✅51 · 🟡9 · ⛔4), 클릭 대상·연속 줍기·커서·표적 링·출구 라벨·사거리 링·베이스캠프 배경
+- FxPool, World 매 프레임 LINQ 제거, 라벨 서명 해시
+- Editor/BuildScript(IL2CPP x64→Mono 대체), Runtime/SmokeTest(-smoke·-botcompare), Platform 스텁
+
+## 다음 할 일 (U4b, u0.9.0)
+1. rng 32비트 잘림 · relic 숨은 의존 · describeRange 형식 · settings null 병합 · pullPlan 모르는 종류 — Unity 쪽만 고친다
+2. 바뀐 골든은 "Unity 기준"(파일 이름에 표시), 나머지 골든은 그대로 통과
+3. rng 수정이 세이브·시드 재현에 주는 영향 기록
+4. FINAL.md + 채팅 보고

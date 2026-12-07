@@ -39,3 +39,5 @@
 .res-note.warn { color: #ffb070; }
 .pause-col { width: 320px; align-items: stretch; }
 .pause-col .btn { margin: 4px 0; }
+
+.range-text { position: absolute; font-size: 12px; text-shadow: 0 0 3px rgb(0, 0, 0); }

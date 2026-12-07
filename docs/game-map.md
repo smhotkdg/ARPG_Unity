@@ -50,6 +50,12 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | ui/PauseMenu.ts | Runtime/UI/PauseMenu.cs | ✅ |
 | ui/CodexPanel.ts · SkillInfo.ts | Runtime/UI/InfoPanels.cs | ✅ |
 | ui/Tutorial.ts · Jackpot.ts | Runtime/UI/Tutorials.cs | ✅ |
-| ui/cursors.ts (커서 모양) | — | U4 |
+| ui/cursors.ts (커서 모양) | Runtime/CursorArt.cs (+ Art/SvgPath.cs) | ✅ u0.8.0 |
+| GameScene clickResolver·interactAt·연속 줍기·updateCursor | Runtime/GameRunner.cs (ResolveClick·InteractAt·UpdateDragPickup·UpdateCursor) | ✅ u0.8.0 |
+| GameScene updateGateLabels·updateTargetRing | Runtime/EntityViews.cs SyncPortals | ✅ u0.8.0 |
+| TownScene drawBackdrop | Runtime/TownBackdrop.cs | ✅ u0.8.0 |
+| (빌드) | Editor/BuildScript.cs · Runtime/SmokeTest.cs | ✅ u0.8.0 |
+| (Steam 준비) | Runtime/Platform/PlatformServices.cs | 스텁 u0.8.0 |
+| (풀링) | Runtime/FxPool.cs | ✅ u0.8.0 |
 | (봇) scripts/bot-combat.mjs | Sim/Bot.cs · BotRunner.cs · tools/simcheck | ✅ |
 | (디버그 훅) | Runtime/Debug/DebugHud.cs | ✅ |

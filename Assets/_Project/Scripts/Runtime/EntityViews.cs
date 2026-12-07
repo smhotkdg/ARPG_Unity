@@ -23,7 +23,9 @@ namespace Game.Runtime
         readonly Dictionary<int, GameObject> fields = new Dictionary<int, GameObject>();
         public readonly Dictionary<int, LootView> Loot = new Dictionary<int, LootView>();
         readonly List<(GameObject go, double left)> dying = new List<(GameObject, double)>();
-        SpriteRenderer exitImg, sealedImg; readonly List<SpriteRenderer> portalImgs = new List<SpriteRenderer>();
+        SpriteRenderer exitImg, sealedImg, targetRing; readonly List<SpriteRenderer> portalImgs = new List<SpriteRenderer>();
+        TextMesh exitLabel, sealedLabel; readonly List<TextMesh> portalLabels = new List<TextMesh>();
+        readonly Dictionary<TextMesh, Vector3> baseScale = new Dictionary<TextMesh, Vector3>();
         double now;
         public bool ShowAllLabels;
 
@@ -38,6 +40,13 @@ namespace Game.Runtime
         {
             var go = new GameObject(name ?? key); go.transform.SetParent(root, false);
             var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ArtLib.Code(key); return sr;
+        }
+        // u0.8.0: 투사체·함정·깃발·설치물 뷰 풀 (생성 직후 상태로 되돌려 다시 쓴다)
+        FxPool pool;
+        SpriteRenderer PImg(string key, string name = null)
+        {
+            if (pool == null) pool = new FxPool(root);
+            var sr = pool.Sprite(name ?? key); sr.sprite = ArtLib.Code(key); sr.color = Color.white; sr.sortingOrder = 0; return sr;
         }
         static void At(SpriteRenderer sr, double tx, double ty, double bias, double hPx = 0)
         {
@@ -101,10 +110,10 @@ namespace Game.Runtime
                 else dying[i] = (go, left);
             }
             // ---- 몬스터 투사체 ----
-            SyncSet(proj, w.Projectiles, p => p.Id, p => Img("arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });
+            SyncSet(proj, w.Projectiles, p => p.Id, p => PImg("arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });
             SyncSet(pproj, w.PlayerProjectiles.Where(p => !p.Ended).ToList(), p => p.Id, p =>
             {
-                var sr = Img(p.Texture ?? "arrow"); if (p.Tint.HasValue) sr.color = Coords.Col(p.Tint.Value);
+                var sr = PImg(p.Texture ?? "arrow"); if (p.Tint.HasValue) sr.color = Coords.Col(p.Tint.Value);
                 sr.transform.localScale = Vector3.one * (float)p.Scale; return sr;
             }, (p, sr) =>
             {
@@ -112,27 +121,30 @@ namespace Game.Runtime
                 var ang = p.Spin.HasValue ? now * p.Spin.Value * 180 / Math.PI : ScreenAng(p.Vx, p.Vy);
                 sr.transform.rotation = ActorView.Rot(ang);
             });
-            SyncSet(traps, w.Traps, t => t.Id, t => Img("trap"), (t, sr) => { At(sr, t.X, t.Y, -1); sr.sortingOrder = -28000; });
-            SyncSet(banners, w.Banners, b => b.Id, b => Img("banner"), (b, sr) => At(sr, b.X, b.Y, 1));
+            SyncSet(traps, w.Traps, t => t.Id, t => PImg("trap"), (t, sr) => { At(sr, t.X, t.Y, -1); sr.sortingOrder = -28000; });
+            SyncSet(banners, w.Banners, b => b.Id, b => PImg("banner"), (b, sr) => At(sr, b.X, b.Y, 1));
             SyncSet(props, w.Props.Where(p => p.Alive).ToList(), p => p.Id, p =>
             {
-                var sr = Img(p.Kind == "turret" ? "spike" : "glow", p.Kind); sr.color = Coords.Col(p.Color); return sr;
+                var sr = PImg(p.Kind == "turret" ? "spike" : "glow", p.Kind); sr.color = Coords.Col(p.Color); return sr;
             }, (p, sr) => At(sr, p.X, p.Y, 1, p.Kind == "turret" ? 0 : 20 + Math.Sin(now * 4) * 4));
             SyncFields(w);
             SyncLoot(dt, fx);
             SyncPortals();
         }
 
+        readonly HashSet<int> syncSeen = new HashSet<int>(); readonly List<int> syncGone = new List<int>();
         void SyncSet<T>(Dictionary<int, SpriteRenderer> views, IList<T> items, Func<T, int> id, Func<T, SpriteRenderer> make, Action<T, SpriteRenderer> place)
         {
-            var seen = new HashSet<int>();
+            syncSeen.Clear();
             foreach (var it in items)
             {
-                var k = id(it); seen.Add(k);
+                var k = id(it); syncSeen.Add(k);
                 if (!views.TryGetValue(k, out var sr)) views[k] = sr = make(it);
                 place(it, sr);
             }
-            foreach (var k in views.Keys.Where(k => !seen.Contains(k)).ToList()) { if (views[k]) UnityEngine.Object.Destroy(views[k].gameObject); views.Remove(k); }
+            syncGone.Clear();
+            foreach (var k in views.Keys) if (!syncSeen.Contains(k)) syncGone.Add(k);
+            foreach (var k in syncGone) { var v = views[k]; if (v) { if (pool != null) pool.Release(v.gameObject); else UnityEngine.Object.Destroy(v.gameObject); } views.Remove(k); }
         }
 
         void SyncFields(World w)
@@ -196,7 +208,7 @@ namespace Game.Runtime
         public int? Revealed; double hideT; LayoutResult layout = new LayoutResult { Piles = new List<Pile>(), Labels = new List<PlacedLabel>(), Collapsed = new List<PlacedLabel>() };
         readonly Dictionary<int, int> pileOf = new Dictionary<int, int>();
         readonly Dictionary<int, (TextMesh t, SpriteRenderer bg)> collapsedTexts = new Dictionary<int, (TextMesh, SpriteRenderer)>();
-        Gfx labelLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; string lastSig = "";
+        Gfx labelLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; long lastSig = long.MinValue;
         public int LayoutCount;
         public LayoutResult Layout => layout;
 
@@ -210,7 +222,10 @@ namespace Game.Runtime
         {
             var showAll = ShowAllLabels || s.Profile.Settings.AlwaysLabels;
             if (showAll != lastShowAll) { lastShowAll = showAll; labelsDirty = true; }
-            var sig = string.Join(",", Loot.Values.Where(v => v.G.Landed).Select(v => v.G.Id));
+            // u0.8.0: 착지한 아이템 id 목록이 바뀌었는지 — 문자열 대신 해시 (매 프레임 할당 없음)
+            long sig = 17; int n = 0;
+            foreach (var v in Loot.Values) if (v.G.Landed) { sig = sig * 31 + v.G.Id; n++; }
+            sig = sig * 31 + n;
             if (sig != lastSig) { lastSig = sig; labelsDirty = true; }
             UpdateReveal(dt);
             var v0 = Viewport();
@@ -289,6 +304,32 @@ namespace Game.Runtime
             }
             labelLines.Apply();
         }
+        /// <summary>web Loot.itemAtScreen: 보이는 라벨 위(label) / 라벨이 숨은 아이템 그림 근처(sprite) / 둘 다(any)</summary>
+        public GroundItem ItemAtScreen(double sx, double sy, string mode = "any")
+        {
+            var pad = LabelLayout.LABELS.ClickPadY;
+            if (mode != "sprite")
+            {
+                foreach (var l in layout.Labels)
+                {
+                    if (!Loot.TryGetValue(l.Id, out var lv) || lv.Label == null || !lv.Label.gameObject.activeSelf) continue;
+                    var t = lv.G.Drop.Type; if (t == "globe" || t == "crystal") continue;
+                    if (sx >= l.X && sx <= l.X + l.W && sy >= l.Y - pad && sy <= l.Y + l.H + pad) return lv.G;
+                }
+                if (mode == "label") return null;
+            }
+            var R = (double)Controls.CONTROLS["spritePickRadius"];
+            GroundItem best = null; var bd = R * R;
+            foreach (var lv in Loot.Values)
+            {
+                var t = lv.G.Drop.Type; if (t == "globe" || t == "crystal") continue;
+                if (mode == "sprite" && lv.Label != null && lv.Label.gameObject.activeSelf) continue;
+                var p = Iso.TileToScreen(lv.G.X, lv.G.Y); double dx = p.X - sx, dy = p.Y - sy; var d = dx * dx + dy * dy;
+                if (d < bd) { bd = d; best = lv.G; }
+            }
+            return best;
+        }
+
         /// <summary>접힌 더미 라벨 아래의 더미 (클릭 → 공개)</summary>
         public Pile PileAtScreen(double sx, double sy)
         {
@@ -318,23 +359,57 @@ namespace Game.Runtime
 
         void SyncPortals()
         {
-            var ex = s.Exit;
+            var ex = s.Exit; var pl = s.World.Player;
+            var key = Keybinds.KeyLabel(GameRunner.Instance != null && GameRunner.Instance.Input.Keymap != null ? GameRunner.Instance.Input.Keymap.Get("interact") : "E");
+            // web updateGateLabels: 가까우면 또렷하게 · 조금 크게
+            void Hi(TextMesh lab, double x, double y)
+            {
+                var near = JsMath.Hypot(pl.X - x, pl.Y - y) <= GameSession.INTERACT_R + 0.6;
+                var c = lab.color; c.a = near ? 1 : 0.6f; lab.color = c;
+                if (!baseScale.TryGetValue(lab, out var b0)) baseScale[lab] = b0 = lab.transform.localScale;
+                lab.transform.localScale = b0 * (near ? 1.12f : 1f);
+            }
+            void Place(TextMesh lab, double x, double y, double lift) { var p = Iso.TileToScreen(x, y); lab.transform.position = Coords.Screen(p.X, p.Y - lift); }
             if (ex != null)
             {
-                if (exitImg == null) exitImg = Img("portal", "exit");
+                var boss = s.Run.MapIndex + 1 == GameSession.BOSS_MAP;
+                if (exitImg == null) { exitImg = Img("portal", "exit"); if (boss) exitImg.color = Coords.Col(0xc080ff); }
                 At(exitImg, ex.X, ex.Y, 0.5);
-                exitImg.color = ex.Open ? Color.white : new Color(0.5f, 0.5f, 0.6f, 0.45f);
+                if (!ex.Open) exitImg.color = new Color(0.5f, 0.5f, 0.6f, 0.45f);
+                var text = boss ? $"보스방 — 저주받은 대제사장 ({key})" : $"▼ 지하 {JsFmt.Num(s.Run.Depth)}층 다음 구역 ({key})";
+                if (exitLabel == null) exitLabel = WorldText.Make(root, text, 14, Coords.Css(boss ? "#d8a0ff" : "#9fd0ff"), 30600);
+                WorldText.Set(exitLabel, text);
+                exitLabel.gameObject.SetActive(ex.Open);
+                Place(exitLabel, ex.X, ex.Y, 96); if (ex.Open) Hi(exitLabel, ex.X, ex.Y);
             }
             if (s.Sealed != null)
             {
-                if (sealedImg == null) { sealedImg = Img("portal", "sealed"); sealedImg.color = new Color(0.4f, 0.3f, 0.3f, 0.5f); }
-                At(sealedImg, s.Sealed.X, s.Sealed.Y, 0.5);
+                if (sealedImg == null) { sealedImg = Img("ring", "sealed"); sealedImg.color = Coords.Col(0x7fd0ff, 0.8f); sealedImg.transform.localScale = Vector3.one * 1.6f; }
+                var sp = Iso.TileToScreen(s.Sealed.X, s.Sealed.Y); sealedImg.transform.position = Coords.Screen(sp.X, sp.Y); sealedImg.sortingOrder = Coords.Order(-3600);
+                var a = 0.6f + 0.2f * Mathf.Cos(Time.time * Mathf.PI / 1.1f); sealedImg.color = Coords.Col(0x7fd0ff, a);
+                if (sealedLabel == null) sealedLabel = WorldText.Make(root, $"무너진 갱 [{key}]", 13, Coords.Css("#9fd0ff"), 30600);
+                Place(sealedLabel, s.Sealed.X, s.Sealed.Y, 34);
             }
             while (portalImgs.Count < s.Portals.Count) portalImgs.Add(Img("portal", "bossPortal"));
             for (int i = 0; i < s.Portals.Count; i++)
             {
                 var p = s.Portals[i]; At(portalImgs[i], p.X, p.Y, 0.5);
                 portalImgs[i].color = p.Kind == "rope" ? Coords.Col(0xffe0a0) : Coords.Col(0xc0a0ff);
+                var text = p.Kind == "rope" ? $"⌂ 탈출 밧줄 — 지상으로 ({key})" : $"✦ 심연의 균열 — 지하 {JsFmt.Num(s.Run.Depth + 1)}층 ({key})";
+                if (portalLabels.Count <= i) portalLabels.Add(WorldText.Make(root, text, 14, Coords.Css(p.Kind == "rope" ? "#ffd090" : "#d0a0ff"), 30600));
+                WorldText.Set(portalLabels[i], text);
+                Place(portalLabels[i], p.X, p.Y, 96); Hi(portalLabels[i], p.X, p.Y);
+            }
+            // web updateTargetRing: 커서 아래 몬스터 발밑 붉은 링
+            var m = s.Ctrl.Hovered;
+            if (targetRing == null) { targetRing = Img("ring", "targetRing"); targetRing.color = Coords.Col(0xff3a3a, 0.9f); targetRing.sortingOrder = Coords.Order(-3500); }
+            var showRing = m != null && !m.Dead && !s.Modal;
+            targetRing.enabled = showRing;
+            if (showRing)
+            {
+                var mp = Iso.TileToScreen(m.X, m.Y); targetRing.transform.position = Coords.Screen(mp.X, mp.Y);
+                var sc = (float)(m.Radius * 2.6 * (1 + Math.Sin(Time.time * 1000 / 90) * 0.06) * 0.75);
+                targetRing.transform.localScale = new Vector3(sc, sc, 1);
             }
         }
 
