@@ -4,10 +4,10 @@
 
 - 버전별 변경 내역: [CHANGELOG.md](CHANGELOG.md)
 - 두 저장소 배치·도구 실행법: [README.md](README.md)
-- core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md)
+- core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.2.0** (웹 기준 v0.19.1)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.3.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -30,7 +30,11 @@
 ```
 Assets/_Project/
   Scripts/Core/      엔진 비의존 순수 C# (asmdef Game.Core, noEngineReferences: true) ← 웹 src/core 이식
-  Scripts/Runtime/   Unity 의존 게임 코드 (U2부터)
+  Scripts/Sim/       엔진 비의존 게임 로직 (asmdef Game.Sim) ← 웹 src/game 이식. 연출·소리는 SimFx 이벤트
+  Scripts/Art/       엔진 비의존 코드 그림(textures.ts)·ZzFX·PNG/WAV 굽기 (asmdef Game.Art)
+  Scripts/Runtime/   Unity 의존 게임 코드 (U2부터): GameRunner·MapView·ActorView·HandRigView·FxView·CameraRig·InputBridge
+  Scripts/Runtime/Debug/  디버그 HUD (IMGUI, F1)
+  Resources/Shaders/ SpriteFlash (흰색 채우기)
   Scripts/Editor/    에디터 도구 (Game.Editor): 동기화 메뉴, PixelArtImporter, 프로젝트 설정
   Data/              웹 src/data/*.json 동기화본 (직접 수정 금지)
   Art/               웹 assets/sprites 동기화본 (직접 수정 금지, 임포트 설정은 코드)
@@ -38,7 +42,7 @@ Assets/_Project/
   Tests/EditMode/    NUnit (asmdef Game.Core.Tests)
   Tests/Golden/      TS가 만든 기준 결과 JSON (npm run golden 으로만 갱신)
   Scenes/            Boot.unity (코드로 생성: Tools/Setup)
-  Generated/         (예정) 코드가 만든 에셋은 전부 여기
+  Generated/         코드가 만든 에셋(Textures/*.png, Audio/*.wav — Tools/Bake Generated 또는 simcheck bake)
 tools/               sync.mjs · golden/export.ts · unity-test.mjs · paths.json · unity-path.json
 docs/                core-map.md (TS ↔ C# 대응표)
 ```
@@ -72,13 +76,22 @@ npm run unity:test               # 배치 모드 EditMode 테스트, 결과 요�
 - 골든 비교: C# 테스트가 같은 입력으로 다시 돌려 **완전히 같은지** 본다 (실수 1e-9 이하 허용, `uid`·시각은 비교하지 않음).
 - 웹 데이터를 동기화한 뒤에는 반드시 `npm run golden`도 다시 돌린다 (골든은 데이터에 따라 바뀐다).
 
+에디터 없이 하는 검사 (`tools/simcheck`, Unity 내장 .NET SDK):
+```bash
+bash tools/simcheck/build.sh                 # Core+Sim+Art 컴파일 → out/simcheck.dll
+dotnet out/simcheck.dll <무기> <층> <시드> [초]   # 봇 한 판 (JSON). 무기: kit machete cleaver pickaxe harpoon firearm
+dotnet out/simcheck.dll smoke                # Sim 핵심 확인 · preview <층> <시드> <png> · atlas <png> · bake <dir> · zzfx <web.json>
+bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 대고 컴파일 검사만 (실행은 에디터)
+```
+(`dotnet` = `<Unity>/Editor/Data/DotNetSdk/dotnet.exe`)
+
 ## 5. 토큰 절약 규칙 (Unity 작업 전반)
 
 - `.unity`·`.prefab`·`.asset`·`.meta` YAML은 꼭 필요할 때만 읽는다. 씬·프리팹은 코드로 만든다.
 - 웹 저장소는 필요한 파일만 골라 읽는다 (전체 탐색 금지).
 - Unity 로그는 오류·경고 줄만 걸러 읽는다: `grep -E "error|Error|Exception|warning CS" Logs/*.log`.
 - MCP 조회는 필요한 오브젝트·필드만.
-- PC 자원: 무거운 명령은 하나씩. Unity 배치 모드는 `-job-worker-count 4`. 에디터가 열려 있으면 배치 모드를 띄우지 말고 MCP로.
+- PC 자원: 무거운 명령은 하나씩. Unity 배치 모드는 `-job-worker-count 4`. 에디터가 열려 있으면 배치 모드를 띄우지 말고 MCP로. ffmpeg는 `-threads 2`. 직접 띄운 프로세스는 끝나면 정리한다.
 
 ## 6. 버전 규칙
 
@@ -99,3 +112,18 @@ npm run unity:test               # 배치 모드 EditMode 테스트, 결과 요�
 | u0.2.0 | 유물 훅(이름·가치·드랍)은 C#에서 기본으로 켠다 (`Items.SetRelicHooks`) | TS는 relic.ts import 부작용으로 켜지고, 게임은 항상 import한다 |
 | u0.2.0 | 골든 비교: 숫자 1e-9, `uid` 무시, 한쪽에만 있는 키는 다른 쪽이 빈 값일 때만 같음 | TS `undefined` 필드 생략 ↔ C# 기본값. 실제 적용은 `replace=false`·도박 결과 기본값뿐 |
 | u0.2.0 | 웹 테스트 중 `src/ui`(UiStack)·`src/view/animRules` 대상 3개는 `[Ignore]` | U1 범위 밖. U2·U3에서 해당 계층과 함께 이식 |
+| u0.3.0 | Pixel Perfect Camera 기준 960×540(보통)·640×360(크게), PPU 64, Upscale Render Texture | 웹 화면(1280×720 / 줌 1.5 ≈ 853×480)과 비슷한 시야, 도트 선명 |
+| u0.3.0 | 바닥 = Isometric Tilemap(칸 1×0.5), 벽·장식·액터 = SpriteRenderer + SortingGroup. 그리는 순서는 웹 depthOf × 8 = sortingOrder (URP 2D 정렬 축 Custom (0,1,0)은 같은 순서일 때만) | 웹과 같은 정렬 결과. 좌표 변환은 `Runtime/Coords.cs` 한 곳 |
+| u0.3.0 | 웹 칸 (x,y) → 등각 칸 (−y,−x). 남는 오프셋은 칸 (0,0) 중심으로 한 번 맞춘다 | Unity 등각 칸 축과 웹 타일 축의 방향 차이 |
+| u0.3.0 | 갱신은 가변 dt, World가 0.05로 자른다 (웹과 같음) | |
+| u0.3.0 | 입력 = Input System 액션 맵을 keybinds.json + 사용자 지정에서 실행 중에 만든다 (`InputBridge`) | 키 다시 지정이 데이터 그대로 |
+| u0.3.0 | 세이브 = `persistentDataPath/saves/<키>.json`, 원자적 쓰기 + `.bak` 1개 (`Sim/FileSaveStore`). 웹 세이브 가져오기는 개발 메뉴(U3) | 웹과 같은 키·같은 JSON |
+| u0.3.0 | 그림: 코드 그림은 Game.Art가 웹과 같은 그리기 명령으로 그려 실행 중 Texture2D로. 도트 그림은 Art/ PNG+JSON을 직접 잘라 Sprite로 (빌드는 StreamingAssets 사본, U4) | 임포트 설정에 기대지 않아 에디터·빌드가 같은 픽셀 |
+| u0.3.0 | 좌우 반전: 몸은 SpriteRenderer.flipX 하나, 무기·보조구는 왼쪽 위 피벗 + x배율 −S 하나. 배율 부호와 flipX를 섞지 않는다 | 웹 v0.19.1 이중 반전 버그 재발 방지 |
+| u0.3.0 | 흰색 번쩍임 = `Game/SpriteFlash` 셰이더 + MaterialPropertyBlock | SpriteRenderer.color는 곱하기라 흰색 채우기가 안 됨 |
+| u0.3.0 | 최적화는 U4까지 하지 않는다 | 지시서 |
+| u0.3.0 | view·HandRig는 U2, ui는 U3, 디버그 HUD는 `Runtime/Debug/` | 지시서 |
+| u0.3.0 | U3 UI는 UI Toolkit, 월드 글자는 TextMeshPro (지금은 TextMesh — blocked #2) | 지시서 |
+| u0.3.0 | 글꼴: Noto Sans KR · Galmuri(OFL)를 `Assets/_Project/Fonts/`에 라이선스와 함께, 못 받으면 시스템 글꼴 + blocked.md | 지시서 |
+| u0.3.0 | 손 리그 조정값 덮어쓰기는 `Assets/_Project/Data/Overrides/handAnims.json` | 동기화본(Data/)을 직접 고치지 않으려고 |
+| u0.3.0 | 봇은 판마다 `World.MathRandom`(연출용 무작위)도 다시 시드 | 같은 프로세스에서 다시 돌려도 같은 결과 |

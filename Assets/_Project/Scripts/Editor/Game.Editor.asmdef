@@ -6,7 +6,12 @@
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Universal.2D.Runtime",
         "Unity.RenderPipelines.Universal.Editor",
-        "Unity.RenderPipelines.Core.Runtime"
+        "Unity.RenderPipelines.Core.Runtime",
+        "Game.Core",
+        "Game.Sim",
+        "Game.Art",
+        "Game.Runtime",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

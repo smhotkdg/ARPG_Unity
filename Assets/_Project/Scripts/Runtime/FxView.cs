@@ -1,0 +1,400 @@
+// view/fx.ts 이식: Sim이 쌓은 SimFx 이벤트를 매 프레임 꺼내 그린다 (피해 숫자·불꽃·링·궤적·흔들림 …).
+// Phaser ADD 블렌드는 일반 알파로 그린다 (URP 2D 기본 스프라이트 재질). 무작위 값은 연출 전용이라 UnityEngine.Random.
+using System;
+using System.Collections.Generic;
+using Game.Core;
+using Game.Sim;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Game.Runtime
+{
+    public class FxView
+    {
+        public const int FXO = 31000;   // 웹 FX_DEPTH
+        static readonly double ISO_RX = 32 * Math.Sqrt(2), ISO_RY = 16 * Math.Sqrt(2);
+        static readonly JObject FX = Db.Raw("fx");
+
+        class Piece { public GameObject Go; public double T; public Func<double, bool> Step; }
+        readonly List<Piece> pieces = new List<Piece>();
+        readonly Transform root;
+        readonly Dictionary<int, GameObject> telegraphs = new Dictionary<int, GameObject>();
+        readonly Dictionary<int, TextMesh> numbers = new Dictionary<int, TextMesh>();
+        public readonly Dictionary<FxKind, int> Counts = new Dictionary<FxKind, int>();
+        public Func<Actor, ActorView> ViewOf;
+        public Action<string, double, double> OnSfx;
+        public Action<string, double?> OnRigPlay;
+        public Action OnRigFire;
+        public CameraRig Cam;
+        public Settings Settings;
+        double now;
+        double lastShakeAt = -1, lastShakeK; double lastZoom = -1;
+
+        public FxView(Transform parent) { root = new GameObject("Fx").transform; root.SetParent(parent, false); }
+        public int Live => pieces.Count;
+
+        // ---------------- 도구 ----------------
+        SpriteRenderer Img(string key, double sx, double sy, uint tint, int order, double alpha = 1)
+        {
+            var go = new GameObject(key); go.transform.SetParent(root, false); go.transform.position = Coords.Screen(sx, sy);
+            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ArtLib.Code(key); sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
+            return sr;
+        }
+        void Run(GameObject go, Func<double, bool> step) { pieces.Add(new Piece { Go = go, Step = step }); }
+        /// <summary>단순 트윈: dur초 동안 k(0..1)를 set에 넘기고 끝나면 지운다</summary>
+        void Tween(GameObject go, double dur, Action<double> set, double delay = 0, double keepAfter = 0)
+            => Run(go, t => { var x = t - delay; if (x < 0) return true; set(dur <= 0 ? 1 : Math.Min(1, x / dur)); return x < dur + keepAfter; });
+        static double CubicOut(double t) => 1 - Math.Pow(1 - t, 3);
+        static double QuadOut(double t) => 1 - (1 - t) * (1 - t);
+        static double BackOut(double t) { const double c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.Pow(t - 1, 3) + c1 * Math.Pow(t - 1, 2); }
+        static double Bounce(double x) { const double n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) { x -= 1.5 / d; return n * x * x + 0.75; } if (x < 2.5 / d) { x -= 2.25 / d; return n * x * x + 0.9375; } x -= 2.625 / d; return n * x * x + 0.984375; }
+        static void Alpha(SpriteRenderer s, double a) { var c = s.color; c.a = (float)a; s.color = c; }
+        static void Scale(Component c, double sx, double sy) => c.transform.localScale = new Vector3((float)sx, (float)sy, 1);
+        static void Pos(Component c, double sx, double sy) => c.transform.position = Coords.Screen(sx, sy);
+        static Vec S(double tx, double ty) => Iso.TileToScreen(tx, ty);
+        static double R(double a, double b) => a + Random.value * (b - a);
+
+        // ---------------- 매 프레임 ----------------
+        public void Update(double dt, SimFx fx, World w)
+        {
+            now += dt;
+            foreach (var e in fx.Events) { Counts[e.Kind] = (Counts.TryGetValue(e.Kind, out var n) ? n : 0) + 1; try { Handle(e, w); } catch (Exception ex) { Debug.LogException(ex); } }
+            fx.Events.Clear();
+            for (int i = pieces.Count - 1; i >= 0; i--)
+            {
+                var p = pieces[i]; p.T += dt;
+                bool alive;
+                if (!p.Go) alive = false; else alive = p.Step(p.T);
+                if (!alive) { if (p.Go) UnityEngine.Object.Destroy(p.Go); pieces.RemoveAt(i); }
+            }
+        }
+
+        void Handle(FxEvent e, World w)
+        {
+            switch (e.Kind)
+            {
+                case FxKind.DamageNumber: DamageNumber(e); break;
+                case FxKind.BumpNumber:
+                    if (numbers.TryGetValue(e.Key, out var tm) && tm)
+                    {
+                        WorldText.Set(tm, $"{JsMath.Round(e.A)}{(e.Flag ? "!" : "")}", e.Flag ? Coords.Css("#ffe14a") : (Color?)null);
+                    }
+                    break;
+                case FxKind.FloatingText: Floating(e.X, e.Y, e.H, e.Text, e.Css ?? "#ffffff", e.Scale <= 0 ? 16 : e.Scale); break;
+                case FxKind.Callout: Callout(e); break;
+                case FxKind.HitSpark:
+                    {
+                        var p = S(e.X, e.Y); var s = Img("spark", p.X, p.Y - e.H * 0.6, e.Color, FXO);
+                        Tween(s.gameObject, 0.14, k => { var sc = 0.6 + 1.6 * k; Scale(s, sc, sc); Alpha(s, 1 - k); });
+                        break;
+                    }
+                case FxKind.DeathBurst: DeathBurst(e); break;
+                case FxKind.Ring:
+                    {
+                        var p = S(e.X, e.Y); var s = Img(e.Flag ? "disc" : "ring", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, -2)), e.Flag ? 0.5 : 1);
+                        double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64; var a0 = e.Flag ? 0.5 : 1;
+                        Tween(s.gameObject, e.Ms / 1000, k => { var c = CubicOut(k); Scale(s, sx * (0.3 + 0.7 * c), sy * (0.3 + 0.7 * c)); Alpha(s, a0 * (1 - c)); });
+                        break;
+                    }
+                case FxKind.TelegraphCircle:
+                    {
+                        var p = S(e.X, e.Y); double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64;
+                        var go = new GameObject("telegraph"); go.transform.SetParent(root, false);
+                        var b = Img("disc", p.X, p.Y, e.Color, -30000, 0.22); b.transform.SetParent(go.transform, true); Scale(b, sx, sy);
+                        var g = Img("disc", p.X, p.Y, e.Color, -29999, 0.35); g.transform.SetParent(go.transform, true); Scale(g, 0, 0);
+                        var ed = Img("ring", p.X, p.Y, e.Color, -29998, 0.9); ed.transform.SetParent(go.transform, true); Scale(ed, sx, sy);
+                        var dur = Math.Max(0.05, e.Ms / 1000);
+                        Run(go, t => { var k = Math.Min(1, t / dur); if (g) Scale(g, sx * k, sy * k); return t < dur; });
+                        break;
+                    }
+                case FxKind.TelegraphLine: TelegraphLine(e); break;
+                case FxKind.ClearTelegraph: if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) UnityEngine.Object.Destroy(tg); telegraphs.Remove(e.Key); } break;
+                case FxKind.Crack:
+                    {
+                        var p = S(e.X, e.Y); var d = Img("disc", p.X, p.Y, e.Color, -29000, 0.7); Scale(d, 0.35, 0.35);
+                        Tween(d.gameObject, 0.45, k => { Scale(d, 0.35 + 0.25 * k, 0.35 + 0.25 * k); Alpha(d, 0.7 * (1 - k)); });
+                        for (int i = 0; i < 4; i++)
+                        {
+                            var x = p.X + R(-12, 12); var s = Img("shard", x, p.Y, 0x6a5a44, Coords.Order(Iso.DepthOf(e.X, e.Y, 3))); var up = R(16, 36);
+                            Tween(s.gameObject, 0.36, k => { var q = k < 0.5 ? QuadOut(k * 2) : QuadOut(2 - k * 2); Pos(s, x, p.Y - up * q); });
+                        }
+                        break;
+                    }
+                case FxKind.LightBeam: LightBeam(e, w); break;
+                case FxKind.Shake: Shake(e.A, e.Ms); break;
+                case FxKind.ZoomPunch:
+                    if (Settings?.ZoomFx == false) break;
+                    if (now - lastZoom < (double)FX["zoomCooldown"]) break;
+                    lastZoom = now; Cam?.ZoomPunch(e.A * (double)FX["zoomScale"], e.Ms / 1000); break;
+                case FxKind.ScreenFlash: Cam?.Flash(Coords.Col(e.Color, (float)e.A), e.Ms / 1000); break;
+                case FxKind.Slash:
+                    {
+                        var p = S(e.X, e.Y); var s = Img("slash", p.X, p.Y - e.H, e.Color, FXO - 1);
+                        double a0 = e.A - 0.5 * e.Power, a1 = e.A + 0.5 * e.Power, ms = e.Ms / 1000, sc = e.Scale;
+                        Run(s.gameObject, t =>
+                        {
+                            var k = CubicOut(Math.Min(1, t / (ms * 0.6)));
+                            s.transform.rotation = ActorView.Rot((a0 + (a1 - a0) * k) * 180 / Math.PI);
+                            Scale(s, sc * (0.55 + 0.35 * k), sc * (0.55 + 0.35 * k));
+                            var fa = Math.Max(0, Math.Min(1, (t - ms * 0.35) / ms)); Alpha(s, 1 - fa);
+                            return t < ms * 1.35;
+                        });
+                        break;
+                    }
+                case FxKind.Sparks:
+                    {
+                        var p = S(e.X, e.Y);
+                        for (int i = 0; i < e.Count; i++)
+                        {
+                            var s = Img("spark", p.X, p.Y - e.H, e.Color, FXO); var sc = R(0.25, 0.6); Scale(s, sc, sc);
+                            var a = R(0, Math.PI * 2); var d = R(20, 55) * e.Power; var dur = R(0.22, 0.38);
+                            double x0 = p.X, y0 = p.Y - e.H, x1 = x0 + Math.Cos(a) * d, y1 = y0 + Math.Sin(a) * d * 0.6 + 10;
+                            Tween(s.gameObject, dur, k => { var c = CubicOut(k); Pos(s, x0 + (x1 - x0) * c, y0 + (y1 - y0) * c); Scale(s, sc * (1 - c), sc * (1 - c)); Alpha(s, 1 - c); });
+                        }
+                        break;
+                    }
+                case FxKind.Afterimage:
+                    {
+                        var v = e.Actor != null ? ViewOf?.Invoke(e.Actor) : null; if (v == null || v.Body.sprite == null) break;
+                        var go = new GameObject("afterimage"); go.transform.SetParent(root, false);
+                        go.transform.position = v.Body.transform.position; go.transform.rotation = v.Body.transform.rotation; go.transform.localScale = v.Body.transform.lossyScale;
+                        var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = v.Body.sprite; sr.flipX = v.Body.flipX; sr.sortingOrder = v.Root.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder - 4;
+                        if (ActorView.FlashMat) { sr.sharedMaterial = ActorView.FlashMat; var mpb = new MaterialPropertyBlock(); mpb.SetFloat("_Flash", 1); mpb.SetColor("_FlashColor", Coords.Col(e.Color)); sr.SetPropertyBlock(mpb); }
+                        sr.color = new Color(1, 1, 1, 0.55f);
+                        Tween(go, e.Ms / 1000, k => Alpha(sr, 0.55 * (1 - k)));
+                        break;
+                    }
+                case FxKind.GroundMarker:
+                    {
+                        var p = S(e.X, e.Y); var s = Img("ring", p.X, p.Y, e.Color, -29000, 0.9);
+                        Tween(s.gameObject, 0.32, k => { var q = k * k * k; Scale(s, 0.45 - 0.35 * q, 0.45 - 0.35 * q); Alpha(s, 0.9 * (1 - q)); });
+                        break;
+                    }
+                case FxKind.Dust:
+                    {
+                        var p = S(e.X, e.Y);
+                        for (int i = 0; i < e.Count; i++)
+                        {
+                            var s = Img("glow", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2)), 0.55); Scale(s, 0.4, 0.4);
+                            var a = R(0, Math.PI * 2); var r = R(16, 40) * e.R; var dur = R(0.35, 0.55);
+                            double x1 = p.X + Math.Cos(a) * r, y1 = p.Y + Math.Sin(a) * r * 0.5 - 8;
+                            Tween(s.gameObject, dur, k => { var c = CubicOut(k); Pos(s, p.X + (x1 - p.X) * c, p.Y + (y1 - p.Y) * c); Scale(s, 0.4 + 0.7 * c, 0.4 + 0.7 * c); Alpha(s, 0.55 * (1 - c)); });
+                        }
+                        break;
+                    }
+                case FxKind.Spikes:
+                    {
+                        var p = S(e.X, e.Y);
+                        for (int i = 0; i < e.Count; i++)
+                        {
+                            var s = Img("spike", p.X + R(-16, 16), p.Y + R(-6, 6), 0xffffff, Coords.Order(Iso.DepthOf(e.X, e.Y, 1.5)));
+                            var sx = R(0.7, 1.3); var sy = R(0.9, 1.5); s.transform.rotation = ActorView.Rot(R(-15, 15)); Scale(s, sx, 0);
+                            Run(s.gameObject, t =>
+                            {
+                                if (t < 0.09) Scale(s, sx, sy * BackOut(t / 0.09));
+                                else if (t >= 0.45) { var k = Math.Min(1, (t - 0.45) / 0.25); Scale(s, sx, sy * (1 - k)); Alpha(s, 1 - k); }
+                                else Scale(s, sx, sy);
+                                return t < 0.7;
+                            });
+                        }
+                        break;
+                    }
+                case FxKind.Streak: StreakAt(S(e.X, e.Y).X, S(e.X, e.Y).Y - 30, e.A, e.Color, 1.6, 2, 0.26, true); break;
+                case FxKind.Trail: StreakAt(S(e.X, e.Y).X, S(e.X, e.Y).Y - 30, e.A, e.Color, 0.7, 0.5, 0.16, false); break;
+                case FxKind.MuzzleFlash:
+                    {
+                        var p = S(e.X, e.Y); var at = e.Flag;
+                        double x = at ? e.X2 + Math.Cos(e.A) * 3 : p.X + Math.Cos(e.A) * 18, y = at ? e.Y2 + Math.Sin(e.A) * 3 : p.Y - 34 + Math.Sin(e.A) * 18;
+                        var s = Img("spark", x, y, 0xffd060, FXO - 1); s.transform.rotation = ActorView.Rot(e.A * 180 / Math.PI); Scale(s, 2.2, 1.2);
+                        Tween(s.gameObject, 0.09, k => { Alpha(s, 1 - k); Scale(s, 2.2 - 1.6 * k, 1.2); });
+                        break;
+                    }
+                case FxKind.ShellCasing:
+                    {
+                        var p = S(e.X, e.Y); var side = Math.Cos(e.A) >= 0 ? -1 : 1;
+                        double fx0 = e.Flag ? e.X2 : p.X, fy0 = e.Flag ? e.Y2 : p.Y - 34, x1 = p.X + side * (14 + Random.value * 8), yTop = fy0 - 14, yEnd = p.Y - 2 + Random.value * 4;
+                        var go = new GameObject("shell"); go.transform.SetParent(root, false);
+                        var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ActorView.White; sr.color = Coords.Col(0xd8b050); sr.sortingOrder = FXO - 2; go.transform.localScale = new Vector3(Coords.U(3), Coords.U(2), 1);
+                        Run(go, t =>
+                        {
+                            var x = fx0 + (x1 - fx0) * QuadOut(Math.Min(1, t / 0.32));
+                            double y; if (t < 0.12) y = fy0 + (yTop - fy0) * QuadOut(t / 0.12); else y = yTop + (yEnd - yTop) * Bounce(Math.Min(1, (t - 0.12) / 0.2));
+                            go.transform.position = Coords.Screen(x, y) - new Vector3(Coords.U(1.5), 0, 0);
+                            if (t > 0.32 + 0.9) Alpha(sr, 1 - Math.Min(1, (t - 1.22) / 0.4));
+                            return t < 1.62;
+                        });
+                        break;
+                    }
+                case FxKind.StuckArrow:
+                    {
+                        var p = S(e.X, e.Y); var s = Img("arrow", p.X + (Random.value - 0.5) * 10, p.Y - e.H * (0.35 + Random.value * 0.3), 0xffffff, Coords.Order(Iso.DepthOf(e.X, e.Y, 0.6)));
+                        s.transform.rotation = ActorView.Rot(e.A * 180 / Math.PI); Scale(s, 0.8, 0.8);
+                        Tween(s.gameObject, 0.3, k => Alpha(s, 1 - k), delay: 0.5);
+                        break;
+                    }
+                case FxKind.Beam:
+                    {
+                        Vec a = S(e.X, e.Y), b = S(e.X2, e.Y2);
+                        var go = new GameObject("beam"); go.transform.SetParent(root, false);
+                        var ls = new[] { (e.R * 2.2, 0.35f, e.Color), (e.R, 1f, e.Color), (Math.Max(1, e.R / 3), 1f, 0xffffffu) };
+                        var lrs = new List<(LineRenderer l, float a)>();
+                        int o = 0;
+                        foreach (var (wd, al, c) in ls)
+                        {
+                            var lg = new GameObject("l"); lg.transform.SetParent(go.transform, false);
+                            var l = lg.AddComponent<LineRenderer>(); l.sharedMaterial = ArtLib.SpriteMat; l.useWorldSpace = true; l.positionCount = 2;
+                            l.SetPosition(0, Coords.Screen(a.X, a.Y - e.H)); l.SetPosition(1, Coords.Screen(b.X, b.Y - e.H));
+                            l.widthMultiplier = Coords.U(wd); l.startColor = l.endColor = Coords.Col(c, al); l.sortingOrder = FXO - 2 + o++;
+                            lrs.Add((l, al));
+                        }
+                        Tween(go, e.Ms / 1000, k => { foreach (var (l, al) in lrs) { var c = l.startColor; c.a = (float)(al * (1 - k * k)); l.startColor = l.endColor = c; } });
+                        break;
+                    }
+                case FxKind.Pool:
+                    {
+                        var p = S(e.X, e.Y); double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64;
+                        var s = Img("disc", p.X, p.Y, e.Color, -29500, 0.35); Scale(s, sx, sy); var dur = e.Ms / 1000;
+                        Run(s.gameObject, t => { Alpha(s, 0.35 * Math.Min(1, (dur - t) / 0.3)); return t < dur; });
+                        break;
+                    }
+                // ---- ActorView ----
+                case FxKind.Flash: ViewOf?.Invoke(e.Actor)?.Flash(e.Ms > 0 ? e.Ms : 110); break;
+                case FxKind.HitReact: ViewOf?.Invoke(e.Actor)?.HitReact(e.A, e.Flag); break;
+                case FxKind.FallDown: ViewOf?.Invoke(e.Actor)?.FallDown(e.Ms); break;
+                case FxKind.Lunge: ViewOf?.Invoke(e.Actor)?.AttackLunge(e.X, e.Y, e.R, e.Ms); break;
+                case FxKind.Windup: ViewOf?.Invoke(e.Actor)?.Windup(e.Ms); break;
+                case FxKind.ViewAnim: ViewOf?.Invoke(e.Actor)?.Anim(e.Text, e.Ms); break;
+                case FxKind.Corpse: case FxKind.Rubble: Corpses.Add(e); break;
+                case FxKind.Sfx: OnSfx?.Invoke(e.Text, e.Vol, e.Pitch); break;
+                case FxKind.RigPlay: OnRigPlay?.Invoke(e.Text, e.Ms >= 0 ? e.Ms : (double?)null); break;
+                case FxKind.RigFire: OnRigFire?.Invoke(); break;
+            }
+        }
+        /// <summary>시체·잔해 이벤트 — 엔티티 뷰가 몬스터 뷰를 치울 때 꺼내 쓴다</summary>
+        public readonly List<FxEvent> Corpses = new List<FxEvent>();
+
+        void DamageNumber(FxEvent e)
+        {
+            if (Settings?.DamageNumbers == "off") return;
+            var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
+            var color = e.Css ?? (e.Flag2 ? "#ff4040" : crit ? "#ffe14a" : "#ffffff");
+            double x0 = p.X + Random.Range(-10, 11), y0 = p.Y - e.H - (reaction ? 18 : 6);
+            var t = WorldText.Make(root, $"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? 32 : crit ? 36 : 22, Coords.Css(color), FXO + 10);
+            if (e.Key != 0) numbers[e.Key] = t;
+            var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-14, 15), rise = big ? 52 : 38, dur = big ? 0.9 : 0.7, delay = big ? 0.12 : 0;
+            double s0 = big ? 0.4 : 0.6, s1 = big ? 1.3 : 1.05, sd = big ? 0.12 : 0.09; var key = e.Key;
+            Run(go, tt =>
+            {
+                var sk = s0 + (s1 - s0) * BackOut(Math.Min(1, tt / sd)); go.transform.localScale = Vector3.one * (float)(baseS * sk);
+                var k = Math.Max(0, Math.Min(1, (tt - delay) / dur)); var c = CubicOut(k);
+                go.transform.position = Coords.Screen(x0 + dx * c, y0 - rise * c);
+                var col = t.color; col.a = (float)(1 - k); WorldText.Set(t, t.text, col);
+                var alive = tt < delay + dur; if (!alive && key != 0) numbers.Remove(key);
+                return alive;
+            });
+        }
+        void Floating(double tx, double ty, double h, string text, string color, double size)
+        {
+            var p = S(tx, ty); var t = WorldText.Make(root, text, size, Coords.Css(color), FXO + 11);
+            double y0 = p.Y - h - 10;
+            Run(t.gameObject, tt => { var k = Math.Min(1, tt / 1.1); var c = CubicOut(k); t.transform.position = Coords.Screen(p.X, y0 - 40 * c); var col = t.color; col.a = (float)(1 - c); WorldText.Set(t, t.text, col); return k < 1; });
+        }
+        void Callout(FxEvent e)
+        {
+            var p = S(e.X, e.Y); var t = WorldText.Make(root, e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), FXO + 12);
+            var baseS = t.transform.localScale.x; double y0 = p.Y - e.H - 28;
+            Run(t.gameObject, tt =>
+            {
+                var s = 0.5 + 0.6 * BackOut(Math.Min(1, tt / 0.12)); t.transform.localScale = Vector3.one * (float)(baseS * s);
+                var k = Math.Max(0, Math.Min(1, (tt - 0.38) / 0.45));
+                t.transform.position = Coords.Screen(p.X, y0 - 26 * k); var col = t.color; col.a = (float)(1 - k); WorldText.Set(t, t.text, col);
+                return tt < 0.83;
+            });
+        }
+        void DeathBurst(FxEvent e)
+        {
+            var p = S(e.X, e.Y);
+            for (int i = 0; i < e.Count; i++)
+            {
+                double x0 = p.X + R(-8, 8), y0 = p.Y - R(4, Math.Max(5, e.H));
+                var s = Img("shard", x0, y0, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2))); var sc = R(0.8, 1.8); Scale(s, sc, sc);
+                var ang0 = R(0, 360); var a = R(0, Math.PI * 2); var d = R(18, 50);
+                double x1 = x0 + Math.Cos(a) * d, y1 = p.Y + Math.Sin(a) * d * 0.5 + R(-2, 6), up = R(10, 26);
+                Run(s.gameObject, t =>
+                {
+                    var x = x0 + (x1 - x0) * QuadOut(Math.Min(1, t / 0.42));
+                    double y; if (t < 0.16) y = y0 - up * QuadOut(t / 0.16); else y = (y0 - up) + (y1 - (y0 - up)) * Bounce(Math.Min(1, (t - 0.16) / 0.26));
+                    Pos(s, x, y);
+                    var f = Math.Max(0, Math.Min(1, (t - 0.6) / 0.5)); Alpha(s, 1 - f); s.transform.rotation = ActorView.Rot(ang0 + 180 * f);
+                    return t < 1.1;
+                });
+            }
+            var dust = Img("disc", p.X, p.Y, 0x000000, Coords.Order(Iso.DepthOf(e.X, e.Y, -5)), 0.35); Scale(dust, 0.1, 0.1);
+            Tween(dust.gameObject, 0.5, k => { Scale(dust, 0.1 + 0.45 * k, 0.1 + 0.45 * k); Alpha(dust, 0.35 * (1 - k)); });
+        }
+        void TelegraphLine(FxEvent e)
+        {
+            double dx = e.X2 - e.X, dy = e.Y2 - e.Y; var len = JsMath.Hypot(dx, dy); if (len == 0) len = 1;
+            double nx = -dy / len * e.R / 2, ny = dx / len * e.R / 2;
+            var pts = new[] { S(e.X + nx, e.Y + ny), S(e.X2 + nx, e.Y2 + ny), S(e.X2 - nx, e.Y2 - ny), S(e.X - nx, e.Y - ny) };
+            var go = new GameObject("telegraphLine"); go.transform.SetParent(root, false);
+            // 채움: 네 점 다각형 메시
+            var mf = go.AddComponent<MeshFilter>(); var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = ArtLib.SpriteMat; mr.sortingOrder = -29998;
+            var m = new Mesh(); m.vertices = Array.ConvertAll(pts, q => Coords.Screen(q.X, q.Y)); m.triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 };
+            var col = Coords.Col(e.Color, 0.3f); m.colors = new[] { col, col, col, col }; m.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero }; mf.mesh = m;
+            var lg = new GameObject("edge"); lg.transform.SetParent(go.transform, false);
+            var l = lg.AddComponent<LineRenderer>(); l.sharedMaterial = ArtLib.SpriteMat; l.loop = true; l.useWorldSpace = true; l.positionCount = 4;
+            for (int i = 0; i < 4; i++) l.SetPosition(i, Coords.Screen(pts[i].X, pts[i].Y));
+            l.widthMultiplier = Coords.U(2); l.startColor = l.endColor = Coords.Col(e.Color, 0.9f); l.sortingOrder = -29997;
+            if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) UnityEngine.Object.Destroy(old); telegraphs[e.Key] = go; }
+            var dur = e.Ms / 1000;
+            if (dur > 0) Run(go, t => t < dur);
+        }
+        void LightBeam(FxEvent e, World w)
+        {
+            var p = S(e.X, e.Y);
+            var beam = Img("beam", p.X, p.Y + 4, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 0.5))); Scale(beam, 1, 0);
+            var glow = Img("disc", p.X, p.Y, e.Color, -28000, 0.35); Scale(glow, 0.5, 0.5);
+            glow.transform.SetParent(beam.transform, true);
+            double ex = e.X, ey = e.Y;
+            Run(beam.gameObject, t =>
+            {
+                Scale(beam, 1, BackOut(Math.Min(1, t / 0.3)));
+                if (t > 0.3) Alpha(beam, 0.55 + 0.45 * (0.5 + 0.5 * Math.Cos((t - 0.3) / 0.9 * Math.PI)));
+                var g = 0.5 + 0.5 * (1 - Math.Cos(t / 0.9 * Math.PI)) / 2 * 2; glow.transform.localScale = new Vector3((float)(0.5 + 0.2 * (g - 0.5)), (float)(0.5 + 0.2 * (g - 0.5)), 1);
+                // 아이템이 사라지면 같이 사라진다 (웹: 반환값 destroy)
+                return LootAt == null || LootAt(ex, ey);
+            });
+        }
+        /// <summary>(tx,ty)에 아직 전리품이 있는지 — 빛기둥 수명</summary>
+        public Func<double, double, bool> LootAt;
+        void StreakAt(double x, double y, double rot, uint color, double sx, double sy, double dur, bool shrinkY)
+        {
+            var s = Img("streak", x, y, color, FXO - 2, shrinkY ? 1 : 0.7);
+            // origin (0, 0.5): 스프라이트 피벗이 가운데라 위치를 반 폭만큼 회전 방향으로 민다
+            var ang = rot + Math.PI; var half = 32 * sx;
+            Pos(s, x + Math.Cos(ang) * half, y + Math.Sin(ang) * half); s.transform.rotation = ActorView.Rot(ang * 180 / Math.PI); Scale(s, sx, sy);
+            var a0 = shrinkY ? 1 : 0.7;
+            Tween(s.gameObject, dur, k => { Alpha(s, a0 * (1 - k)); if (shrinkY) Scale(s, sx, sy * (1 - 0.85 * k)); else { var nsx = sx * (1 - 0.71 * k); Scale(s, nsx, sy); var h = 32 * nsx; Pos(s, x + Math.Cos(ang) * h, y + Math.Sin(ang) * h); } });
+        }
+
+        public void Shake(double intensity, double ms)
+        {
+            var levels = (JArray)FX["levels"]; var lvl = (int)Math.Max(0, Math.Min(levels.Count - 1, Settings?.Shake ?? 1));
+            var sc = (double)levels[lvl]; if (sc <= 0) return;
+            var k = Math.Min((double)FX["maxIntensity"], intensity * (double)FX["baseScale"] * sc);
+            if (now - lastShakeAt < (double)FX["cooldown"] && k <= lastShakeK) return;
+            lastShakeAt = now; lastShakeK = k;
+            Cam?.Shake(k, ms / 1000);
+        }
+
+        public void Clear()
+        {
+            foreach (var p in pieces) if (p.Go) UnityEngine.Object.Destroy(p.Go);
+            pieces.Clear();
+            foreach (var t in telegraphs.Values) if (t) UnityEngine.Object.Destroy(t);
+            telegraphs.Clear(); numbers.Clear(); Corpses.Clear();
+        }
+    }
+}

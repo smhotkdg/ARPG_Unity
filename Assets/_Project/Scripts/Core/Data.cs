@@ -118,6 +118,7 @@ namespace Game.Core
     public class SkillConfig
     {
         public double ActiveSlots, MaxLevel;
+        public double? LevelUpHealPct;
         public class Curve { public double Base, Exponent; }
         public class PerLevelCfg { public double MaxHp, MaxMana, DamagePct; }
         public class MasteryCfg { public double PerCard, Max; }

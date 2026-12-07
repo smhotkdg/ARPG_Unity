@@ -5,6 +5,74 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.3.0] — 2026-12-07 — U2a 월드·이동·기본 전투·손 리그
+
+### 요청 배경
+- `claude-code-prompt-unity-U2.md`와 `-U2-U4.md`의 U2a: 게임 로직(Sim) 이식, 코드로 만드는 Game.unity, 등각 타일맵과 바이옴 그림, Pixel Perfect 카메라, 클릭 이동·WASD·대시, 손 분리형 리그, 몬스터와 기본 전투, 디버그 HUD, Sim 테스트.
+
+### 바뀐 것
+- **Sim** (`Scripts/Sim`, asmdef Game.Sim, 엔진 비의존): 웹 `src/game` 로직 전체 이식.
+  - World, PlayerController, SkillRunner(주력·액티브·변형 전부), MonsterAI·BossAI, Procs, Spawner, Loot, RunState
+  - 흐름: GameSession(웹 GameScene), Departure
+  - 봇: CombatBot·BotRunner
+  - 연출·소리는 `SimFx` 이벤트로 쌓인다.
+- **Art** (`Scripts/Art`, Game.Art, 엔진 비의존):
+  - `Raster`: Phaser Graphics와 같은 이름의 명령을 쓰는 래스터라이저. 4×4 표본 안티에일리어싱, Phaser 색 darken/lighten(HSV).
+  - `Textures`: view/textures.ts 이식. 타일·이펙트·캐릭터·바이옴 4종·파괴 오브젝트·주먹, 67+개.
+  - `Zzfx`: ZzFX 이식. `Png`·`Bake`가 `Generated/Textures/*.png` 97개와 `Generated/Audio/*.wav` 76개를 굽는다.
+- **Runtime** (`Scripts/Runtime`, Game.Runtime):
+  - GameRunner: 세션·뷰·입력·맵 전환.
+  - MapView: 바닥 Isometric Tilemap, 벽·장식, fadeWalls.
+  - ActorView: 그림자·체력바·무력화 게이지·방패, 피격 번쩍임·찌그러짐·돌진·준비 자세·넘어짐.
+  - HandRigView: HandRig.ts 전체. 5방향+반전 3, 주먹 2개, 무기 32방향, 앞/뒤 층 히스테리시스, 키프레임 동작, 내려 들기, 궤적, 사망 시 무기 떨어뜨림.
+  - FxView: fx.ts 전체 이벤트.
+  - EntityViews: 몬스터·투사체·덫·깃발·포탑·장판·전리품 라벨·포털, 시체·잔해.
+  - CameraRig: Pixel Perfect 960×540/640×360, 따라가기, 커서 쪽 앞당기기, 흔들림, 섬광.
+  - InputBridge: keybinds.json에서 Input System 액션 맵을 만든다.
+  - AudioBank: ZzFX 소리 재생, 동시 재생 수 제한.
+  - WorldText.
+  - `Debug/DebugHud`(IMGUI, F1): 상태, 레벨업 선택, 무기 바꾸기, 맵 이동, 속도, 화면 크기, 조작 방식, 저장.
+- **Editor**: `GameSceneSetup`이 Game.unity를 코드로 만든다. 에디터가 스크립트를 다시 불러올 때 씬이 없으면 자동으로 만든다. 같이 하는 일:
+  - 빌드 씬 목록에 넣는다.
+  - URP 2D 정렬 축을 정한다.
+  - `Tools/Bake Generated` 메뉴를 추가한다.
+- **Core**:
+  - `SkillConfig.LevelUpHealPct` 필드를 추가했다(데이터에 있던 값).
+  - `HandAnims.HAND`가 `Data/Overrides/handAnims.json`이 있으면 덮어쓴다.
+- **세이브**: `Sim/FileSaveStore` — persistentDataPath/saves, 원자적 쓰기와 `.bak` 1개.
+- **도구** (`tools/simcheck`, Unity 없이 Unity 내장 .NET SDK로):
+  - 봇 실행.
+  - `smoke`, `preview`(맵 소프트웨어 렌더 PNG), `atlas`, `bake`, `zzfx`(웹과 비교).
+  - `build-runtime.sh`: Runtime·Editor를 Unity DLL에 대고 컴파일 검사.
+  - `build-tests.sh`: 헤드리스 NUnit.
+- **테스트**: `Tests/Sim/SimTests.cs`(Game.Sim.Tests) 8종.
+- **문서**:
+  - `docs/game-map.md`(웹 게임·뷰 계층 ↔ Unity)
+  - AGENTS.md 결정 15건과 PC 자원 규칙
+  - `docs/progress.md`, `docs/reports/blocked.md`, `docs/reports/u0.3.0.md`
+
+### 구현 메모 (판단한 것)
+- Unity 에디터 MCP가 연결되지 않아 에디터 안에서 하는 일을 할 수 없었다(blocked #1). 이 일들이 막혔다:
+  - 씬 만들기, 플레이, 스크린샷, Test Runner
+  - 대신 한 것:
+    - 모든 C#을 Unity 관리 DLL에 대고 csc로 컴파일 검사했다.
+    - Sim은 헤드리스로 실제 실행해 검증했다(봇·smoke).
+    - 그림은 소프트웨어 렌더로 확인했다.
+  - 씬은 에디터가 다음에 스크립트를 다시 불러올 때 자동으로 생긴다.
+- 그리는 순서는 웹 `depthOf`를 그대로 sortingOrder로 쓴다(×8). 액터는 SortingGroup 하나로 묶어서, 손·무기의 앞/뒤는 그룹 안 순서로 정한다.
+- 웹은 장식을 놓기 전에 바닥·벽을 그린다. 그래서 장식 칸 밑에도 바닥이 있고, 장식 칸 둘레에는 벽이 없다. 이 동작을 `World.ViewFloor/ViewWall`로 옮겼다.
+- Phaser `Color.darken/lighten`은 HSL이 아니라 HSV의 V를 ±amount/100만큼 바꾼다. Phaser 3.80 소스로 확인했다.
+- ZzFX: 노이즈가 없는 25개는 웹과 같고, 노이즈가 있는 51개는 큰 인수 sin의 정밀도 차이로 비트 단위까지는 같지 않다(blocked #5).
+
+### 검증
+- `build-runtime.sh`: Core+Sim+Art+Runtime, Editor 컴파일 **오류 0**.
+- `simcheck smoke`: 1~4층 세션 생성·2초 진행, 봇 결정성, HSV 색, 벽 크기, 파일 세이브·백업 **전부 통과**.
+- 봇 6무기 1층: 예외 0. 웹 v0.15 봇 결과와 비슷하다 — kit 시드 1은 레벨 8, 처치 105, 맵 시간 169초·118초.
+- 소프트웨어 렌더 미리보기: `docs/screenshots/u2a/preview-depth1~4.png`, `textures-atlas.png`.
+- 에디터 Test Runner(Core 골든 2,409 + 이식 289 + Sim 8)와 플레이 스크린샷은 에디터 연결 뒤에 해야 한다(blocked #1, #3).
+
+---
+
 ## [u0.2.0] — 2026-12-07 — core C# 이식 (U1)
 
 ### 요청 배경

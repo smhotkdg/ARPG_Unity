@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace Game.Core
@@ -26,7 +27,17 @@ namespace Game.Core
 
     public static class HandAnims
     {
-        public static readonly JObject HAND = Db.Raw("handAnims");
+        public static readonly JObject HAND = WithOverrides(Db.Raw("handAnims"));
+        /// <summary>u0.3.0 Data/Overrides/handAnims.json이 있으면 깊게 덮어쓴다 (동기화본 Data/를 고치지 않고 손 리그 조정)</summary>
+        static JObject WithOverrides(JObject baseJ)
+        {
+            string raw = null;
+            try { raw = Db.Reader("Overrides/handAnims"); } catch (Exception) { }
+            if (string.IsNullOrEmpty(raw)) return baseJ;
+            var o = (JObject)baseJ.DeepClone();
+            o.Merge(JObject.Parse(raw), new JsonMergeSettings { MergeArrayHandling = MergeArrayHandling.Replace });
+            return o;
+        }
         static double Rig(string k, double def = double.NaN) => HAND["rig"][k] is JToken t && t.Type != JTokenType.Null ? (double)t : def;
 
         public static Pose ZERO_POSE => FromParts(new Pose(), new JsDict<double> { ["ma"] = 30, ["mr"] = 9, ["mz"] = 0, ["oa"] = 120, ["or"] = 8, ["oz"] = 0, ["w"] = 0, ["lean"] = 0, ["sq"] = 1, ["push"] = 0, ["spin"] = 0, ["hide"] = 0, ["dark"] = 0, ["glow"] = 0, ["flash"] = 0, ["offFlash"] = 0 });

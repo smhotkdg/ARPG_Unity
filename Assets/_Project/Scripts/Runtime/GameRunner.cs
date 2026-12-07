@@ -1,0 +1,251 @@
+// 게임 진입점 (Game.unity의 "Game" 오브젝트). 웹 GameScene 흐름의 Unity 쪽: 세션(Sim) 만들기 → 뷰 붙이기 → 매 프레임 입력·갱신·그리기.
+// 맵이 바뀌면 세션과 뷰를 통째로 다시 만든다 (봇 BotRunner와 같은 흐름). dt = 실제 경과(가변) — World가 0.05로 자른다.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Game.Core;
+using Game.Sim;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Game.Runtime
+{
+    public class GameRunner : MonoBehaviour
+    {
+        public static GameRunner Instance;
+        public CameraRig CameraRig;
+        public Grid Grid;
+
+        public Profile Profile;
+        public RunState Run;
+        public GameSession Session;
+        public FileSaveStore Store;
+        public InputBridge Input = new InputBridge();
+        public MapView Map;
+        public EntityViews Entities;
+        public FxView Fx;
+        public ActorView PlayerView;
+        public HandRigView Rig;
+        public AudioBank Audio;
+        Transform worldRoot;
+        bool nextMap;
+        public RunResultData LastResult;
+        public List<Choice> PendingChoices; public double PendingLevel;
+        public string Status = "";
+        // syncRig 상태
+        double rigMoving; Vec rigFace; double lastX, lastY; bool rigInit;
+        public RigState LastRig;
+        public double TimeScale = 1;
+
+        void Awake()
+        {
+            Instance = this;
+            Application.targetFrameRate = 120;
+#if !UNITY_EDITOR
+            Db.DataDir = Path.Combine(Application.streamingAssetsPath, "Data");
+#endif
+            Store = new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));
+            Profile = Save.LoadProfile(Store);
+            if (CameraRig == null) CameraRig = (Camera.main != null ? Camera.main : new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>()).gameObject.GetComponent<CameraRig>() ?? Camera.main.gameObject.AddComponent<CameraRig>();
+            CameraRig.Setup();
+            CameraRig.SetZoom(ViewZoom);
+            Audio = new AudioBank(transform);
+            Input.Build(Profile.Settings);
+            Input.Pressed += OnPressed; Input.Released += OnReleased;
+        }
+        void OnDestroy() { Input.Dispose(); if (Instance == this) Instance = null; }
+
+        void Start() { NewRun(); }
+
+        public int ViewZoom
+        {
+            get => Profile.Settings.Extra.TryGetValue("viewZoom", out var t) ? (int)t : 0;
+            set { Profile.Settings.Extra["viewZoom"] = value; CameraRig.SetZoom(value); Persist(); }
+        }
+        public void Persist() => Save.SaveProfile(Profile, Store);
+
+        // ---------------- 흐름 ----------------
+        public void NewRun(string weaponBase = null)
+        {
+            var run = Departure.Depart(Profile, out _);
+            if (run == null) { Status = "출발할 수 없습니다 (장비 없음)"; return; }
+            if (weaponBase != null) Departure.EquipWeapon(run, weaponBase);
+            Run = run; LastResult = null;
+            Persist();
+            BuildSession();
+        }
+
+        void BuildSession()
+        {
+            TearDown();
+            Session = new GameSession(Run, Profile);
+            var s = Session;
+            s.Persist = Persist;
+            s.NextMap += () => nextMap = true;
+            s.Finished += r => { LastResult = r; Persist(); };
+            s.LevelUpRequested += (lvl, ch) => { PendingLevel = lvl; PendingChoices = ch; };
+            s.Banner += (t, sub, ms, c) => Status = $"{t} {sub}";
+            s.Toast += (t, ms) => Status = t;
+            s.EquipmentChanged += SyncEquipment;
+            s.GateRequested += kind => { if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
+            s.OnEquipmentChanged();
+            worldRoot = new GameObject("World").transform;
+            Map = new MapView(s.World, Grid, worldRoot);
+            Entities = new EntityViews(s, worldRoot);
+            Fx = new FxView(worldRoot) { Cam = CameraRig, Settings = Profile.Settings, ViewOf = a => a == s.World.Player ? PlayerView : Entities.ViewOf(a) };
+            Fx.OnSfx = (n, v, p) => Audio.Play(n, v, p, Profile.Settings);
+            Fx.OnRigPlay = (a, ms) => Rig?.Play(a, ms.HasValue ? ms.Value / 1000 : (double?)null);
+            Fx.OnRigFire = () => Rig?.Fire();
+            Fx.LootAt = (x, y) => { foreach (var g in s.Loot.Items) if (Math.Abs(g.X - x) < 0.05 && Math.Abs(g.Y - y) < 0.05) return true; return false; };
+            MakePlayerView();
+            var w = s.World;
+            w.GunTip = () => Rig?.TipWorld();
+            w.GripWorld = () => Rig?.GripWorld();
+            s.Ctrl.UpdatePointerHook = UpdatePointer;
+            s.Ctrl.InputBlocked = () => Session.Modal || Session.Gate || PendingChoices != null;
+            CameraRig.Snap();
+            rigInit = false;
+            s.Announce();
+        }
+
+        void MakePlayerView()
+        {
+            var w = Session.World; var settings = Profile.Settings;
+            var scale = settings.PixelCrisp ? 4.0 / 3 : 1.5;   // VIEW.playerSprite crispScale / scale
+            ArtLib.LoadChibi();
+            PlayerView = new ActorView(worldRoot, "Player", ArtLib.Chibi("idle_se_0") ?? ArtLib.Code("warrior"), scale);
+            if (w.HandArt && ArtLib.Chibi("idle_se_0") != null)
+            {
+                Rig = new HandRigView(PlayerView, worldRoot);
+                var dust = Game.Art.ColorUtil.Lighten(Game.Art.ColorUtil.Hex((string)GameData.GetDepth(Run.Depth).Biome["floor"][0]), 25);
+                Rig.OnTurn = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.35, dust);
+                Rig.OnStep = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.25, dust);
+                Rig.OnImpact = (name, tip) => { if (tip != null) { var t = Iso.ScreenToTile(tip.X, tip.Y); w.Fx.Dust(t.X, t.Y, 4, 0.6, dust); } };
+            }
+            else Rig = null;
+            SyncEquipment();
+        }
+
+        void SyncEquipment()
+        {
+            if (Rig == null || Run == null) return;
+            var wpn = Run.Equipment.Get("weapon"); var off = Run.Equipment.Get("shield");
+            Rig.SetEquipment(wpn?.BaseId, wpn != null ? GameData.GetBase(wpn.BaseId)?.WeaponType : null, off?.BaseId);
+        }
+
+        void TearDown()
+        {
+            Fx?.Clear();
+            Rig?.Destroy(); Rig = null;
+            if (worldRoot) Destroy(worldRoot.gameObject);
+            Map = null; Entities = null; PlayerView = null;
+            PendingChoices = null;
+        }
+
+        // ---------------- 입력 ----------------
+        void UpdatePointer()
+        {
+            var c = Session.Ctrl;
+            if (Mouse.current != null) c.PointerWorld = CameraRig.ScreenToWorldPx(Mouse.current.position.ReadValue());
+            c.PointerTile = Iso.ScreenToTile(c.PointerWorld.X, c.PointerWorld.Y);
+            c.Hovered = Session.World.MonsterAtScreen(c.PointerWorld.X, c.PointerWorld.Y);
+        }
+        int SkillIndex(string action) => action.StartsWith("skill") ? int.Parse(action.Substring(5)) - 1 : -1;
+        void OnPressed(string action, string key)
+        {
+            if (Session == null || DebugHud.PointerOverHud) return;
+            var c = Session.Ctrl; var interactKey = Input.Keymap.Get("interact");
+            var si = SkillIndex(action);
+            if (si >= 0) { c.SkillDown(si, key == interactKey ? "interact" : key); return; }
+            switch (action)
+            {
+                case "interact": Session.TryInteract(); break;
+                case "dash": c.DashKey(); break;
+                case "potion": Session.UsePotion(); break;
+                case "pickup": Session.QuickPickup(); break;
+            }
+        }
+        void OnReleased(string action, string key)
+        {
+            if (Session == null) return;
+            var si = SkillIndex(action); if (si >= 0) Session.Ctrl.SkillUp(si);
+        }
+
+        void PollInput()
+        {
+            var c = Session.Ctrl;
+            c.MoveKeys["W"] = Input.MoveW.IsPressed(); c.MoveKeys["A"] = Input.MoveA.IsPressed();
+            c.MoveKeys["S"] = Input.MoveS.IsPressed(); c.MoveKeys["D"] = Input.MoveD.IsPressed();
+            c.ShiftDown = Input.Shift.IsPressed();
+            if (DebugHud.PointerOverHud) { if (Input.Click.WasReleasedThisFrame()) c.PointerUpEvent(); return; }
+            if (Input.Click.WasPressedThisFrame()) c.PointerDownEvent(c.ShiftDown);
+            if (Input.Click.WasReleasedThisFrame()) c.PointerUpEvent();
+            Entities.ShowAllLabels = Keyboard.current != null && Keyboard.current.altKey.isPressed;
+        }
+
+        // ---------------- 매 프레임 ----------------
+        void Update()
+        {
+            if (Session == null) return;
+            var dtReal = Time.deltaTime * TimeScale;
+            if (LastResult == null)
+            {
+                PollInput();
+                Session.Update(dtReal);
+            }
+            var w = Session.World;
+            SyncPlayer(dtReal);
+            Entities.Sync(dtReal, Fx);
+            Fx.Update(dtReal, w.Fx, w);
+            Map.Update();
+            CameraRig.Follow(PlayerView.Root.transform.position + new Vector3(0, -Coords.U(PlayerView.Height * 0.3), 0), Time.deltaTime, PendingChoices != null);
+            if (nextMap) { nextMap = false; BuildSession(); }
+        }
+
+        void SyncPlayer(double dt)
+        {
+            var w = Session.World; var p = w.Player; var nowMs = w.Time * 1000;
+            if (Rig != null)
+            {
+                // web World.syncRig
+                if (!rigInit) { lastX = p.X; lastY = p.Y; rigInit = true; }
+                double mx = p.X - lastX, my = p.Y - lastY;
+                if (JsMath.Hypot(mx, my) > 0.002) { rigMoving = 0.08; rigFace = Iso.TileToScreen(mx, my); }
+                else rigMoving = Math.Max(0, rigMoving - dt);
+                lastX = p.X; lastY = p.Y;
+                var aim = Session.Ctrl.AimFaceVec();
+                if (aim != null && p.Motion == null) rigFace = aim;
+                var sw = p.Swing;
+                var startDir = sw?.LockDir != null ? Iso.TileToScreen(sw.LockDir.X, sw.LockDir.Y) : null;
+                var locked = Session.Ctrl.FacingLock.Update(sw, startDir, sw != null ? (aim ?? rigFace) : null);
+                var st = new RigState { Dead = p.Dead };
+                if (sw != null)
+                {
+                    if (locked != null) { rigFace = locked; aim = locked; }
+                    st.AttackAnim = Rig.AttackAnim; st.AttackProgress = Math.Min(1, sw.T / sw.Total); st.AttackTotal = sw.Total; st.AttackImpact = sw.ImpactAt;
+                }
+                if (p.Motion != null) { var ms = Iso.TileToScreen(p.Motion.ToX - p.Motion.FromX, p.Motion.ToY - p.Motion.FromY); if (JsMath.Hypot(ms.X, ms.Y) > 0.01) rigFace = ms; }
+                st.Aiming = aim != null || sw != null;
+                st.Rolling = p.Motion != null && p.Motion.Arc > 0;
+                st.RollProgress = p.Motion != null ? Math.Min(1, p.Motion.T / Math.Max(1e-6, p.Motion.Dur)) : (double?)null;
+                st.Moving = rigMoving > 0 && p.Motion == null;
+                st.Face = rigFace; st.Aim = aim ?? rigFace;
+                LastRig = st;
+                Rig.Update(Math.Min(0.1, dt), st);
+            }
+            else PlayerView.SetFacing(p.View.FacingSx);
+            PlayerView.Lift = Session.Ctrl.Lift;
+            PlayerView.SetPosition(p.X, p.Y, nowMs);
+            PlayerView.SetAlpha(p.View.Alpha);
+            if (Rig != null) PlayerView.Tick(dt, Rig.BodySx, Rig.BodySy, Rig.BodyAngle); else PlayerView.Tick(dt);
+        }
+
+        // ---------------- 디버그 HUD에서 ----------------
+        public void PickChoice(Choice c, int? slot)
+        {
+            Session.PickChoice(c, slot); PendingChoices = null;
+        }
+        public void Reroll() { var n = Session.RerollChoices(); if (n != null) PendingChoices = n; }
+        public void RebuildInput() { Input.Build(Profile.Settings); }
+    }
+}

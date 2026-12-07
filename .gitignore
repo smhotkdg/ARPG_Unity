@@ -37,3 +37,4 @@ crashlytics-buildid.txt
 *.app
 # Tools
 tools/node_modules/
+tools/simcheck/out/
