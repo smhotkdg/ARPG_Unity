@@ -258,5 +258,39 @@ namespace Game.Sim.Tests
             Assert.That(c2.Px[(15 * 40 + 20) * 4 + 3], Is.GreaterThan(0.9f), "위쪽");
             Assert.That(c2.Px[(25 * 40 + 20) * 4 + 3], Is.LessThan(0.1f), "아래쪽은 비어야");
         }
+            // ---------------- u0.7.0 아웃게임 ----------------
+        [Test]
+        public void 원정_포기는_사망_처리()
+        {
+            var s = Session(1, 7);
+            RunResultData res = null; s.Finished += r => res = r;
+            s.AbandonRun();
+            Assert.That(s.World.Player.Dead, Is.True);
+            for (int i = 0; i < 60 && res == null; i++) s.Update(0.05);
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res.Outcome, Is.EqualTo("death"));
+            s.AbandonRun();   // 두 번 불러도 한 번만
+        }
+
+        [Test]
+        public void 임시_보관함이_차면_출발_불가()
+        {
+            var p = Save.DefaultProfile();
+            p.Overflow.Add(Items.CreateItem("rusty_machete"));
+            Assert.That(Departure.Depart(p, out _), Is.Null);
+            p.Overflow.Clear();
+            var run = Departure.Depart(p, out var kit);
+            Assert.That(run, Is.Not.Null);
+            Assert.That(kit, Is.True, "반입 장비가 없으면 기본 보급");
+            Assert.That(p.Stats.Runs, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void 튜토리얼_데이터_읽기()
+        {
+            var t = (Newtonsoft.Json.Linq.JObject)Db.Raw("tutorials")["tutorials"];
+            foreach (var id in new[] { "camp", "stash", "tablets", "run_start", "levelup", "death", "boss_choice", "cleanup" })
+                Assert.That(t[id], Is.Not.Null, id);
+        }
     }
 }

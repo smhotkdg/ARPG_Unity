@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.6.0 완료 → u0.7.0 (U3c 베이스캠프·아웃게임·튜토리얼) 작업 중
+## 지금 버전: u0.7.0 완료 → u0.8.0 (U4a 패리티 점검·성능·Windows 빌드) 작업 중
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -33,8 +33,11 @@
 ## u0.6.0 (U3b) 완료 — 컴파일만 확인
 - Art Ctx2D·Icons, Sim ItemActions(EquipRules·소켓·주변·바닥 장착), Runtime ItemIcons·ItemTooltip·ItemBoard·InventoryPanel·Menus·IdentifyView·BulkCleanupView
 
-## 다음 할 일 (U3c, u0.7.0)
-1. 베이스캠프 씬(Town): HideoutPanels(창고·상점·대장간·도박·박물관·수집가·의뢰), 출발 화면
-2. PauseMenu(설정·키 설정), CodexPanel(K), SkillInfo(C), Tutorial
-3. 웹 세이브 가져오기(개발 메뉴)
-4. 결과 화면 → 베이스캠프 연결
+## u0.7.0 (U3c) 완료 — 컴파일만 확인
+- TownView·HideoutPanels·PauseMenu·CodexPanel·SkillInfoPanel·Tutorials(+잭팟)·웹 세이브 가져오기·결과 → 감정 → 베이스캠프
+
+## 다음 할 일 (U4a, u0.8.0)
+1. docs/parity.md: 웹 기능 목록 대 Unity 상태 표
+2. 봇 매트릭스(무기 6 × 층 4) — 실행이 막혀 있으면 명령과 기대치를 문서로
+3. 풀링(피해 숫자·이펙트·투사체 뷰), 베이스캠프 배경
+4. Windows IL2CPP 빌드 스크립트(StreamingAssets 데이터 복사), Steam 스텁

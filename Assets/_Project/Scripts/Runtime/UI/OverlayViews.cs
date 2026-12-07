@@ -48,15 +48,14 @@ namespace Game.Runtime.UI
         static readonly Dictionary<string, string> TAG_NAMES = new Dictionary<string, string> { ["melee"] = "근접", ["ranged"] = "원거리(활)", ["common"] = "공용" };
         static readonly Dictionary<string, string> CAT_NAMES = new Dictionary<string, string> { ["mainCard"] = "주력 강화", ["ownedCard"] = "스킬 강화", ["newSkill"] = "새 스킬", ["passive"] = "패시브" };
         readonly UiRoot ui; readonly GameRunner g;
-        VisualElement levelUp, gate, result, pause;
+        VisualElement levelUp, gate, result;
         ChoiceGuard lvGuard, gateGuard;
         List<Choice> lvChoices; bool lvReplacing;
         Action<int> lvPickIndex;
 
         public OverlayViews(UiRoot ui, GameRunner g) { this.ui = ui; this.g = g; }
-        public bool AnyOpen => levelUp != null || gate != null || result != null || pause != null;
+        public bool AnyOpen => levelUp != null || gate != null || result != null;
         public bool LevelUpOpen => levelUp != null;
-        public bool PauseOpen => pause != null;
 
         VisualElement Overlay(string cls)
         {
@@ -207,7 +206,7 @@ namespace Game.Runtime.UI
         public void CloseGate(bool notify = true) { if (gate == null) return; UiStack.Instance.Remove("gate"); gate.RemoveFromHierarchy(); gate = null; gateGuard = null; }
 
         // ---------------- 결과 화면 ----------------
-        public void ShowResult(RunResultData data, Action onTown)
+        public void ShowResult(RunResultData data, Action<bool> onTown)
         {
             CloseResult();
             var o = result = Overlay("result");
@@ -244,24 +243,14 @@ namespace Game.Runtime.UI
             if (data.Overflow > 0) El.Text("res-note warn", panel, $"창고가 가득 차 <b>{JsFmt.Num(data.Overflow)}개</b>가 임시 보관함으로 갔다 — 다음 출발 전에 정리해야 한다");
             if (data.JunkCart) El.Text("res-note", panel, "🛒 <b>고물상 수레가 왔다</b> — 보급관에서 특정 장비를 웃돈 주고 산다");
             var btnRow = El.Div("confirm-row", o); btnRow.style.marginTop = 18;
-            // 감정(U3b)·베이스캠프(U3c)가 붙기 전에는 '다시 출발'로 새 판
-            El.Btn("go", btnRow, data.UnidUids.Count > 0 ? $"베이스캠프로 (미감정 {data.UnidUids.Count})" : "베이스캠프로", () => { CloseResult(); onTown(); });
+            El.Btn("go", btnRow, data.UnidUids.Count > 0 ? $"감정하기 ({data.UnidUids.Count}) ▶" : "베이스캠프로", () => { CloseResult(); onTown(false); });
+            if (data.Outcome == "extract")
+            {
+                var bulk = El.Btn("", btnRow, "일괄 정리 ▶", () => { CloseResult(); onTown(true); });
+                bulk.tooltip = "베이스캠프로 가서 바로 일괄 정리 창을 연다"; El.HoverTip(bulk);
+            }
         }
         public void CloseResult() { result?.RemoveFromHierarchy(); result = null; }
-
-        // ---------------- 일시정지 ----------------
-        public void TogglePause(bool v, Action onResume, Action onRestart)
-        {
-            if (!v) { pause?.RemoveFromHierarchy(); pause = null; UiStack.Instance.Remove("pause"); onResume?.Invoke(); return; }
-            if (pause != null) return;
-            var o = pause = Overlay("pause");
-            El.Text("overlay-title", o, "일시정지");
-            var p = El.Div("panel pause-menu", o, PickingMode.Position);
-            El.Btn("go", p, "계속하기 (Esc)", () => TogglePause(false, onResume, onRestart));
-            El.Btn("", p, "포기하고 새 판", () => { TogglePause(false, null, null); onRestart?.Invoke(); });
-            El.Text("hint", p, "설정·키 설정·도감은 U3c에서 붙는다").style.marginTop = 6;
-            UiStack.Instance.Push(new UiEntry { Id = "pause", Close = () => TogglePause(false, onResume, onRestart) });
-        }
 
         public void Update()
         {

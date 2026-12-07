@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.6.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.7.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -138,3 +138,6 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.5.0 | CSS 그라데이션은 단색 섞기, conic(재사용)은 Painter2D 부채꼴, HTML은 리치 텍스트 태그 | USS에 없는 기능 |
 | u0.6.0 | 아이템 아이콘은 Game.Art가 web icons.ts와 같은 Canvas2D 명령으로 그린다 (`Ctx2D`). 글자는 UI Label로 겹친다 | 엔진 비의존 + 같은 그림, 글꼴은 엔진에 맡김 |
 | u0.6.0 | 장착 규칙은 Sim `EquipRules` (UI ItemBoard와 바닥 장착·테스트가 공유) | 헤드리스 테스트 |
+| u0.7.0 | 베이스캠프는 씬 전환 없이 같은 Boot 씬에서 UI 화면으로 (`GameRunner.GoTown` ↔ `Depart`) | 씬을 코드로 하나만 유지, 세션 정리는 TearDown 한 곳 |
+| u0.7.0 | 튜토리얼 대상은 웹 CSS 선택자를 UI Toolkit 클래스 조회로 바꿔 찾는다 | tutorials.json을 그대로 쓰려고 |
+| u0.7.0 | 웹 세이브 가져오기 = `persistentDataPath/import/v3.json`(localStorage 값 그대로) → 기존 LoadProfile 마이그레이션 | 형식 변환 코드를 따로 두지 않으려고 |

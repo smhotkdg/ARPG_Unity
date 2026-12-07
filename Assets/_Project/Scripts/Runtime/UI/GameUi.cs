@@ -16,7 +16,13 @@ namespace Game.Runtime.UI
         public HudView Hud;
         public MinimapView Minimap;
         public InventoryPanel Inventory;
+        public SkillInfoPanel SkillInfo;
+        public readonly CodexPanel Codex;
+        public TownView Town;
+        public PauseMenu Pause;
         public readonly TooltipView Tooltip;
+        /// <summary>키 지정 대기 중 — 게임 입력을 받지 않는다</summary>
+        public bool CapturingKey => Pause != null && Pause.IsCapturing;
         /// <summary>툴팁·아이템 보드가 보는 상태</summary>
         public ItemCtx Ctx;
         class Feed { public Label L; public float Until; public int Slot; }
@@ -32,21 +38,53 @@ namespace Game.Runtime.UI
             Notify = new NotifyView(root);
             Overlays = new OverlayViews(root, g);
             Tooltip = new TooltipView(root.NotifyLayer);
+            Codex = new CodexPanel(root.OverlayLayer, () => g.Profile, () => Ctx ?? Town?.Ctx ?? new ItemCtx { Profile = g.Profile, Equipment = g.Profile.Loadout });
+            Tutorials.Root = root; Tutorials.Profile = g.Profile; Tutorials.Persist = g.Persist; Tutorials.Sfx = n => g.Audio?.Play(n, 1, 1, g.Profile.Settings);
+            Tutorials.OnOpen = () => { if (s != null) s.Paused = true; };
+            Tutorials.OnClose = () => { if (s != null && Pause == null) s.Paused = false; };
             UiStack.Instance.Clear();
+        }
+
+        void ClearSession()
+        {
+            Hud?.Root.RemoveFromHierarchy(); Hud = null; Minimap?.Destroy(); Minimap = null; Inventory?.Destroy(); Inventory = null; SkillInfo?.Destroy(); SkillInfo = null;
+            Menus.Close(); Tooltip.Hide(); Pause?.Close(); Pause = null; Tutorials.ClearQueue();
+            foreach (var f in feed) f.L.RemoveFromHierarchy(); feed.Clear();
+            Overlays.CloseLevelUp(); Overlays.CloseGate(); Overlays.CloseResult();
+            Codex.Toggle(false);
+            UiStack.Instance.Clear();
+            s = null; Ctx = null;
+        }
+
+        /// <summary>프로필이 바뀌었을 때 (웹 세이브 가져오기)</summary>
+        public void RebindProfile() { Tutorials.Profile = g.Profile; }
+
+        /// <summary>베이스캠프 화면 (web TownScene)</summary>
+        public void ShowTown(bool openBulk)
+        {
+            ClearSession();
+            Town?.Destroy();
+            Town = new TownView(Root, g, openBulk);
         }
 
         public void OnSession(GameSession session)
         {
-            Hud?.Root.RemoveFromHierarchy(); Minimap?.Destroy(); Inventory?.Destroy(); Menus.Close(); Tooltip.Hide();
-            foreach (var f in feed) f.L.RemoveFromHierarchy(); feed.Clear();
-            Overlays.CloseLevelUp(); Overlays.CloseGate(); Overlays.CloseResult();
-            UiStack.Instance.Clear();
+            ClearSession();
+            Town?.Destroy(); Town = null;
             s = session;
             Hud = new HudView(Root, g);
             Minimap = new MinimapView(Root, s, g.Profile.Settings);
             Ctx = new ItemCtx { Profile = g.Profile, Run = s.Run, Equipment = s.Run.Equipment, KeyOf = a => Keybinds.KeyLabel((g.Input.Keymap ?? Keybinds.KeymapOf(g.Profile.Settings.ControlMode ?? "action", g.Profile.Settings.Keybinds)).Get(a)) };
             Inventory = new InventoryPanel(Root, g, s, Ctx);
+            SkillInfo = new SkillInfoPanel(Root.OverlayLayer, s, it => { Inventory.Toggle(true); Inventory.Flash(it.Uid); }, n => g.Audio?.Play(n, 1, 1, g.Profile.Settings));
             s.FeedLine += PushFeed;
+            s.Tutorial += id => Tutorials.Show(id);
+            s.LevelUpRequested += (_, __) => Tutorials.Show("levelup");
+            // web GameScene.create: 시작 튜토리얼 · 우클릭 행동 (보조구·무기별 한 번)
+            var ses = s; string lastRc = null;
+            Root.Root.schedule.Execute(() => { if (s == ses) Tutorials.Show("run_start"); }).StartingIn(1700);
+            Root.Root.schedule.Execute(() => { if (s == ses) { lastRc = s.Rc.EquipAction(); Tutorials.Show("rc_" + lastRc); } }).StartingIn(2600);
+            s.EquipmentChanged += () => { SkillInfo?.Render(); if (lastRc != null) { var a = s.Rc.EquipAction(); if (a != lastRc) { lastRc = a; Tutorials.Show("rc_" + a); } } };
             s.Ctrl.SkillFail += (id, reason, extra) => { Hud.ShowFail(id, reason, extra); Hud.PulseSlot(s, id, true); };
             s.World.SkillCast += id => Hud.PulseSlot(s, id);
             s.World.ManaGain += _ => Hud.ManaSparkle();
@@ -74,6 +112,7 @@ namespace Game.Runtime.UI
                 () => { s.Gate = false; g.Audio?.Play("ui", 1, 1, g.Profile.Settings); },
                 onlyRare);
             g.Audio?.Play("portal", 0.5, 1, g.Profile.Settings);
+            if (kind != "zone") Root.Root.schedule.Execute(() => Tutorials.Show("boss_choice"));
         }
 
         public void ShowResult(RunResultData r)
@@ -81,13 +120,14 @@ namespace Game.Runtime.UI
             if (!Ready) return;
             Notify.ClearBanner();
             Inventory?.Toggle(false);
-            Overlays.ShowResult(r, () =>
+            Overlays.ShowResult(r, openBulk =>
             {
-                // 창고·반입 장비에서 미감정 장비를 찾아 감정 연출 → (베이스캠프 U3c 전까지) 새 판
+                if (openBulk) { g.GoTown(true); return; }
+                // 창고·반입 장비에서 미감정 장비를 찾아 감정 연출 → 베이스캠프
                 var p = g.Profile;
                 var unid = r.UnidUids.Select(uid => (p.Stash.Get(uid)?.Item as EquipItem) ?? p.Loadout.Values.FirstOrDefault(x => x?.Uid == uid)).Where(x => x != null && x.Unid == true).ToList();
-                if (unid.Count > 0) new IdentifyView(Root.OverlayLayer, unid, new ItemCtx { Profile = p, Equipment = new Equipment(p.Loadout) }, n => g.Audio?.Play(n, 1, 1, p.Settings), g.Persist, () => g.NewRun());
-                else g.NewRun();
+                if (unid.Count > 0) new IdentifyView(Root.OverlayLayer, unid, new ItemCtx { Profile = p, Equipment = p.Loadout }, n => g.Audio?.Play(n, 1, 1, p.Settings), g.Persist, () => g.GoTown(false), "감정", (a, b) => Tutorials.Jackpot(a, b));
+                else g.GoTown(false);
             });
         }
 
@@ -115,24 +155,38 @@ namespace Game.Runtime.UI
             }
         }
 
-        /// <summary>ESC: 맨 위 패널을 닫고, 없으면 일시정지</summary>
+        /// <summary>ESC: 맨 위 패널을 닫고, 없으면 일시정지 메뉴 (web onEsc)</summary>
         public void Escape()
         {
-            if (s == null || Overlays.LevelUpOpen) return;
-            if (UiStack.Instance.CloseTop()) return;
-            if (g.LastResult != null) return;
-            TogglePause(true);
+            if (CapturingKey) return;
+            if (s != null && Overlays.LevelUpOpen) return;
+            if (UiStack.Instance.CloseTop()) { g.Audio?.Play("ui", 1, 1, g.Profile.Settings); return; }
+            if (s != null && g.LastResult != null) return;
+            OpenPause();
         }
-        public void TogglePause(bool v)
+        public void OpenPause()
         {
-            if (s == null) return;
-            if (v) { s.Paused = true; Overlays.TogglePause(true, () => s.Paused = false, () => { s.Paused = false; g.NewRun(); }); }
-            else Overlays.TogglePause(false, () => s.Paused = false, null);
+            if (Pause != null) return;
+            var inRun = s != null;
+            if (inRun) { s.Paused = true; s.Ctrl.PointerDown = false; s.Rc.Up(); }
+            Pause = new PauseMenu(Root.OverlayLayer, g, inRun,
+                () => { Pause = null; if (s != null && !Tutorials.Active) s.Paused = false; },
+                inRun ? (System.Action)(() => s?.AbandonRun()) : null,
+                OnSettingsChanged);
+        }
+        /// <summary>설정·키가 바뀌면 입력 맵·HUD 키 이름·베이스캠프를 다시</summary>
+        void OnSettingsChanged()
+        {
+            g.Input.Build(g.Profile.Settings);
+            Hud?.RefreshKeys();
+            Town?.Render();
+            g.ApplySettings();
         }
 
         public void Update()
         {
             Notify.Update(); Overlays.Update();
+            Pause?.PollCapture();
             if (s == null) return;
             Hud?.Update(s);
             Minimap?.Update();

@@ -62,7 +62,9 @@ namespace Game.Runtime
         public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());
         void OnDestroy() { Input.Dispose(); if (Instance == this) Instance = null; }
 
-        void Start() { NewRun(); }
+        /// <summary>판 없이 베이스캠프에서 시작 (web BootScene → Town). 봇·디버그는 NewRun을 바로 부른다</summary>
+        public bool StartInTown = true;
+        void Start() { if (StartInTown && Ui != null && Ui.Ready) GoTown(); else NewRun(); }
 
         public int ViewZoom
         {
@@ -72,10 +74,53 @@ namespace Game.Runtime
         public void Persist() => Save.SaveProfile(Profile, Store);
 
         // ---------------- 흐름 ----------------
+        /// <summary>베이스캠프로 (web scene.start('Town'))</summary>
+        public void GoTown(bool openBulk = false)
+        {
+            TearDown();
+            Session = null; Run = null; LastResult = null;
+            Audio.SetHeartbeat(0, 1, 1);
+            Audio.StartAmbient("town", Profile.Settings);
+            Status = "베이스캠프";
+            Ui?.ShowTown(openBulk);
+        }
+
+        /// <summary>베이스캠프의 출발 버튼 (web TownScene.depart)</summary>
+        public void Depart()
+        {
+            if (Salvage.OverflowBlocksDeparture(Profile)) { Ui?.Notify.Toast($"임시 보관함에 장비 {Profile.Overflow.Count}개 — 창고로 옮기거나 처분한 뒤 출발하세요", 3000); Audio.Play("fail", 1, 1, Profile.Settings); return; }
+            Audio.Play("portal", 1, 1, Profile.Settings);
+            NewRun();
+        }
+
+        /// <summary>웹 세이브 가져오기 (개발 메뉴): persistentDataPath/import/ 의 v3.json · v2.json · v1.json
+        /// (브라우저 localStorage 'rune-arpg/save/v3' 등의 값을 그대로 저장한 파일). 지금 세이브는 .bak로 남는다</summary>
+        public string ImportWebSave()
+        {
+            var dir = Path.Combine(Application.persistentDataPath, "import");
+            var mem = new MemorySaveStore(); var found = new List<string>();
+            foreach (var (file, key) in new[] { ("v3.json", Save.SAVE_KEY), ("v2.json", Save.SAVE_KEY_V2), ("v1.json", Save.SAVE_KEY_V1) })
+            {
+                var f = Path.Combine(dir, file);
+                if (File.Exists(f)) { mem.SetItem(key, File.ReadAllText(f)); found.Add(file); }
+            }
+            if (found.Count == 0) { Directory.CreateDirectory(dir); return $"가져올 파일이 없습니다: {dir}\v3.json"; }
+            Profile = Save.LoadProfile(mem);
+            Persist();
+            Input.Build(Profile.Settings);
+            if (Ui != null) { Ui.RebindProfile(); }
+            GoTown();
+            return $"웹 세이브를 가져왔습니다 ({string.Join(", ", found)})";
+        }
+
+        /// <summary>설정이 바뀐 뒤 (일시정지 메뉴)</summary>
+        public void ApplySettings() { Audio.Update(0, Profile.Settings); }
+
         public void NewRun(string weaponBase = null)
         {
-            var run = Departure.Depart(Profile, out _);
-            if (run == null) { Status = "출발할 수 없습니다 (장비 없음)"; return; }
+            var run = Departure.Depart(Profile, out var autoKit);
+            if (run == null) { Status = "출발할 수 없습니다 (임시 보관함)"; return; }
+            if (autoKit) Ui?.Notify.Toast("반입 장비가 없어 기본 보급을 장착했습니다");
             if (weaponBase != null) Departure.EquipWeapon(run, weaponBase);
             Run = run; LastResult = null;
             Persist();
@@ -164,7 +209,10 @@ namespace Game.Runtime
         int SkillIndex(string action) => action.StartsWith("skill") ? int.Parse(action.Substring(5)) - 1 : -1;
         void OnPressed(string action, string key)
         {
+            if (Ui != null && Ui.CapturingKey) return;
+            if (action == "codex" && (Session == null || (!Session.Modal && !Session.Gate))) { Ui?.Codex.Toggle(); return; }
             if (Session == null) return;
+            if (action == "skillInfo") { if (!Session.Modal && !Session.Gate && LastResult == null) Ui?.SkillInfo?.Toggle(); return; }
             if (action == "map") { Ui?.Minimap?.ToggleBig(); return; }
             if (action == "inventory" || action == "nearby") { if (!Session.Modal && !Session.Gate && LastResult == null) Ui?.Inventory?.Toggle(); return; }
             if (PointerOverUi && key != null && key.StartsWith("MOUSE")) return;
@@ -202,9 +250,10 @@ namespace Game.Runtime
         // ---------------- 매 프레임 ----------------
         void Update()
         {
-            if (Session == null) return;
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
-            var dtReal = Time.deltaTime * TimeScale;
+            if (Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) Screen.fullScreen = !Screen.fullScreen;
+            if (Session == null) { Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
+            var dtReal = Session.Paused ? 0 : Time.deltaTime * TimeScale;
             if (LastResult == null)
             {
                 PollInput();

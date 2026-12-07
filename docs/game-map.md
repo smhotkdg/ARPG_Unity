@@ -23,7 +23,7 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | game/profile.ts | Runtime/GameRunner (Profile + FileSaveStore) | ✅ |
 | game/keys.ts | Runtime/InputBridge.cs | ✅ |
 | scenes/GameScene.ts | Sim/GameSession.cs (흐름) · Runtime/GameRunner.cs (화면) | ✅ UI는 U3 |
-| scenes/TownScene.ts | U3c | — |
+| scenes/TownScene.ts | Runtime/UI/TownView.cs + GameRunner.GoTown·Depart | ✅ (배경 그림은 U4) |
 | view/textures.ts | Art/Textures.cs + Art/Raster.cs (같은 그리기 명령) → Runtime/ArtLib | ✅ |
 | view/ActorView.ts | Runtime/ActorView.cs | ✅ |
 | view/HandRig.ts · handAnims.ts · rigTypes.ts | Runtime/HandRigView.cs (+ Core/HandAnims.cs) | ✅ |
@@ -37,7 +37,7 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | ui/UiStack.ts | Sim/UiStack.cs | ✅ |
 | ui/Hud.ts | UI/Hud/Hud.uxml·uss + Runtime/UI/HudView.cs | ✅ |
 | ui/Notify.ts | Runtime/UI/NotifyView.cs + UI/Notify/Notify.uss | ✅ |
-| ui/Overlays.ts · scenes/ResultScene.ts | Runtime/UI/OverlayViews.cs + UI/Overlays/Overlays.uss | ✅ (감정·일괄 정리 버튼은 U3b·c) |
+| ui/Overlays.ts · scenes/ResultScene.ts | Runtime/UI/OverlayViews.cs + UI/Overlays/Overlays.uss | ✅ (감정·일괄 정리 버튼 포함) |
 | ui/Minimap.ts | Sim/MinimapModel.cs (로직) + Runtime/UI/MinimapView.cs (그리기) | ✅ |
 | ui/dom.ts | Runtime/UI/UiRoot.cs (El 헬퍼) | ✅ |
 | ui/ItemBoard.ts | Sim/ItemActions.cs (EquipRules) + Runtime/UI/ItemBoard.cs | ✅ |
@@ -46,6 +46,10 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | ui/ContextMenu.ts | Runtime/UI/InventoryPanel.cs `Menus` | ✅ |
 | ui/SocketOverlay.ts | Runtime/UI/ItemIcons.cs `SocketLayer`·`SocketDots` | ✅ |
 | ui/Identify.ts · BulkCleanup.ts | Runtime/UI/ItemScreens.cs | ✅ |
-| ui/* 나머지 | U3c | — |
+| ui/HideoutPanels.ts | Runtime/UI/HideoutPanels.cs | ✅ |
+| ui/PauseMenu.ts | Runtime/UI/PauseMenu.cs | ✅ |
+| ui/CodexPanel.ts · SkillInfo.ts | Runtime/UI/InfoPanels.cs | ✅ |
+| ui/Tutorial.ts · Jackpot.ts | Runtime/UI/Tutorials.cs | ✅ |
+| ui/cursors.ts (커서 모양) | — | U4 |
 | (봇) scripts/bot-combat.mjs | Sim/Bot.cs · BotRunner.cs · tools/simcheck | ✅ |
 | (디버그 훅) | Runtime/Debug/DebugHud.cs | ✅ |

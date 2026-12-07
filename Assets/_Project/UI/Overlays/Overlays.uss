@@ -37,5 +37,5 @@
 .res-item { font-size: 12px; }
 .res-note { margin-top: 6px; font-size: 13px; }
 .res-note.warn { color: #ffb070; }
-.pause-menu { width: 320px; align-items: stretch; }
-.pause-menu .btn { margin: 4px 0; }
+.pause-col { width: 320px; align-items: stretch; }
+.pause-col .btn { margin: 4px 0; }

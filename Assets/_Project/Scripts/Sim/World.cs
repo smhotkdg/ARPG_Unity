@@ -96,6 +96,8 @@ namespace Game.Sim
         public event Action<Monster> MonsterStaggered;
         public event Action<string> Reaction;
         public event Action PlayerDied;
+        /// <summary>원정 포기 (web abandonRun) — 사망과 같은 흐름</summary>
+        public void RaisePlayerDied() => PlayerDied?.Invoke();
         public void EmitSkillCast(string id) { SkillCast?.Invoke(id); OnSkillCastRig(id); }
 
         public World(GameMap map, RunState run, Settings settings)

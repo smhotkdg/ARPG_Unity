@@ -381,6 +381,14 @@ namespace Game.Sim
             World.Fx.Sfx("portal", 0.6);
             Portals.Add(new BossPortal { Kind = kind, X = at.X, Y = at.Y });
         }
+        /// <summary>web GameScene.abandonRun: 원정 포기 = 사망 처리</summary>
+        public void AbandonRun()
+        {
+            var p = World.Player;
+            if (p.Dead || Leaving) return;
+            p.Hp = 0; p.Dead = true;
+            World.RaisePlayerDied();
+        }
         void OnPlayerDied()
         {
             World.Fx.DeathBurst(World.Player.X, World.Player.Y, 60, 0x3d6fa8, 30);

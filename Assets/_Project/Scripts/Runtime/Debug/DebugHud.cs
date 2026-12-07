@@ -46,8 +46,24 @@ namespace Game.Runtime
         void OnGUI()
         {
             var g = GameRunner.Instance; rects.Clear();
-            if (g == null || g.Session == null) return;
+            if (g == null) return;
             if (small == null) { small = new GUIStyle(GUI.skin.label) { fontSize = 12, richText = true }; }
+            if (g.Session == null)
+            {
+                // 베이스캠프: 개발 메뉴만
+                if (!Open) { var r1 = new Rect(8, 690, 80, 22); rects.Add(r1); if (GUI.Button(r1, "개발 (F1)")) Open = true; return; }
+                var pr = new Rect(8, 590, 330, 122); rects.Add(pr); GUI.Box(pr, GUIContent.none);
+                GUILayout.BeginArea(new Rect(pr.x + 6, pr.y + 4, pr.width - 12, pr.height - 8));
+                GUILayout.Label($"<b>베이스캠프</b>  FPS {fps:0}  {g.Status}", small);
+                if (GUILayout.Button("웹 세이브 가져오기 (import/v3.json)")) g.Status = g.ImportWebSave();
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("골드 +5000")) { g.Profile.Gold += 5000; g.Profile.Crystals += 20; g.Persist(); g.Ui?.Town?.Render(); }
+                if (GUILayout.Button("튜토리얼 끄기")) { UI.Tutorials.Disabled = !UI.Tutorials.Disabled; g.Status = UI.Tutorials.Disabled ? "튜토리얼 끔" : "튜토리얼 켬"; }
+                if (GUILayout.Button("닫기")) Open = false;
+                GUILayout.EndHorizontal();
+                GUILayout.EndArea();
+                return;
+            }
             var s = g.Session; var w = s.World; var p = w.Player; var run = g.Run;
             if (!Open) { var r0 = new Rect(8, 8, 80, 22); rects.Add(r0); if (GUI.Button(r0, "HUD (F1)")) Open = true; return; }
             var sb = new StringBuilder();
@@ -80,6 +96,7 @@ namespace Game.Runtime
             if (GUILayout.Button("다음 맵")) s.GotoNextMap();
             if (GUILayout.Button("한 층 ↓")) s.GoDeeper();
             if (GUILayout.Button("새 판")) g.NewRun();
+            if (GUILayout.Button("캠프")) g.GoTown();
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
             var bases = CombatBot.BASES.Where(kv => kv.Value != null).ToList();
