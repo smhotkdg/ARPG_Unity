@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.1.0** (웹 기준 v0.19.1)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.2.0** (웹 기준 v0.19.1)
 
 ---
 
@@ -96,3 +96,6 @@ npm run unity:test               # 배치 모드 EditMode 테스트, 결과 요�
 | u0.1.0 | Art 슬라이스는 임포트할 때마다 아틀라스 JSON에서 다시 정함, 스프라이트 ID는 이름 해시 | 동기화본이라 손으로 고칠 일이 없고, 다시 임포트해도 참조가 끊기지 않게 |
 | u0.2.0 | Core 런타임 모델은 C# 클래스, 세이브 마이그레이션·느슨한 설정(gamble 등)은 `JObject` | 마이그레이션은 형식 그대로 다뤄야 웹 세이브와 1:1 |
 | u0.2.0 | 전역 상태(uid 카운터·전역 RNG·`Date.now`)는 `Items.ResetUid`·`GlobalRng`·`JsClock`으로 테스트에서 고정 | 골든 재현 |
+| u0.2.0 | 유물 훅(이름·가치·드랍)은 C#에서 기본으로 켠다 (`Items.SetRelicHooks`) | TS는 relic.ts import 부작용으로 켜지고, 게임은 항상 import한다 |
+| u0.2.0 | 골든 비교: 숫자 1e-9, `uid` 무시, 한쪽에만 있는 키는 다른 쪽이 빈 값일 때만 같음 | TS `undefined` 필드 생략 ↔ C# 기본값. 실제 적용은 `replace=false`·도박 결과 기본값뿐 |
+| u0.2.0 | 웹 테스트 중 `src/ui`(UiStack)·`src/view/animRules` 대상 3개는 `[Ignore]` | U1 범위 밖. U2·U3에서 해당 계층과 함께 이식 |

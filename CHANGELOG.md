@@ -5,6 +5,39 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.2.0] — 2026-12-07 — core C# 이식 (U1)
+
+### 요청 배경
+- 웹 `src/core/*.ts`(v0.19.1, `604f0cb`) 전체와 `src/view/handAnims.ts`의 순수 부분을 C#으로 옮기고, 웹과 같은 결과를 내는지 골든 데이터로 확인한다.
+
+### 바뀐 것
+- **Core C#** (`Assets/_Project/Scripts/Core/`, asmdef `Game.Core`, 엔진 참조 없음): 웹 core 35개 모듈 + handAnims → C# 35개 파일, 약 5,400줄. 대응표는 [docs/core-map.md](docs/core-map.md).
+  - `Js.cs`: JS 동작 흉내 — `Math.round`(0.5 올림), int32/uint32 연산·`Math.imul`, 안정 정렬(`JsSort`), `toFixed`(`JsFmt`), `Date.now`(`JsClock`), 범위 밖 배열 접근(`JsList.At`).
+  - RNG(mulberry32)는 비트 단위로 같다. 숫자는 전부 `double`.
+  - JSON은 Newtonsoft, 세이브 위치는 `ISaveStore`(`MemorySaveStore` 포함). 세이브 형식·버전·마이그레이션은 웹과 같다.
+- **골든 데이터:** `tools/golden/export.ts`(`npm run golden`)가 웹 core를 import만 해서 고정 시드·고정 입력으로 돌린 결과를 `Assets/_Project/Tests/Golden/<모듈>.json` 18개로 저장 (총 **2,409건**: rng 9 · iso 49 · items 1302 · stats 159 · skills 80 · runewords 11 · inventory 20 · mapgen 51 · pathfinding 10 · labels 121 · progression 300 · gamble 12 · relic 60 · economy 10 · dig 173 · save 20 · handAnims 15 · misc 7).
+- **골든 비교 테스트:** `Tests/EditMode/Golden/` — 같은 시나리오를 C#으로 돌려 JSON 단위로 비교 (`Golden.<모듈>.<건>` 2,409개 + 건 목록 일치 1개).
+- **웹 테스트 이식:** `tests/*.test.ts` 26개 → `Tests/EditMode/Ported/` NUnit 289개 (통과 286, 범위 밖이라 건너뜀 3).
+- **문서:** `docs/core-map.md`, AGENTS.md 현재 버전·결정 기록.
+
+### 구현 메모 (판단한 것)
+- **골든 비교 규칙:** 숫자는 절대 1e-9 또는 상대 1e-12 안이면 같다(큰 수의 골드·시각 때문). `uid` 키는 무시. 한쪽에만 있는 키는 다른 쪽이 빈 값(null·false·0·""·[]·{})일 때만 같다고 본다 — TS는 `undefined` 필드를 JSON에서 빼고, C#은 기본값이 있는 필드를 쓰기 때문. 실제로 이 규칙이 쓰인 곳은 진행 선택지의 `replace=false`(753건)와 도박 결과 기본값(`jackpot/items/runes/gold/crystals`, 각 11건)뿐이라 다른 차이를 가리지 않는다.
+- **유물 훅은 C#에서 기본으로 켠다.** TS는 `relic.ts`를 import해야 items.ts의 유물 이름·가치·드랍 훅이 켜지는데, 게임 본편은 항상 import한다. 골든 내보내기도 relic.ts를 import한 상태로 뽑았다. 끄려면 `Items.SetRelicHooks(false)`.
+- **전역 상태 고정:** 골든 내보내기는 `Date.now = 1.7e12`, 시나리오마다 전역 rng를 `1.7e12`로 다시 시드, uid 카운터 초기화. C#은 `G.Prepare()`가 같은 일을 한다.
+- **이름 충돌로 바꾼 이름:** `gamble→DoGamble`, `salvage→DoSalvage`, `needleZone→NeedleZoneFor`, `inv.items()→AllItems()` 등 (core-map.md).
+- **웹 테스트 중 3개는 건너뜀(Ignore):** `controls.test.ts`의 UiStack(ESC) 1개 — `src/ui`; `v018.test.ts`의 공격 중 방향 고정·우클릭 자세 표 2개 — `src/view/animRules`. 둘 다 U1 범위(core + handAnims 순수 부분) 밖이라 U2·U3에서 해당 계층과 함께 옮긴다.
+- **`synthesize(p, id, { chance: () => false })` 테스트:** C# `Rng`는 상속 스텁을 두지 않아, 첫 값이 0.99 이상인 시드를 찾아 같은 효과를 냈다.
+- **economy-exploit 표**는 `TestContext`로 출력한다 (웹은 `console.table`). 값은 웹과 같다(최대 25%/50%/28%/49% 등, 이득 순환 없음).
+- **커밋은 지시서의 묶음 1~6 순서로 나눴지만,** 작업 중에는 묶음마다 커밋하지 못하고 마지막에 한꺼번에 검증했다. 묶음 커밋은 파일을 묶은 것이고, 중간 커밋 하나만 받으면 컴파일되지 않을 수 있다(서로 참조). 검증은 마지막 커밋 기준.
+
+### 검증
+- 골든 비교 2,409건 전부 통과 (C# ↔ TS 결과 동일).
+- 이식한 웹 테스트 286개 통과, 0 실패, 3 건너뜀.
+- Unity 배치 모드 EditMode(`npm run unity:test`, `-job-worker-count 4`): 전체 2,699 · 통과 2,696 · 실패 0 · 건너뜀 3 (87초).
+- `Game.Core.asmdef`의 `noEngineReferences: true` 유지, Core에서 `UnityEngine` 사용 없음.
+
+---
+
 ## [u0.1.0] — 2026-12-07 — Unity 프로젝트 준비 (U0)
 
 ### 요청 배경

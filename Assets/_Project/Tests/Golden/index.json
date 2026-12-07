@@ -1,0 +1,25 @@
+{
+ "source": "604f0cb",
+ "now": 1700000000000,
+ "counts": {
+  "rng": 9,
+  "iso": 49,
+  "items": 1302,
+  "stats": 159,
+  "skills": 80,
+  "runewords": 11,
+  "inventory": 20,
+  "mapgen": 51,
+  "pathfinding": 10,
+  "labels": 121,
+  "progression": 300,
+  "gamble": 12,
+  "relic": 60,
+  "economy": 10,
+  "dig": 173,
+  "save": 20,
+  "handAnims": 15,
+  "misc": 7
+ },
+ "total": 2409
+}
