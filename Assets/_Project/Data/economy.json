@@ -1,0 +1,63 @@
+{
+  "_comment": "창고·주머니 크기, 기본 보급, 아이템 가치(골드 환산). 가치 = 등급 기본값 + 각인 홈×perSocket + 박힌 석판 가치 + 고대 주문 보너스. 석판 가치 = runeBase × runeGrowth^(순번−1). v0.16.0: basicKitQuality = 기본 보급 장비 품질. 'crude'(×0.85)로 낮춰 봤지만 봇 측정에서 기본 보급 1층이 너무 어려워 'normal'로 되돌림.",
+  "stash": {
+    "cols": 10,
+    "rows": 8
+  },
+  "safePouch": {
+    "cols": 2,
+    "rows": 2
+  },
+  "runePouch": 3,
+  "basicKit": [
+    "rusty_machete",
+    "khaki_coveralls",
+    "leather_shield"
+  ],
+  "itemValue": {
+    "rarity": {
+      "normal": 4,
+      "magic": 15,
+      "rare": 45,
+      "unique": 150
+    },
+    "perSocket": 6,
+    "runewordBonus": 120,
+    "runeBase": 4,
+    "runeGrowth": 1.35,
+    "qualityMul": {
+      "crude": 0.7,
+      "normal": 1,
+      "superior": 1.4,
+      "elite": 2.2
+    }
+  },
+  "consumables": {
+    "identify_scroll": {
+      "name": "현장 감정 키트",
+      "w": 1,
+      "h": 1,
+      "icon": "scroll",
+      "value": 40
+    },
+    "sealed_chest": {
+      "name": "봉인된 석관",
+      "w": 2,
+      "h": 2,
+      "icon": "chest",
+      "valueByTier": {
+        "1": 60,
+        "2": 160,
+        "3": 380
+      }
+    },
+    "relic": {
+      "name": "미확인 유물",
+      "w": 1,
+      "h": 1,
+      "icon": "relic",
+      "value": 50
+    }
+  },
+  "basicKitQuality": "normal"
+}

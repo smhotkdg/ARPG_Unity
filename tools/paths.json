@@ -1,0 +1,4 @@
+{
+  "webRepo": "../ARPG_web",
+  "_comment": "웹 저장소(비교 기준, 읽기 전용) 경로. 이 저장소 루트 기준 상대 경로 또는 절대 경로. 모든 도구(sync.mjs, golden/export.ts)가 이 값을 쓴다."
+}

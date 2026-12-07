@@ -1,0 +1,397 @@
+{
+  "_comment": "고대 주문 (v0.8.0: 고대 주문 → 고대 주문). 석판 순서·효과는 그대로. effects의 value는 [최소, 최대] 범위이고 해독(완성)할 때 굴린다(우수·정교 베이스는 하한 상승).",
+  "runewords": [
+    {
+      "id": "sun_ember",
+      "name": "태양신의 불씨",
+      "slot": "weapon",
+      "sockets": 2,
+      "runes": [
+        "flame",
+        "falcon"
+      ],
+      "effects": [
+        {
+          "stat": "fireExplodeChance",
+          "value": [
+            8,
+            14
+          ]
+        },
+        {
+          "stat": "moveSpeedPct",
+          "value": [
+            8,
+            12
+          ]
+        }
+      ],
+      "description": "근접 공격이 적중하면 확률로 태양신의 불씨가 터진다"
+    },
+    {
+      "id": "pharaoh_wealth",
+      "name": "파라오의 재물",
+      "slot": "helm",
+      "sockets": 3,
+      "runes": [
+        "scarab",
+        "scales",
+        "ankh"
+      ],
+      "effects": [
+        {
+          "stat": "goldFind",
+          "value": [
+            50,
+            70
+          ]
+        },
+        {
+          "stat": "magicFind",
+          "value": [
+            50,
+            70
+          ]
+        }
+      ],
+      "description": "무덤 주인의 재물이 발밑으로 굴러 온다"
+    },
+    {
+      "id": "scorpion_crown",
+      "name": "전갈 왕관",
+      "slot": "shield",
+      "sockets": 3,
+      "runes": [
+        "scorpion",
+        "bull",
+        "scorpion"
+      ],
+      "effects": [
+        {
+          "stat": "reflectPct",
+          "value": [
+            32,
+            45
+          ]
+        },
+        {
+          "stat": "maxHp",
+          "value": [
+            30,
+            50
+          ]
+        }
+      ],
+      "description": "때리는 자에게 전갈의 독이 되돌아간다"
+    },
+    {
+      "id": "moon_oath",
+      "name": "달의 맹세",
+      "slot": "armor",
+      "sockets": 3,
+      "runes": [
+        "moon",
+        "wing",
+        "moon"
+      ],
+      "legacyRunes": [
+        "moon",
+        "ankh",
+        "moon"
+      ],
+      "_note": "v0.4.0: 원안(달-날개-달) 복원. 이전 조합(달-앙크-달)으로 완성한 장비는 id로 식별되어 그대로 유효.",
+      "effects": [
+        {
+          "stat": "freezeOnHitChance",
+          "value": [
+            12,
+            18
+          ]
+        },
+        {
+          "stat": "coldRes",
+          "value": [
+            25,
+            35
+          ]
+        },
+        {
+          "stat": "allRes",
+          "value": [
+            5,
+            10
+          ]
+        }
+      ],
+      "description": "맞을 때 확률로 달의 냉기가 주변을 얼린다"
+    },
+    {
+      "id": "storm_gate",
+      "name": "폭풍의 문",
+      "slot": "weapon",
+      "sockets": 4,
+      "runes": [
+        "storm",
+        "jackal",
+        "moon",
+        "sheaf"
+      ],
+      "effects": [
+        {
+          "stat": "hailstormOnKill",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "coldDamage",
+          "value": [
+            10,
+            16
+          ]
+        },
+        {
+          "stat": "manaOnKill",
+          "value": [
+            3,
+            6
+          ]
+        },
+        {
+          "stat": "mainSkillDamagePct",
+          "value": [
+            10,
+            18
+          ]
+        }
+      ],
+      "description": "쓰러뜨린 자리에 확률로 모래 폭풍과 우박이 쏟아진다. 주력 스킬 강화"
+    },
+    {
+      "id": "sun_disc_spear",
+      "name": "태양 원반의 창",
+      "slot": "weapon",
+      "sockets": 4,
+      "runes": [
+        "sun_disc",
+        "kings_spear",
+        "flame",
+        "sun_disc"
+      ],
+      "effects": [
+        {
+          "stat": "lightLanceChance",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "cursedDamagePct",
+          "value": [
+            30,
+            50
+          ]
+        },
+        {
+          "stat": "critChance",
+          "value": [
+            5,
+            10
+          ]
+        },
+        {
+          "stat": "mainSkillDamagePct",
+          "value": [
+            15,
+            25
+          ]
+        }
+      ],
+      "description": "주력 스킬이 적중하면 확률로 태양 원반의 빛이 적을 꿰뚫는다"
+    },
+    {
+      "id": "morning_star",
+      "name": "새벽별",
+      "slot": "armor",
+      "sockets": 4,
+      "runes": [
+        "dawn_star",
+        "sun_disc",
+        "feathered_serpent",
+        "kings_face"
+      ],
+      "effects": [
+        {
+          "stat": "cooldownReduction",
+          "value": [
+            18,
+            22
+          ]
+        },
+        {
+          "stat": "healAura",
+          "value": [
+            3,
+            5
+          ]
+        },
+        {
+          "stat": "maxHp",
+          "value": [
+            40,
+            60
+          ]
+        }
+      ],
+      "description": "스킬 재사용 대기시간 감소, 발밑을 비추는 회복의 빛"
+    },
+    {
+      "id": "abyss_king",
+      "name": "심연의 왕",
+      "slot": "weapon",
+      "sockets": 5,
+      "runes": [
+        "abyss_gate",
+        "kings_spear",
+        "golden_mask",
+        "dawn_star",
+        "storm"
+      ],
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": [
+            70,
+            100
+          ]
+        },
+        {
+          "stat": "skillDamagePct",
+          "value": [
+            25,
+            35
+          ]
+        },
+        {
+          "stat": "critChance",
+          "value": [
+            10,
+            15
+          ]
+        },
+        {
+          "stat": "cooldownReduction",
+          "value": [
+            12,
+            18
+          ]
+        },
+        {
+          "stat": "itemQuantity",
+          "value": [
+            20,
+            35
+          ]
+        },
+        {
+          "stat": "hailstormOnKill",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "mainSkillDamagePct",
+          "value": [
+            30,
+            45
+          ]
+        }
+      ],
+      "description": "가장 깊은 곳의 왕이 남긴 말. 해독한 자는 돌아오지 않았다"
+    },
+    {
+      "id": "hourglass",
+      "name": "모래시계",
+      "slot": "ring",
+      "sockets": 2,
+      "runes": [
+        "scarab",
+        "moon"
+      ],
+      "effects": [
+        {
+          "stat": "cooldownReduction",
+          "value": [
+            6,
+            10
+          ]
+        },
+        {
+          "stat": "manaRegen",
+          "value": [
+            1,
+            2
+          ]
+        }
+      ],
+      "description": "시간이 조금 느리게 흐른다"
+    },
+    {
+      "id": "kings_seal",
+      "name": "왕의 인장",
+      "slot": "amulet",
+      "sockets": 2,
+      "runes": [
+        "ankh",
+        "sun_disc"
+      ],
+      "effects": [
+        {
+          "stat": "skillDamagePct",
+          "value": [
+            10,
+            16
+          ]
+        },
+        {
+          "stat": "allRes",
+          "value": [
+            8,
+            12
+          ]
+        }
+      ],
+      "description": "잊힌 왕의 권위가 스킬에 실린다"
+    },
+    {
+      "id": "nomad_stride",
+      "name": "유랑자의 걸음",
+      "slot": "boots",
+      "sockets": 2,
+      "runes": [
+        "falcon",
+        "wing"
+      ],
+      "effects": [
+        {
+          "stat": "moveSpeedPct",
+          "value": [
+            8,
+            12
+          ]
+        },
+        {
+          "stat": "dashCdPct",
+          "value": [
+            10,
+            20
+          ]
+        }
+      ],
+      "description": "모래 위를 걷는 자는 발자국을 남기지 않는다"
+    }
+  ]
+}

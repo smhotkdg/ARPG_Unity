@@ -1,0 +1,15 @@
+{
+  "name": "arpg-unity-tools",
+  "private": true,
+  "type": "module",
+  "description": "ARPG_Unity 도구: 웹 저장소 동기화 · 골든 데이터 내보내기 · Unity 배치 테스트",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "golden": "tsx golden/export.ts",
+    "unity:test": "node unity-test.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3"
+  }
+}

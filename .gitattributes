@@ -1,0 +1,10 @@
+# 줄 끝은 LF로 고정 (동기화본 Data/Art는 웹 원본과 바이트가 같아야 sync.mjs가 '같음'으로 본다)
+* text=auto eol=lf
+Assets/_Project/Data/** -text
+Assets/_Project/Art/** -text
+Assets/_Project/Tests/Golden/** -text
+*.png binary
+*.unity text eol=lf merge=unityyamlmerge
+*.prefab text eol=lf merge=unityyamlmerge
+*.asset text eol=lf merge=unityyamlmerge
+*.meta text eol=lf

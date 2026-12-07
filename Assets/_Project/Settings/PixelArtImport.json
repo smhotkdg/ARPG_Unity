@@ -1,0 +1,9 @@
+{
+  "_comment": "Art/ 아래 PNG 임포트 설정 (PixelArtImporter.cs). 값은 이 파일 하나에서만 정한다.",
+  "pixelsPerUnit": 64,
+  "_ppuNote": "웹 버전 타일 폭 64px(TILE_W) = 1 유닛. 캐릭터 배율·Pixel Perfect Camera는 U2에서 정한다.",
+  "filterMode": "Point",
+  "compression": "None",
+  "mipmaps": false,
+  "maxTextureSize": 4096
+}
