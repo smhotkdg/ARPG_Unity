@@ -118,7 +118,11 @@ namespace Game.Core
         {
             var full = Math.Max(0, d - R("pull", "stopDist"));
             if (kind == "boss") return new PullPlanInfo { Who = "player", Dist = full };
-            return new PullPlanInfo { Who = "target", Dist = kind == "elite" ? full * R("pull", "eliteFrac") : full };
+            if (kind == "elite") return new PullPlanInfo { Who = "target", Dist = full * R("pull", "eliteFrac") };
+            if (kind == "normal") return new PullPlanInfo { Who = "target", Dist = full };
+            // u0.9.0 (U4b 수정 5): TS는 모르는 kind(오타·null·새 종류)를 일반으로 보고 끝까지 끌어왔다.
+            // Unity는 아무도 움직이지 않는다 (피해만 들어간다) — 새 몬스터 등급이 생기면 여기에 명시해야 한다.
+            return new PullPlanInfo { Who = "target", Dist = 0 };
         }
     }
 }

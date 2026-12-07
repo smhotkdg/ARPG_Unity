@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.8.0 완료 → u0.9.0 (U4b TS 이식 버그 수정) 작업 중
+## 지금 버전: u0.9.0 완료 (U2~U4 지시서 전체 끝) — 최종 보고 docs/reports/FINAL.md
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -41,8 +41,8 @@
 - FxPool, World 매 프레임 LINQ 제거, 라벨 서명 해시
 - Editor/BuildScript(IL2CPP x64→Mono 대체), Runtime/SmokeTest(-smoke·-botcompare), Platform 스텁
 
-## 다음 할 일 (U4b, u0.9.0)
-1. rng 32비트 잘림 · relic 숨은 의존 · describeRange 형식 · settings null 병합 · pullPlan 모르는 종류 — Unity 쪽만 고친다
-2. 바뀐 골든은 "Unity 기준"(파일 이름에 표시), 나머지 골든은 그대로 통과
-3. rng 수정이 세이브·시드 재현에 주는 영향 기록
-4. FINAL.md + 채팅 보고
+## u0.9.0 (U4b) 완료 — 컴파일만 확인
+- rng 32비트·유물 훅 삭제·describeRange 부호·설정 null 병합·pullPlan 모르는 종류 → Unity 기준 골든(stats.labels) + UnityBasisTests 7개
+
+## 다음 할 일
+- 사용자 확인 대기: FINAL.md "사용자가 할 일" (에디터 Test Runner·플레이·빌드·봇 비교)

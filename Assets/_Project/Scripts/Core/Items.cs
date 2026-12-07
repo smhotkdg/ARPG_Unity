@@ -30,7 +30,6 @@ namespace Game.Core
         public List<string> SmartSkills;
         public bool Unidentified;
     }
-    public class RelicDropHookDef { public Func<string, double, double> Chance; public Func<Rng, double, ConsumableItem> Create; }
 
     public static class Items
     {
@@ -275,7 +274,7 @@ namespace Game.Core
             if (rng.Chance(GameData.HIDEOUT.IdentifyScroll.DropChance.Get(category, 0))) outL.Add(Drop.Of("consumable", CreateConsumable("identify_scroll")));
             var chestChance = GAMBLE["sealedChest"]["dropChance"][category]?.Value<double>() ?? 0;
             if (chestChance != 0 && rng.Chance(chestChance)) outL.Add(Drop.Of("consumable", CreateConsumable("sealed_chest", RollChestTier(rng, depth))));
-            if (RelicDropHook != null && rng.Chance(RelicDropHook.Chance(category, depth))) outL.Add(Drop.Of("consumable", RelicDropHook.Create(rng, depth)));
+            if (rng.Chance(Relic.RelicDropChance(category, depth))) outL.Add(Drop.Of("consumable", Relic.CreateRelic(rng, depth)));
             var cr = GameData.HIDEOUT.Crystals;
             var deep = Math.Max(0, depth - 3) * cr.PerDepth;
             if (category == "boss" && depth >= cr.BossMinDepth) outL.Add(Drop.Of("crystal", amount: JsMath.Round(rng.Int(cr.BossAmount[0], cr.BossAmount[1]) + deep)));
@@ -285,21 +284,11 @@ namespace Game.Core
 
         public static EconomyCfg.ConsumableDef ConsumableDef(string cid) => GameData.ECONOMY.Consumables.Get(cid);
 
-        // ---------- 유물 연결 (TS는 relic.ts가 import될 때 주입. C#은 처음부터 Relic에 연결 — 끄려면 null) ----------
-        public static Func<ConsumableItem, string> RelicNameHook = Relic.RelicName;
-        public static Func<ConsumableItem, double> RelicValueHook = it => it.Relic.Stage >= 3 && Relic.FinalJackpot(it) ? Relic.RELIC.JackpotValue : Relic.BlackMarketPrice(it);
-        public static RelicDropHookDef RelicDropHook = new RelicDropHookDef { Chance = Relic.RelicDropChance, Create = Relic.CreateRelic };
-        /// <summary>relic.ts를 import하지 않은 상태(훅 없음)를 흉내 — TS 테스트 일부가 이 상태에서 돈다</summary>
-        public static void SetRelicHooks(bool on)
-        {
-            if (on)
-            {
-                RelicNameHook = Relic.RelicName;
-                RelicValueHook = it => it.Relic.Stage >= 3 && Relic.FinalJackpot(it) ? Relic.RELIC.JackpotValue : Relic.BlackMarketPrice(it);
-                RelicDropHook = new RelicDropHookDef { Chance = Relic.RelicDropChance, Create = Relic.CreateRelic };
-            }
-            else { RelicNameHook = _ => "미확인 유물"; RelicValueHook = _ => 50; RelicDropHook = null; }
-        }
+        // ---------- 유물 (u0.9.0 U4b 수정 2) ----------
+        // TS는 relic.ts를 import해야 items.ts의 유물 이름·가치·드랍 훅이 켜졌다(숨은 의존: import 순서·누락에 따라 결과가 바뀜).
+        // Unity는 훅을 없애고 Relic을 직접 부른다. 게임 본편은 원래 항상 켜진 상태였으므로 결과는 같다.
+        static string RelicName(ConsumableItem c) => Relic.RelicName(c);
+        static double RelicValue(ConsumableItem it) => it.Relic.Stage >= 3 && Relic.FinalJackpot(it) ? Relic.RELIC.JackpotValue : Relic.BlackMarketPrice(it);
 
         /// <summary>아이템 표시 색 키</summary>
         public static string ItemColorKey(Item item)
@@ -343,7 +332,7 @@ namespace Game.Core
         public static string ItemDisplayName(Item item)
         {
             if (item is RuneItem r) return $"{GameData.RUNES.First(x => x.Id == r.RuneId).Name} 석판";
-            if (item is ConsumableItem c) return c.Relic != null ? RelicNameHook(c) : c.Tier != null && c.Tier != 0 ? $"{ConsumableDef(c.Cid).Name} ({c.Tier}등급)" : ConsumableDef(c.Cid).Name;
+            if (item is ConsumableItem c) return c.Relic != null ? RelicName(c) : c.Tier != null && c.Tier != 0 ? $"{ConsumableDef(c.Cid).Name} ({c.Tier}등급)" : ConsumableDef(c.Cid).Name;
             var e = (EquipItem)item;
             var q = GameData.GetQuality(e.Quality).Name;
             var base0 = !string.IsNullOrEmpty(q) ? $"{q} {e.Name}" : e.Name;
@@ -366,7 +355,7 @@ namespace Game.Core
             if (item is RuneItem r) return RuneValue(r.RuneId);
             if (item is ConsumableItem c)
             {
-                if (c.Relic != null) return RelicValueHook(c);
+                if (c.Relic != null) return RelicValue(c);
                 var d = ConsumableDef(c.Cid);
                 if (d.ValueByTier != null) return d.ValueByTier.Get(JsFmt.Num(c.Tier ?? 1), double.NaN);
                 return d.Value ?? 10;

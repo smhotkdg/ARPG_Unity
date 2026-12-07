@@ -13,7 +13,7 @@ namespace Game.Core.Tests.Ported
         public static void Reset()
         {
             Items.ResetUid();
-            Items.SetRelicHooks(true);
+            // 유물 연결은 u0.9.0부터 항상 켜짐 (Items.SetRelicHooks 삭제)
             JsClock.Now = () => (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
         }
 

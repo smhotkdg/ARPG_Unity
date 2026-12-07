@@ -40,7 +40,27 @@ namespace Game.Core.Tests.Golden
         }
         public static readonly string[] MODULES = { "rng", "iso", "items", "stats", "skills", "runewords", "inventory", "mapgen", "pathfinding", "labels", "progression", "gamble", "relic", "economy", "dig", "save", "handAnims", "misc" };
         public static IEnumerable<string> CaseIds(string module) => ((JArray)Load(module)["cases"]).Select(c => (string)c["id"]);
-        public static JToken Expected(string module, string id) => ((JArray)Load(module)["cases"]).First(c => (string)c["id"] == id)["out"];
+        /// <summary>u0.9.0: TS 이식 버그를 Unity 쪽에서 고친 케이스는 Tests/Golden/Unity/&lt;module&gt;.unity.json 의 "Unity 기준" 값과 비교한다.
+        /// npm run golden 은 이 폴더를 건드리지 않는다 (웹 결과는 그대로 &lt;module&gt;.json 에 남는다).</summary>
+        static readonly Dictionary<string, JObject> unity = new Dictionary<string, JObject>();
+        public static JObject UnityBasis(string module)
+        {
+            lock (unity)
+            {
+                if (!unity.TryGetValue(module, out var j))
+                {
+                    var f = Path.Combine(Dir, "Unity", module + ".unity.json");
+                    j = File.Exists(f) ? JObject.Parse(File.ReadAllText(f)) : null; unity[module] = j;
+                }
+                return j;
+            }
+        }
+        public static bool IsUnityBasis(string module, string id) => UnityBasis(module)?["cases"] is JArray a && a.Any(c => (string)c["id"] == id);
+        public static JToken Expected(string module, string id)
+        {
+            if (IsUnityBasis(module, id)) return ((JArray)UnityBasis(module)["cases"]).First(c => (string)c["id"] == id)["out"];
+            return ((JArray)Load(module)["cases"]).First(c => (string)c["id"] == id)["out"];
+        }
 
         // ---------- 장면마다 같은 출발점 ----------
         public static void Prepare()
@@ -48,7 +68,7 @@ namespace Game.Core.Tests.Golden
             JsClock.Now = () => FIXED_NOW;
             GlobalRng.Instance.Reseed(FIXED_NOW);
             Items.ResetUid();
-            Items.SetRelicHooks(true);
+            // 유물 연결은 u0.9.0부터 항상 켜짐 (Items.SetRelicHooks 삭제)
         }
         public static void Reseed(double s = 12345) => GlobalRng.Instance.Reseed(s);
 

@@ -29,8 +29,8 @@
 | 0.5.0 | 룬 공명·도감 마일스톤 | ✅ Core `Resonance`·`Progression` | 골든(runewords·progression) | — |
 | 0.6.0 | 무기 빌드(무기 → 주력 스킬, 직업 없음) | ✅ Core `Weapons`·`ItemSkills` + Sim `SkillRunner` | 골든(skills)·봇 | — |
 | 0.7.0 | 은신처 시설·상인·수집가·의뢰·감정사·박물관 | ✅ Core `Hideout`·`Salvage` | 골든(economy·misc) | — |
-| 0.7.0 | 도박 4종·확률표 | ✅ Core `Gamble` | 골든(gamble) | u0.9.0에서 rng 32비트 수정(아래 U4b) |
-| 0.8.0 | 저주받은 원정대 컨셉(유물·해독 노트·석관·저주) | ✅ Core `Relic` | 골든(relic) | u0.9.0에서 유물 숨은 의존 정리 |
+| 0.7.0 | 도박 4종·확률표 | ✅ Core `Gamble` | 골든(gamble) | u0.9.0: rng 상태 32비트 자르기(2^53 전까지 같은 수열) |
+| 0.8.0 | 저주받은 원정대 컨셉(유물·해독 노트·석관·저주) | ✅ Core `Relic` | 골든(relic) | u0.9.0: 유물 훅 없이 직접 연결(결과 같음) |
 | 0.9.0 | 빠른 줍기(G)·주변 목록(Tab)·입력 버퍼 | ✅ `GameSession`·`PlayerController` | 코드 대조 | — |
 | 0.10.0 | 미니맵 밝히기·아이콘 | ✅ Sim `MinimapModel` | 테스트 | — |
 | 0.10.0 | 파괴 가능한 오브젝트·함정 | ✅ Core `Breakables`·`Traps` + Sim `Hazards` | 코드 대조 | — |

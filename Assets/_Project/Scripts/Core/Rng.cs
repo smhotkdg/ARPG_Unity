@@ -1,6 +1,8 @@
 // rng.ts — 시드 가능한 RNG (mulberry32). JS와 비트 단위로 같은 수열.
-// 주의: JS 원본은 상태 s를 >>>0 하지 않고 double로 계속 더한다(s += 0x6d2b79f5).
-//       2^53을 넘으면(약 490만 번 호출 뒤) 정밀도가 떨어지는 것까지 그대로 재현하려고 상태를 double로 둔다.
+// u0.9.0 (U4b 수정 1): JS 원본은 상태 s를 >>>0 하지 않고 double로 계속 더한다(s += 0x6d2b79f5).
+//       2^53을 넘으면(시드에서 약 490만 번 호출 뒤) 덧셈이 반올림돼 수열이 망가진다(같은 값 반복·주기 단축).
+//       Unity는 상태를 매번 32비트로 자른다(원래 mulberry32). imul·>>> 는 어차피 하위 32비트만 쓰므로
+//       2^53 전까지는 웹과 비트 단위로 같은 수열이고, 그 뒤로만 달라진다(웹 쪽이 틀린 값).
 using System;
 using System.Collections.Generic;
 
@@ -18,7 +20,7 @@ namespace Game.Core
 
         public double Next()
         {
-            s += 1831565813.0;   // 0x6d2b79f5
+            s = JsMath.ToUint32(s + 1831565813.0);   // 0x6d2b79f5, 32비트로 자름 (U4b)
             int t = JsMath.ToInt32(s);
             t = JsMath.Imul(t ^ (int)((uint)t >> 15), t | 1);
             double sum = (double)t + JsMath.Imul(t ^ (int)((uint)t >> 7), t | 61);

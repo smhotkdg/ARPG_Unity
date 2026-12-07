@@ -90,3 +90,12 @@ TS는 `relic.ts`를 import하는 순간 items.ts의 훅(이름·가치·드랍)�
 - 내보내기: `tools/golden/export.ts`(`npm run golden`, tsx로 웹 코드를 직접 import) → `Assets/_Project/Tests/Golden/<module>.json` + `index.json`(원본 커밋).
 - 비교: `Tests/EditMode/Golden/GoldenTests.cs`가 같은 시나리오를 C#으로 돌려 JSON끼리 비교. 숫자는 절대 1e-9(또는 상대 1e-12) 안이면 같음. `uid` 키는 무시.
 - 한쪽에만 있는 키는 다른 쪽이 "빈 값"(null·false·0·""·[]·{})일 때만 같다고 본다(TS는 `undefined` 필드를 빼고 C#은 기본값을 쓰는 경우). 실제로 이 규칙이 쓰인 곳은 `replace=false`(진행 선택지)와 도박 결과의 `jackpot/items/runes/gold/crystals` 기본값뿐이다.
+
+## u0.9.0 웹과 의도적으로 다른 곳 (U4b)
+| 웹 | Unity | 차이 |
+|---|---|---|
+| `Rng.next` 상태 `s += …` (double) | `Rng.Next` 상태 `ToUint32` | 2^53 이후(시드당 약 490만 번)만 다름 |
+| relic.ts import 훅 (`setRelicHooks`) | `Items`가 `Relic` 직접 호출 | `SetRelicHooks` 없음 |
+| `describeRange` 문자열 → `sign()` 부호 없음 | `StatCalc.LV(lo, hi)` 범위 | `피해 +8~14%` (골든 stats.labels = Unity 기준) |
+| `loadProfile` settings 병합(null 덮어씀) | `Save.MergeSettings` (null 건너뜀) | |
+| `pullPlan` 모르는 kind = normal | 모르는 kind = 거리 0 | |

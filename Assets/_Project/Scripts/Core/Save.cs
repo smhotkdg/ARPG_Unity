@@ -146,6 +146,14 @@ namespace Game.Core
             if (over is JObject o) foreach (var pr in o.Properties()) j[pr.Name] = pr.Value.DeepClone();
             return Json.To<T>(j);
         }
+        /// <summary>u0.9.0 (U4b 수정 4): 설정 병합. TS `{...defaults, ...saved}`는 저장된 null 값이 기본값을 덮어
+        /// 설정이 null이 됐다(수동 편집·옛 버전·다른 도구가 쓴 세이브). Unity는 null 값은 건너뛰고 기본값을 둔다.</summary>
+        static T MergeSettings<T>(T def, JToken over)
+        {
+            var j = (JObject)Json.From(def);
+            if (over is JObject o) foreach (var pr in o.Properties()) if (pr.Value.Type != JTokenType.Null) j[pr.Name] = pr.Value.DeepClone();
+            return Json.To<T>(j);
+        }
         static JsDict<double> NumDict(JToken t)
         {
             var d = new JsDict<double>();
@@ -160,7 +168,7 @@ namespace Game.Core
             var stash = Inventory.FromData(F(s, "stash"), GameData.ECONOMY.Stash.Cols, GameData.ECONOMY.Stash.Rows);
             var safe = Inventory.FromData(F(s, "safePouch"), GameData.ECONOMY.SafePouch.Cols, GameData.ECONOMY.SafePouch.Rows);
             var settingsIn = F(s, "settings") as JObject;
-            var settings = Merge(d.Settings, settingsIn);
+            var settings = MergeSettings(d.Settings, settingsIn);
             settings.Keybinds = Json.To<JsDict<JsDict<string>>>(settingsIn?["keybinds"]) ?? new JsDict<JsDict<string>>();
             settings.TutorialsSeen = Json.To<List<string>>(settingsIn?["tutorialsSeen"]) ?? new List<string>();
             var vendor = F(s, "vendor") as JObject;
@@ -240,7 +248,7 @@ namespace Game.Core
             p.Hints = NumDict(F(v1, "hints"));
             p.Fragments = Num(v1, "fragments");
             p.Stats = Merge(p.Stats, F(v1, "stats"));
-            p.Settings = Merge(p.Settings, F(v1, "settings"));
+            p.Settings = MergeSettings(p.Settings, F(v1, "settings"));
             return p;
         }
 

@@ -12,7 +12,7 @@ namespace Game.Core.Tests.Golden
         {
             foreach (var m in G.MODULES)
                 foreach (var id in G.CaseIds(m))
-                    yield return new TestCaseData(m, id).SetName($"Golden.{m}.{id}");
+                    yield return new TestCaseData(m, id).SetName(G.IsUnityBasis(m, id) ? $"Golden.{m}.{id}[Unity기준]" : $"Golden.{m}.{id}");
         }
 
         [TestCaseSource(nameof(AllCases))]

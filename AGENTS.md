@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.8.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.9.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -63,7 +63,7 @@ docs/                core-map.md (TS ↔ C# 대응표)
   - `JsDict<V>`: JS 객체 키 순서(정수 키 먼저 오름차순, 나머지는 넣은 순서, 지우면 순서에서 빠짐). `Object.entries`·`for...in` 순서가 RNG 소비 순서를 정하므로 `Dictionary` 대신 쓴다
   - `JsSort.Sort`: 안정 정렬 (C# `List.Sort`는 불안정 — 금지)
   - `JsFmt.Num`: 숫자 → 문자열 (JS `String(n)`)
-- **RNG(mulberry32)는 비트 단위로 같다.** 호출 순서를 바꾸면 골든이 깨진다.
+- **RNG(mulberry32)는 비트 단위로 같다.** 호출 순서를 바꾸면 골든이 깨진다. (u0.9.0부터 상태를 32비트로 자른다 — 2^53 전까지는 같은 수열)
 - JSON은 Newtonsoft로 **필드 이름 그대로** 읽는다(대소문자 무시). 세이브는 형식·버전·마이그레이션을 그대로 유지해 웹 세이브를 그대로 읽는다. 저장 위치만 `ISaveStore`로 추상화.
 - 이름은 C# 관례(PascalCase). 파일·클래스 대응은 `docs/core-map.md`.
 
@@ -145,4 +145,6 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.8.0 | 연출 풀링은 `FxPool`(스프라이트·월드 글자)만. 자식·부품이 붙은 오브젝트는 풀에 넣지 않고 지운다 | 동작을 바꾸지 않는 범위에서 가장 많이 생기는 것만 |
 | u0.8.0 | 빌드 = `Editor/BuildScript` (IL2CPP x64, 실패 시 Mono + 이유 기록), Data·Art는 빌드 때만 StreamingAssets로 복사 후 삭제, 출력 `Build/`(커밋 안 함) | 동기화본을 두 벌 커밋하지 않으려고 |
 | u0.8.0 | 빌드 자동 확인 = 실행 인자 `-smoke`(봇 5판 + 원정 5초 + 복귀) · `-botcompare`, 세이브는 메모리 | 실제 세이브를 건드리지 않고 같은 실행 파일로 확인 |
+| u0.9.0 | TS 이식 버그 5개는 Unity 쪽에서만 고친다. 바뀐 골든 케이스는 `Tests/Golden/Unity/<module>.unity.json`("Unity 기준", 테스트 이름 `[Unity기준]`), 새 동작은 `UnityBasisTests` | 웹 골든은 계속 `npm run golden`으로 갱신하고, 의도한 차이만 따로 보이게 |
+| u0.9.0 | rng 상태는 32비트로 자른다 (2^53 전까지 웹과 비트 단위로 같음) | 세이브에 rng 상태가 없어 호환 영향 없음 |
 | u0.8.0 | 플랫폼 기능은 `IPlatformServices`(업적·통계·클라우드) + `NullPlatformServices`. 세이브 폴더 `saves/*.json`이 Steam Auto-Cloud 패턴 하나로 맞는다 | Steamworks 패키지 없이 자리만 |

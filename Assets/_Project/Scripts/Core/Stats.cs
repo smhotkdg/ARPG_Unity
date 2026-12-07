@@ -232,13 +232,17 @@ namespace Game.Core
         /// <summary>문구 자리 값: 숫자 또는 문자열('8~14'). TS sign(v)는 문자열이면 v >= 0 이 false라 부호 없이 그대로</summary>
         public struct LV
         {
-            public string Text; public bool Numeric; public double Num;
-            public LV(double v) { Num = v; Numeric = true; Text = JsFmt.Num(v); }
-            public LV(string s) { Num = double.NaN; Numeric = false; Text = s; }
+            public string Text; public bool Numeric; public double Num; public bool Range;
+            public LV(double v) { Num = v; Numeric = true; Range = false; Text = JsFmt.Num(v); }
+            public LV(string s) { Num = double.NaN; Numeric = false; Range = false; Text = s; }
+            /// <summary>범위 'lo~hi' — 부호는 lo 기준</summary>
+            public LV(double lo, double hi) { Num = lo; Numeric = false; Range = true; Text = $"{JsFmt.Num(lo)}~{JsFmt.Num(hi)}"; }
             public static implicit operator LV(double v) => new LV(v);
             public override string ToString() => Text;
         }
-        static string Sign(LV v) => v.Numeric && v.Num >= 0 ? "+" + v.Text : v.Text;
+        // u0.9.0 (U4b 수정 3): TS describeRange는 문자열 '8~14'를 숫자 자리에 넣어 sign()이 '+'를 빼먹었다('피해 8~14%').
+        // Unity는 범위도 하한이 0 이상이면 '+'를 붙인다('피해 +8~14%') — describeEffect(숫자)와 같은 모양.
+        static string Sign(LV v) => (v.Numeric || v.Range) && v.Num >= 0 ? "+" + v.Text : v.Text;
         static string N(LV v) => v.Text;
         /// <summary>스탯 문구. value는 숫자를 문자열로 (describeRange는 '8~14'를 넣는다)</summary>
         public static readonly Dictionary<string, Func<LV, string>> STAT_LABELS = new Dictionary<string, Func<LV, string>>
@@ -274,6 +278,6 @@ namespace Game.Core
         };
         public static string DescribeEffect(Effect e) => STAT_LABELS[e.Stat](e.Value);
         /// <summary>범위 표기 (도감: '화염 폭발 8~14%')</summary>
-        public static string DescribeRange(string stat, double lo, double hi) => STAT_LABELS[stat](new LV($"{JsFmt.Num(lo)}~{JsFmt.Num(hi)}"));
+        public static string DescribeRange(string stat, double lo, double hi) => STAT_LABELS[stat](new LV(lo, hi));
     }
 }
