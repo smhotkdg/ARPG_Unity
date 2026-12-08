@@ -71,6 +71,7 @@ namespace Game.Runtime
             glow.color = Coords.Col(0xff8a2a, Mathf.Lerp(0.22f, 0.35f, a)); glow.transform.localScale = Vector3.one * Mathf.Lerp(2.2f, 2.4f, a);
             var b = 0.5f + 0.5f * Mathf.Sin(t * Mathf.PI / 0.18f);
             flame.transform.localScale = new Vector3(2.2f, Mathf.Lerp(3, 3.6f, b), 1); flame.color = Coords.Col(0xffa040, Mathf.Lerp(1, 0.8f, b));
+            FxBlend.Apply(portal);
             portal.color = new Color(1, 1, 1, Mathf.Lerp(0.7f, 1, 0.5f + 0.5f * Mathf.Sin(t * Mathf.PI / 0.9f)));
         }
 

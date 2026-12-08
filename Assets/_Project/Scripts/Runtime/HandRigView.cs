@@ -221,12 +221,14 @@ namespace Game.Runtime
         double rigSx = 1, rigSy = 1, rigAng;
         public double BodySx => rigSx; public double BodySy => rigSy; public double BodyAngle => rigAng;
 
+        string keyAnim, keyDraw; int keyFrame = -1; Sprite keySprite;
         void Apply(RigState s, List<Pose> trailPoses, double dt)
         {
             var b = v.Body; var P = cur;
             Counters["frames"]++;
-            var key = $"{lastBodyAnim}_{draw}_{bodyFrame}";
-            var sp = ArtLib.Chibi(key); if (sp != null) b.sprite = sp;
+            if (keyAnim != lastBodyAnim || keyDraw != draw || keyFrame != bodyFrame)   // u0.13.0 바뀔 때만 키 글자를 만든다
+            { keyAnim = lastBodyAnim; keyDraw = draw; keyFrame = bodyFrame; keySprite = ArtLib.Chibi($"{lastBodyAnim}_{draw}_{bodyFrame}"); }
+            var sp = keySprite; if (sp != null) b.sprite = sp;
             b.flipX = flip;
             var foot = meta["foot"]; double footX = (double)foot[0], footY = (double)foot[1];
             var chestJ = meta["chest"]?[draw]; double chX = chestJ != null ? (double)chestJ["x"] : F.ChestDefault.x, chY = chestJ != null ? (double)chestJ["y"] : F.ChestDefault.y;

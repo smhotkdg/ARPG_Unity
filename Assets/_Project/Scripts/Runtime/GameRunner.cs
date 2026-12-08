@@ -13,6 +13,8 @@ namespace Game.Runtime
     public class GameRunner : MonoBehaviour
     {
         public static GameRunner Instance;
+        /// <summary>u0.13.0 PlayMode 테스트: 실제 세이브 폴더 대신 메모리에 저장</summary>
+        public static bool MemorySaves;
         public CameraRig CameraRig;
         [Tooltip("u0.12.0부터 쓰지 않는다 (Map 프리팹에 Grid가 있다). 씬에 남은 Grid는 지워도 된다")] public Grid Grid;
 
@@ -48,7 +50,7 @@ namespace Game.Runtime
 #if !UNITY_EDITOR
             Db.DataDir = Path.Combine(Application.streamingAssetsPath, "Data");
 #endif
-            Store = SmokeTest.Requested ? (ISaveStore)new MemorySaveStore() : new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));   // 자동 확인은 실제 세이브를 건드리지 않는다
+            Store = SmokeTest.Requested || MemorySaves ? (ISaveStore)new MemorySaveStore() : new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));   // 자동 확인은 실제 세이브를 건드리지 않는다
             DataTools.CheckAndLog();   // u0.12.0: 빠진 키·틀린 타입·없는 id를 콘솔에 (게임은 계속)
             Profile = Save.LoadProfile(Store);
             if (CameraRig == null) CameraRig = (Camera.main != null ? Camera.main : new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>()).gameObject.GetComponent<CameraRig>() ?? Camera.main.gameObject.AddComponent<CameraRig>();
@@ -62,7 +64,7 @@ namespace Game.Runtime
             if (SmokeTest.Requested) { UI.TutorialsPresenter.Disabled = true; gameObject.AddComponent<SmokeTest>(); }
         }
         /// <summary>마우스가 UI(디버그 HUD 포함) 위인가 — 월드 클릭을 막는다</summary>
-        public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());
+        public bool PointerOverUi => Ui != null && Ui.PointerOver();
         void OnDestroy() { Input.Dispose(); World.HitstopScale = 1; if (Instance == this) Instance = null; }
 
         /// <summary>판 없이 베이스캠프에서 시작 (web BootScene → Town). 봇·디버그는 NewRun을 바로 부른다</summary>
@@ -315,27 +317,36 @@ namespace Game.Runtime
         }
 
         // ---------------- 매 프레임 ----------------
+        // u0.13.0 프로파일러 구간 (Profiler 창 · 콘솔 perf에서 어디가 할당하는지 보려고)
+        static Unity.Profiling.ProfilerMarker PM_Input = new Unity.Profiling.ProfilerMarker("Game.Input"), PM_Sim = new Unity.Profiling.ProfilerMarker("Game.Sim"),
+            PM_Cursor = new Unity.Profiling.ProfilerMarker("Game.Cursor"), PM_Player = new Unity.Profiling.ProfilerMarker("Game.PlayerView"),
+            PM_Entities = new Unity.Profiling.ProfilerMarker("Game.Entities"), PM_Fx = new Unity.Profiling.ProfilerMarker("Game.Fx"),
+            PM_Map = new Unity.Profiling.ProfilerMarker("Game.MapHazards"), PM_Audio = new Unity.Profiling.ProfilerMarker("Game.Audio"), PM_Ui = new Unity.Profiling.ProfilerMarker("Game.Ui");
+
         void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
-            if (Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) Screen.fullScreen = !Screen.fullScreen;
-            if (Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame && DataTools.Allowed) { Status = DataTools.Reload(); Ui?.Notify.Toast(Status); }
+            if (!DebugHud.Typing)   // 콘솔에 치는 중이면 게임 단축키를 건너뛴다 (u0.13.0)
+            {
+                if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
+                if (Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) Screen.fullScreen = !Screen.fullScreen;
+                if (Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame && DataTools.Allowed) { Status = DataTools.Reload(); Ui?.Notify.Toast(Status); }
+            }
             Platform.PlatformServices.Current.Tick();
             World.HitstopScale = Tune.Feel.HitstopScale;   // u0.12.0 FeelSettings (플레이 중 바로 반영)
             if (Session == null) { CursorArt.Set("default"); Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
             var dtReal = Session.Paused ? 0 : Time.deltaTime * TimeScale;
             if (LastResult == null)
             {
-                PollInput();
-                Session.Update(dtReal);
-                if (Session != null && Entities != null) { UpdateDragPickup(); UpdateCursor(); }
+                using (PM_Input.Auto()) PollInput();
+                using (PM_Sim.Auto()) Session.Update(dtReal);
+                if (Session != null && Entities != null) using (PM_Cursor.Auto()) { UpdateDragPickup(); UpdateCursor(); }
             }
             var w = Session.World;
-            SyncPlayer(dtReal);
-            Entities.Sync(dtReal, Fx);
-            Fx.Update(dtReal, w.Fx, w);
-            Map.Update();
-            Hazards.Update(dtReal);
+            using (PM_Player.Auto()) SyncPlayer(dtReal);
+            using (PM_Entities.Auto()) Entities.Sync(dtReal, Fx);
+            using (PM_Fx.Auto()) Fx.Update(dtReal, w.Fx, w);
+            using (PM_Map.Auto()) { Map.Update(); Hazards.Update(dtReal); }
+            using (PM_Audio.Auto())
             {
                 // v0.15.0 저체력 심장 박동 (설정에서 끔)
                 var lh = Combat.COMBAT_CFG["lowHp"]; var pl = w.Player;
@@ -345,7 +356,7 @@ namespace Game.Runtime
                 Audio.SetHeartbeat(Session.Paused ? 0 : k > 0 ? 0.2 + k * 0.8 : 0, (double)lh["heartbeatMin"], (double)lh["heartbeatMax"]);
                 Audio.Update(dtReal, Profile.Settings);
             }
-            Ui?.Update();
+            using (PM_Ui.Auto()) Ui?.Update();
             CameraRig.Follow(PlayerView.Root.transform.position + new Vector3(0, -Coords.U(PlayerView.Height * 0.3), 0), Time.deltaTime, PendingChoices != null);
             if (nextMap) { nextMap = false; BuildSession(); }
         }

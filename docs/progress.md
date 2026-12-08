@@ -2,7 +2,12 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.12.0 완료 → 다음 u0.13.0 (2026-12-08)
+## 지금 버전: u0.13.0 완료 (2026-12-09) — 지시서 u0.12.0~u0.13.0 끝
+
+### u0.13.0 요약 (보고서 docs/reports/u0.13.0.md)
+- 디버그 패널(uGUI)·콘솔(`), Hand Rig Editor, ADD 블렌드(기본 켬)·줌 펀치(기본 끔), PlayMode 입력 테스트 6개, 성능 도구·할당 줄이기, Mono 빌드·smoke ok
+- 다음 후보: 전투 중 GC 0 B(Pose·Vec·JsDict·HandAnims.Anim 캐시), 입력 테스트 6종 추가(라벨 줍기·가방 끌기·출구 확인·연속 줍기·호버·휠), IL2CPP 모듈 설치 후 빌드, 웹 봇 비교(../ARPG_web 필요)
+- 검증 순서: 컴파일 → EditMode(2740) → PlayMode(6) → Tools/UI/Validate → Tools/Bot/Run Bot Set → (빌드) Tools/Build → ARPG.exe -smoke
 
 ### u0.10/u0.11 계획 (2026-12-08)
 - MCP 붙음(ARPG_Unity@bbd6333a, stdio). com.unity.ugui 2.6.0 추가함. 활성 씬 = Game.unity(사용자).

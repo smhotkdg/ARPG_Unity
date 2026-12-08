@@ -19,6 +19,8 @@ namespace Game.Core
 
         /// <summary>타일 좌표(실수 허용) → 화면(월드 픽셀) 좌표. 타일 (0,0)의 중심이 (0,0)</summary>
         public static Vec TileToScreen(double tx, double ty) => new Vec((tx - ty) * (TILE_W / 2), (tx + ty) * (TILE_H / 2));
+        /// <summary>u0.13.0 같은 계산, Vec을 만들지 않는다 (매 프레임 쓰는 곳)</summary>
+        public static void TileToScreen(double tx, double ty, out double sx, out double sy) { sx = (tx - ty) * (TILE_W / 2); sy = (tx + ty) * (TILE_H / 2); }
 
         /// <summary>화면(월드 픽셀) 좌표 → 타일 좌표(실수)</summary>
         public static Vec ScreenToTile(double sx, double sy)

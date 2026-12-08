@@ -61,19 +61,25 @@ namespace Game.Sim
             if (lr > 0) foreach (var m in MonstersInRadius(p.X, p.Y, lr)) m.SlowUntil = Math.Max(m.SlowUntil, Time + 0.25);
         }
 
+        /// <summary>u0.13.0 until(x) > now 가 아닌 것이 하나라도 있나 (매 프레임 거르기 전에 — 지울 것이 없으면 목록을 새로 만들지 않는다)</summary>
+        static bool AnyExpired<T>(List<T> xs, Func<T, double> until, double now)
+        {
+            for (int i = 0; i < xs.Count; i++) if (!(until(xs[i]) > now)) return true;
+            return false;
+        }
+
         // ---------------- 이동 ----------------
         public bool MoveActor(Actor a, double dx, double dy, bool keepSpeed = false)
         {
             var len = JsMath.Hypot(dx, dy);
             if (len < 1e-6) return true;
             var r = a.Radius * 0.85;
-            var res = Collision.SweepCircle(Map, a.X, a.Y, dx, dy, r);
-            double x = res.X, y = res.Y;
+            double x = a.X, y = a.Y; Collision.SweepCircle(Map, ref x, ref y, dx, dy, r);
             double mx = x - a.X, my = y - a.Y; var moved = JsMath.Hypot(mx, my);
             if (keepSpeed && moved > len * 0.15 && moved < len * 0.97)
             {
-                var r2 = Collision.SweepCircle(Map, a.X, a.Y, (mx / moved) * len, (my / moved) * len, r);
-                x = r2.X; y = r2.Y; mx = x - a.X; my = y - a.Y;
+                x = a.X; y = a.Y; Collision.SweepCircle(Map, ref x, ref y, (mx / moved) * len, (my / moved) * len, r);
+                mx = x - a.X; my = y - a.Y;
             }
             a.X = x; a.Y = y;
             return JsMath.Hypot(mx, my) > len * 0.1;
@@ -150,7 +156,7 @@ namespace Game.Sim
                 if (m.Breakable != null) { m.Bleeds.Clear(); m.KnockT = 0; continue; }
                 if (m.Bleeds.Count > 0)
                 {
-                    m.Bleeds = m.Bleeds.Where(b => b.Until > Time).ToList();
+                    if (AnyExpired(m.Bleeds, b => b.Until, Time)) m.Bleeds = m.Bleeds.Where(b => b.Until > Time).ToList();   // u0.13.0 지울 것이 있을 때만 새 목록
                     var dps = m.Bleeds.Aggregate(0.0, (s, b) => s + b.Dps);
                     if (dps > 0)
                     {
@@ -188,7 +194,7 @@ namespace Game.Sim
                     pr.Ttl = 0;
                 }
             }
-            Projectiles = Projectiles.Where(pr => pr.Ttl > 0).ToList();
+            if (Projectiles.Exists(pr => !(pr.Ttl > 0))) Projectiles = Projectiles.Where(pr => pr.Ttl > 0).ToList();
         }
     }
 }

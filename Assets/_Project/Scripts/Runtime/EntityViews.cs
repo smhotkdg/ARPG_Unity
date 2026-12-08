@@ -77,7 +77,7 @@ namespace Game.Runtime
         {
             now += dt; var w = W; var nowMs = w.Time * 1000;
             // ---- 몬스터 ----
-            var alive = new HashSet<Monster>(w.Monsters);
+            var alive = aliveBuf; alive.Clear(); foreach (var m in w.Monsters) alive.Add(m);   // u0.13.0 매 프레임 새 집합 대신 재사용
             foreach (var m in w.Monsters)
             {
                 if (!Monsters.TryGetValue(m, out var v)) v = MakeMonsterView(m);
@@ -91,7 +91,8 @@ namespace Game.Runtime
                 v.SetAlpha(m.View.Alpha);
                 v.Tick(dt);
             }
-            foreach (var m in Monsters.Keys.Where(k => !alive.Contains(k)).ToList())
+            goneBuf.Clear(); foreach (var k in Monsters.Keys) if (!alive.Contains(k)) goneBuf.Add(k);
+            foreach (var m in goneBuf)
             {
                 var v = Monsters[m]; Monsters.Remove(m);
                 var corpse = fx.Corpses.FirstOrDefault(e => e.Actor == m && e.Kind == FxKind.Corpse);
@@ -150,9 +151,10 @@ namespace Game.Runtime
             foreach (var k in syncGone) { var v = views[k]; if (v) pool.Release(v.gameObject); views.Remove(k); }
         }
 
+        readonly HashSet<Monster> aliveBuf = new HashSet<Monster>(); readonly List<Monster> goneBuf = new List<Monster>(); readonly HashSet<int> fieldSeen = new HashSet<int>(), lootSeen = new HashSet<int>();
         void SyncFields(World w)
         {
-            var seen = new HashSet<int>();
+            var seen = fieldSeen; seen.Clear();
             foreach (var f in w.Fields)
             {
                 seen.Add(f.Id);
@@ -183,7 +185,7 @@ namespace Game.Runtime
 
         void SyncLoot(double dt, FxView fx)
         {
-            var items = s.Loot.Items; var seen = new HashSet<int>();
+            var items = s.Loot.Items; var seen = lootSeen; seen.Clear();
             var player = W.Player;
             foreach (var g in items)
             {
@@ -378,7 +380,7 @@ namespace Game.Runtime
             {
                 var boss = s.Run.MapIndex + 1 == GameSession.BOSS_MAP;
                 if (exitImg == null) { exitImg = Img("Exit", "portal", "exit"); if (boss) exitImg.color = Coords.Col(0xc080ff); }
-                At(exitImg, ex.X, ex.Y, 0.5);
+                At(exitImg, ex.X, ex.Y, 0.5); FxBlend.Apply(exitImg);
                 if (!ex.Open) exitImg.color = new Color(0.5f, 0.5f, 0.6f, 0.45f);
                 var text = boss ? $"보스방 — 저주받은 대제사장 ({key})" : $"▼ 지하 {JsFmt.Num(s.Run.Depth)}층 다음 구역 ({key})";
                 if (exitLabel == null) exitLabel = WorldText.Make(root, text, 14, Coords.Css(boss ? "#d8a0ff" : "#9fd0ff"), 30600);
@@ -397,7 +399,7 @@ namespace Game.Runtime
             while (portalImgs.Count < s.Portals.Count) portalImgs.Add(Img("Portal", "portal", "bossPortal"));
             for (int i = 0; i < s.Portals.Count; i++)
             {
-                var p = s.Portals[i]; At(portalImgs[i], p.X, p.Y, 0.5);
+                var p = s.Portals[i]; At(portalImgs[i], p.X, p.Y, 0.5); FxBlend.Apply(portalImgs[i]);
                 portalImgs[i].color = p.Kind == "rope" ? Coords.Col(0xffe0a0) : Coords.Col(0xc0a0ff);
                 var text = p.Kind == "rope" ? $"⌂ 탈출 밧줄 — 지상으로 ({key})" : $"✦ 심연의 균열 — 지하 {JsFmt.Num(s.Run.Depth + 1)}층 ({key})";
                 if (portalLabels.Count <= i) portalLabels.Add(WorldText.Make(root, text, 14, Coords.Css(p.Kind == "rope" ? "#ffd090" : "#d0a0ff"), 30600));

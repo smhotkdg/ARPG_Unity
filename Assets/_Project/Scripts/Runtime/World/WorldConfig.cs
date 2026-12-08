@@ -15,6 +15,7 @@ namespace Game.Runtime
         public TileSet Tiles;
         [Tooltip("흰색 번쩍임 재질 (Game/SpriteFlash)")] public Material FlashMaterial;
         [Tooltip("선·메시 연출 재질 (URP 2D 기본 스프라이트 재질)")] public Material SpriteMaterial;
+        [Tooltip("가산(ADD) 스프라이트 재질 (Game/SpriteAdd) — FeelSettings.AddBlend")] public Material AddMaterial;
         [Tooltip("1×1 흰 점 (피벗 왼쪽 가운데) — 체력바·라벨 바탕·탄피")] public Sprite WhitePixel;
 
         static WorldConfig current;

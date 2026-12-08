@@ -36,7 +36,8 @@
 - **대안**: `simcheck.dll smoke`가 SimTests의 핵심(4개 층 세션, 봇 결정성, 색 변환, 파일 세이브·백업)을 NUnit 없이 확인한다. 최종 검증은 에디터 Test Runner(EditMode)로 한다.
 - **재현**: `bash tools/simcheck/build-tests.sh` → `dotnet tools/simcheck/out/simtests.dll`
 
-## 4. 줌 펀치는 기록만 함 (u0.3.0)
+## ~~4. 줌 펀치는 기록만 함 (u0.3.0)~~ — 해결 u0.13.0 (기본 끔)
+- u0.13.0: `CameraRig.ZoomPunch`가 실제로 확대한다(Pixel Perfect 켬 = 기준 해상도 줄이기, 끔 = orthographicSize). 확대 순간 도트 폭이 고르지 않아 `FeelSettings.ZoomPunch` 기본은 끔이다. 근거는 u0.13.0.md §3.
 - Pixel Perfect Camera를 쓰면 orthographicSize를 마음대로 바꿀 수 없어서, 웹 `zoomPunch`(카메라 줌 1→1.015)를 그대로 옮기지 못했다. 지금은 `CameraRig.ZoomPunch`가 호출 횟수만 센다.
 - U4에서 Pixel Perfect의 `refResolution`을 짧게 바꾸는 방식이나 후처리 방식으로 다시 볼 것.
 
@@ -46,7 +47,8 @@
 - 게임 로직에는 영향이 없다(소리는 화면 쪽). 맞추려면 fdlibm sin을 이식해야 한다(U4 후보).
 - **확인**: `node tools/node_modules/tsx/dist/cli.mjs tools/golden/zzfx-check.ts > out.json` → `simcheck.dll zzfx out.json`
 
-## 6. 웹 봇과 ±10% 비교 (u0.4.0)
+## 6. 웹 봇과 ±10% 비교 (u0.4.0) — u0.13.0에도 막힘
+- **u0.13.0**: `#3`은 풀렸고 빌드도 돈다(`ARPG.exe -botcompare`). 하지만 이 PC에 `tools/paths.json`의 `../ARPG_web`이 없어 웹 쪽을 돌리지 못했다. 웹 저장소를 그 경로에 다시 받으면 아래 "풀기" 그대로 하면 된다.
 - **막힌 이유 1**: 웹 봇(`scripts/bot-combat.mjs`)을 돌리려면 웹 저장소 안에 `npm install`(Playwright, Vite)과 `dist` 빌드가 필요하다. 그러면 웹 저장소에 파일이 생기는데, 이것은 규칙 위반이다(AGENTS §1).
 - **막힌 이유 2**: 웹 저장소에 남아 있는 봇 결과(`docs/bot/v015-after.json`, `v016-*.jsonl`)는 v0.15~v0.16 것이고 v0.19.1 결과가 아니다. 버전마다 수치가 크게 다르다(kit 1층 처치: v0.15 평균 114, v0.16 37~94).
 - **막힌 이유 3**: Unity 쪽 simcheck도 지금 실행할 수 없다(#3).
@@ -54,14 +56,17 @@
 - **u0.8.0 추가**: 빌드한 실행 파일로도 돌릴 수 있다: `ARPG.exe -botcompare -seeds 3 -batchmode -nographics` → `bot.json` (무기 5 × 층 1~3 × 시드 3).
 - **풀기**: 웹 저장소를 **별도 폴더에 복제**(`../ARPG_web_bot`)해서 거기서 `npm ci && npx playwright install chromium && npm run build && node scripts/bot-combat.mjs --weapons kit,cleaver,pickaxe,harpoon,firearm --depths 1,2,3 --seeds 1,2,3` → 결과 JSON을 `simcheck`와 비교한다. #3이 풀린 뒤에 할 것.
 
-## 7. 프로파일링·영상 (u0.4.0)
+## ~~7. 프로파일링·영상 (u0.4.0)~~ — 프로파일링 해결 u0.13.0 (영상은 아직)
+- u0.13.0: `Tools/Perf/Start Recording` → `Tools/Perf/Game GC by Section`, 콘솔 `perf <초>`. 결과표는 u0.13.0.md §5. 영상 녹화는 하지 않았다.
 - 프로파일링은 에디터 Profiler나 헤드리스 Sim 시간 재기가 필요하다. 둘 다 #1·#3 때문에 할 수 없다.
 - `docs/videos/u2b/` 영상은 에디터 Play 화면을 녹화해야 한다(#1). ffmpeg는 준비돼 있다(`-threads 2`).
 
-## 8. Windows 빌드·자동 확인을 실제로 돌리지 못함 (u0.8.0)
+## ~~8. Windows 빌드·자동 확인을 실제로 돌리지 못함 (u0.8.0)~~ — 해결 u0.13.0 (Mono), IL2CPP는 모듈 없음
+- u0.13.0: Mono 빌드 성공, `-smoke` ok. IL2CPP는 "scripting backend (IL2CPP) is not installed" — Unity Hub에서 *Windows Build Support (IL2CPP)* 모듈을 추가해야 한다. 빌드하면서 찾은 버그 2개(CursorArt 에디터 전용 속성, Boot.unity 빌드)를 고쳤다.
 - 빌드 스크립트(`Tools/Build/Windows (IL2CPP x64)`, `-executeMethod Game.EditorTools.BuildScript.BuildWindows`)는 컴파일만 확인했다. 에디터가 열려 있어 배치 모드를 띄울 수 없고(AGENTS §5), MCP가 붙지 않아(#1) 메뉴도 부를 수 없었다.
 - IL2CPP가 되는지(Windows Build Support (IL2CPP) 모듈 + Visual Studio "C++를 사용한 데스크톱 개발")도 확인하지 못했다. 실패하면 스크립트가 Mono로 다시 빌드하고 이유를 `Build/build-report.txt`에 남긴다.
 - **풀기**: 에디터 메뉴 `Tools/Build/Windows (IL2CPP x64)` → `Build/Win64/ARPG.exe -smoke -batchmode -nographics` → `Build/Win64/smoke.json`의 `"ok":true` 확인.
 
-## 9. 성능 전후 비교표 (u0.8.0)
+## ~~9. 성능 전후 비교표 (u0.8.0)~~ — 해결 u0.13.0 (0 B 목표는 남음)
+- u0.13.0: 게임 쪽 GC 할당 가만히 37.7→21.0 KB/프레임, 전투(40마리 추가) 86→28 KB/프레임. 남은 할당과 다음 순서는 u0.13.0.md §5·§4.
 - Profiler 수치가 필요하지만 #1·#3으로 측정하지 못했다. 바꾼 곳과 기대 효과만 보고서에 적었다(u0.8.0.md). 측정은 F1 HUD의 FPS·이펙트 수·풀 재사용 수와 Profiler `GC.Alloc`으로 한다.

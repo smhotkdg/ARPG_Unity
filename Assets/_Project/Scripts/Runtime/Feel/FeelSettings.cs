@@ -41,7 +41,7 @@ namespace Game.Runtime
 
         [Header("u0.13.0 연출 켜고 끄기")]
         [Tooltip("경고 장판·포탈·번쩍임을 가산(ADD)으로 밝게 겹친다. 끄면 일반 알파")] public bool AddBlend = true;
-        [Tooltip("줌 펀치 (최종 화면을 순간 확대). 설정의 '줌 연출'도 켜져 있어야 한다")] public bool ZoomPunch = true;
+        [Tooltip("줌 펀치 (최종 화면을 순간 확대). 설정의 '줌 연출'도 켜져 있어야 한다. 기본 끔: 확대하는 0.1초 동안 도트 크기가 고르지 않다 (u0.13.0 보고서)")] public bool ZoomPunch = false;
         [Tooltip("줌 펀치 세기 배율 (fx.json zoomScale × 이 값)")] public float ZoomPunchMul = 1;
     }
 }

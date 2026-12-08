@@ -1,0 +1,202 @@
+// u0.13.0 치트 콘솔 (` 키, 에디터·개발 빌드만): 명령 표 · 실행 · 자동완성 · 기록. 화면은 DebugPanelView, 연결은 DebugPresenter.
+// 순수 C# (UI 없음) — 명령은 GameRunner·Sim 공개 함수만 부른다. Sim 규칙 코드는 바꾸지 않는다.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Game.Core;
+using Game.Sim;
+
+namespace Game.Runtime
+{
+    public class DevConsole
+    {
+        public class Cmd
+        {
+            public string Name, Args, Help;
+            public Func<string[], string> Run;
+            /// <summary>인자 자동완성 후보 (인자 위치 → 후보)</summary>
+            public Func<int, IEnumerable<string>> Complete;
+        }
+
+        public static bool Allowed => DataTools.Allowed;
+        readonly Func<GameRunner> runner;
+        readonly Dictionary<string, Cmd> cmds = new Dictionary<string, Cmd>();
+        readonly List<string> history = new List<string>();
+        int histPos = -1;
+        public readonly List<string> Log = new List<string>();
+        public const int MAX_LOG = 60, MAX_HISTORY = 50;
+        /// <summary>무적 (매 프레임 체력·마나를 채운다 — Sim 피해 계산은 그대로)</summary>
+        public bool God;
+        /// <summary>`perf` 측정기</summary>
+        public readonly PerfMeter Perf = new PerfMeter();
+
+        public DevConsole(Func<GameRunner> runner)
+        {
+            this.runner = runner;
+            Add("perf", "[초=5]", "프레임 시간·GC 할당 재기 (F1 패널을 접고 재면 패널 글자 할당이 빠진다)", a => { Perf.Start(Num(a, 0, 5), r => Write("perf: " + r)); return $"{Num(a, 0, 5)}초 재는 중…"; });
+            Add("help", "[명령]", "명령 목록 / 설명", a => a.Length > 0 && cmds.TryGetValue(a[0], out var c) ? $"{c.Name} {c.Args} — {c.Help}" : string.Join("\n", cmds.Values.Select(c => $"{c.Name} {c.Args} — {c.Help}")), i => i == 0 ? cmds.Keys : null);
+            Add("item", "<베이스id|rune:<룬id>|unique> [희귀도] [개수]", "아이템을 발밑에 떨어뜨린다 (희귀도 normal·magic·rare·unique, 석판 = rune:)", Item,
+                i => i == 0 ? GameData.BASES.Select(b => b.Id).Concat(GameData.RUNES.Select(r => "rune:" + r.Id)).Append("unique") : i == 1 ? new[] { "normal", "magic", "rare", "unique" } : null);
+            Add("spawn", "<몬스터id> [수]", "몬스터를 근처에 소환", a => Spawn(a, false), i => i == 0 ? GameData.MONSTERS.Where(m => m.Behavior != "boss").Select(m => m.Id) : null);
+            Add("boss", "[보스id]", "보스를 근처에 소환", a => Spawn(a, true), i => i == 0 ? GameData.MONSTERS.Where(m => m.Behavior == "boss").Select(m => m.Id) : null);
+            Add("next", "", "다음 맵(구역)", a => Sess(s => { s.GotoNextMap(); return "다음 맵"; }));
+            Add("depth", "<층>", "그 층까지 내려간다 (지금보다 깊게만)", Depth);
+            Add("gold", "<양>", "골드 (원정 중이면 이번 판, 아니면 은행)", Gold);
+            Add("god", "[on|off]", "무적 (체력·마나 매 프레임 채움)", a => { God = a.Length == 0 ? !God : a[0] == "on"; return "무적 " + (God ? "켬" : "끔"); }, i => i == 0 ? new[] { "on", "off" } : null);
+            Add("reveal", "", "지도 전체 밝히기", a => Sess(Reveal));
+            Add("time", "<배율>", "시간 배율 (0.1~4)", a => { var g = runner(); if (g == null) return "게임 없음"; g.TimeScale = Math.Max(0.1, Math.Min(4, Num(a, 0, 1))); return $"시간 ×{g.TimeScale:0.##}"; }, i => i == 0 ? new[] { "0.25", "0.5", "1", "2" } : null);
+            Add("killall", "", "살아 있는 몬스터 모두 처치", a => Sess(s => { int n = 0; foreach (var m in s.World.Monsters.ToList()) if (!m.Dead && m.Breakable == null) { s.World.DamageMonster(m, 1e9); n++; } return $"{n}마리 처치"; }));
+            Add("levelup", "[번]", "레벨업 (여러 번 가능)", a => Sess(s => { var n = (int)Num(a, 0, 1); for (int k = 0; k < n; k++) s.GainXp(StatCalc.XpToNext(s.Run.Level) - s.Run.Xp + 0.01); return $"레벨 {s.Run.Level}"; }));
+            Add("reload", "", "데이터 다시 읽기 (F5와 같음)", a => DataTools.Reload());
+            Add("heal", "", "체력·마나 채우기", a => Sess(s => { var p = s.World.Player; p.Hp = p.MaxHp; p.Mana = p.Stats?.MaxMana ?? p.Mana; return "회복"; }));
+            Add("clear", "", "기록 지우기", a => { Log.Clear(); return null; });
+        }
+
+        void Add(string name, string args, string help, Func<string[], string> run, Func<int, IEnumerable<string>> complete = null) =>
+            cmds[name] = new Cmd { Name = name, Args = args, Help = help, Run = run, Complete = complete };
+        public IEnumerable<Cmd> Commands => cmds.Values;
+
+        // ---------------- 실행 ----------------
+        public string Execute(string line)
+        {
+            line = (line ?? "").Trim();
+            if (line.Length == 0) return null;
+            if (history.Count == 0 || history[history.Count - 1] != line) { history.Add(line); if (history.Count > MAX_HISTORY) history.RemoveAt(0); }
+            histPos = -1;
+            Write("> " + line);
+            var parts = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (!cmds.TryGetValue(parts[0].ToLowerInvariant(), out var c)) { Write($"모르는 명령: {parts[0]} (help)"); return null; }
+            string res;
+            try { res = c.Run(parts.Skip(1).ToArray()); }
+            catch (Exception e) { res = "오류: " + e.Message; }
+            if (res != null) Write(res);
+            return res;
+        }
+        void Write(string s) { foreach (var l in s.Split('\n')) Log.Add(l); while (Log.Count > MAX_LOG) Log.RemoveAt(0); }
+
+        // ---------------- 기록 ----------------
+        /// <summary>위(−1)·아래(+1)로 기록을 고른다. 끝을 지나면 빈 줄</summary>
+        public string History(int dir)
+        {
+            if (history.Count == 0) return null;
+            if (histPos < 0) histPos = history.Count;
+            histPos = Math.Max(0, Math.Min(history.Count, histPos + dir));
+            return histPos >= history.Count ? "" : history[histPos];
+        }
+        public IReadOnlyList<string> HistoryLines => history;
+
+        // ---------------- 자동완성 ----------------
+        /// <summary>지금 입력의 마지막 낱말 후보 (최대 n개)</summary>
+        public List<string> Suggest(string line, int n = 8)
+        {
+            line ??= "";
+            var parts = line.Split(' ');
+            var last = parts[parts.Length - 1].ToLowerInvariant();
+            IEnumerable<string> pool;
+            if (parts.Length == 1) pool = cmds.Keys;
+            else if (cmds.TryGetValue(parts[0].ToLowerInvariant(), out var c) && c.Complete != null) pool = c.Complete(parts.Length - 2) ?? Enumerable.Empty<string>();
+            else pool = Enumerable.Empty<string>();
+            return pool.Where(x => x.ToLowerInvariant().StartsWith(last)).OrderBy(x => x.Length).ThenBy(x => x, StringComparer.Ordinal).Take(n).ToList();
+        }
+        /// <summary>Tab: 후보가 하나면 채우고, 여럿이면 공통 앞부분까지</summary>
+        public string Complete(string line)
+        {
+            line ??= "";
+            var all = Suggest(line, 500);
+            if (all.Count == 0) return line;
+            var parts = line.Split(' ');
+            string pick = all.Count == 1 ? all[0] + " " : CommonPrefix(all);
+            if (pick.Length < parts[parts.Length - 1].Length) return line;
+            parts[parts.Length - 1] = pick;
+            return string.Join(" ", parts);
+        }
+        static string CommonPrefix(List<string> xs)
+        {
+            var p = xs[0];
+            foreach (var x in xs) { int i = 0; while (i < p.Length && i < x.Length && char.ToLowerInvariant(p[i]) == char.ToLowerInvariant(x[i])) i++; p = p.Substring(0, i); }
+            return p;
+        }
+
+        // ---------------- 명령 ----------------
+        static double Num(string[] a, int i, double def) => a.Length > i && double.TryParse(a[i], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : def;
+        string Sess(Func<GameSession, string> f) { var s = runner()?.Session; return s == null ? "원정 중이 아님" : f(s); }
+
+        /// <summary>매 프레임 (무적)</summary>
+        public void Tick()
+        {
+            Perf.Tick();
+            if (!God) return;
+            var p = runner()?.Session?.World?.Player; if (p == null) return;
+            p.Hp = p.MaxHp; if (p.Stats != null) p.Mana = p.Stats.MaxMana;
+        }
+
+        string Item(string[] a) => Sess(s =>
+        {
+            if (a.Length == 0) return "사용법: item <베이스id|rune:<룬id>|unique> [희귀도] [개수]";
+            var n = (int)Math.Max(1, Math.Min(20, Num(a, 2, 1)));
+            var made = new List<string>();
+            for (int k = 0; k < n; k++)
+            {
+                Item it;
+                if (a[0].StartsWith("rune:"))
+                {
+                    var id = a[0].Substring(5);
+                    if (GameData.RUNES.All(r => r.Id != id)) return "모르는 룬: " + id;
+                    it = Items.CreateRune(id);
+                }
+                else
+                {
+                    var rarity = a.Length > 1 ? a[1] : a[0] == "unique" ? "unique" : "rare";
+                    if (a[0] != "unique" && GameData.BASES.All(b => b.Id != a[0])) return "모르는 베이스: " + a[0];
+                    it = Items.GenerateItem(World.MathRandom, new GenOptions { BaseId = a[0] == "unique" ? null : a[0], Rarity = rarity, Depth = s.Run.Depth });
+                }
+                s.DropItemToGround(it); made.Add(it is EquipItem e ? e.Name ?? e.BaseId : a[0]);
+            }
+            return "떨어뜨림: " + string.Join(", ", made);
+        });
+
+        string Spawn(string[] a, bool boss) => Sess(s =>
+        {
+            var w = s.World; var p = w.Player;
+            var list = GameData.MONSTERS.Where(m => (m.Behavior == "boss") == boss).ToList();
+            if (list.Count == 0) return "몬스터 없음";
+            var id = a.Length > 0 ? a[0] : list[0].Id;
+            if (list.All(m => m.Id != id)) return "모르는 " + (boss ? "보스" : "몬스터") + ": " + id;
+            var n = boss ? 1 : (int)Math.Max(1, Math.Min(60, Num(a, 1, 1)));
+            int made = 0;
+            for (int k = 0; k < n * 6 && made < n; k++)
+            {
+                var ang = k * 2.39996; var r = 2 + 0.35 * k;
+                double x = p.X + Math.Cos(ang) * r, y = p.Y + Math.Sin(ang) * r;
+                if (!w.Map.IsFloor((int)Math.Round(x), (int)Math.Round(y))) continue;
+                w.SpawnMonster(id, new Vec(x, y)); made++;
+            }
+            return $"{id} ×{made}";
+        });
+
+        string Depth(string[] a) => Sess(s =>
+        {
+            var to = Num(a, 0, s.Run.Depth + 1);
+            if (to <= s.Run.Depth) return $"지금 지하 {s.Run.Depth}층 — 더 깊은 층만";
+            var g = runner(); int guard = 0;
+            while (g.Session != null && g.Session.Run.Depth < to && guard++ < 20) g.Session.GoDeeper();
+            return $"지하 {g.Session?.Run.Depth}층";
+        });
+
+        string Gold(string[] a)
+        {
+            var g = runner(); if (g == null) return "게임 없음";
+            var n = Num(a, 0, 1000);
+            if (g.Session != null) { g.Session.Run.Gold += n; return $"이번 판 골드 {g.Session.Run.Gold:0}"; }
+            g.Profile.Gold += n; g.Persist(); g.Ui?.Town?.Render(); return $"은행 골드 {g.Profile.Gold:0}";
+        }
+
+        static string Reveal(GameSession s)
+        {
+            var m = s.World.Map; var R = Math.Max(1, (int)MinimapModel.RevealRadius);
+            for (int y = 0; y < m.Height; y += R) for (int x = 0; x < m.Width; x += R) s.Minimap.Reveal(new Vec(x, y));
+            return "지도 밝힘";
+        }
+    }
+}

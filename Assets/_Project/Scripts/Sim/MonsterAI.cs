@@ -102,15 +102,20 @@ namespace Game.Sim
             }
         }
 
+        static List<Monster> nearBuf = new List<Monster>();
         static Vec SurroundPoint(World w, Monster m, double reach)
         {
             var p = w.Player;
             var d = Dist(m, p);
             if (d > SurroundStart) return p.Pos;
-            var near = w.Monsters.Where(o => !o.Dead && o.Breakable == null && (o.Def.Behavior == "melee" || o.Def.Behavior == "bomber") && Dist(o, p) < SurroundStart + 1.5).ToList();
+            // u0.13.0 같은 계산을 재사용 목록으로 (몬스터마다 매 프레임 목록·정렬 배열을 만들지 않으려고). Id는 겹치지 않으므로 안정 삽입 정렬 = JsSort 결과
+            var near = nearBuf; near.Clear();
+            foreach (var o in w.Monsters) if (!o.Dead && o.Breakable == null && (o.Def.Behavior == "melee" || o.Def.Behavior == "bomber") && Dist(o, p) < SurroundStart + 1.5) near.Add(o);
+            for (int i = 1; i < near.Count; i++) { var x = near[i]; int j = i - 1; while (j >= 0 && near[j].Id - x.Id > 0) { near[j + 1] = near[j]; j--; } near[j + 1] = x; }
             var n = Math.Max(1, near.Count);
-            var idx = Math.Max(0, JsSort.Sort(near, (a, b) => a.Id - b.Id).IndexOf(m));
-            double cx = near.Aggregate(0.0, (s, o) => s + o.X) / n - p.X, cy = near.Aggregate(0.0, (s, o) => s + o.Y) / n - p.Y;
+            var idx = Math.Max(0, near.IndexOf(m));
+            double sx = 0, sy = 0; foreach (var o in near) sx += o.X; foreach (var o in near) sy += o.Y;
+            double cx = sx / n - p.X, cy = sy / n - p.Y;
             var bas = Math.Atan2(cy, cx);
             var spread = Math.Min(Math.PI * 2, ArcPerMonster * n);
             var a2 = bas - spread / 2 + spread * ((idx + 0.5) / n);

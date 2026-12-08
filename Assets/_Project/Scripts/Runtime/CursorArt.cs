@@ -40,7 +40,10 @@ namespace Game.Runtime
                 if (s.Stroke != null) { x.StrokeStyle = s.Stroke; x.LineWidth = s.Width; x.Stroke(); }
             }
             if (kind == "interact") { x.BeginPath(); x.Arc(19, 19, 1.6, 0, System.Math.PI * 2); x.FillStyle = "#e8c060"; x.Fill(); }
-            t = new Texture2D(32, 32, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, alphaIsTransparency = true };
+            t = new Texture2D(32, 32, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+#if UNITY_EDITOR
+            t.alphaIsTransparency = true;   // 에디터 전용 속성 — 빌드에는 없다 (u0.13.0 빌드에서 발견)
+#endif
             t.LoadRawTextureData(c.ToBytes(true)); t.Apply();
             return cache[kind] = t;
         }

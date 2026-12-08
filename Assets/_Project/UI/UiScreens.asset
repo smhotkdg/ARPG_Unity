@@ -73,3 +73,6 @@ MonoBehaviour:
   - Id: drag
     Prefab: {fileID: 8945281360271639002, guid: c348a002ac6ab734696939f91ff1f1cb, type: 3}
     Layer: 3
+  - Id: debug
+    Prefab: {fileID: 4663066596323857684, guid: 2cb2a37e60286c246987f5e086cd6423, type: 3}
+    Layer: 4

@@ -101,9 +101,12 @@ namespace Game.Runtime
         }
 
         // ---------------- 칩 몸체 ----------------
+        /// <summary>u0.13.0 플레이를 멈추면 실행 중 만든 텍스처가 지워진다 → 에디터 창(Hand Rig Editor)이 다시 읽게</summary>
+        static bool ChibiGone() { foreach (var sp in chibi.Values) return sp == null || sp.texture == null; return false; }
         public static void LoadChibi()
         {
-            if (ChibiMeta != null) return;
+            if (ChibiMeta != null && !ChibiGone()) return;
+            chibi.Clear();
             var dir = Path.Combine(ArtDir, "chibi");
             var json = JObject.Parse(File.ReadAllText(Path.Combine(dir, "chibi.json")));
             ChibiMeta = (JObject)json["meta"];

@@ -1,5 +1,5 @@
 // view/fx.ts 이식: Sim이 쌓은 SimFx 이벤트를 매 프레임 꺼내 그린다 (피해 숫자·불꽃·링·궤적·흔들림 …).
-// Phaser ADD 블렌드는 일반 알파로 그린다 (URP 2D 기본 스프라이트 재질). 무작위 값은 연출 전용이라 UnityEngine.Random.
+// Phaser ADD 블렌드(경고 장판)는 FxBlend가 가산 재질로 바꾼다 (FeelSettings.AddBlend, u0.13.0). 무작위 값은 연출 전용이라 UnityEngine.Random.
 using System;
 using System.Collections.Generic;
 using Game.Core;
@@ -114,6 +114,7 @@ namespace Game.Runtime
                         var b = Part(tp.Fill, "disc", p.X, p.Y, e.Color, -30000, 0.22); Scale(b, sx, sy);
                         var g = Part(tp.Grow, "disc", p.X, p.Y, e.Color, -29999, 0.35); Scale(g, 0, 0);
                         var ed = Part(tp.Edge, "ring", p.X, p.Y, e.Color, -29998, 0.9); Scale(ed, sx, sy);
+                        FxBlend.Apply(tp.Fill, tp.Grow, tp.Edge);
                         var dur = Math.Max(0.05, e.Ms / 1000);
                         Run(go, t => { var k = Math.Min(1, t / dur); if (g) Scale(g, sx * k, sy * k); return t < dur; });
                         break;
@@ -359,6 +360,7 @@ namespace Game.Runtime
             var l = lp.Edge; l.positionCount = 4;
             for (int i = 0; i < 4; i++) l.SetPosition(i, Coords.Screen(pts[i].X, pts[i].Y));
             l.widthMultiplier = Coords.U(2); l.startColor = l.endColor = Coords.Col(e.Color, 0.9f); l.sortingOrder = -29997;
+            FxBlend.Apply(mr, l);
             if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) Pool.Release(old); telegraphs[e.Key] = go; }
             var dur = e.Ms / 1000;
             if (dur > 0) Run(go, t => t < dur);

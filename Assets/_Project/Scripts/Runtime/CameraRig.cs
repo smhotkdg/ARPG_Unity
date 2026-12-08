@@ -1,6 +1,7 @@
 // 카메라: Pixel Perfect Camera(기준 해상도 960×540 또는 640×360, PPU 64, Upscale Render Texture) + 플레이어 따라가기 + 커서 쪽 앞당기기.
-// 웹 cam.startFollow(lerp 0.14/프레임) · updateLookAhead(VIEW.lookAhead) · shake · flash 이식. 줌 펀치는 Pixel Perfect와 함께 쓸 수 없어
-// 기준 해상도를 바꾸지 않고 짧게 카메라를 앞으로 미는 대신 기록만 한다 (blocked.md).
+// 웹 cam.startFollow(lerp 0.14/프레임) · updateLookAhead(VIEW.lookAhead) · shake · flash 이식.
+// 줌 펀치(u0.13.0): Upscale Render Texture는 기준 해상도 크기로 그린 뒤 화면에 늘리므로, 기준 해상도를 잠깐 (1 + 세기)만큼 줄여
+// 최종 화면을 확대한다 (짝수 픽셀로 반올림). Pixel Perfect가 꺼져 있으면 orthographicSize를 줄인다. FeelSettings.ZoomPunch로 끈다.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -21,6 +22,7 @@ namespace Game.Runtime
         [SerializeField, Tooltip("화면 번쩍임 (카메라 앞 흰 판). 비면 ScreenFlash 프리팹을 붙인다")] SpriteRenderer flash;
         float flashLeft, flashDur; Color flashColor;
         public int ZoomPunches;
+        int zoomIdx; float punchAmt, punchLeft, punchDur, punchBaseOrtho;
         public bool LookAheadEnabled = true;
 
         void Awake() { Setup(); }
@@ -40,8 +42,24 @@ namespace Game.Runtime
         /// <summary>0 = 보통(960×540), 1 = 크게(640×360)</summary>
         public void SetZoom(int i)
         {
-            var r = ZOOMS[Mathf.Clamp(i, 0, ZOOMS.Length - 1)];
-            Ppc.refResolutionX = r.x; Ppc.refResolutionY = r.y;
+            zoomIdx = Mathf.Clamp(i, 0, ZOOMS.Length - 1);
+            ApplyRes(0);
+        }
+        /// <summary>기준 해상도 = 단계 해상도 / (1 + 확대). 짝수로 맞춰 가운데가 반 픽셀 밀리지 않게</summary>
+        void ApplyRes(float zoom)
+        {
+            if (!Ppc.isActiveAndEnabled)
+            {
+                // Pixel Perfect를 끈 씬(사용자 설정): 화면 크기를 직접 줄였다가 되돌린다
+                if (zoom > 0) { if (punchBaseOrtho == 0) punchBaseOrtho = Cam.orthographicSize; Cam.orthographicSize = punchBaseOrtho / (1 + zoom); }
+                else if (punchBaseOrtho > 0) { Cam.orthographicSize = punchBaseOrtho; punchBaseOrtho = 0; }
+                return;
+            }
+            var r = ZOOMS[zoomIdx];
+            int Even(float v) => Mathf.Max(2, Mathf.RoundToInt(v / 2) * 2);
+            var x = zoom > 0 ? Even(r.x / (1 + zoom)) : r.x; var y = zoom > 0 ? Even(r.y / (1 + zoom)) : r.y;
+            if (Ppc.refResolutionX != x) Ppc.refResolutionX = x;
+            if (Ppc.refResolutionY != y) Ppc.refResolutionY = y;
         }
 
         /// <summary>따라갈 점 (월드). dt = 실시간</summary>
@@ -71,6 +89,13 @@ namespace Game.Runtime
             }
             p.z = -10;
             transform.position = p;
+            if (punchLeft > 0)
+            {
+                // 웹 zoomTo(1 + 세기) 갔다가 돌아오기: 반은 들어가고 반은 나온다
+                punchLeft = Mathf.Max(0, punchLeft - dt);
+                var u = 1 - punchLeft / punchDur;
+                ApplyRes(punchAmt * Mathf.Sin(Mathf.PI * u));
+            }
             if (flashLeft > 0)
             {
                 flashLeft -= dt; flash.enabled = flashLeft > 0;
@@ -79,8 +104,13 @@ namespace Game.Runtime
         }
         public void Snap() { hasFollow = false; look = Vector2.zero; }
         public void Shake(double k, double sec) { shakeK = (float)k; shakeLeft = shakeDur = (float)sec; }
-        public void ZoomPunch(double amount, double sec) { ZoomPunches++; }
-        public void Flash(Color c, double sec) { flashColor = c; flashLeft = flashDur = Mathf.Max(Feel.ScreenFlashMin, (float)sec); flash.enabled = true; }
+        public void ZoomPunch(double amount, double sec)
+        {
+            ZoomPunches++;
+            if (!Feel.ZoomPunch || amount <= 0 || sec <= 0) return;
+            punchAmt = (float)amount * Feel.ZoomPunchMul; punchLeft = punchDur = Mathf.Max(0.02f, (float)sec);
+        }
+        public void Flash(Color c, double sec) { flashColor = c; flashLeft = flashDur = Mathf.Max(Feel.ScreenFlashMin, (float)sec); FxBlend.Apply(flash); flash.enabled = true; }
 
         /// <summary>화면 픽셀 → 웹 화면 px(월드)</summary>
         public Game.Core.Vec ScreenToWorldPx(Vector2 screen)

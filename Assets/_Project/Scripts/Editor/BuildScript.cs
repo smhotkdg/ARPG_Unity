@@ -14,7 +14,7 @@ namespace Game.EditorTools
 {
     public static class BuildScript
     {
-        const string Boot = "Assets/_Project/Scenes/Boot.unity";
+        const string GameScene = "Assets/_Project/Scenes/Game.unity";   // u0.13.0 Boot.unity(옛 코드 생성 씬) → 지금 게임 씬
         const string Streaming = "Assets/StreamingAssets";
 
         [MenuItem("Tools/Build/Windows (IL2CPP x64)")]
@@ -37,18 +37,15 @@ namespace Game.EditorTools
         {
             var log = new System.Text.StringBuilder();
             void Log(string s) { Debug.Log("[Build] " + s); log.AppendLine(s); }
-            if (!File.Exists(Boot)) ProjectTools.CreateBootScene();
+            if (!File.Exists(GameScene)) throw new System.Exception("게임 씬이 없다: " + GameScene);
             var target = NamedBuildTarget.Standalone;
-            var prevBackend = PlayerSettings.GetScriptingBackend(target);
+            var prevBackend = PlayerSettings.GetScriptingBackend(target); var prevArch = PlayerSettings.GetArchitecture(target);
             bool copied = false;
             try
             {
                 copied = CopyStreaming(Log);
                 // 회사·제품 이름은 바꾸지 않는다 (persistentDataPath = 세이브 위치가 이 이름을 따른다 — 에디터와 빌드가 같은 세이브를 쓰게)
-                PlayerSettings.defaultScreenWidth = 1280; PlayerSettings.defaultScreenHeight = 720;
-                PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
-                PlayerSettings.resizableWindow = true;
-                PlayerSettings.runInBackground = true;
+                // u0.13.0 화면 크기·창 모드 등 Player Settings는 사용자 값 그대로 쓴다 (예전에는 1280×720으로 덮어썼다). 빌드에만 필요한 값은 끝나면 되돌린다
                 PlayerSettings.SetArchitecture(target, 1);   // x64
                 var result = Run(mono ? ScriptingImplementation.Mono2x : ScriptingImplementation.IL2CPP, outDir, Log);
                 if (!result && !mono)
@@ -61,7 +58,7 @@ namespace Game.EditorTools
             catch (Exception e) { Log("예외: " + e); return false; }
             finally
             {
-                PlayerSettings.SetScriptingBackend(target, prevBackend);
+                PlayerSettings.SetScriptingBackend(target, prevBackend); PlayerSettings.SetArchitecture(target, prevArch);
                 if (copied) { FileUtil.DeleteFileOrDirectory(Streaming); FileUtil.DeleteFileOrDirectory(Streaming + ".meta"); AssetDatabase.Refresh(); }
                 Directory.CreateDirectory("Build");
                 File.WriteAllText("Build/build-report.txt", log.ToString());
@@ -74,7 +71,7 @@ namespace Game.EditorTools
             Log($"백엔드 {backend} → {outDir}");
             var opt = new BuildPlayerOptions
             {
-                scenes = new[] { Boot },
+                scenes = new[] { GameScene },
                 locationPathName = Path.Combine(outDir, "ARPG.exe"),
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None,

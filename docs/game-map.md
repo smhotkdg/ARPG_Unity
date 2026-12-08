@@ -58,7 +58,7 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | (Steam 준비) | Runtime/Platform/PlatformServices.cs | 스텁 u0.8.0 |
 | (풀링) | Runtime/FxPool.cs | ✅ u0.8.0 |
 | (봇) scripts/bot-combat.mjs | Sim/Bot.cs · BotRunner.cs · tools/simcheck | ✅ |
-| (디버그 훅) | Runtime/Debug/DebugHud.cs | ✅ |
+| (디버그 훅) | Runtime/Debug/DebugHud.cs(호스트) · DevConsole.cs · PerfMeter.cs · UI/Presenters/DebugPresenter.cs · UI/Views/DebugPanelView.cs (u0.13.0 uGUI) | ✅ |
 | (UI 공통) | UI/Core: UiRoot · UiScreens(화면 ID → 프리팹·층) · UiColors(희귀도·원소 색·커서) · ViewBase · UiPool · UiStateSwitch · UiBox · UiPointer · UiSample | ✅ u0.10·u0.11 |
 | (UI 공용 위젯) | UI/Prefabs/Widgets/*.prefab + Runtime/UI/Widgets/*View.cs | ✅ u0.11 |
 | (UI 검사·갤러리) | Editor/UiValidator.cs (Tools/UI/Validate) · Editor/UiGalleryTools.cs · Runtime/UI/UiGallery.cs · Scenes/UI_Gallery.unity · Tests/EditMode/UiPrefabTests.cs | ✅ u0.11 |

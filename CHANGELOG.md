@@ -5,6 +5,54 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.13.0] — 2026-12-09 — 디버그 콘솔·손 리그 편집 창·ADD 블렌드·줌 펀치·입력 테스트·성능·빌드
+
+### 요청 배경
+- 지시서 `claude-code-prompt-unity-u0.12.0-u0.13.0.md` 후반부: 디버그·조정 도구, 손맛 토글, 입력 테스트, 성능 측정, 실제 빌드.
+- 동작(골든·Sim·봇 결과)은 바꾸지 않는다.
+
+### 바뀐 것
+- **§1 디버그**
+  - F1 IMGUI HUD → uGUI `DebugPanel` 프리팹 + `DebugPanelView`·`DebugPresenter`(화면 ID `debug`, Notify 층).
+  - ` 키 치트 콘솔 `DevConsole`(에디터·개발 빌드): item·spawn·boss·next·depth·gold·god·reveal·time·killall·levelup·reload·heal·perf. Tab 자동완성, ↑↓ 기록.
+  - 콘솔을 여는 동안 게임 입력·단축키·레벨업 숫자 키를 막는다(`DebugHud.Typing`).
+- **§2 `Tools/Art/Hand Rig Editor`**
+  - 방향 5개 + 반전, 동작 고르기, 타임라인.
+  - 손·무기 끝을 끌어 키프레임을 고친다.
+  - 차이를 보여 준 뒤 `Data/Overrides/handAnims.json`에 저장한다. 플레이 중 바로 적용도 된다.
+- **§3 손맛**
+  - ADD 블렌드: `Game/SpriteAdd` + `FxBlend`, 경고 장판·포탈·화면 번쩍임, `FeelSettings.AddBlend` 기본 켬.
+  - 줌 펀치를 실제로 구현했다(Pixel Perfect 켬 = 기준 해상도, 끔 = orthographicSize). 도트 폭이 고르지 않아 `FeelSettings.ZoomPunch` **기본 끔**.
+- **§4 PlayMode 입력 테스트** `Tests/PlayMode/InputFlowTests.cs` 6개(InputTestFixture): 가방·ESC 순서, 레벨업 숫자 키, 월드/UI 클릭, 우클릭, 키 다시 지정, 튜토리얼. manifest `testables`에 inputsystem을 추가했다.
+- **§5 성능**
+  - 콘솔 `perf`, `Tools/Perf/*`, `GameRunner.Update` 구간 표시를 넣었다.
+  - 매 프레임 할당을 줄였다: SweepCircle·ResolveWalls `ref` 버전, 만료 거르기, SurroundPoint 재사용 목록, `Iso.TileToScreen` out 버전, KeyLabel 표, EntityViews 집합 재사용, 손 리그 그림 키.
+  - 게임 쪽 GC: 가만히 37.7→21.0 KB, 전투 86→28 KB/프레임.
+- **§6 빌드**
+  - Mono 빌드와 `-smoke`에 성공했다. IL2CPP는 모듈이 없다.
+  - 빌드에서 찾은 버그를 고쳤다: `CursorArt`의 에디터 전용 속성, 옛 `Boot.unity` 빌드.
+  - 빌드 스크립트가 사용자 Player Settings를 덮어쓰지 않게 했다.
+  - `tools/simcheck/build-runtime.sh`를 고쳤다(uGUI·TMP 참조, 빌드 조건 검사).
+- **문서**: `docs/reports/u0.13.0.md`, blocked #4·#7·#8·#9 정리(#6은 웹 저장소가 없어 계속 막힘), FINAL.md 결정 목록.
+
+### 구현 메모
+- **Sim을 고친 곳**은 모두 계산 순서를 유지했다.
+  - `ref` 버전은 같은 식을 쓴다.
+  - 목록 거르기는 지울 것이 있을 때만 새로 만들어, 결과 목록이 같다.
+  - SurroundPoint는 Id가 겹치지 않으므로 안정 삽입 정렬 = JsSort이고, 합계도 같은 순서로 더한다.
+- **`GameRunner.MemorySaves`**: 테스트가 실제 세이브를 건드리지 않게 하는 정적 플래그.
+- **ArtLib**: 플레이를 멈추면 실행 중 만든 chibi 텍스처가 지워진다 → 다시 읽는다(편집 창이 쓴다).
+- **줌 펀치 판단 근거**: 확대 전후 같은 줄의 도트 폭 분포(2·4·8 → 2·3·4·8). 보고서 §3.
+
+### 검증
+- 컴파일 오류 0, `build-runtime.sh` runtime·editor ok.
+- EditMode 2740/2740, PlayMode 6/6, `Tools/UI/Validate` 0건.
+- `Tools/Bot/Run Bot Set` 기준과 같음(5×3판).
+- 빌드 `ARPG.exe -smoke` ok.
+- 흐름 스크린샷 `docs/screenshots/u0.13.0/` 01~10.
+
+---
+
 ## [u0.12.0] — 2026-12-08 — 월드 프리팹·튜닝 에셋·그림 교체·데이터 원본 Unity
 
 ### 요청 배경

@@ -19,4 +19,5 @@ MonoBehaviour:
   Tiles: {fileID: 11400000, guid: 7b0aeb108eede3645b350e502c58b709, type: 2}
   FlashMaterial: {fileID: 2100000, guid: 9294c60fac082204a9d57528767c3ac9, type: 2}
   SpriteMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  AddMaterial: {fileID: 2100000, guid: 2402a44c4088e994ba9587c485badd0b, type: 2}
   WhitePixel: {fileID: -5542494849302837800, guid: 624098ac04a162046960249ac873803c, type: 3}

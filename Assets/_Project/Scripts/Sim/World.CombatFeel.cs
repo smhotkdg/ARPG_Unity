@@ -224,10 +224,10 @@ namespace Game.Sim
             foreach (var m in Monsters)
             {
                 if (m.Dead) continue;
-                var p = Iso.TileToScreen(m.X, m.Y);
-                var cy = p.Y - m.View.Height * 0.5;
+                Iso.TileToScreen(m.X, m.Y, out var px, out var py);
+                var cy = py - m.View.Height * 0.5;
                 double rx = Math.Max(16, m.Radius * 50), ry = Math.Max(22, m.View.Height * 0.55);
-                double nx = (sx - p.X) / rx, ny = (sy - cy) / ry;
+                double nx = (sx - px) / rx, ny = (sy - cy) / ry;
                 var d = nx * nx + ny * ny;
                 if (d <= 1 && d < bestD) { bestD = d; best = m; }
             }

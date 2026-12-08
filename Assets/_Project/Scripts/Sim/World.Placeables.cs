@@ -39,7 +39,7 @@ namespace Game.Sim
                     }
                 if (end) { pr.Ended = true; pr.OnEnd?.Invoke(pr); }
             }
-            PlayerProjectiles = PlayerProjectiles.Where(pr => !pr.Ended).ToList();
+            if (PlayerProjectiles.Exists(pr => pr.Ended)) PlayerProjectiles = PlayerProjectiles.Where(pr => !pr.Ended).ToList();   // u0.13.0 지울 것이 있을 때만
         }
         public void AddField(GroundField f) { Fields.Add(f); }
         void UpdateFields(double dt)
@@ -63,13 +63,13 @@ namespace Game.Sim
                     }
                 }
             }
-            Fields = Fields.Where(f => f.Until > Time).ToList();
+            if (AnyExpired(Fields, f => f.Until, Time)) Fields = Fields.Where(f => f.Until > Time).ToList();
             foreach (var t in Traps.ToList())
             {
                 var m = Monsters.FirstOrDefault(o => !o.Dead && JsMath.Hypot(o.X - t.X, o.Y - t.Y) <= t.R * 0.6 + o.Radius);
                 if (m != null) { t.Until = 0; t.OnTrigger(m); }
             }
-            Traps = Traps.Where(t => t.Until > Time).ToList();
+            if (AnyExpired(Traps, t => t.Until, Time)) Traps = Traps.Where(t => t.Until > Time).ToList();
             List<Effect> inside = new List<Effect>();
             foreach (var b in Banners)
             {
@@ -77,7 +77,7 @@ namespace Game.Sim
                 if (b.Slow) foreach (var m in MonstersInRadius(b.X, b.Y, b.R)) m.SlowUntil = Math.Max(m.SlowUntil, Time + 0.3);
             }
             if ((inside.Count > 0) != (p.BannerEffects.Count > 0)) { p.BannerEffects = inside; MarkStatsDirty(); }
-            Banners = Banners.Where(b => b.Until > Time).ToList();
+            if (AnyExpired(Banners, b => b.Until, Time)) Banners = Banners.Where(b => b.Until > Time).ToList();
         }
     }
 }

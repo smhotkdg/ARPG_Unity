@@ -11,7 +11,7 @@ namespace Game.Runtime
         public const float PPU = 64f;
         public const int FLOOR_ORDER = -32000;
         public static Vector3 Screen(double sx, double sy) => new Vector3((float)(sx / PPU), (float)(-sy / PPU), 0);
-        public static Vector3 Tile(double tx, double ty) { var s = Iso.TileToScreen(tx, ty); return Screen(s.X, s.Y); }
+        public static Vector3 Tile(double tx, double ty) { Iso.TileToScreen(tx, ty, out var sx, out var sy); return Screen(sx, sy); }
         /// <summary>Unity 월드 → 웹 화면 px</summary>
         public static Vec ToScreen(Vector3 w) => new Vec(w.x * PPU, -w.y * PPU);
         public static int Order(double depth) => Mathf.Clamp((int)System.Math.Round(depth * 8), -31000, 32000);

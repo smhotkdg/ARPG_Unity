@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-08 · 현재 버전 **u0.12.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.13.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -36,7 +36,7 @@ Assets/_Project/
   Scripts/Sim/       엔진 비의존 게임 로직 (asmdef Game.Sim) ← 웹 src/game 이식. 연출·소리는 SimFx 이벤트
   Scripts/Art/       엔진 비의존 코드 그림(textures.ts)·ZzFX·PNG/WAV 굽기 (asmdef Game.Art)
   Scripts/Runtime/   Unity 의존 게임 코드 (U2부터): GameRunner·MapView·ActorView·HandRigView·FxView·CameraRig·InputBridge
-  Scripts/Runtime/Debug/  디버그 HUD (IMGUI, F1)
+  Scripts/Runtime/Debug/  디버그: DebugHud(호스트) · DevConsole(` 콘솔) · PerfMeter — 패널은 UI/Prefabs/Screens/DebugPanel (F1)
   Scripts/Runtime/UI/     uGUI 화면 C# (u0.10~): Core/(UiRoot·UiScreens·ViewBase·UiPool…) · Widgets/·Views/(View = 참조+Set+이벤트) · Presenters/(순수 C#, 값 계산·Sim 연결)
   UI/Prefabs/Widgets/  공용 위젯 프리팹(버튼·칸·줄·카드…) + 변형     UI/Prefabs/Screens/  화면 프리팹 ← 모양의 원본 (에디터에서 직접 고친다)
   UI/UiScreens.asset   화면 ID → 프리팹 + 캔버스 층     UI/UiColors.asset  데이터 색(희귀도·원소)·커서만     UI/Samples/*.asset  미리보기 샘플
@@ -51,6 +51,7 @@ Assets/_Project/
   Art/               웹 assets/sprites 동기화본 (직접 수정 금지, 임포트 설정은 코드)
   Settings/          URP 에셋, PixelArtImport.json(PPU·필터 — 값은 이 파일 하나에)
   Tests/EditMode/    NUnit (asmdef Game.Core.Tests)
+  Tests/PlayMode/    입력 테스트 (asmdef Game.PlayMode.Tests, InputTestFixture — 실제 Game 씬, 메모리 세이브)
   Tests/Golden/      TS가 만든 기준 결과 JSON (npm run golden 으로만 갱신)
   Scenes/            Game.unity (게임) · UI_Gallery.unity (UI 미리보기, Tools/UI/Gallery Scene)
   Generated/         코드가 만든 에셋(Textures/*.png, Audio/*.wav — Tools/Bake Generated 또는 simcheck bake, UI/*.png — Tools/UI/Setup)
@@ -80,6 +81,14 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 손맛 값은 `Tune.Feel/Audio/Rig`에서 읽는다. Sim 규칙 값(데미지·확률)은 JSON에. `World.HitstopScale`은 Runtime이 넣고 봇은 1.
 - 데이터 다시 읽기(`DataReload`, F5·Tools/Data/Reload)는 정적 초기화를 다시 돌린다. **다시 읽는 형식의 참조 정적 필드는 readonly 금지**(Mono JIT 상수 접기 → 옛 개체 참조 → 에디터 멈춤). 진행 중 상태는 `[KeepOnReload]`. 테스트가 확인한다.
 - 확인: `Tools/World/Gallery Scene`(모든 프리팹 + 공격·피격·사망 버튼) · `Tools/Bot/Run Bot Set`(기준과 같아야 함).
+
+## 2-3. 도구 (u0.13.0~)
+
+- **디버그**: F1 패널, ` 콘솔(`help`). 에디터·개발 빌드만(`DataTools.Allowed`). 콘솔을 여는 동안 게임 입력은 꺼진다.
+- **손 리그**: `Tools/Art/Hand Rig Editor` → 저장 = `Data/Overrides/handAnims.json`(원본과 다른 부분만).
+- **성능**: `Tools/Perf/Start Recording` → `Tools/Perf/Game GC by Section`(게임 쪽만), 콘솔 `perf <초>`(프레임 전체). 새 매 프레임 코드는 할당하지 않게 쓴다(LINQ·new 목록·문자열 보간 피하기).
+- **빌드**: `Tools/Build/Windows (IL2CPP x64)`(모듈 없으면 Mono로) → `ARPG.exe -smoke -batchmode -nographics` → `smoke.json` ok. 빌드는 `Game.unity`를 쓰고 Player Settings(화면 크기 등)는 바꾸지 않는다.
+- **런타임 코드에 에디터 전용 API**(`UnityEditor.*`, `alphaIsTransparency` 등)는 `#if UNITY_EDITOR`로 감싼다. `bash tools/simcheck/build-runtime.sh`가 빌드 조건으로 검사한다.
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -190,3 +199,9 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.12.0 | 데이터 다시 읽기 = 정적 초기화 재실행, 대상 형식의 참조 정적 필드는 readonly 아님 + `[KeepOnReload]` | Mono가 readonly 정적 참조를 상수로 접어 재실행 때 에디터가 멈췄다 |
 | u0.12.0 | Sim 600줄 넘는 파일은 partial로 나눈다 (World·SkillRunner) | 한 파일을 다 읽지 않고 고치게 |
 | u0.12.0 | 봇 결정성 검사는 에디터 안 `Tools/Bot/Run Bot Set`(id 카운터 초기화) | 같은 프로세스에서 다시 돌려도 같은 결과 |
+| u0.13.0 | 디버그 HUD = uGUI 프리팹 + View/Presenter, 콘솔은 순수 C# `DevConsole` | UI 규칙(u0.11)과 같게, 명령은 테스트 가능하게 |
+| u0.13.0 | ADD 블렌드 = `Game/SpriteAdd` 재질 + `FxBlend`(원래 재질 기억), 기본 켬 | 플레이 중 끄고 켤 수 있게 |
+| u0.13.0 | 줌 펀치는 구현하되 기본 끔 | 확대 순간 도트 폭이 고르지 않다(지시서 조건) |
+| u0.13.0 | PlayMode 입력 테스트 = InputTestFixture + 실제 Game 씬 + `GameRunner.MemorySaves` | 실제 입력 경로를 그대로, 세이브는 건드리지 않게 |
+| u0.13.0 | 성능은 PlayerLoop만 잰다(`Tools/Perf`) | 에디터 자체 할당이 섞이면 판단할 수 없다 |
+| u0.13.0 | 빌드는 `Game.unity`, Player Settings는 사용자 값 유지 | 옛 Boot.unity 빌드는 멈췄고, 화면 설정 덮어쓰기는 사용자 편집을 지웠다 |

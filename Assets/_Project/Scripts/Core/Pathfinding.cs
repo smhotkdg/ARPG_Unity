@@ -120,7 +120,9 @@ namespace Game.Core
     public static class Collision
     {
         /// <summary>겹친 만큼 바깥으로 밀어낸다. 모서리는 둥글게 돌아 나가므로 걸리지 않는다</summary>
-        public static Vec ResolveWalls(GameMap map, double x, double y, double r)
+        public static Vec ResolveWalls(GameMap map, double x, double y, double r) { ResolveWalls(map, ref x, ref y, r); return new Vec(x, y); }
+        /// <summary>u0.13.0 같은 계산, 결과를 x·y에 바로 쓴다 (프레임마다 Vec을 만들지 않으려고)</summary>
+        public static void ResolveWalls(GameMap map, ref double x, ref double y, double r)
         {
             var span = Math.Ceiling(r) + 1;
             for (int it = 0; it < 3; it++)
@@ -145,15 +147,14 @@ namespace Game.Core
                     }
                 if (!pushed) break;
             }
-            return new Vec(x, y);
         }
         /// <summary>작은 단계로 나눠 이동하며 충돌 해소 (벽 통과 방지)</summary>
-        public static Vec SweepCircle(GameMap map, double x, double y, double dx, double dy, double r)
+        public static Vec SweepCircle(GameMap map, double x, double y, double dx, double dy, double r) { SweepCircle(map, ref x, ref y, dx, dy, r); return new Vec(x, y); }
+        public static void SweepCircle(GameMap map, ref double x, ref double y, double dx, double dy, double r)
         {
             var len = JsMath.Hypot(dx, dy);
             var steps = Math.Max(1, Math.Ceiling(len / 0.2));
-            for (int i = 0; i < steps; i++) { var p = ResolveWalls(map, x + dx / steps, y + dy / steps, r); x = p.X; y = p.Y; }
-            return new Vec(x, y);
+            for (int i = 0; i < steps; i++) { x += dx / steps; y += dy / steps; ResolveWalls(map, ref x, ref y, r); }
         }
     }
 }

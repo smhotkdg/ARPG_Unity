@@ -38,5 +38,5 @@ MonoBehaviour:
   HurtColor: {r: 1, g: 0.2509804, b: 0.2509804, a: 1}
   CursorReact: 1
   AddBlend: 1
-  ZoomPunch: 1
+  ZoomPunch: 0
   ZoomPunchMul: 1

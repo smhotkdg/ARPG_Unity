@@ -112,7 +112,7 @@ namespace Game.Runtime.UI
             if (!Open) return;
             v.SetArm(guard.Tick());
             // 숫자키 (반복 무시 = 이번 프레임에 눌린 것만)
-            if (Keyboard.current == null || !guard.Armed || replacing) return;
+            if (Keyboard.current == null || !guard.Armed || replacing || DebugHud.Typing) return;
             var keys = new[] { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
             for (int i = 0; i < keys.Length; i++) if (Keyboard.current[keys[i]].wasPressedThisFrame) { if (i < choices.Count) Pick(choices[i]); break; }
         }

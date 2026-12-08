@@ -50,11 +50,8 @@ namespace Game.Core
             switch (button) { case 1: return "MOUSE3"; case 2: return "MOUSE2"; case 3: return "MOUSE4"; case 4: return "MOUSE5"; default: return null; }
         }
         /// <summary>화면 표시용 키 이름</summary>
-        public static string KeyLabel(string key)
-        {
-            var m = new Dictionary<string, string> { ["SPACE"] = "Space", ["TAB"] = "Tab", ["ESCAPE"] = "Esc", ["SHIFT"] = "Shift", ["CTRL"] = "Ctrl", ["CAPS"] = "Caps", ["MOUSE2"] = "우클릭", ["MOUSE3"] = "휠 클릭", ["MOUSE4"] = "마우스 4", ["MOUSE5"] = "마우스 5" };
-            return m.TryGetValue(key, out var v) ? v : key;
-        }
+        static Dictionary<string, string> keyLabels = new Dictionary<string, string> { ["SPACE"] = "Space", ["TAB"] = "Tab", ["ESCAPE"] = "Esc", ["SHIFT"] = "Shift", ["CTRL"] = "Ctrl", ["CAPS"] = "Caps", ["MOUSE2"] = "우클릭", ["MOUSE3"] = "휠 클릭", ["MOUSE4"] = "마우스 4", ["MOUSE5"] = "마우스 5" };
+        public static string KeyLabel(string key) => key != null && keyLabels.TryGetValue(key, out var v) ? v : key;   // u0.13.0 표는 한 번만 만든다
         /// <summary>키 이름 → 행동 (문맥 키는 그 키를 쓰는 다른 행동이 없을 때만)</summary>
         public static string ActionOfKey(JsDict<string> map, string key)
         {
