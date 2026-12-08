@@ -9,7 +9,7 @@ namespace Game.Runtime
         /// <summary>풀에서 나온 오브젝트 표시 (0 = 스프라이트, 1 = 글자)</summary>
         public class Tag : MonoBehaviour { public int Kind; }
         readonly Stack<SpriteRenderer> sprites = new Stack<SpriteRenderer>();
-        readonly Stack<TextMesh> texts = new Stack<TextMesh>();
+        readonly Stack<TMPro.TextMeshPro> texts = new Stack<TMPro.TextMeshPro>();
         readonly Transform root;
         public int Created, Reused;
         public FxPool(Transform root) { this.root = root; }
@@ -32,7 +32,7 @@ namespace Game.Runtime
             return g.AddComponent<SpriteRenderer>();
         }
 
-        public TextMesh Text(string text, double px, Color color, int order)
+        public TMPro.TextMeshPro Text(string text, double px, Color color, int order)
         {
             while (texts.Count > 0)
             {
@@ -58,7 +58,7 @@ namespace Game.Runtime
             if (tag == null || extraChildren || go.GetComponents<Component>().Length != (tag != null && tag.Kind == 1 ? 4 : 3)) { Object.Destroy(go); return; }
             go.SetActive(false);
             if (tag.Kind == 0) sprites.Push(go.GetComponent<SpriteRenderer>());
-            else texts.Push(go.GetComponent<TextMesh>());
+            else texts.Push(go.GetComponent<TMPro.TextMeshPro>());
         }
     }
 }

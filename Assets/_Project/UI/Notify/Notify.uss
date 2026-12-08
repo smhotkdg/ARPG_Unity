@@ -1,8 +1,0 @@
-/* web ui.css .banner · .toast */
-.banner { position: absolute; left: 0; right: 0; top: 150px; align-items: center; transition-property: opacity, scale, translate; transition-duration: 0.26s; transition-timing-function: ease-out; }
-.banner.enter { opacity: 0; scale: 0.9 0.9; translate: 0 10px; }
-.banner.leave { opacity: 0; transition-duration: 0.5s; }
-.banner .big { font-size: 34px; color: #e8d8b0; letter-spacing: 4px; -unity-text-align: middle-center; text-shadow: 0 0 10px rgb(0, 0, 0); }
-.banner .small { font-size: 15px; color: #c8bfa8; margin-top: 4px; -unity-text-align: middle-center; text-shadow: 0 0 6px rgb(0, 0, 0); }
-.toast { position: absolute; left: 0; right: 0; -unity-text-align: middle-center; font-size: 14px; color: #f0e6c8; text-shadow: 0 0 4px rgb(0, 0, 0); transition-property: opacity; transition-duration: 0.4s; }
-.toast.leave { opacity: 0; }

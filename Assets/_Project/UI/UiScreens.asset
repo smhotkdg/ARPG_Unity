@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dc6d93622d26a489587159cef0923a, type: 3}
+  m_Name: UiScreens
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiScreens
+  Screens:
+  - Id: hud
+    Prefab: {fileID: 2290302640321940222, guid: 67091577e4854ae4abd24e5ca95485ac, type: 3}
+    Layer: 0
+  - Id: minimap
+    Prefab: {fileID: 1747180518622530825, guid: 331ce8e5b0616cc4eac0cc8d14d64fd8, type: 3}
+    Layer: 0
+  - Id: bigmap
+    Prefab: {fileID: 8468537499900074350, guid: 365e6d6ee907af347bbd6ff84b4f8194, type: 3}
+    Layer: 1
+  - Id: notify
+    Prefab: {fileID: 1296565100091929874, guid: d9907867b27183145868b8180969e1d5, type: 3}
+    Layer: 4
+  - Id: levelup
+    Prefab: {fileID: 8661928023452693675, guid: 6ce38a2a7da6c1043aa490bc6ba1efea, type: 3}
+    Layer: 2
+  - Id: gate
+    Prefab: {fileID: 3359817486609861331, guid: d1fd54a4a5f8f054a9b676c53b6738b5, type: 3}
+    Layer: 2
+  - Id: result
+    Prefab: {fileID: 7874936576783250156, guid: 7aebb447333ade44e9b2fe37938813dc, type: 3}
+    Layer: 2
+  - Id: bulk
+    Prefab: {fileID: 6329750463218212290, guid: 42a1ffaca0240f34baa9a3bf34d7a16f, type: 3}
+    Layer: 2
+  - Id: confirm
+    Prefab: {fileID: 7354083975978638139, guid: 9c8114bea81d2cf4e801b052f2372ffd, type: 3}
+    Layer: 2
+  - Id: pause
+    Prefab: {fileID: 5284482908446335360, guid: cdd45ab2b33aa2940939239050e1b484, type: 3}
+    Layer: 2
+  - Id: codex
+    Prefab: {fileID: 2411774348177618020, guid: 91c5cbc0cfdb4994ebb13012892d7ec3, type: 3}
+    Layer: 1
+  - Id: skillInfo
+    Prefab: {fileID: 9130103193785620688, guid: 7d779c36b14d3fc44a5ce508cf2795f5, type: 3}
+    Layer: 1
+  - Id: inventory
+    Prefab: {fileID: 1711339855649024877, guid: 6b94cda61fd4e2141872de671dd2a055, type: 3}
+    Layer: 1
+  - Id: town
+    Prefab: {fileID: 5261396109438693407, guid: 5f8e14ad6d4774449ba613d869cd058b, type: 3}
+    Layer: 1
+  - Id: tooltip
+    Prefab: {fileID: 2632845686775861302, guid: 7220c85fd646dd54399ad960296bd7d0, type: 3}
+    Layer: 3
+  - Id: context-menu
+    Prefab: {fileID: 2297211724112820840, guid: eac19e6fe64d5764f92944c841a78367, type: 3}
+    Layer: 3
+  - Id: identify
+    Prefab: {fileID: 1642336099563979244, guid: 551e0d916c6653345888ae5dc86b1aab, type: 3}
+    Layer: 2
+  - Id: tutorial
+    Prefab: {fileID: 6258559535280683873, guid: 4c30d22df76c37549bbd23325f7a6cb1, type: 3}
+    Layer: 5
+  - Id: jackpot
+    Prefab: {fileID: 1238306111868919014, guid: e12dfc6b90472694584335480b2d6a83, type: 3}
+    Layer: 5
+  - Id: drag
+    Prefab: {fileID: 8945281360271639002, guid: c348a002ac6ab734696939f91ff1f1cb, type: 3}
+    Layer: 3

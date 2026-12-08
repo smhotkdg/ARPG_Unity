@@ -2,7 +2,16 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.9.0 완료 (U2~U4 지시서 전체 끝) — 최종 보고 docs/reports/FINAL.md
+## 지금 버전: u0.10.0 + u0.11.0 진행 중 (claude-code-prompt-unity-u0.10.0-ugui.md + u0.11.0-ui-prefab.md 합쳐서)
+
+### u0.10/u0.11 계획 (2026-12-08)
+- MCP 붙음(ARPG_Unity@bbd6333a, stdio). com.unity.ugui 2.6.0 추가함. 활성 씬 = Game.unity(사용자).
+- 규칙(u0.11 우선): 프리팹 = 모양 원본, View(MonoBehaviour: [SerializeField] 참조 + Set/이벤트) / Presenter(순수 C#), 이름 찾기 없음, 실행 중 테마 없음.
+- 프리팹은 1회용 에디터 생성기(Editor/UiPrefabGen*.cs, 웹 USS 값 ×1.5)로 굳힘 → u0.10.0 커밋 → u0.11.0에서 생성기 삭제 + 검사기·갤러리·샘플·Auto Bind·문서.
+- 폴더: UI/Widgets, UI/Screens, UI/UiScreens.asset, UI/UiColors.asset, Scripts/Runtime/UI/{Core,Widgets,Views,Presenters}
+- 캔버스: 1920×1080 Match 0.5, 층 Hud/Panel/Modal/Tooltip/Notify/Tutorial, EventSystem+InputSystemUIInputModule
+- 동적 내용(시설 탭·설정·도감·결과 등) = DocView(블록 목록: Text/Kv/ItemRow/Card/OptionRow/Bar/CellGrid/TableRow) + 위젯 템플릿
+
 
 ## 작업 환경 메모
 - Unity 에디터가 열려 있음(PID 7880) → 배치 모드 금지. MCP for Unity(HTTP 127.0.0.1:8080) 서버는 뜨지만 에디터 세션이 안 붙는 때가 있음(instances 0).
@@ -43,6 +52,9 @@
 
 ## u0.9.0 (U4b) 완료 — 컴파일만 확인
 - rng 32비트·유물 훅 삭제·describeRange 부호·설정 null 병합·pullPlan 모르는 종류 → Unity 기준 골든(stats.labels) + UnityBasisTests 7개
+
+## u0.10.0 완료 (2026-12-08) — MCP로 실행 확인
+- uGUI + TMP 전환, 화면 20개 프리팹, UiRoot 캔버스 6층, TMP 글꼴, 월드 글자 TMP, UI Toolkit 삭제. EditMode 2,734 통과. 보고서 docs/reports/u0.10.0.md
 
 ## 다음 할 일
 - 사용자 확인 대기: FINAL.md "사용자가 할 일" (에디터 Test Runner·플레이·빌드·봇 비교)

@@ -23,7 +23,7 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | game/profile.ts | Runtime/GameRunner (Profile + FileSaveStore) | ✅ |
 | game/keys.ts | Runtime/InputBridge.cs | ✅ |
 | scenes/GameScene.ts | Sim/GameSession.cs (흐름) · Runtime/GameRunner.cs (화면) | ✅ UI는 U3 |
-| scenes/TownScene.ts | Runtime/UI/TownView.cs + GameRunner.GoTown·Depart | ✅ (배경 그림은 U4) |
+| scenes/TownScene.ts | Screens/Town.prefab + Views/TownView.cs · Presenters/TownPresenter.cs + GameRunner.GoTown·Depart | ✅ u0.10 uGUI |
 | view/textures.ts | Art/Textures.cs + Art/Raster.cs (같은 그리기 명령) → Runtime/ArtLib | ✅ |
 | view/ActorView.ts | Runtime/ActorView.cs | ✅ |
 | view/HandRig.ts · handAnims.ts · rigTypes.ts | Runtime/HandRigView.cs (+ Core/HandAnims.cs) | ✅ |
@@ -31,25 +31,25 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | view/animRules.ts | Sim/AnimRules.cs | ✅ |
 | view/chibiSprites.ts · playerSprites.ts | Runtime/ArtLib.cs (PNG+JSON을 직접 잘라 Sprite로) | ✅ |
 | view/fx.ts | Runtime/FxView.cs | ✅ (ADD 블렌드 → 일반 알파, 줌 펀치는 blocked #4) |
-| view/icons.ts | Art/Icons.cs (+ Art/Ctx2D.cs Canvas2D 흉내) → Runtime/UI/ItemIcons.cs | ✅ |
+| view/icons.ts | Art/Icons.cs (+ Art/Ctx2D.cs Canvas2D 흉내) → Presenters/ItemArt.cs (ItemCellData) | ✅ |
 | audio/zzfx.ts | Art/Zzfx.cs | ✅ (blocked #5) |
 | audio/sfx.ts | Runtime/AudioBank.cs | ✅ 효과음. 환경음은 U2b |
 | ui/UiStack.ts | Sim/UiStack.cs | ✅ |
-| ui/Hud.ts | UI/Hud/Hud.uxml·uss + Runtime/UI/HudView.cs | ✅ |
-| ui/Notify.ts | Runtime/UI/NotifyView.cs + UI/Notify/Notify.uss | ✅ |
-| ui/Overlays.ts · scenes/ResultScene.ts | Runtime/UI/OverlayViews.cs + UI/Overlays/Overlays.uss | ✅ (감정·일괄 정리 버튼 포함) |
-| ui/Minimap.ts | Sim/MinimapModel.cs (로직) + Runtime/UI/MinimapView.cs (그리기) | ✅ |
-| ui/dom.ts | Runtime/UI/UiRoot.cs (El 헬퍼) | ✅ |
-| ui/ItemBoard.ts | Sim/ItemActions.cs (EquipRules) + Runtime/UI/ItemBoard.cs | ✅ |
-| ui/Tooltip.ts | Runtime/UI/ItemTooltip.cs | ✅ |
-| ui/InventoryPanel.ts | Runtime/UI/InventoryPanel.cs (+ GameSession.NearbyRows 등) | ✅ |
-| ui/ContextMenu.ts | Runtime/UI/InventoryPanel.cs `Menus` | ✅ |
-| ui/SocketOverlay.ts | Runtime/UI/ItemIcons.cs `SocketLayer`·`SocketDots` | ✅ |
-| ui/Identify.ts · BulkCleanup.ts | Runtime/UI/ItemScreens.cs | ✅ |
-| ui/HideoutPanels.ts | Runtime/UI/HideoutPanels.cs | ✅ |
-| ui/PauseMenu.ts | Runtime/UI/PauseMenu.cs | ✅ |
-| ui/CodexPanel.ts · SkillInfo.ts | Runtime/UI/InfoPanels.cs | ✅ |
-| ui/Tutorial.ts · Jackpot.ts | Runtime/UI/Tutorials.cs | ✅ |
+| ui/Hud.ts | Screens/Hud.prefab(+ 자주 바뀌는 부분은 안쪽 Dynamic 캔버스) · Views/HudView.cs · Presenters/HudPresenter.cs | ✅ u0.10 |
+| ui/Notify.ts | Screens/Notify.prefab · Views/NotifyView.cs · Presenters/NotifyPresenter.cs | ✅ u0.10 |
+| ui/Overlays.ts · scenes/ResultScene.ts | Screens/LevelUp·Gate·Result·Confirm.prefab · Views/LevelUpView·GateView·DocScreenView · Presenters/LevelUp·Gate·Result·MenusPresenter | ✅ u0.10 |
+| ui/Minimap.ts | Sim/MinimapModel.cs (로직) + Screens/Minimap·BigMap.prefab · Views/MinimapView·BigMapView · Presenters/MinimapPresenter | ✅ u0.10 |
+| ui/dom.ts | UI/Core/UiRoot.cs (캔버스 층·화면 열기) · Presenters/UiDoc.cs (문서 블록) + Widgets/DocView.cs | ✅ u0.10 |
+| ui/ItemBoard.ts | Sim/ItemActions.cs (EquipRules) + Presenters/ItemBoardPresenter.cs · Widgets/ItemGridView·ItemCellView·EquipBoxView | ✅ u0.10 |
+| ui/Tooltip.ts | Presenters/ItemTooltip.cs (줄 만들기) · TooltipPresenter · Screens/Tooltip.prefab | ✅ u0.10 |
+| ui/InventoryPanel.ts | Screens/Inventory.prefab · Views/InventoryView · Presenters/InventoryPresenter (+ GameSession.NearbyRows 등) | ✅ u0.10 |
+| ui/ContextMenu.ts | Screens/ContextMenu.prefab · Views/ContextMenuView · Presenters/MenusPresenter | ✅ u0.10 |
+| ui/SocketOverlay.ts | Widgets/ItemCellView (소켓 층) · SocketHoleView · Presenters/ItemArt | ✅ u0.10 |
+| ui/Identify.ts · BulkCleanup.ts | Screens/Identify·Bulk.prefab · Views/IdentifyView·DocScreenView · Presenters/IdentifyPresenter·BulkPresenter | ✅ u0.10 |
+| ui/HideoutPanels.ts | Presenters/HideoutPanels.cs (시설 문서) → Town.prefab 시설 패널(DocView) | ✅ u0.10 |
+| ui/PauseMenu.ts | Screens/Pause.prefab · Presenters/PausePresenter.cs | ✅ u0.10 |
+| ui/CodexPanel.ts · SkillInfo.ts | Screens/Codex·SkillInfo.prefab · Presenters/InfoPresenters.cs (Codex·SkillInfo) | ✅ u0.10 |
+| ui/Tutorial.ts · Jackpot.ts | Screens/Tutorial·Jackpot.prefab · Views/TutorialView·JackpotView · Presenters/TutorialsPresenter (대상 = TutorialTarget 키) | ✅ u0.10 |
 | ui/cursors.ts (커서 모양) | Runtime/CursorArt.cs (+ Art/SvgPath.cs) | ✅ u0.8.0 |
 | GameScene clickResolver·interactAt·연속 줍기·updateCursor | Runtime/GameRunner.cs (ResolveClick·InteractAt·UpdateDragPickup·UpdateCursor) | ✅ u0.8.0 |
 | GameScene updateGateLabels·updateTargetRing | Runtime/EntityViews.cs SyncPortals | ✅ u0.8.0 |
@@ -59,3 +59,9 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | (풀링) | Runtime/FxPool.cs | ✅ u0.8.0 |
 | (봇) scripts/bot-combat.mjs | Sim/Bot.cs · BotRunner.cs · tools/simcheck | ✅ |
 | (디버그 훅) | Runtime/Debug/DebugHud.cs | ✅ |
+| (UI 공통) | UI/Core: UiRoot · UiScreens(화면 ID → 프리팹·층) · UiColors(희귀도·원소 색·커서) · ViewBase · UiPool · UiStateSwitch · UiBox · UiPointer · UiSample | ✅ u0.10·u0.11 |
+| (UI 공용 위젯) | UI/Prefabs/Widgets/*.prefab + Runtime/UI/Widgets/*View.cs | ✅ u0.11 |
+| (UI 검사·갤러리) | Editor/UiValidator.cs (Tools/UI/Validate) · Editor/UiGalleryTools.cs · Runtime/UI/UiGallery.cs · Scenes/UI_Gallery.unity · Tests/EditMode/UiPrefabTests.cs | ✅ u0.11 |
+| (월드 글자) | Runtime/WorldText.cs (TextMeshPro) · FxPool(피해 숫자 풀) | ✅ u0.10 |
+
+> 경로의 `Screens/`·`Widgets/`는 `Assets/_Project/UI/Prefabs/` 아래, `Views/`·`Widgets/*.cs`·`Presenters/`·`UI/Core/`는 `Assets/_Project/Scripts/Runtime/UI/` 아래.

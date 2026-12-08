@@ -50,7 +50,9 @@ namespace Game.Runtime
         {
             if (kind == current) return;
             current = kind;
-            Cursor.SetCursor(Texture(kind), DEFS[kind].hot, CursorMode.Auto);
+            var o = UI.UiColors.Cursor(kind);   // UiColors 덮어쓰기 (하드웨어 커서)
+            if (o != null) Cursor.SetCursor(o.Texture, o.Hotspot, CursorMode.Auto);
+            else Cursor.SetCursor(Texture(kind), DEFS[kind].hot, CursorMode.Auto);
         }
     }
 }

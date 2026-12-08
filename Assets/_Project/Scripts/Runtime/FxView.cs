@@ -20,7 +20,7 @@ namespace Game.Runtime
         readonly List<Piece> pieces = new List<Piece>();
         readonly Transform root;
         readonly Dictionary<int, GameObject> telegraphs = new Dictionary<int, GameObject>();
-        readonly Dictionary<int, TextMesh> numbers = new Dictionary<int, TextMesh>();
+        readonly Dictionary<int, TMPro.TextMeshPro> numbers = new Dictionary<int, TMPro.TextMeshPro>();
         public readonly Dictionary<FxKind, int> Counts = new Dictionary<FxKind, int>();
         public Func<Actor, ActorView> ViewOf;
         public Action<string, double, double, string, double> OnSfx;

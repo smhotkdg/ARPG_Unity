@@ -2,7 +2,8 @@
 
 작업 중 막혀서 건너뛴 항목과 재현 방법. 해결되면 줄을 긋고 해결 버전을 적는다.
 
-## 1. Unity 에디터 MCP 연결 안 됨 (u0.3.0 작업 중, 2026-12-07)
+## ~~1. Unity 에디터 MCP 연결 안 됨 (u0.3.0 작업 중, 2026-12-07)~~ — 해결 u0.10.0
+- **해결 (2026-12-08)**: MCP for Unity가 에디터에 붙었다(stdio). u0.10.0~u0.11.0은 MCP로 컴파일·플레이·스크린샷·EditMode 테스트를 돌렸다.
 - 증상: `mcpforunity://instances` → `instance_count: 0`. 에디터(PID 7880)는 열려 있음.
 - 원인 (Logs/Editor.log): `MCP-FOR-UNITY: Transport mismatch: Claude Code is registered with HTTP but current setting is stdio. Click Configure to re-register.`
   → 에디터 쪽 MCP 설정이 stdio, Claude Code 쪽 등록은 HTTP라 세션이 HTTP 서버에 붙지 않는다.
@@ -15,13 +16,15 @@
   - 씬·에셋 생성은 에디터 메뉴(`Tools/Setup/...`)로 만들고, 다음 에디터 포커스 때 자동으로 한 번 실행되게(`[InitializeOnLoad]`, 이미 있으면 건너뜀).
 - 재현: 에디터를 stdio 설정으로 둔 채 Claude Code(HTTP 등록)에서 `mcpforunity://instances` 읽기.
 
-## 2. TextMeshPro 없음 → 월드 글자는 기본 TextMesh (u0.3.0)
+## ~~2. TextMeshPro 없음 → 월드 글자는 기본 TextMesh (u0.3.0)~~ — 해결 u0.10.0
+- **해결**: `com.unity.ugui` 2.6.0 추가, `WorldText`가 TextMeshPro로 그린다(글꼴 = Fonts/TMP/NotoSansKR SDF, 피해 숫자는 FxPool).
 - **증상**: 지시서 결정 "월드 글자 = TextMeshPro". TMP는 Unity 6에서 `com.unity.ugui`에 들어 있는데, 이 프로젝트 매니페스트에 ugui가 없다.
 - **에디터 없이 할 수 없는 이유**: 패키지를 매니페스트에 넣어도 에디터가 받아 컴파일하기 전엔 헤드리스로 참조할 DLL이 없다(블록 #1).
 - **지금**: `Runtime/WorldText.cs`가 기본 `TextMesh` + 검은 그림자 1벌로 그린다. 피해 숫자·라벨·전리품 이름 전부 이 한 파일을 거친다.
 - **풀기**: Package Manager에서 `com.unity.ugui`를 추가한 뒤 WorldText 내부만 TMP로 바꾼다. 부르는 쪽은 고치지 않아도 된다.
 
-## 3. 새로 컴파일한 DLL을 열 수 없음 — AhnLab V3 추정 (u0.3.0~, u0.4.0에서 넓어짐)
+## 3. 새로 컴파일한 DLL을 열 수 없음 — AhnLab V3 추정 (u0.3.0~, u0.4.0에서 넓어짐) — 에디터로 우회됨 u0.10.0
+- **u0.10.0**: 에디터 Test Runner(MCP)로 EditMode 2,734개를 돌려 모두 통과했다. 헤드리스 `simtests.dll` 실행만 아직 막혀 있다.
 - **증상**: `bash tools/simcheck/build-tests.sh`는 컴파일까지 된다. 그런데 만든 `simtests.dll`을 열면 `FileLoadException: 액세스가 거부되었습니다`가 나고, 만든 직후부터 같은 사용자도 그 파일을 읽을 수 없다. 같은 방법으로 만든 `simcheck.dll`은 정상이다.
 - **추정**: 보안 소프트웨어(실시간 검사)가 파일을 잡고 있다. 우회는 시도하지 않았다.
 - **u0.4.0 추가**: 2026-12-07 18:24 이후로는 `simcheck.dll`도 새로 빌드하면 같은 이유로 열리지 않는다.

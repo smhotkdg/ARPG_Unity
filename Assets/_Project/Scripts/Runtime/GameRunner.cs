@@ -56,8 +56,9 @@ namespace Game.Runtime
             Audio = new AudioBank(transform);
             Input.Build(Profile.Settings);
             Input.Pressed += OnPressed; Input.Released += OnReleased;
-            Ui = new UI.GameUi(UI.UiRoot.Create(transform), this);
-            if (SmokeTest.Requested) { UI.Tutorials.Disabled = true; gameObject.AddComponent<SmokeTest>(); }
+            var uiRoot = UI.UiRoot.Create(transform);   // 씬의 UiRoot 프리팹 (없으면 Resources/UiRoot)
+            Ui = uiRoot ? new UI.GameUi(uiRoot, this) : null;
+            if (SmokeTest.Requested) { UI.TutorialsPresenter.Disabled = true; gameObject.AddComponent<SmokeTest>(); }
         }
         /// <summary>마우스가 UI(디버그 HUD 포함) 위인가 — 월드 클릭을 막는다</summary>
         public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());

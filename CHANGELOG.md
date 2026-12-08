@@ -5,6 +5,53 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.10.0] — 2026-12-08 — UI를 uGUI(Canvas) + TextMeshPro로 전환
+
+### 요청 배경
+- 사용자 결정: 에디터에서 UI를 직접 고칠 수 있게 UI Toolkit을 uGUI + TextMeshPro로 바꾼다.
+- MCP로 에디터에 붙어 진행한다. u0.11.0(프리팹 단순화)과 같은 작업에서 이어서 했다.
+
+### 바뀐 것
+- 패키지: `com.unity.ugui` 2.6.0(TMP 포함)을 추가하고 TMP Essentials를 가져왔다.
+- 캔버스: `Resources/UiRoot.prefab`을 씬 `Game.unity`에 넣었다.
+  - 캔버스 6층: HUD·패널·모달·툴팁/끌기·알림·튜토리얼, 정렬 10~60.
+  - Canvas Scaler 1920×1080, Match 0.5, Pixel Perfect.
+  - EventSystem은 InputSystemUIInputModule을 쓴다.
+- 화면 20개를 프리팹으로 다시 만들었다(`UI/Prefabs/Screens/`). 공용 위젯 프리팹 40여 개(`UI/Prefabs/Widgets/`).
+  - HUD, 알림, 레벨업, 출구 확인, 결과, 일괄 정리, 확인창, 일시정지, 도감, 스킬 정보, 가방, 베이스캠프, 툴팁, 우클릭 메뉴, 감정, 튜토리얼, 잭팟, 끌기, 미니맵, 큰 지도.
+- 코드: `Scripts/Runtime/UI/`를 `Core/`(UiRoot·UiScreens·ViewBase·UiPool·UiStateSwitch·UiBox·UiPointer…), `Widgets/`, `Views/`, `Presenters/`로 나눴다.
+- 글꼴: `Fonts/TMP/`에 TMP 동적 SDF를 만들었다.
+  - 글꼴: Noto Sans KR(기본), Galmuri11(Point).
+  - OS 대체 글꼴: Segoe UI Symbol·Historic·Emoji, 맑은 고딕.
+  - 기본 스프라이트는 `Generated/UI/`에 있다.
+- 월드 글자: `WorldText`·라벨·피해 숫자를 TextMeshPro로 바꿨다(blocked #2 해결).
+- UI 위 클릭은 월드 클릭으로 넘어가지 않는다(`GameRunner.PointerOverUi` = EventSystem 광선).
+- 지운 것: UI Toolkit UI 전부.
+  - `UI/**` UXML·USS
+  - `Resources/UiAssets.asset`
+  - `UiAssetsBuilder`
+  - 옛 `Runtime/UI/*.cs`(GameUi·HudView·OverlayViews·ItemBoard…)
+- 사용자 파일 `Assets/UI Toolkit/PanelSettings.asset`은 남겼다. 보고서에 "삭제해도 되는 파일"로 적었다.
+- 문서: AGENTS.md(폴더·UI 규칙·결정), `docs/game-map.md`, blocked.md(#1·#2 해결, #3 에디터로 우회)를 고쳤다.
+
+### 구현 메모
+- 좌표: 웹 px × 1.5 = 캔버스 단위(`UiRoot.K`). 웹 USS 값을 그대로 곱해 옮겼다.
+- 지시서의 "이름으로 찾기"·`UiTheme`·`Build Missing Prefabs`는 u0.11.0 규칙(참조 직렬화, 테마 없음, 생성기 삭제)으로 바로 갔다. 이유는 보고서 4장.
+- 스킬 아이콘의 이집트 상형 문자(U+13xxx)가 빠져서 Segoe UI Historic을 대체 글꼴로 넣었다.
+- `UiBox`(채움·테두리 메시)에 CanvasRenderer가 없으면 그리지 않는 문제가 있었다. `RequireComponent`를 넣어 고쳤다.
+- 캔버스 정렬은 10 간격(10~60)이다. 층 사이에 새 캔버스를 끼울 자리를 남겼다.
+- 디버그 HUD(IMGUI)는 그대로 둔다.
+- `Packages/manifest.json`에서 사용자가 넣은 MCP 패키지(`com.coplaydev.unity-mcp`) 줄은 커밋에 넣지 않았다. 작업 폴더에는 그대로 있다.
+- `ProjectSettings/QualitySettings.asset`의 에디터 자동 변경도 커밋에 넣지 않았다.
+
+### 검증
+- 컴파일 오류 0
+- EditMode 테스트 2,734개 모두 통과(MCP Test Runner)
+- 플레이 흐름(베이스캠프 → 출발 → 레벨업 → 가방 끌기 → 탈출 → 일괄 정리): 콘솔 오류 0, 스크린샷 `docs/screenshots/u0.11.0/flow/`
+- 보고서: `docs/reports/u0.10.0.md`
+
+---
+
 ## [u0.9.0] — 2026-12-07 — U4b TS 이식 버그 수정
 
 ### 요청 배경

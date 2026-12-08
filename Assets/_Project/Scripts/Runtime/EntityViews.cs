@@ -24,12 +24,12 @@ namespace Game.Runtime
         public readonly Dictionary<int, LootView> Loot = new Dictionary<int, LootView>();
         readonly List<(GameObject go, double left)> dying = new List<(GameObject, double)>();
         SpriteRenderer exitImg, sealedImg, targetRing; readonly List<SpriteRenderer> portalImgs = new List<SpriteRenderer>();
-        TextMesh exitLabel, sealedLabel; readonly List<TextMesh> portalLabels = new List<TextMesh>();
-        readonly Dictionary<TextMesh, Vector3> baseScale = new Dictionary<TextMesh, Vector3>();
+        TMPro.TextMeshPro exitLabel, sealedLabel; readonly List<TMPro.TextMeshPro> portalLabels = new List<TMPro.TextMeshPro>();
+        readonly Dictionary<TMPro.TextMeshPro, Vector3> baseScale = new Dictionary<TMPro.TextMeshPro, Vector3>();
         double now;
         public bool ShowAllLabels;
 
-        public class LootView { public GroundItem G; public SpriteRenderer Sprite; public TextMesh Label; public SpriteRenderer LabelBg; public double T; }
+        public class LootView { public GroundItem G; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; }
 
         public EntityViews(GameSession session, Transform parent)
         {
@@ -207,7 +207,7 @@ namespace Game.Runtime
         // ---------------- 전리품 라벨 배치 (web Loot.ts relayout · updateReveal) ----------------
         public int? Revealed; double hideT; LayoutResult layout = new LayoutResult { Piles = new List<Pile>(), Labels = new List<PlacedLabel>(), Collapsed = new List<PlacedLabel>() };
         readonly Dictionary<int, int> pileOf = new Dictionary<int, int>();
-        readonly Dictionary<int, (TextMesh t, SpriteRenderer bg)> collapsedTexts = new Dictionary<int, (TextMesh, SpriteRenderer)>();
+        readonly Dictionary<int, (TMPro.TextMeshPro t, SpriteRenderer bg)> collapsedTexts = new Dictionary<int, (TMPro.TextMeshPro, SpriteRenderer)>();
         Gfx labelLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; long lastSig = long.MinValue;
         public int LayoutCount;
         public LayoutResult Layout => layout;
@@ -252,7 +252,7 @@ namespace Game.Runtime
             hideT += dt;
             if (hideT >= LabelLayout.LABELS.HideDelay) { Revealed = null; hideT = 0; labelsDirty = true; }
         }
-        static (double w, double h) LabelSize(TextMesh t) { var b = t.GetComponent<MeshRenderer>().bounds; return (b.size.x * Coords.PPU + 10, b.size.y * Coords.PPU + 4); }
+        static (double w, double h) LabelSize(TMPro.TextMeshPro t) { var b = WorldText.SizePx(t); return (b.x + 10, b.y + 4); }
         void Relayout(Rect4 v)
         {
             labelsDirty = false; LayoutCount++;
@@ -344,7 +344,7 @@ namespace Game.Runtime
             var tex = type == "gold" ? "gold" : type == "globe" ? "globe" : type == "crystal" ? "shard" : type == "item" || type == "rune" ? "fragment" : "fragment";
             var sr = Img(tex, "loot");
             // 장비·석판·소모품은 아이템 아이콘 그대로 (web ensureIconTexture)
-            if ((type == "item" || type == "rune" || type == "consumable") && g.Drop.Item != null) sr.sprite = UI.ItemIcons.Sprite(g.Drop.Item);
+            if ((type == "item" || type == "rune" || type == "consumable") && g.Drop.Item != null) sr.sprite = UI.ItemArt.Sprite(g.Drop.Item);
             sr.transform.localScale = Vector3.one * (float)g.Scale;
             if (type == "crystal") sr.color = Coords.Col(0xb080ff);
             var lv = new LootView { G = g, Sprite = sr };
@@ -362,14 +362,14 @@ namespace Game.Runtime
             var ex = s.Exit; var pl = s.World.Player;
             var key = Keybinds.KeyLabel(GameRunner.Instance != null && GameRunner.Instance.Input.Keymap != null ? GameRunner.Instance.Input.Keymap.Get("interact") : "E");
             // web updateGateLabels: 가까우면 또렷하게 · 조금 크게
-            void Hi(TextMesh lab, double x, double y)
+            void Hi(TMPro.TextMeshPro lab, double x, double y)
             {
                 var near = JsMath.Hypot(pl.X - x, pl.Y - y) <= GameSession.INTERACT_R + 0.6;
                 var c = lab.color; c.a = near ? 1 : 0.6f; lab.color = c;
                 if (!baseScale.TryGetValue(lab, out var b0)) baseScale[lab] = b0 = lab.transform.localScale;
                 lab.transform.localScale = b0 * (near ? 1.12f : 1f);
             }
-            void Place(TextMesh lab, double x, double y, double lift) { var p = Iso.TileToScreen(x, y); lab.transform.position = Coords.Screen(p.X, p.Y - lift); }
+            void Place(TMPro.TextMeshPro lab, double x, double y, double lift) { var p = Iso.TileToScreen(x, y); lab.transform.position = Coords.Screen(p.X, p.Y - lift); }
             if (ex != null)
             {
                 var boss = s.Run.MapIndex + 1 == GameSession.BOSS_MAP;

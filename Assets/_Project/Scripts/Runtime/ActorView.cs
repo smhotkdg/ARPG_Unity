@@ -16,7 +16,7 @@ namespace Game.Runtime
         public readonly SpriteRenderer Body;
         readonly SpriteRenderer shadow;
         readonly SpriteRenderer hpBg, hpFill, stgBg, stgFill;
-        readonly TextMesh label;
+        readonly TMPro.TextMeshPro label;
         readonly SortingGroup group;
         public readonly List<SpriteRenderer> Extras = new List<SpriteRenderer>();
         readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock();

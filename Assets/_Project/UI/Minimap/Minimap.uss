@@ -1,4 +1,0 @@
-/* web ui.css .minimap · .bigmap */
-.minimap { position: absolute; right: 12px; top: 12px; border-width: 2px; border-color: #5a4a32; background-color: rgba(8, 6, 10, 0.55); overflow: hidden; }
-.bigmap { position: absolute; left: 210px; top: 60px; width: 860px; padding: 8px; background-color: rgba(8, 6, 10, 0.7); border-width: 2px; border-color: #5a4a32; }
-.bigmap-title { font-size: 16px; color: #d4af37; margin-bottom: 4px; }

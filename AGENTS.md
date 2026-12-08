@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-07 · 현재 버전 **u0.9.0** (웹 기준 v0.19.1) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-08 · 현재 버전 **u0.11.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -34,9 +34,11 @@ Assets/_Project/
   Scripts/Art/       엔진 비의존 코드 그림(textures.ts)·ZzFX·PNG/WAV 굽기 (asmdef Game.Art)
   Scripts/Runtime/   Unity 의존 게임 코드 (U2부터): GameRunner·MapView·ActorView·HandRigView·FxView·CameraRig·InputBridge
   Scripts/Runtime/Debug/  디버그 HUD (IMGUI, F1)
-  Scripts/Runtime/UI/     UI Toolkit 화면 C# (U3): UiRoot·HudView·OverlayViews·MinimapView·GameUi
-  UI/<화면>/         UXML·USS (UI/Common/theme.uss 공통), Fonts/ 글꼴(OFL)
-  Resources/UiAssets.asset  UI 자산 목록 (에디터가 자동 생성)
+  Scripts/Runtime/UI/     uGUI 화면 C# (u0.10~): Core/(UiRoot·UiScreens·ViewBase·UiPool…) · Widgets/·Views/(View = 참조+Set+이벤트) · Presenters/(순수 C#, 값 계산·Sim 연결)
+  UI/Prefabs/Widgets/  공용 위젯 프리팹(버튼·칸·줄·카드…) + 변형     UI/Prefabs/Screens/  화면 프리팹 ← 모양의 원본 (에디터에서 직접 고친다)
+  UI/UiScreens.asset   화면 ID → 프리팹 + 캔버스 층     UI/UiColors.asset  데이터 색(희귀도·원소)·커서만     UI/Samples/*.asset  미리보기 샘플
+  Resources/UiRoot.prefab  캔버스 6층 + EventSystem (씬에는 이것만)
+  Fonts/             글꼴(OFL) · Fonts/TMP/ TMP 동적 SDF(Noto Sans KR·Galmuri + OS 대체)
   Resources/Shaders/ SpriteFlash (흰색 채우기)
   Scripts/Editor/    에디터 도구 (Game.Editor): 동기화 메뉴, PixelArtImporter, 프로젝트 설정
   Data/              웹 src/data/*.json 동기화본 (직접 수정 금지)
@@ -44,8 +46,8 @@ Assets/_Project/
   Settings/          URP 에셋, PixelArtImport.json(PPU·필터 — 값은 이 파일 하나에)
   Tests/EditMode/    NUnit (asmdef Game.Core.Tests)
   Tests/Golden/      TS가 만든 기준 결과 JSON (npm run golden 으로만 갱신)
-  Scenes/            Boot.unity (코드로 생성: Tools/Setup)
-  Generated/         코드가 만든 에셋(Textures/*.png, Audio/*.wav — Tools/Bake Generated 또는 simcheck bake)
+  Scenes/            Game.unity (게임) · UI_Gallery.unity (UI 미리보기, Tools/UI/Gallery Scene)
+  Generated/         코드가 만든 에셋(Textures/*.png, Audio/*.wav — Tools/Bake Generated 또는 simcheck bake, UI/*.png — Tools/UI/Setup)
 tools/               sync.mjs · golden/export.ts · unity-test.mjs · paths.json · unity-path.json
 docs/                core-map.md (TS ↔ C# 대응표)
 ```
@@ -53,6 +55,16 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - **Core는 UnityEngine을 참조하지 않는다** (asmdef `noEngineReferences: true`, 참조는 Newtonsoft.Json뿐). 시간·저장소·로그가 필요하면 인터페이스로 주입한다 (`JsClock`, `ISaveStore`).
 - **씬·프리팹은 가능한 한 코드로 생성한다.** 자동 생성물은 `Generated/` 폴더에 둔다.
 - **사용자가 에디터에서 직접 고친 파일은 `git diff`로 확인한 뒤 덮어쓰지 않는다.** 생성 코드는 "없으면 만들기"가 기본이다 (예: `CreateBootScene`은 이미 있으면 그대로 둔다).
+
+## 2-1. UI 규칙 (u0.11.0~)
+
+- **프리팹이 원본이다.** 위치·크기·색·장식은 `UI/Prefabs/`에서 고친다. 화면을 코드로 만드는 생성기는 없다(u0.11.0에서 지움). 1회용 도구 `Editor/UiSetup.cs`(TMP 글꼴·기본 스프라이트)만 남았다.
+- **View / Presenter 분리**: View(`Views/`·`Widgets/`, MonoBehaviour)는 `[SerializeField]` 참조 + `Set…` 함수 + 이벤트만, 300줄 이하. `transform.Find`·`GameObject.Find`·`new GameObject`·`AddComponent`·Sim 접근 금지. 반복 요소는 템플릿 + `UiPool`. Presenter(`Presenters/`, 순수 C#)는 `UnityEngine.UI`·TMP를 쓰지 않는다.
+- 참조가 비면 그 기능만 끄고 경고 한 번(`ViewBase.Has`). 없어도 되는 참조는 `[Optional]`. Inspector의 **Auto Bind**는 이름이 같은 자식을 연결한다.
+- 상태 모양은 `UiStateSwitch`(상태별 자식 켜기) + `UiStateLook`(색·투명도). 호버·비활성 모양은 `UiHoverLook`.
+- 화면 갈아끼우기 = 새 프리팹에 같은 View를 붙이고 `UiScreens.asset`의 칸만 바꾼다(코드 수정 없음).
+- 이름 PascalCase, 계층 깊이 6 이하(중첩 프리팹 안쪽은 따로 셈), 장식 글자는 Raycast Target 끔, 레거시 Text 금지, 투명 글자 금지.
+- 확인: `Tools/UI/Validate`(0건이어야 함) · EditMode `UiPrefabTests` · `Scenes/UI_Gallery.unity` · `Tools/UI/Capture Gallery`(세 해상도 PNG).
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -148,3 +160,10 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.9.0 | TS 이식 버그 5개는 Unity 쪽에서만 고친다. 바뀐 골든 케이스는 `Tests/Golden/Unity/<module>.unity.json`("Unity 기준", 테스트 이름 `[Unity기준]`), 새 동작은 `UnityBasisTests` | 웹 골든은 계속 `npm run golden`으로 갱신하고, 의도한 차이만 따로 보이게 |
 | u0.9.0 | rng 상태는 32비트로 자른다 (2^53 전까지 웹과 비트 단위로 같음) | 세이브에 rng 상태가 없어 호환 영향 없음 |
 | u0.8.0 | 플랫폼 기능은 `IPlatformServices`(업적·통계·클라우드) + `NullPlatformServices`. 세이브 폴더 `saves/*.json`이 Steam Auto-Cloud 패턴 하나로 맞는다 | Steamworks 패키지 없이 자리만 |
+| u0.10.0 | UI Toolkit → uGUI(Canvas) + TextMeshPro 전환. Canvas Scaler 1920×1080 Match 0.5, 캔버스 6층(HUD·패널·모달·툴팁/끌기·알림·튜토리얼, 정렬 10~60), EventSystem + InputSystemUIInputModule | 사용자 결정: 에디터에서 직접 수정 |
+| u0.10.0 | 좌표: 웹 px × 1.5 = 캔버스 단위 (`UiRoot.K`) | 웹 1280×720 ↔ 기준 1920×1080 |
+| u0.10.0 | TMP 글꼴 = Noto Sans KR·Galmuri 동적 SDF + OS 대체(Segoe UI Symbol·Historic·Emoji, 맑은 고딕) | 룬·상형 문자·기호 글자가 빠지지 않게 |
+| u0.10.0 | 월드 글자 = TextMeshPro(`WorldText`), 피해 숫자는 FxPool | blocked #2 풀림 |
+| u0.11.0 | UI = 프리팹이 원본, View/Presenter 분리, 이름 찾기 제거, 실행 중 테마 없음(UiTheme → UiColors: 데이터 색·커서만) | 사용자 결정: 보기 변경 쉽게 |
+| u0.11.0 | 프리팹은 1회용 생성기로 굳힌 뒤 생성기 삭제. 앞으로 프리팹만 고친다 | 원본이 두 곳이면 어긋난다 |
+| u0.11.0 | 샘플 데이터 = `UI/Samples/*.asset`(UiSample: 문서 줄·개수·비율), 프리팹 편집 중 Preview Sample은 저장 때 되돌린다 | 프리팹에 샘플 값이 남지 않게 |

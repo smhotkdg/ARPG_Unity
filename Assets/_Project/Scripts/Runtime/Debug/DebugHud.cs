@@ -58,7 +58,7 @@ namespace Game.Runtime
                 if (GUILayout.Button("웹 세이브 가져오기 (import/v3.json)")) g.Status = g.ImportWebSave();
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button("골드 +5000")) { g.Profile.Gold += 5000; g.Profile.Crystals += 20; g.Persist(); g.Ui?.Town?.Render(); }
-                if (GUILayout.Button("튜토리얼 끄기")) { UI.Tutorials.Disabled = !UI.Tutorials.Disabled; g.Status = UI.Tutorials.Disabled ? "튜토리얼 끔" : "튜토리얼 켬"; }
+                if (GUILayout.Button("튜토리얼 끄기")) { UI.TutorialsPresenter.Disabled = !UI.TutorialsPresenter.Disabled; g.Status = UI.TutorialsPresenter.Disabled ? "튜토리얼 끔" : "튜토리얼 켬"; }
                 if (GUILayout.Button("닫기")) Open = false;
                 GUILayout.EndHorizontal();
                 GUILayout.EndArea();
