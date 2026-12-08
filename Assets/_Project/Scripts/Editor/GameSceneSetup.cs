@@ -39,20 +39,10 @@ namespace Game.EditorTools
                 if (EditorSceneManager.GetActiveScene().isDirty && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(GameScenePath));
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
-                var cam = camGo.AddComponent<Camera>();
-                cam.orthographic = true; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
-                camGo.transform.position = new Vector3(0, 0, -10);
-                camGo.AddComponent<UniversalAdditionalCameraData>();
-                var ppc = camGo.AddComponent<PixelPerfectCamera>();
-                ppc.assetsPPU = 64; ppc.refResolutionX = 960; ppc.refResolutionY = 540;
-                ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-                var rig = camGo.AddComponent<CameraRig>();
-                var gridGo = new GameObject("Grid");
-                var grid = gridGo.AddComponent<Grid>(); grid.cellLayout = GridLayout.CellLayout.Isometric; grid.cellSize = new Vector3(1, 0.5f, 1);
-                var game = new GameObject("Game");
-                var runner = game.AddComponent<GameRunner>(); runner.CameraRig = rig; runner.Grid = grid;
-                game.AddComponent<DebugHud>();
+                // u0.12.0: 카메라·게임 오브젝트는 World/Prefabs의 프리팹으로 (씬에서 고친 값은 프리팹 덮어쓰기로 남는다)
+                var camGo = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/World/Prefabs/Main Camera.prefab"));
+                var game = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/World/Prefabs/Game.prefab"));
+                game.GetComponent<GameRunner>().CameraRig = camGo.GetComponent<CameraRig>();
                 EditorSceneManager.SaveScene(scene, GameScenePath);
                 Debug.Log("[Setup] " + GameScenePath + " 생성");
             }

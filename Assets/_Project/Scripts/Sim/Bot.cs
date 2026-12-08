@@ -8,7 +8,7 @@ namespace Game.Sim
 {
     public class CombatBot
     {
-        public static readonly Dictionary<string, string> BASES = new Dictionary<string, string>
+        public static Dictionary<string, string> BASES = new Dictionary<string, string>
         {
             ["machete"] = "rusty_machete", ["cleaver"] = "rusty_cleaver", ["pickaxe"] = "hand_pick", ["harpoon"] = "crowbar", ["firearm"] = "six_shooter", ["kit"] = null,
         };

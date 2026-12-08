@@ -14,8 +14,8 @@ namespace Game.Core
 
     public static class Salvage
     {
-        public static readonly JObject SALVAGE = Db.Raw("salvage");
-        public static readonly string[] MATERIAL_IDS = { "scrap", "parts", "essence" };
+        public static JObject SALVAGE = Db.Raw("salvage");
+        public static string[] MATERIAL_IDS = { "scrap", "parts", "essence" };
         public static string MaterialName(string m) => (string)SALVAGE["materials"][m]["name"];
         public static JsDict<double> EmptyMaterials() => new JsDict<double> { ["scrap"] = 0, ["parts"] = 0, ["essence"] = 0 };
         static bool T(double v) => v != 0 && !double.IsNaN(v);
@@ -63,8 +63,8 @@ namespace Game.Core
             return false;
         }
 
-        static readonly string[] RARITY_ORDER = { "normal", "magic", "rare", "unique" };
-        static readonly string[] QUALITY_ORDER = { "crude", "normal", "superior", "elite" };
+        static string[] RARITY_ORDER = { "normal", "magic", "rare", "unique" };
+        static string[] QUALITY_ORDER = { "crude", "normal", "superior", "elite" };
 
         /// <summary>일괄 정리 대상: 창고의 장비 중 조건에 맞는 것 (잠김·고대 주문·유니크·수집가 요청은 제외하고 이유를 센다)</summary>
         public static BulkTargetsResult BulkTargets(Profile p, BulkFilter f)

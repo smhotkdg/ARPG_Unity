@@ -33,8 +33,8 @@ namespace Game.Core
             }
         }
 
-        static readonly double SQRT2 = Math.Sqrt(2);
-        static readonly (int dx, int dy, double cost)[] DIRS = { (1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQRT2), (1, -1, SQRT2), (-1, 1, SQRT2), (-1, -1, SQRT2) };
+        static double SQRT2 = Math.Sqrt(2);
+        static (int dx, int dy, double cost)[] DIRS = { (1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQRT2), (1, -1, SQRT2), (-1, 1, SQRT2), (-1, -1, SQRT2) };
 
         public static List<Vec> FindPath(GameMap map, Vec from, Vec to, int maxNodes = 4000)
         {

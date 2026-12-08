@@ -27,8 +27,8 @@ namespace Game.Core
 
     public static class Gamble
     {
-        public static readonly string[] GAMBLE_KINDS = { "sealedChest", "gambler", "runeDice", "corruption" };
-        public static readonly JsDict<string> GAMBLE_NAMES = new JsDict<string> { ["sealedChest"] = "봉인된 석관", ["gambler"] = "암시장 상인", ["runeDice"] = "석판 맞추기", ["corruption"] = "저주 각인", ["relic"] = "진품 감정" };
+        public static string[] GAMBLE_KINDS = { "sealedChest", "gambler", "runeDice", "corruption" };
+        public static JsDict<string> GAMBLE_NAMES = new JsDict<string> { ["sealedChest"] = "봉인된 석관", ["gambler"] = "암시장 상인", ["runeDice"] = "석판 맞추기", ["corruption"] = "저주 각인", ["relic"] = "진품 감정" };
         static JObject G => Items.GAMBLE;
 
         public static PityCfg PityOf(string kind, Profile p = null)

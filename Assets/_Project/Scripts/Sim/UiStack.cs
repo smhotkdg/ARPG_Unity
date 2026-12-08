@@ -15,7 +15,7 @@ namespace Game.Sim
 
     public class UiStack
     {
-        public static readonly UiStack Instance = new UiStack();
+        public static UiStack Instance = new UiStack();
         List<UiEntry> items = new List<UiEntry>();
         /// <summary>같은 id가 이미 있으면 맨 위로 옮긴다</summary>
         public void Push(UiEntry e)

@@ -12,8 +12,8 @@ namespace Game.Core
     /// <summary>자세. 키: ma mr mz oa or oz w lean sq push spin hide dark glow flash offFlash</summary>
     public class Pose
     {
-        public static readonly string[] KEYS = { "ma", "mr", "mz", "oa", "or", "oz", "w", "lean", "sq", "push", "spin", "hide", "dark", "glow", "flash", "offFlash" };
-        static readonly Dictionary<string, int> idx = KEYS.Select((k, i) => (k, i)).ToDictionary(x => x.k, x => x.i);
+        public static string[] KEYS = { "ma", "mr", "mz", "oa", "or", "oz", "w", "lean", "sq", "push", "spin", "hide", "dark", "glow", "flash", "offFlash" };
+        static Dictionary<string, int> idx = KEYS.Select((k, i) => (k, i)).ToDictionary(x => x.k, x => x.i);
         public readonly double[] V = new double[KEYS.Length];
         public double this[string k] { get => V[idx[k]]; set => V[idx[k]] = value; }
         public static bool IsKey(string k) => idx.ContainsKey(k);
@@ -27,7 +27,7 @@ namespace Game.Core
 
     public static class HandAnims
     {
-        public static readonly JObject HAND = WithOverrides(Db.Raw("handAnims"));
+        public static JObject HAND = WithOverrides(Db.Raw("handAnims"));
         /// <summary>u0.3.0 Data/Overrides/handAnims.json이 있으면 깊게 덮어쓴다 (동기화본 Data/를 고치지 않고 손 리그 조정)</summary>
         static JObject WithOverrides(JObject baseJ)
         {

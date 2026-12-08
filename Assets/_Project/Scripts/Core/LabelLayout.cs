@@ -36,7 +36,7 @@ namespace Game.Core
 
     public static class LabelLayout
     {
-        public static readonly LabelsCfg LABELS = Db.Get<LabelsCfg>("labels");
+        public static LabelsCfg LABELS = Db.Get<LabelsCfg>("labels");
         /// <summary>접힌 더미의 '희귀 N' = 레어 이상 (controls.ts PICK_RANK.rare)</summary>
         const double RARE_RANK = 6;
 

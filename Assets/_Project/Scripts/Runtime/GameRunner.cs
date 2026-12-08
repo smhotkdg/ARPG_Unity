@@ -14,7 +14,7 @@ namespace Game.Runtime
     {
         public static GameRunner Instance;
         public CameraRig CameraRig;
-        public Grid Grid;
+        [Tooltip("u0.12.0부터 쓰지 않는다 (Map 프리팹에 Grid가 있다). 씬에 남은 Grid는 지워도 된다")] public Grid Grid;
 
         public Profile Profile;
         public RunState Run;
@@ -49,6 +49,7 @@ namespace Game.Runtime
             Db.DataDir = Path.Combine(Application.streamingAssetsPath, "Data");
 #endif
             Store = SmokeTest.Requested ? (ISaveStore)new MemorySaveStore() : new FileSaveStore(Path.Combine(Application.persistentDataPath, "saves"));   // 자동 확인은 실제 세이브를 건드리지 않는다
+            DataTools.CheckAndLog();   // u0.12.0: 빠진 키·틀린 타입·없는 id를 콘솔에 (게임은 계속)
             Profile = Save.LoadProfile(Store);
             if (CameraRig == null) CameraRig = (Camera.main != null ? Camera.main : new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>()).gameObject.GetComponent<CameraRig>() ?? Camera.main.gameObject.AddComponent<CameraRig>();
             CameraRig.Setup();
@@ -62,7 +63,7 @@ namespace Game.Runtime
         }
         /// <summary>마우스가 UI(디버그 HUD 포함) 위인가 — 월드 클릭을 막는다</summary>
         public bool PointerOverUi => DebugHud.PointerOverHud || (Ui != null && Ui.PointerOver());
-        void OnDestroy() { Input.Dispose(); if (Instance == this) Instance = null; }
+        void OnDestroy() { Input.Dispose(); World.HitstopScale = 1; if (Instance == this) Instance = null; }
 
         /// <summary>판 없이 베이스캠프에서 시작 (web BootScene → Town). 봇·디버그는 NewRun을 바로 부른다</summary>
         public bool StartInTown = true;
@@ -147,8 +148,8 @@ namespace Game.Runtime
             s.EquipmentChanged += SyncEquipment;
             s.GateRequested += kind => { if (Ui != null) Ui.ShowGate(kind); else if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
             s.OnEquipmentChanged();
-            worldRoot = new GameObject("World").transform;
-            Map = new MapView(s.World, Grid, worldRoot);
+            worldRoot = WorldConfig.I.Prefabs.Spawn("Group", null, "World").transform;
+            Map = new MapView(s.World, worldRoot);
             Entities = new EntityViews(s, worldRoot);
             Fx = new FxView(worldRoot) { Cam = CameraRig, Settings = Profile.Settings, ViewOf = a => a == s.World.Player ? PlayerView : Entities.ViewOf(a) };
             Fx.OnSfx = (n, v, p, bus, delay) => Audio.Play(n, v, p, Profile.Settings, bus, delay);
@@ -223,7 +224,7 @@ namespace Game.Runtime
                 else if (c.Hovered != null) k = "attack";
                 else if (Entities.ItemAtScreen(wx, wy, "sprite") != null) k = "item";
             }
-            CursorArt.Set(k);
+            CursorArt.Set(Tune.Feel.CursorReact ? k : "default");
         }
 
         void MakePlayerView()
@@ -231,10 +232,14 @@ namespace Game.Runtime
             var w = Session.World; var settings = Profile.Settings;
             var scale = settings.PixelCrisp ? 4.0 / 3 : 1.5;   // VIEW.playerSprite crispScale / scale
             ArtLib.LoadChibi();
-            PlayerView = new ActorView(worldRoot, "Player", ArtLib.Chibi("idle_se_0") ?? ArtLib.Code("warrior"), scale);
-            if (w.HandArt && ArtLib.Chibi("idle_se_0") != null)
+            var go = WorldConfig.I.Prefabs.Spawn("Player", worldRoot, "Player");
+            PlayerView = new ActorView(go.GetComponent<ActorParts>(), ArtLib.Chibi("idle_se_0") ?? ArtLib.Code("warrior"), scale);
+            var rigParts = go.GetComponent<HandRigParts>();
+            var useRig = w.HandArt && ArtLib.Chibi("idle_se_0") != null && rigParts != null;
+            if (rigParts != null) foreach (var sr in new[] { rigParts.Weapon, rigParts.Offhand, rigParts.OffHand, rigParts.MainHand, rigParts.Glow }) if (sr) sr.gameObject.SetActive(useRig);
+            if (useRig)
             {
-                Rig = new HandRigView(PlayerView, worldRoot);
+                Rig = new HandRigView(PlayerView, rigParts, worldRoot);
                 var dust = Game.Art.ColorUtil.Lighten(Game.Art.ColorUtil.Hex((string)GameData.GetDepth(Run.Depth).Biome["floor"][0]), 25);
                 Rig.OnTurn = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.35, dust);
                 Rig.OnStep = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.25, dust);
@@ -314,7 +319,9 @@ namespace Game.Runtime
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Ui?.Escape();
             if (Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame) Screen.fullScreen = !Screen.fullScreen;
+            if (Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame && DataTools.Allowed) { Status = DataTools.Reload(); Ui?.Notify.Toast(Status); }
             Platform.PlatformServices.Current.Tick();
+            World.HitstopScale = Tune.Feel.HitstopScale;   // u0.12.0 FeelSettings (플레이 중 바로 반영)
             if (Session == null) { CursorArt.Set("default"); Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
             var dtReal = Session.Paused ? 0 : Time.deltaTime * TimeScale;
             if (LastResult == null)

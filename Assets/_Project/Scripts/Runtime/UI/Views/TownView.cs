@@ -66,7 +66,7 @@ namespace Game.Runtime.UI
         public override void PreviewSample() => ApplySample(null);
         public override void ApplySample(UiSample s)
         {
-            SetHeader(s ? s.Title : "RUNE · ARPG", "원정 12 · 탈출 9 · 사망 3 · 최고 지하 7층");
+            SetHeader(s ? s.Title : "저주받은 원정대", "원정 12 · 탈출 9 · 사망 3 · 최고 지하 7층");
             SetStashInfo("은행 골드 " + (s ? s.Number : 12500).ToString("N0"), "고철 4 · 정제 부품 2", "창고 10 × 8");
             if (s) s.FillGrid(stash, 10, 8); else if (stash) { stash.SetSize(10, 8, ItemArt.CELL); stash.Clear(); }
             var t = new List<(string, string, string, bool)>(); string[] names = { "석판 보관함", "정비 작업대", "보관함", "개인 수련실", "후원 제단", "시설", "뒷시장", "감정사", "숙영지" };

@@ -10,12 +10,16 @@ namespace Game.Runtime
         readonly List<Vector3> v = new List<Vector3>(); readonly List<Color> c = new List<Color>(); readonly List<int> t = new List<int>();
         public readonly GameObject Go;
 
-        public Gfx(Transform parent, string name, int order)
+        /// <summary>등록표 Gfx 프리팹(MeshFilter + MeshRenderer)으로 하나 만든다</summary>
+        public static Gfx Make(Transform parent, string name, int order)
+            => new Gfx(WorldConfig.I.Prefabs.Spawn("Gfx", parent, name).GetComponent<GfxParts>(), order);
+        /// <summary>이미 있는 메시 오브젝트에 그린다 (배경 프리팹의 천막 등)</summary>
+        public Gfx(GfxParts parts, int order)
         {
-            Go = new GameObject(name); Go.transform.SetParent(parent, false);
-            var mf = Go.AddComponent<MeshFilter>(); mr = Go.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = ArtLib.SpriteMat; mr.sortingOrder = order;
-            mesh = new Mesh(); mesh.MarkDynamic(); mf.mesh = mesh;
+            Go = parts.gameObject; mr = parts.Renderer;
+            if (mr.sharedMaterial == null) mr.sharedMaterial = ArtLib.SpriteMat;
+            mr.sortingOrder = order;
+            mesh = new Mesh(); mesh.MarkDynamic(); parts.Filter.mesh = mesh;
         }
         public int Order { set => mr.sortingOrder = value; }
         public void Clear() { v.Clear(); c.Clear(); t.Clear(); }

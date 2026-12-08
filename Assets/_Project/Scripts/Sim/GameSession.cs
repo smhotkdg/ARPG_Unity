@@ -27,7 +27,7 @@ namespace Game.Sim
 
     public partial class GameSession
     {
-        public static readonly string[] MAP_NAMES = { "유적 1구역", "유적 2구역", "유적 3구역", "대제사장의 방" };
+        public static string[] MAP_NAMES = { "유적 1구역", "유적 2구역", "유적 3구역", "대제사장의 방" };
         public const int BOSS_MAP = 3;
         public const double INTERACT_R = 1.6;
         public const double CHANNEL_TIME = 3;

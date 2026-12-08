@@ -66,7 +66,7 @@ namespace Game.Sim
     /// <summary>audio/sfx.ts의 소리 고르기 규칙</summary>
     public static class SfxRules
     {
-        public static readonly JObject SFX = Db.Raw("sfx");
+        public static JObject SFX = Db.Raw("sfx");
         public static (string swing, string hit, string shell) WeaponSounds(string weaponType, string baseId = null)
         {
             var W = (JObject)SFX["weapons"];

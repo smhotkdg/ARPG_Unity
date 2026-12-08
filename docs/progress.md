@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.11.0 완료 (u0.10.0 + u0.11.0, 2026-12-08)
+## 지금 버전: u0.12.0 완료 → 다음 u0.13.0 (2026-12-08)
 
 ### u0.10/u0.11 계획 (2026-12-08)
 - MCP 붙음(ARPG_Unity@bbd6333a, stdio). com.unity.ugui 2.6.0 추가함. 활성 씬 = Game.unity(사용자).
@@ -58,6 +58,16 @@
 
 ## u0.11.0 완료 (2026-12-08)
 - 생성기 삭제(프리팹이 원본), Tools/UI/Validate 0건, UiPrefabTests, UI_Gallery 씬, UI/Samples 10개, Preview Sample 되돌림, Hierarchy 참조 표시, docs/ui-guide.md. EditMode 2,735 통과. 보고서 docs/reports/u0.11.0.md
+
+## u0.12.0 완료 (2026-12-08)
+- 월드 프리팹 35종 + 이펙트 변형 6 (World/Prefabs, WorldPrefabs.asset, Resources/WorldConfig.asset), 생성기 삭제
+- Feel 에셋 3개, ArtLib Overrides 순서 + Export Placeholders(98개), Tile 16 + TileSet + Palette, 데이터 원본 Unity(sync 경고, GoldenData, Reload F5, DataCheck)
+- World_Gallery 씬, Sim partial 분할, §0 UI(디버그 버튼 오른쪽 아래, 창고 10×8, 제목 「저주받은 원정대」+띠)
+- DataReload를 readonly 정적 필드 대신 [KeepOnReload]로 (Mono 상수 접기로 에디터가 멈추던 것)
+- EditMode 2,740 통과 · Validate 0 · 봇 5×3 기준과 같음. 보고서 docs/reports/u0.12.0.md
+
+## u0.13.0 계획
+- §1 DebugPanel(uGUI) + ` 콘솔(자동완성·기록) · §2 Hand Rig Editor 창 · §3 ADD 블렌드·줌 펀치(Feel 토글) · §4 PlayMode 입력 테스트 · §5 성능(40마리) · §6 빌드·봇 비교
 
 ## 다음 할 일
 - 사용자 확인: u0.10.0·u0.11.0 보고서 1장 체크리스트 (호버·휠·키 설정·튜토리얼, Hierarchy 굵은 표시, Preview Sample 되돌림)

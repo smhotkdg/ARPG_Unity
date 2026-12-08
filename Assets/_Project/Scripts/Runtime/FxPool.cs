@@ -1,4 +1,5 @@
-// u0.8.0 성능: 연출용 스프라이트·월드 글자 오브젝트 풀. 동작(그림·순서·시간)은 그대로, 만들고 지우는 대신 숨겼다가 다시 쓴다.
+// u0.8.0 성능 풀 → u0.12.0 프리팹 풀: 등록표(WorldPrefabs)의 프리팹을 Instantiate하고, 다 쓰면 숨겼다가 다시 쓴다.
+// 동작(그림·순서·시간)은 그대로. 코드로 GameObject를 만들지 않는다.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,59 +7,63 @@ namespace Game.Runtime
 {
     public class FxPool
     {
-        /// <summary>풀에서 나온 오브젝트 표시 (0 = 스프라이트, 1 = 글자)</summary>
-        public class Tag : MonoBehaviour { public int Kind; }
-        readonly Stack<SpriteRenderer> sprites = new Stack<SpriteRenderer>();
-        readonly Stack<TMPro.TextMeshPro> texts = new Stack<TMPro.TextMeshPro>();
+        readonly Dictionary<GameObject, Stack<PoolItem>> free = new Dictionary<GameObject, Stack<PoolItem>>();
         readonly Transform root;
         public int Created, Reused;
         public FxPool(Transform root) { this.root = root; }
 
-        public SpriteRenderer Sprite(string name)
+        static WorldPrefabs P => WorldConfig.I.Prefabs;
+
+        /// <summary>프리팹 하나 꺼내기 (parent 없으면 풀 루트 아래)</summary>
+        public GameObject Spawn(GameObject prefab, Transform parent = null, string name = null)
         {
-            while (sprites.Count > 0)
-            {
-                var sr = sprites.Pop(); if (!sr) continue;
-                Reused++;
-                var go = sr.gameObject; go.name = name; go.transform.SetParent(root, false);
-                go.transform.localRotation = Quaternion.identity; go.transform.localScale = Vector3.one;
-                sr.flipX = false; sr.flipY = false; sr.enabled = true; sr.drawMode = SpriteDrawMode.Simple;
-                go.SetActive(true);
-                return sr;
-            }
+            var at = parent != null ? parent : root;
+            if (free.TryGetValue(prefab, out var st))
+                while (st.Count > 0)
+                {
+                    var it = st.Pop(); if (!it) continue;
+                    Reused++;
+                    it.transform.SetParent(at, false); it.ResetLook();
+                    if (name != null) it.gameObject.name = name;
+                    it.gameObject.SetActive(true);
+                    return it.gameObject;
+                }
             Created++;
-            var g = new GameObject(name); g.transform.SetParent(root, false);
-            g.AddComponent<Tag>().Kind = 0;
-            return g.AddComponent<SpriteRenderer>();
+            var go = Object.Instantiate(prefab, at, false);
+            if (name != null) go.name = name;
+            var pi = go.GetComponent<PoolItem>(); if (pi != null) pi.Capture(prefab);
+            return go;
+        }
+        public GameObject Spawn(string kind, Transform parent = null, string name = null) => Spawn(P.Kind(kind), parent, name);
+
+        /// <summary>그림 키의 이펙트 스프라이트 (등록표 Fx 칸 → 없으면 Fx_Sprite). 프리팹에 그림이 있으면 그 그림, 없으면 ArtLib</summary>
+        public SpriteRenderer Sprite(string key)
+        {
+            var go = Spawn(P.FxFor(key), null, key);
+            var sr = go.GetComponent<SpriteRenderer>();
+            var pi = go.GetComponent<PoolItem>();
+            if (pi == null || pi.Sprite == null) sr.sprite = ArtLib.Code(key);
+            return sr;
         }
 
-        public TMPro.TextMeshPro Text(string text, double px, Color color, int order)
+        /// <summary>월드 글자 (피해 숫자 프리팹: 글자 + 그림자)</summary>
+        public TMPro.TextMeshPro Text(string text, double px, Color color, int order, string kind = "DamageNumber")
         {
-            while (texts.Count > 0)
-            {
-                var tm = texts.Pop(); if (!tm) continue;
-                Reused++;
-                tm.transform.SetParent(root, false); tm.transform.localRotation = Quaternion.identity;
-                WorldText.Reset(tm, text, px, color, order);
-                tm.gameObject.SetActive(true);
-                return tm;
-            }
-            Created++;
-            var t = WorldText.Make(root, text, px, color, order);
-            t.gameObject.AddComponent<Tag>().Kind = 1;
-            return t;
+            var tm = Spawn(kind).GetComponent<TMPro.TextMeshPro>();
+            WorldText.Reset(tm, text, px, color, order);
+            return tm;
         }
 
-        /// <summary>풀 오브젝트면 숨기고 돌려놓는다. 다른 부품이 붙었으면(자식 등) 그냥 지운다</summary>
+        /// <summary>풀 프리팹이면 숨기고 돌려놓는다. 자식 구성이 바뀌었거나(다른 것이 붙음) 풀 대상이 아니면 지운다</summary>
         public void Release(GameObject go)
         {
             if (!go) return;
-            var tag = go.GetComponent<Tag>();
-            var extraChildren = tag != null && go.transform.childCount > (tag.Kind == 1 ? 1 : 0);
-            if (tag == null || extraChildren || go.GetComponents<Component>().Length != (tag != null && tag.Kind == 1 ? 4 : 3)) { Object.Destroy(go); return; }
+            var pi = go.GetComponent<PoolItem>();
+            if (pi == null || !pi.Reusable || pi.Source == null || go.transform.childCount != pi.ChildCount) { Object.Destroy(go); return; }
             go.SetActive(false);
-            if (tag.Kind == 0) sprites.Push(go.GetComponent<SpriteRenderer>());
-            else texts.Push(go.GetComponent<TMPro.TextMeshPro>());
+            go.transform.SetParent(root, false);
+            if (!free.TryGetValue(pi.Source, out var st)) free[pi.Source] = st = new Stack<PoolItem>();
+            st.Push(pi);
         }
     }
 }

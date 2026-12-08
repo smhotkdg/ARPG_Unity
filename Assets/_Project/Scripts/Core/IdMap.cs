@@ -7,24 +7,24 @@ namespace Game.Core
 {
     public static class IdMap
     {
-        public static readonly Dictionary<string, string> TABLET_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> TABLET_IDS = new Dictionary<string, string>
         {
             ["fehu"] = "scarab", ["uruz"] = "bull", ["thurisaz"] = "scorpion", ["ansuz"] = "eye", ["raidho"] = "falcon", ["kenaz"] = "flame",
             ["gebo"] = "scales", ["wunjo"] = "ankh", ["hagalaz"] = "storm", ["naudiz"] = "jackal", ["isa"] = "moon", ["jera"] = "sheaf",
             ["eihwaz"] = "pillar", ["perthro"] = "fate_thread", ["algiz"] = "wing", ["sowilo"] = "sun_disc", ["tiwaz"] = "kings_spear", ["berkano"] = "life_tree",
             ["ehwaz"] = "feathered_serpent", ["mannaz"] = "kings_face", ["laguz"] = "wave", ["ingwaz"] = "golden_mask", ["dagaz"] = "dawn_star", ["othala"] = "abyss_gate",
         };
-        public static readonly Dictionary<string, string> INCANTATION_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> INCANTATION_IDS = new Dictionary<string, string>
         {
             ["ember"] = "sun_ember", ["merchants_blessing"] = "pharaoh_wealth", ["crown_of_thorns"] = "scorpion_crown", ["frost_oath"] = "moon_oath",
             ["winters_gate"] = "storm_gate", ["sunspear"] = "sun_disc_spear", ["dawn"] = "morning_star", ["twilight_king"] = "abyss_king",
         };
-        public static readonly Dictionary<string, string> RESONANCE_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> RESONANCE_IDS = new Dictionary<string, string>
         {
             ["steam_burst"] = "sun_moon_clash", ["light_thorns"] = "stinging_dawn", ["frozen_vault"] = "moonlit_treasury",
             ["dawnspear"] = "first_light", ["eternal_winter"] = "endless_night", ["regal_thorns"] = "abyssal_majesty",
         };
-        public static readonly Dictionary<string, string> BASE_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> BASE_IDS = new Dictionary<string, string>
         {
             ["short_sword"] = "rusty_machete", ["broad_sword"] = "field_machete", ["knight_sword"] = "officers_sabre", ["claymore"] = "rusty_cleaver",
             ["grand_blade"] = "great_cleaver", ["flanged_mace"] = "hand_pick", ["war_axe"] = "dig_pickaxe", ["maul"] = "great_pickaxe",
@@ -34,16 +34,16 @@ namespace Game.Core
             ["buckler"] = "leather_shield", ["round_shield"] = "iron_plate_shield", ["tower_shield"] = "storm_lantern", ["leather_gloves"] = "leather_gloves",
             ["chain_gloves"] = "work_gloves", ["gauntlets"] = "brass_gloves",
         };
-        public static readonly Dictionary<string, string> UNIQUE_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> UNIQUE_IDS = new Dictionary<string, string>
         {
             ["gravekeeper_axe"] = "lost_foreman_pick", ["crownless_king"] = "vanished_leader_helm", ["ashen_cuirass"] = "burnt_surveyor_coat", ["deepwarden_grip"] = "abyss_witness_gloves",
         };
-        public static readonly Dictionary<string, string> MONSTER_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> MONSTER_IDS = new Dictionary<string, string>
         {
             ["skeleton_warrior"] = "mummy_laborer", ["skeleton_archer"] = "cursed_marksman", ["ghoul"] = "sand_jackal", ["bat"] = "scarab_swarm",
             ["treasure_goblin"] = "tomb_robber", ["grave_lord"] = "cursed_high_priest",
         };
-        public static readonly Dictionary<string, string> WEAPON_TYPE_IDS = new Dictionary<string, string>
+        public static Dictionary<string, string> WEAPON_TYPE_IDS = new Dictionary<string, string>
         {
             ["greatsword"] = "cleaver", ["hammer"] = "pickaxe", ["spear"] = "harpoon", ["sword"] = "machete", ["bow"] = "firearm",
         };

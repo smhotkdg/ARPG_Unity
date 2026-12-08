@@ -10,7 +10,7 @@ namespace Game.Sim
     public static class MonsterAI
     {
         static Rng rng => GlobalRng.Instance;
-        static readonly JObject AI = (JObject)Db.Raw("monsters")["ai"];
+        static JObject AI = (JObject)Db.Raw("monsters")["ai"];
         static double SurroundStart => (double)AI["surround"]["startDist"];
         static double ArcPerMonster => (double)AI["surround"]["arcPerMonster"];
         static double RangedBehind => (double)AI["rangedBehind"];
@@ -307,7 +307,7 @@ namespace Game.Sim
     public static class BossAI
     {
         static Rng rng => GlobalRng.Instance;
-        static readonly string[] PATTERNS = { "slam", "summon", "charge", "sandpool" };
+        static string[] PATTERNS = { "slam", "summon", "charge", "sandpool" };
 
         public static void UpdateBoss(World w, Monster m, double dt, double d, double slowMul)
         {

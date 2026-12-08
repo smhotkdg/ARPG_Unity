@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25765cdd50c489a4382099d8867adad8, type: 3}
+  m_Name: FeelSettings
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.FeelSettings
+  FollowLerp: 0.14
+  LookAhead: {x: 90, y: 55}
+  LookAheadSpeed: 5
+  ZoomLevels:
+  - {x: 960, y: 540}
+  - {x: 640, y: 360}
+  ShakeMul: 1
+  ShakeDecay: 0
+  HitstopScale: 1
+  FlashMs: 110
+  ScreenFlashMin: 0.01
+  NumberSize: 22
+  CritSize: 36
+  ReactionSize: 32
+  NumberRise: 38
+  BigRise: 52
+  NumberDur: 0.7
+  BigDur: 0.9
+  BigDelay: 0.12
+  NumberJitter: 10
+  NumberDrift: 14
+  NumberColor: {r: 1, g: 1, b: 1, a: 1}
+  CritColor: {r: 1, g: 0.88235295, b: 0.2901961, a: 1}
+  HurtColor: {r: 1, g: 0.2509804, b: 0.2509804, a: 1}
+  CursorReact: 1
+  AddBlend: 1
+  ZoomPunch: 1
+  ZoomPunchMul: 1

@@ -1,0 +1,15 @@
+{
+  "_comment": "v0.9.0 조작·편의 수치. quickPickupRadius: G 빠른 줍기가 걷지 않고 바로 줍는 반경(타일). quickPickupWalkRange: 범위 밖일 때 걸어가서 주울 최대 거리. quickPickupRepeat: G를 누르고 있을 때 연속 줍기 간격(초). nearbyRadius: Tab 주변 목록 반경. inputBufferSec: 스윙·모션 중 누른 스킬 키를 보관하는 시간. labelPadY: 바닥 라벨 클릭 판정 상하 여유(px). spritePickRadius: 라벨이 숨겨진 아이템의 클릭 반경(px). autoPickupRadius: 자동 줍기 거리. (흔들림은 v0.11.0부터 fx.json)",
+  "quickPickupRadius": 1.8,
+  "quickPickupWalkRange": 9,
+  "quickPickupRepeat": 0.15,
+  "nearbyRadius": 2.5,
+  "inputBufferSec": 0.25,
+  "labelPadY": 4,
+  "spritePickRadius": 26,
+  "autoPickupRadius": 0.9,
+  "_v017": "v0.17.0 공격 이동: assistRadius = 액션 모드에서 빈 바닥을 눌렀을 때 커서 주변 이 반경(타일) 안의 적을 대상으로 잡는다. aheadPad = 주력 사거리 + 이만큼 안의 커서 방향 적이 있으면 그 자리에서 휘두른다. range = 사거리 표시 색·투명도",
+  "assistRadius": 1.2,
+  "aheadPad": 0.6,
+  "range": { "color": "#e8dcb8", "outColor": "#ff5a4a", "alpha": 0.5, "fillAlpha": 0.07 }
+}

@@ -3,6 +3,7 @@
     "rootNamespace": "Game.EditorTools",
     "references": [
         "Unity.2D.Sprite.Editor",
+        "Unity.2D.Tilemap.Editor",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Universal.2D.Runtime",
         "Unity.RenderPipelines.Universal.Editor",

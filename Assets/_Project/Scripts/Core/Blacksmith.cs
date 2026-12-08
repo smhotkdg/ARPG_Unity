@@ -12,8 +12,8 @@ namespace Game.Core
 
     public static class Blacksmith
     {
-        public static readonly JObject BLACKSMITH = Db.Raw("blacksmith");
-        static readonly JObject FX = (JObject)Db.Raw("facilities")["facilities"]["blacksmith"]["effects"];
+        public static JObject BLACKSMITH = Db.Raw("blacksmith");
+        static JObject FX = (JObject)Db.Raw("facilities")["facilities"]["blacksmith"]["effects"];
         static double B(string a, string b) => (double)BLACKSMITH[a][b];
         static SmithResult Fail(string reason) => new SmithResult { Ok = false, Reason = reason };
         static double Fx(string key, Profile p, double def)

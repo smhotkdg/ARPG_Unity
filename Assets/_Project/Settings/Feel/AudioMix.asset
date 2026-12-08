@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d407ea1484220c4885647f347ff817c, type: 3}
+  m_Name: AudioMix
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.AudioMix
+  SfxMul: 1
+  AmbientMul: 1
+  Voices: 24
+  Sounds: []
+  WindGain: 0.5
+  HumGain: 0.14
+  HumOvertoneGain: 0.06
+  HumWobble: 0.05
+  AmbientTick: 0.25
+  DripVolume: {x: 0.5, y: 1}
+  InsectVolume: 0.6
+  HeartbeatVolume: 0.6
+  HeartbeatBoost: 0.5
+  Heartbeat2Volume: 0.4
+  Heartbeat2Pitch: 0.9
+  Heartbeat2Delay: 0.16

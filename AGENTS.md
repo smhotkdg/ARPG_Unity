@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-08 · 현재 버전 **u0.11.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-08 · 현재 버전 **u0.12.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -18,12 +18,15 @@
 | 이 저장소 | https://github.com/smhotkdg/ARPG_Unity (`main`), Unity 6000.6.12f1 (Unity 6), URP 2D |
 | 웹 저장소 (비교 기준) | https://github.com/smhotkdg/ARPG — Phaser + TypeScript, **v0.19.1에서 동결** (버그 수정만, 새 기능 없음) |
 | 웹 저장소 로컬 경로 | `tools/paths.json`의 `webRepo` (지금 `../ARPG_web`). 모든 도구가 이 값을 쓴다 |
-| 데이터 원본 | 웹 저장소 `src/data/*.json` → `Assets/_Project/Data/` (동기화본) |
-| 그림 원본 | 웹 저장소 `assets/sprites/**` → `Assets/_Project/Art/` (동기화본) |
+| 데이터 원본 | **u0.12.0부터 Unity** `Assets/_Project/Data/*.json` (웹 v0.19.1에서 가져온 것이 시작점) |
+| 그림 원본 | 웹 `assets/sprites/**` → `Assets/_Project/Art/` (동기화본) + Unity 쪽 `Art/Overrides/`(교체 그림)·`Art/Placeholders/`(내보낸 자리 그림)·`Art/Tiles/` |
 
 - **웹 저장소에는 아무것도 쓰지 않는다.** 골든 내보내기(`tools/golden/export.ts`)도 웹 소스를 상대 경로로 import만 한다. 웹 쪽 tsconfig·설정이 필요하면 이쪽 `tools/tsconfig.json`에서 맞춘다.
-- **원본은 항상 웹 저장소다.** `Assets/_Project/Data/`, `Assets/_Project/Art/`를 직접 고치지 않는다. 수치를 바꾸려면 웹 저장소에서 바꾸고 `npm run sync`. (U4 이후 Unity를 원본으로 바꿀지는 그때 결정.)
-- 동기화한 웹 커밋은 `Assets/_Project/Data/SOURCE.txt`에 남는다.
+- **u0.12.0부터 데이터 원본은 Unity다.** 수치는 `Assets/_Project/Data/*.json`을 직접 고친다(고치는 법: docs/how-to-modify.md).
+  - `npm run sync`·`Tools/Sync Data & Art`는 Unity 데이터를 덮어쓰므로 경고 뒤에만 돈다(`--overwrite-unity-data`). `Art/Overrides`·`Placeholders`·`Tiles`는 지우지 않는다.
+  - 골든·이식 테스트(Game.Core.Tests)는 `Tests/GoldenData/`의 고정 사본을 읽는다. 일부러 규칙을 바꿀 때만 사본을 갱신한다.
+  - 데이터를 고친 뒤 확인: `Tools/Data/Check`(파일·위치·값) → EditMode → `Tools/Bot/Run Bot Set`.
+- 마지막으로 가져온 웹 커밋은 `Assets/_Project/Data/SOURCE.txt`에 남는다.
 
 ## 2. 폴더 규칙
 
@@ -39,7 +42,10 @@ Assets/_Project/
   UI/UiScreens.asset   화면 ID → 프리팹 + 캔버스 층     UI/UiColors.asset  데이터 색(희귀도·원소)·커서만     UI/Samples/*.asset  미리보기 샘플
   Resources/UiRoot.prefab  캔버스 6층 + EventSystem (씬에는 이것만)
   Fonts/             글꼴(OFL) · Fonts/TMP/ TMP 동적 SDF(Noto Sans KR·Galmuri + OS 대체)
-  Resources/Shaders/ SpriteFlash (흰색 채우기)
+  Resources/Shaders/ SpriteFlash (흰색 채우기)    Resources/WorldConfig.asset  월드 설정 묶음 (프리팹 등록표·Feel·타일·재질)
+  World/Prefabs/     월드 프리팹 (Player·Monster·Boss·Loot·Fx_*…) ← 모양의 원본    World/WorldPrefabs.asset  종류 ID → 프리팹 (+ 몬스터·이펙트별 변형)
+  Settings/Feel/     FeelSettings(흔들림·히트스톱·숫자·카메라)·AudioMix·HandRigFeel — 손맛 값은 여기 (코드 상수 없음)
+  Art/Overrides/     교체 그림 <키>.png (ArtLib 1순위)   Art/Placeholders/  Tools/Art/Export Placeholders 결과   Art/Tiles/  타일·TileSet·Palette
   Scripts/Editor/    에디터 도구 (Game.Editor): 동기화 메뉴, PixelArtImporter, 프로젝트 설정
   Data/              웹 src/data/*.json 동기화본 (직접 수정 금지)
   Art/               웹 assets/sprites 동기화본 (직접 수정 금지, 임포트 설정은 코드)
@@ -65,6 +71,15 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 화면 갈아끼우기 = 새 프리팹에 같은 View를 붙이고 `UiScreens.asset`의 칸만 바꾼다(코드 수정 없음).
 - 이름 PascalCase, 계층 깊이 6 이하(중첩 프리팹 안쪽은 따로 셈), 장식 글자는 Raycast Target 끔, 레거시 Text 금지, 투명 글자 금지.
 - 확인: `Tools/UI/Validate`(0건이어야 함) · EditMode `UiPrefabTests` · `Scenes/UI_Gallery.unity` · `Tools/UI/Capture Gallery`(세 해상도 PNG).
+
+## 2-2. 월드 규칙 (u0.12.0~)
+
+- 월드 오브젝트는 **프리팹 + 등록표**로 만든다: `WorldConfig.I.Prefabs.Spawn(종류)`·`Monster(id, 기본)`·`FxFor(그림 키)`, 자주 생기는 것은 `FxPool`(PoolItem). `new GameObject`·`AddComponent`는 타일맵 채우기 말고는 쓰지 않는다.
+- 프리팹 부품은 `World/Parts/*Parts`(ViewBase: [SerializeField] 참조 + Set). 그림 칸이 비면 코드 그림(ArtLib)을 넣는다.
+- 그림 찾는 순서: `Art/Overrides/<키>.png` → `Generated/Textures` → 코드 그림. 피벗은 같은 이름 .json → Placeholders .json → 코드 정의.
+- 손맛 값은 `Tune.Feel/Audio/Rig`에서 읽는다. Sim 규칙 값(데미지·확률)은 JSON에. `World.HitstopScale`은 Runtime이 넣고 봇은 1.
+- 데이터 다시 읽기(`DataReload`, F5·Tools/Data/Reload)는 정적 초기화를 다시 돌린다. **다시 읽는 형식의 참조 정적 필드는 readonly 금지**(Mono JIT 상수 접기 → 옛 개체 참조 → 에디터 멈춤). 진행 중 상태는 `[KeepOnReload]`. 테스트가 확인한다.
+- 확인: `Tools/World/Gallery Scene`(모든 프리팹 + 공격·피격·사망 버튼) · `Tools/Bot/Run Bot Set`(기준과 같아야 함).
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -167,3 +182,11 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.11.0 | UI = 프리팹이 원본, View/Presenter 분리, 이름 찾기 제거, 실행 중 테마 없음(UiTheme → UiColors: 데이터 색·커서만) | 사용자 결정: 보기 변경 쉽게 |
 | u0.11.0 | 프리팹은 1회용 생성기로 굳힌 뒤 생성기 삭제. 앞으로 프리팹만 고친다 | 원본이 두 곳이면 어긋난다 |
 | u0.11.0 | 샘플 데이터 = `UI/Samples/*.asset`(UiSample: 문서 줄·개수·비율), 프리팹 편집 중 Preview Sample은 저장 때 되돌린다 | 프리팹에 샘플 값이 남지 않게 |
+| u0.12.0 | 데이터 원본 = Unity. sync는 경고 + `--overwrite-unity-data`, 골든은 `Tests/GoldenData/` 고정 사본 | 사용자 결정(지시서): 에디터에서 수치를 고친다 |
+| u0.12.0 | 월드 = 프리팹(`World/Prefabs`) + 등록표(`WorldPrefabs.asset`) + 부품 컴포넌트, `Resources/WorldConfig.asset`이 묶음 | UI와 같은 방식: 모양은 에디터, 코드는 값만 |
+| u0.12.0 | 손맛 값 = `Settings/Feel/*.asset` (기본값 = 이전 코드 상수). Sim은 `World.HitstopScale` 하나만 받고 봇은 1 | Sim·봇 결과를 바꾸지 않고 손맛만 조정 |
+| u0.12.0 | 그림 교체 = `Art/Overrides/<키>.png` 1순위, `Tools/Art/Export Placeholders`로 같은 크기 자리 그림 | 코드 그림 키를 그대로 파일 이름으로 |
+| u0.12.0 | 바닥 = Tile 에셋 + `TileSet.asset`(바이옴 → 타일 4장 + 벽), Placeholders 그림을 쓴다 | 팔레트로 칠하거나 그림만 바꿔 끼우기 |
+| u0.12.0 | 데이터 다시 읽기 = 정적 초기화 재실행, 대상 형식의 참조 정적 필드는 readonly 아님 + `[KeepOnReload]` | Mono가 readonly 정적 참조를 상수로 접어 재실행 때 에디터가 멈췄다 |
+| u0.12.0 | Sim 600줄 넘는 파일은 partial로 나눈다 (World·SkillRunner) | 한 파일을 다 읽지 않고 고치게 |
+| u0.12.0 | 봇 결정성 검사는 에디터 안 `Tools/Bot/Run Bot Set`(id 카운터 초기화) | 같은 프로세스에서 다시 돌려도 같은 결과 |

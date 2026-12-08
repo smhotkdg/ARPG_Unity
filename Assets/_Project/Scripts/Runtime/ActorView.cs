@@ -13,10 +13,10 @@ namespace Game.Runtime
     public class ActorView
     {
         public readonly GameObject Root;
+        public readonly ActorParts Parts;
         public readonly SpriteRenderer Body;
         readonly SpriteRenderer shadow;
         readonly SpriteRenderer hpBg, hpFill, stgBg, stgFill;
-        readonly TMPro.TextMeshPro label;
         readonly SortingGroup group;
         public readonly List<SpriteRenderer> Extras = new List<SpriteRenderer>();
         readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock();
@@ -38,54 +38,49 @@ namespace Game.Runtime
 
         class Tw { public double T, Dur, Delay; public bool Yoyo; public Func<double, double> Ease; public Action<double> Set; public Action Done; }
 
-        public static Material FlashMat;
-        static Sprite white;
-        public static Sprite White { get { if (white == null) { var t = new Texture2D(1, 1) { filterMode = FilterMode.Point }; t.SetPixel(0, 0, Color.white); t.Apply(); white = Sprite.Create(t, new Rect(0, 0, 1, 1), new Vector2(0, 0.5f), 1); } return white; } }
-
-        public ActorView(Transform parent, string name, Sprite sprite, double scale = 1, bool hpBar = false, string labelText = null, string labelColor = null, Color? tint = null, bool flying = false, bool bigShadow = false)
+        static Material flashMat;
+        /// <summary>흰색 번쩍임 재질 (WorldConfig.FlashMaterial, 없으면 셰이더로 만든다)</summary>
+        public static Material FlashMat
         {
-            if (FlashMat == null) { var sh = Resources.Load<Shader>("Shaders/SpriteFlash"); if (sh != null) FlashMat = new Material(sh); }
-            Root = new GameObject(name); Root.transform.SetParent(parent, false);
-            group = Root.AddComponent<SortingGroup>();
+            get
+            {
+                if (flashMat == null) flashMat = WorldConfig.I.FlashMaterial;
+                if (flashMat == null) { var sh = Resources.Load<Shader>("Shaders/SpriteFlash"); if (sh != null) flashMat = new Material(sh); }
+                return flashMat;
+            }
+        }
+        static Sprite white;
+        /// <summary>1×1 흰 점 (피벗 왼쪽 가운데) — WorldConfig.WhitePixel</summary>
+        public static Sprite White { get { if (white == null) white = WorldConfig.I.WhitePixel; if (white == null) { var t = new Texture2D(1, 1) { filterMode = FilterMode.Point }; t.SetPixel(0, 0, Color.white); t.Apply(); white = Sprite.Create(t, new Rect(0, 0, 1, 1), new Vector2(0, 0.5f), 1); } return white; } }
+
+        /// <summary>프리팹(ActorParts)에 값 넣기. 프리팹 몸에 그림이 있으면 그 그림, 없으면 sprite(코드 그림)</summary>
+        public ActorView(ActorParts parts, Sprite sprite, double scale = 1, bool hpBar = false, string labelText = null, string labelColor = null, Color? tint = null, bool flying = false, bool bigShadow = false)
+        {
+            Parts = parts; Root = parts.gameObject;
+            group = parts.Group;
             BaseScale = scale; this.flying = flying;
-            shadow = Child("shadow", ArtLib.Code("shadow"), -20);
+            shadow = parts.Shadow;
+            if (shadow.sprite == null) shadow.sprite = ArtLib.Code("shadow");
             shadow.transform.localScale = Vector3.one * (float)(scale * (bigShadow ? 2 : 1));
-            Body = Child("body", sprite, 0);
+            Body = parts.Body;
+            var authored = parts.AuthoredBody;
+            if (authored != null) sprite = authored;
+            Body.sprite = sprite;
             if (FlashMat != null) Body.sharedMaterial = FlashMat;
             Height = sprite != null ? (sprite.rect.height - sprite.pivot.y) * scale : 60;
             baseTint = tint;
+            parts.ShowHpBar(hpBar);
             if (hpBar)
             {
-                var y = -Height - 8;
-                hpBg = Rect(0, y, 40, 5, new Color(0, 0, 0, 0.7f), 50, center: true);
-                hpFill = Rect(-19, y, 38, 3, Coords.Col(0xd22d2d), 51);
-                hpBg.enabled = hpFill.enabled = false;
-                stgBg = Rect(0, y + 5, 40, 3, new Color(0, 0, 0, 0.7f), 50, center: true);
-                stgFill = Rect(-19, y + 5, 38, 2, Coords.Col(0xffd030), 51);
-                stgBg.enabled = stgFill.enabled = false;
+                hpBg = parts.HpBg; hpFill = parts.HpFill; stgBg = parts.StgBg; stgFill = parts.StgFill;
+                parts.SetHpVisible(false, false);
             }
-            if (labelText != null)
-            {
-                label = WorldText.Make(Root.transform, labelText, 13, Coords.Css(labelColor ?? "#ffffff"), 60);
-                label.transform.localPosition = Coords.Screen(0, -Height - 22);
-            }
+            parts.SetHeight(Height);
+            parts.ShowLabel(labelText, Coords.Css(labelColor ?? "#ffffff"));
+            parts.ShowShield(false);
             RestoreTint();
         }
 
-        SpriteRenderer Child(string n, Sprite s, int order)
-        {
-            var go = new GameObject(n); go.transform.SetParent(Root.transform, false);
-            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = s; sr.sortingOrder = order;
-            return sr;
-        }
-        /// <summary>웹 rectangle: (x,y)=왼쪽 가운데(center면 가운데), w×h px</summary>
-        SpriteRenderer Rect(double x, double y, double w, double h, Color c, int order, bool center = false)
-        {
-            var sr = Child("rect", White, order); sr.color = c;
-            sr.transform.localPosition = Coords.Screen(center ? x - w / 2 : x, y);
-            sr.transform.localScale = new Vector3(Coords.U(w), Coords.U(h), 1);
-            return sr;
-        }
         static void SetW(SpriteRenderer sr, double w) { var s = sr.transform.localScale; s.x = Coords.U(w); sr.transform.localScale = s; }
 
         public void SetPosition(double tx, double ty, double nowMs, double depthBias = 1)
@@ -99,20 +94,20 @@ namespace Game.Runtime
         public void SetFacing(double dx) { if (Math.Abs(dx) > 0.01) Body.flipX = dx < 0; }
         public void SetHp(double ratio)
         {
-            if (hpFill == null) return;
+            if (hpFill == null || hpBg == null) return;
             var show = ratio < 0.999 && ratio > 0;
             hpBg.enabled = hpFill.enabled = show;
             SetW(hpFill, 38 * Math.Max(0, ratio));
         }
         public void SetStagger(double ratio, bool active, double nowMs)
         {
-            if (stgBg == null) return;
+            if (stgBg == null || stgFill == null) return;
             var show = ratio > 0.01 || active;
             stgBg.enabled = stgFill.enabled = show;
             SetW(stgFill, 38 * Math.Min(1, ratio));
             var c = Coords.Col(active ? 0xfff6a0u : 0xffd030u); c.a = active ? (float)(0.6 + 0.4 * Math.Sin(nowMs / 60)) : 1; stgFill.color = c;
         }
-        public void SetLabel(string t) { if (label != null) label.text = t; }
+        public void SetLabel(string t) { if (Parts.Label != null) WorldText.Set(Parts.Label, t); }
 
         // ---------------- 색 ----------------
         void SetFlash(SpriteRenderer sr, float f)
@@ -216,7 +211,13 @@ namespace Game.Runtime
         /// <summary>방패 미라: 방패가 향한 방향(타일 각도, 라디안)</summary>
         public void SetShieldDir(double tileAngle, bool down)
         {
-            if (shieldImg == null) { guardImg = Child("guard", ArtLib.Code("guard_arc"), -10); shieldImg = Child("shield", ArtLib.Code("mummy_shield"), 5); }
+            if (shieldImg == null)
+            {
+                guardImg = Parts.Guard; shieldImg = Parts.Shield; if (shieldImg == null || guardImg == null) return;
+                if (guardImg.sprite == null) guardImg.sprite = ArtLib.Code("guard_arc");
+                if (shieldImg.sprite == null) shieldImg.sprite = ArtLib.Code("mummy_shield");
+                Parts.ShowShield(true);
+            }
             double dx = Math.Cos(tileAngle), dy = Math.Sin(tileAngle);
             double sx = (dx - dy) * 16, sy = (dx + dy) * 8; var l = JsMath.Hypot(sx, sy); if (l == 0) l = 1;
             var by = -Body.transform.localPosition.y * Coords.PPU;

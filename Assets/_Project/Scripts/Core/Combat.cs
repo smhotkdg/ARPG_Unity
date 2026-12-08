@@ -21,11 +21,11 @@ namespace Game.Core
 
     public static class Combat
     {
-        public static readonly JObject COMBAT_CFG = Db.Raw("combat");
+        public static JObject COMBAT_CFG = Db.Raw("combat");
         static double C(string a, string b) => (double)COMBAT_CFG[a][b];
-        static readonly JObject REACTIONS = Db.Raw("reactions");
-        public static readonly List<ReactionDef> REACTION_DEFS = Json.To<List<ReactionDef>>(REACTIONS["reactions"]);
-        public static readonly HashSet<string> EXECUTE_SKILLS = new HashSet<string>(REACTIONS["executeSkills"].Select(x => (string)x));
+        static JObject REACTIONS = Db.Raw("reactions");
+        public static List<ReactionDef> REACTION_DEFS = Json.To<List<ReactionDef>>(REACTIONS["reactions"]);
+        public static HashSet<string> EXECUTE_SKILLS = new HashSet<string>(REACTIONS["executeSkills"].Select(x => (string)x));
         public static ReactionDef GetReaction(string id) => REACTION_DEFS.FirstOrDefault(r => r.Id == id);
 
         // ---------------- 자원 루프 ----------------

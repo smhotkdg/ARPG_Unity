@@ -29,25 +29,26 @@ namespace Game.Runtime
         double now;
         public bool ShowAllLabels;
 
-        public class LootView { public GroundItem G; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; }
+        public class LootView { public GroundItem G; public LootParts Parts; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; }
 
+        // u0.12.0: 화면 오브젝트는 등록표(WorldPrefabs) 프리팹에서 — 투사체·함정·깃발·설치물은 풀로 다시 쓴다
+        readonly FxPool pool;
         public EntityViews(GameSession session, Transform parent)
         {
-            s = session; root = new GameObject("Entities").transform; root.SetParent(parent, false);
+            s = session;
+            root = WorldConfig.I.Prefabs.Spawn("Group", parent, "Entities").transform;
+            pool = new FxPool(root);
         }
 
-        SpriteRenderer Img(string key, string name = null)
+        /// <summary>종류 프리팹의 스프라이트 하나 (프리팹에 그림이 없으면 코드 그림 key)</summary>
+        SpriteRenderer Img(string kind, string key, string name = null)
         {
-            var go = new GameObject(name ?? key); go.transform.SetParent(root, false);
-            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ArtLib.Code(key); return sr;
+            var sr = pool.Spawn(kind, null, name ?? key).GetComponent<SpriteRenderer>();
+            var pi = sr.GetComponent<PoolItem>();
+            if (pi == null || pi.Sprite == null) sr.sprite = ArtLib.Code(key);
+            return sr;
         }
-        // u0.8.0: 투사체·함정·깃발·설치물 뷰 풀 (생성 직후 상태로 되돌려 다시 쓴다)
-        FxPool pool;
-        SpriteRenderer PImg(string key, string name = null)
-        {
-            if (pool == null) pool = new FxPool(root);
-            var sr = pool.Sprite(name ?? key); sr.sprite = ArtLib.Code(key); sr.color = Color.white; sr.sortingOrder = 0; return sr;
-        }
+        SpriteRenderer PImg(string kind, string key, string name = null) => Img(kind, key, name);
         static void At(SpriteRenderer sr, double tx, double ty, double bias, double hPx = 0)
         {
             var p = Iso.TileToScreen(tx, ty); sr.transform.position = Coords.Screen(p.X, p.Y - hPx);
@@ -63,7 +64,9 @@ namespace Game.Runtime
             else sp = ArtLib.Code(m.Def.Id) ?? ArtLib.Code("mummy_laborer");
             Color? tint = elite == null ? (Color?)null : elite.Id == "burning" ? Coords.Col(0xffb08a) : elite.Id == "hard" ? Coords.Col(0xb8c4ff) : elite.Id == "fast" ? Coords.Col(0xfff0a0) : (Color?)null;
             var scale = elite != null ? (double)GameData.ELITE["scale"] : 1;
-            var v = new ActorView(root, m.Def.Id, sp, scale, hpBar: !isBoss && m.Breakable == null, labelText: elite != null ? $"{elite.Name} {m.Def.Name}" : null, labelColor: "#8fb4ff", tint: tint, flying: m.Def.Behavior == "swarm", bigShadow: m.Def.Id == "cursed_high_priest");
+            var kind = m.Breakable != null ? "Breakable" : isBoss ? "Boss" : "Monster";
+            var parts = pool.Spawn(WorldConfig.I.Prefabs.Monster(m.Def.Id, kind), null, m.Def.Id).GetComponent<ActorParts>();
+            var v = new ActorView(parts, sp, scale, hpBar: !isBoss && m.Breakable == null, labelText: elite != null ? $"{elite.Name} {m.Def.Name}" : null, labelColor: "#8fb4ff", tint: tint, flying: m.Def.Behavior == "swarm", bigShadow: m.Def.Id == "cursed_high_priest");
             Monsters[m] = v;
             return v;
         }
@@ -110,10 +113,10 @@ namespace Game.Runtime
                 else dying[i] = (go, left);
             }
             // ---- 몬스터 투사체 ----
-            SyncSet(proj, w.Projectiles, p => p.Id, p => PImg("arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });
+            SyncSet(proj, w.Projectiles, p => p.Id, p => PImg("Projectile", "arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });
             SyncSet(pproj, w.PlayerProjectiles.Where(p => !p.Ended).ToList(), p => p.Id, p =>
             {
-                var sr = PImg(p.Texture ?? "arrow"); if (p.Tint.HasValue) sr.color = Coords.Col(p.Tint.Value);
+                var sr = PImg("Projectile", p.Texture ?? "arrow"); if (p.Tint.HasValue) sr.color = Coords.Col(p.Tint.Value);
                 sr.transform.localScale = Vector3.one * (float)p.Scale; return sr;
             }, (p, sr) =>
             {
@@ -121,11 +124,11 @@ namespace Game.Runtime
                 var ang = p.Spin.HasValue ? now * p.Spin.Value * 180 / Math.PI : ScreenAng(p.Vx, p.Vy);
                 sr.transform.rotation = ActorView.Rot(ang);
             });
-            SyncSet(traps, w.Traps, t => t.Id, t => PImg("trap"), (t, sr) => { At(sr, t.X, t.Y, -1); sr.sortingOrder = -28000; });
-            SyncSet(banners, w.Banners, b => b.Id, b => PImg("banner"), (b, sr) => At(sr, b.X, b.Y, 1));
+            SyncSet(traps, w.Traps, t => t.Id, t => PImg("Trap", "trap"), (t, sr) => { At(sr, t.X, t.Y, -1); sr.sortingOrder = -28000; });
+            SyncSet(banners, w.Banners, b => b.Id, b => PImg("Banner", "banner"), (b, sr) => At(sr, b.X, b.Y, 1));
             SyncSet(props, w.Props.Where(p => p.Alive).ToList(), p => p.Id, p =>
             {
-                var sr = PImg(p.Kind == "turret" ? "spike" : "glow", p.Kind); sr.color = Coords.Col(p.Color); return sr;
+                var sr = PImg(p.Kind == "turret" ? "Turret" : "Glow", p.Kind == "turret" ? "spike" : "glow", p.Kind); sr.color = Coords.Col(p.Color); return sr;
             }, (p, sr) => At(sr, p.X, p.Y, 1, p.Kind == "turret" ? 0 : 20 + Math.Sin(now * 4) * 4));
             SyncFields(w);
             SyncLoot(dt, fx);
@@ -144,7 +147,7 @@ namespace Game.Runtime
             }
             syncGone.Clear();
             foreach (var k in views.Keys) if (!syncSeen.Contains(k)) syncGone.Add(k);
-            foreach (var k in syncGone) { var v = views[k]; if (v) { if (pool != null) pool.Release(v.gameObject); else UnityEngine.Object.Destroy(v.gameObject); } views.Remove(k); }
+            foreach (var k in syncGone) { var v = views[k]; if (v) pool.Release(v.gameObject); views.Remove(k); }
         }
 
         void SyncFields(World w)
@@ -154,11 +157,12 @@ namespace Game.Runtime
             {
                 seen.Add(f.Id);
                 if (fields.ContainsKey(f.Id)) continue;
-                var go = new GameObject("field"); go.transform.SetParent(root, false);
+                var fp = pool.Spawn("Field").GetComponent<FieldParts>(); var go = fp.gameObject;
                 foreach (var p in f.Pts)
                 {
-                    var c = new GameObject("disc"); c.transform.SetParent(go.transform, false);
-                    var sr = c.AddComponent<SpriteRenderer>(); sr.sprite = ArtLib.Code("disc"); sr.color = Coords.Col(f.Color, 0.3f); sr.sortingOrder = -29400;
+                    var sr = fp.AddDisc(); var c = sr.gameObject;
+                    if (sr.sprite == null) sr.sprite = ArtLib.Code("disc");
+                    sr.color = Coords.Col(f.Color, 0.3f); sr.sortingOrder = -29400;
                     var sp = Iso.TileToScreen(p.X, p.Y); c.transform.position = Coords.Screen(sp.X, sp.Y);
                     c.transform.localScale = new Vector3((float)(f.R * 32 * Math.Sqrt(2) * 2 / 128), (float)(f.R * 16 * Math.Sqrt(2) * 2 / 64), 1);
                 }
@@ -172,7 +176,8 @@ namespace Game.Runtime
             // 시체: 넘어가며 사라짐 (over면 X2,Y2까지 날아간다)
             var go = v.Root; var dur = Math.Max(0.3, e.Ms / 1000);
             var from = go.transform.position; var to = e.Flag ? Coords.Tile(e.X2, e.Y2) : from;
-            var c = go.AddComponent<CorpseAnim>(); c.Init(v, from, to, (float)dur);
+            var c = v.Parts.Corpse; if (c == null) { dying.Add((go, 0.25)); return; }
+            c.Init(v, from, to, (float)dur);
             dying.Add((go, dur + 0.6));
         }
 
@@ -198,7 +203,7 @@ namespace Game.Runtime
             }
             foreach (var k in Loot.Keys.Where(k => !seen.Contains(k)).ToList())
             {
-                var lv = Loot[k]; if (lv.Sprite) UnityEngine.Object.Destroy(lv.Sprite.gameObject); if (lv.Label) UnityEngine.Object.Destroy(lv.Label.gameObject); if (lv.LabelBg) UnityEngine.Object.Destroy(lv.LabelBg.gameObject);
+                var lv = Loot[k]; if (lv.Parts) UnityEngine.Object.Destroy(lv.Parts.gameObject);
                 Loot.Remove(k);
             }
             Labels(dt);
@@ -288,14 +293,14 @@ namespace Game.Runtime
                 if (!collapsedTexts.TryGetValue(c.Id, out var ct))
                 {
                     var t = WorldText.Make(root, text, 13, Coords.Css("#e8d8b0"), 30500, shadow: false);
-                    var bg = Img("px", "pileBg"); bg.sprite = ActorView.White; bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = 30499;
+                    var bg = pool.Spawn("LabelBg", null, "pileBg").GetComponent<SpriteRenderer>(); bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = 30499;
                     collapsedTexts[c.Id] = ct = (t, bg);
                 }
                 WorldText.Set(ct.t, text);
                 ct.t.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2);
                 ct.bg.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
             }
-            if (labelLines == null) labelLines = new Gfx(root, "labelLines", 30498);
+            if (labelLines == null) labelLines = Gfx.Make(root, "labelLines", 30498);
             labelLines.Clear();
             foreach (var l in res.Labels.Concat(res.Collapsed))
             {
@@ -342,18 +347,17 @@ namespace Game.Runtime
         {
             var type = g.Drop.Type;
             var tex = type == "gold" ? "gold" : type == "globe" ? "globe" : type == "crystal" ? "shard" : type == "item" || type == "rune" ? "fragment" : "fragment";
-            var sr = Img(tex, "loot");
+            var parts = pool.Spawn("Loot", null, "loot").GetComponent<LootParts>();
+            var sr = parts.Icon;
+            sr.sprite = ArtLib.Code(tex);
             // 장비·석판·소모품은 아이템 아이콘 그대로 (web ensureIconTexture)
             if ((type == "item" || type == "rune" || type == "consumable") && g.Drop.Item != null) sr.sprite = UI.ItemArt.Sprite(g.Drop.Item);
             sr.transform.localScale = Vector3.one * (float)g.Scale;
             if (type == "crystal") sr.color = Coords.Col(0xb080ff);
-            var lv = new LootView { G = g, Sprite = sr };
-            if (!string.IsNullOrEmpty(g.Text))
-            {
-                lv.Label = WorldText.Make(root, g.Text, 13, Coords.Css(g.Css ?? "#ffffff"), 30500, shadow: false);
-                lv.LabelBg = Img("px", "labelBg"); lv.LabelBg.sprite = ActorView.White; lv.LabelBg.color = new Color(0, 0, 0, 0.78f); lv.LabelBg.sortingOrder = 30499;
-                lv.LabelBg.transform.SetParent(root, false);
-            }
+            var lv = new LootView { G = g, Parts = parts, Sprite = sr };
+            var hasLabel = !string.IsNullOrEmpty(g.Text);
+            parts.SetLabel(hasLabel ? g.Text : null, Coords.Css(g.Css ?? "#ffffff"));
+            if (hasLabel) { lv.Label = parts.Label; lv.LabelBg = parts.LabelBg; }
             return lv;
         }
 
@@ -373,7 +377,7 @@ namespace Game.Runtime
             if (ex != null)
             {
                 var boss = s.Run.MapIndex + 1 == GameSession.BOSS_MAP;
-                if (exitImg == null) { exitImg = Img("portal", "exit"); if (boss) exitImg.color = Coords.Col(0xc080ff); }
+                if (exitImg == null) { exitImg = Img("Exit", "portal", "exit"); if (boss) exitImg.color = Coords.Col(0xc080ff); }
                 At(exitImg, ex.X, ex.Y, 0.5);
                 if (!ex.Open) exitImg.color = new Color(0.5f, 0.5f, 0.6f, 0.45f);
                 var text = boss ? $"보스방 — 저주받은 대제사장 ({key})" : $"▼ 지하 {JsFmt.Num(s.Run.Depth)}층 다음 구역 ({key})";
@@ -384,13 +388,13 @@ namespace Game.Runtime
             }
             if (s.Sealed != null)
             {
-                if (sealedImg == null) { sealedImg = Img("ring", "sealed"); sealedImg.color = Coords.Col(0x7fd0ff, 0.8f); sealedImg.transform.localScale = Vector3.one * 1.6f; }
+                if (sealedImg == null) { sealedImg = Img("Sealed", "ring", "sealed"); sealedImg.color = Coords.Col(0x7fd0ff, 0.8f); sealedImg.transform.localScale = Vector3.one * 1.6f; }
                 var sp = Iso.TileToScreen(s.Sealed.X, s.Sealed.Y); sealedImg.transform.position = Coords.Screen(sp.X, sp.Y); sealedImg.sortingOrder = Coords.Order(-3600);
                 var a = 0.6f + 0.2f * Mathf.Cos(Time.time * Mathf.PI / 1.1f); sealedImg.color = Coords.Col(0x7fd0ff, a);
                 if (sealedLabel == null) sealedLabel = WorldText.Make(root, $"무너진 갱 [{key}]", 13, Coords.Css("#9fd0ff"), 30600);
                 Place(sealedLabel, s.Sealed.X, s.Sealed.Y, 34);
             }
-            while (portalImgs.Count < s.Portals.Count) portalImgs.Add(Img("portal", "bossPortal"));
+            while (portalImgs.Count < s.Portals.Count) portalImgs.Add(Img("Portal", "portal", "bossPortal"));
             for (int i = 0; i < s.Portals.Count; i++)
             {
                 var p = s.Portals[i]; At(portalImgs[i], p.X, p.Y, 0.5);
@@ -402,7 +406,7 @@ namespace Game.Runtime
             }
             // web updateTargetRing: 커서 아래 몬스터 발밑 붉은 링
             var m = s.Ctrl.Hovered;
-            if (targetRing == null) { targetRing = Img("ring", "targetRing"); targetRing.color = Coords.Col(0xff3a3a, 0.9f); targetRing.sortingOrder = Coords.Order(-3500); }
+            if (targetRing == null) { targetRing = Img("TargetRing", "ring", "targetRing"); targetRing.color = Coords.Col(0xff3a3a, 0.9f); targetRing.sortingOrder = Coords.Order(-3500); }
             var showRing = m != null && !m.Dead && !s.Modal;
             targetRing.enabled = showRing;
             if (showRing)
@@ -414,21 +418,5 @@ namespace Game.Runtime
         }
 
         public void Destroy() { UnityEngine.Object.Destroy(root.gameObject); }
-    }
-
-    /// <summary>시체: 몸이 넘어지며 흐려진다 (멀리 날려가면 그 자리까지 포물선)</summary>
-    public class CorpseAnim : MonoBehaviour
-    {
-        ActorView v; Vector3 from, to; float dur, t;
-        public void Init(ActorView view, Vector3 f, Vector3 x, float d) { v = view; from = f; to = x; dur = d; v.SetHp(0); }
-        void Update()
-        {
-            t += Time.deltaTime; var k = Mathf.Clamp01(t / dur);
-            var p = Vector3.Lerp(from, to, 1 - (1 - k) * (1 - k)); p.y += Mathf.Sin(k * Mathf.PI) * (to != from ? 0.5f : 0);
-            transform.position = p;
-            var side = v.Body.flipX ? -1 : 1;
-            v.Body.transform.localRotation = ActorView.Rot(78 * side * Mathf.Min(1, t / 0.15f));
-            v.SetAlpha(Mathf.Clamp01(1 - (t - dur) / 0.6f));
-        }
     }
 }

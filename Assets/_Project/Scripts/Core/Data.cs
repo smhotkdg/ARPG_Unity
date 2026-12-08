@@ -14,14 +14,14 @@ namespace Game.Core
     /// <summary>JSON 직렬화 설정 (TS 필드 이름 그대로: camelCase, undefined = 생략)</summary>
     public static class Json
     {
-        public static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
+        public static JsonSerializerSettings Settings = new JsonSerializerSettings
         {
             ContractResolver = new DefaultContractResolver { NamingStrategy = new CamelCaseNamingStrategy { ProcessDictionaryKeys = false, OverrideSpecifiedNames = false } },
             NullValueHandling = NullValueHandling.Ignore,
             FloatParseHandling = FloatParseHandling.Double,
             Converters = { new JsNumberConverter() },
         };
-        public static readonly JsonSerializer Serializer = JsonSerializer.Create(Settings);
+        public static JsonSerializer Serializer = JsonSerializer.Create(Settings);
         public static T Parse<T>(string json) => JsonConvert.DeserializeObject<T>(json, Settings);
         public static T To<T>(JToken t) => t == null || t.Type == JTokenType.Null ? default : t.ToObject<T>(Serializer);
         public static JToken From(object o) => o == null ? JValue.CreateNull() : JToken.FromObject(o, Serializer);
@@ -50,10 +50,10 @@ namespace Game.Core
     public static class Db
     {
         /// <summary>데이터 파일 이름(확장자 없음) → JSON 문자열</summary>
-        public static Func<string, string> Reader = DefaultReader;
-        static readonly Dictionary<string, JObject> cache = new Dictionary<string, JObject>();
+        [KeepOnReload] public static Func<string, string> Reader = DefaultReader;
+        static Dictionary<string, JObject> cache = new Dictionary<string, JObject>();
 
-        public static string DataDir;
+        [KeepOnReload] public static string DataDir;
         static string DefaultReader(string name)
         {
             if (DataDir == null)
@@ -74,6 +74,8 @@ namespace Game.Core
                 return j;
             }
         }
+        /// <summary>읽어 둔 JSON을 버린다 (DataReload가 부른다)</summary>
+        public static void ClearCache() { lock (cache) cache.Clear(); }
         public static T Get<T>(string name, string path = null)
         {
             JToken t = Raw(name);
@@ -168,39 +170,39 @@ namespace Game.Core
     {
         static T Load<T>(string file, string path) => Db.Get<T>(file, path);
 
-        public static readonly List<RuneDef> RUNES = Load<List<RuneDef>>("runes", "runes");
-        public static readonly List<RunewordDef> RUNEWORDS = Load<List<RunewordDef>>("runewords", "runewords");
-        public static readonly List<BaseItemDef> BASES = Load<List<BaseItemDef>>("items", "bases");
-        public static readonly List<QualityDef> QUALITIES = Load<List<QualityDef>>("items", "qualities");
-        public static readonly List<AffixDef> AFFIXES = Load<List<AffixDef>>("affixes", "affixes");
-        public static readonly RareNames RARE_NAMES = Load<RareNames>("affixes", "rareNames");
-        public static readonly SkillModCfg SKILL_MOD = Load<SkillModCfg>("affixes", "skillMod");
-        public static readonly List<UniqueDef> UNIQUES = Load<List<UniqueDef>>("uniques", "uniques");
-        public static readonly List<MonsterDef> MONSTERS = Load<List<MonsterDef>>("monsters", "monsters");
-        public static readonly List<ElitePrefixDef> ELITE_PREFIXES = Load<List<ElitePrefixDef>>("monsters", "elitePrefixes");
-        public static readonly JObject ELITE = (JObject)Db.Raw("monsters")["elite"];
-        public static readonly JObject SCALING = (JObject)Db.Raw("monsters")["scaling"];
-        public static readonly JObject SPAWNS = (JObject)Db.Raw("monsters")["spawns"];
-        public static readonly List<SkillDef> SKILLS = Load<List<SkillDef>>("skills", "skills");
-        public static readonly SkillConfig SKILL_CONFIG = Load<SkillConfig>("skills", null);
-        public static readonly MainComboCfg MAIN_COMBO = Load<MainComboCfg>("skills", "mainCombo");
-        public static readonly List<SkillCardDef> CARDS = Load<List<SkillCardDef>>("skillCards", "cards");
-        public static readonly JsDict<WeaponTypeDef> WEAPON_TYPES = Load<JsDict<WeaponTypeDef>>("items", "weaponTypes");
-        public static readonly DropTables DROPTABLES = Load<DropTables>("droptables", null);
-        public static readonly HideoutCfg HIDEOUT = Load<HideoutCfg>("hideout", null);
-        public static readonly EconomyCfg ECONOMY = Load<EconomyCfg>("economy", null);
-        static readonly List<DepthDef> DEPTHS = Load<List<DepthDef>>("depths", "depths");
-        static readonly double MonsterMulBase = (double)Db.Raw("depths")["monsterMulBase"];
-        static readonly double MonsterMulPerDepth = (double)Db.Raw("depths")["monsterMulPerDepth"];
+        public static List<RuneDef> RUNES = Load<List<RuneDef>>("runes", "runes");
+        public static List<RunewordDef> RUNEWORDS = Load<List<RunewordDef>>("runewords", "runewords");
+        public static List<BaseItemDef> BASES = Load<List<BaseItemDef>>("items", "bases");
+        public static List<QualityDef> QUALITIES = Load<List<QualityDef>>("items", "qualities");
+        public static List<AffixDef> AFFIXES = Load<List<AffixDef>>("affixes", "affixes");
+        public static RareNames RARE_NAMES = Load<RareNames>("affixes", "rareNames");
+        public static SkillModCfg SKILL_MOD = Load<SkillModCfg>("affixes", "skillMod");
+        public static List<UniqueDef> UNIQUES = Load<List<UniqueDef>>("uniques", "uniques");
+        public static List<MonsterDef> MONSTERS = Load<List<MonsterDef>>("monsters", "monsters");
+        public static List<ElitePrefixDef> ELITE_PREFIXES = Load<List<ElitePrefixDef>>("monsters", "elitePrefixes");
+        public static JObject ELITE = (JObject)Db.Raw("monsters")["elite"];
+        public static JObject SCALING = (JObject)Db.Raw("monsters")["scaling"];
+        public static JObject SPAWNS = (JObject)Db.Raw("monsters")["spawns"];
+        public static List<SkillDef> SKILLS = Load<List<SkillDef>>("skills", "skills");
+        public static SkillConfig SKILL_CONFIG = Load<SkillConfig>("skills", null);
+        public static MainComboCfg MAIN_COMBO = Load<MainComboCfg>("skills", "mainCombo");
+        public static List<SkillCardDef> CARDS = Load<List<SkillCardDef>>("skillCards", "cards");
+        public static JsDict<WeaponTypeDef> WEAPON_TYPES = Load<JsDict<WeaponTypeDef>>("items", "weaponTypes");
+        public static DropTables DROPTABLES = Load<DropTables>("droptables", null);
+        public static HideoutCfg HIDEOUT = Load<HideoutCfg>("hideout", null);
+        public static EconomyCfg ECONOMY = Load<EconomyCfg>("economy", null);
+        static List<DepthDef> DEPTHS = Load<List<DepthDef>>("depths", "depths");
+        static double MonsterMulBase = (double)Db.Raw("depths")["monsterMulBase"];
+        static double MonsterMulPerDepth = (double)Db.Raw("depths")["monsterMulPerDepth"];
 
         static Dictionary<string, T> ById<T>(List<T> l, Func<T, string> id) { var d = new Dictionary<string, T>(); foreach (var x in l) d[id(x)] = x; return d; }
-        static readonly Dictionary<string, RuneDef> runeMap = ById(RUNES, x => x.Id);
-        static readonly Dictionary<string, RunewordDef> runewordMap = ById(RUNEWORDS, x => x.Id);
-        static readonly Dictionary<string, BaseItemDef> baseMap = ById(BASES, x => x.Id);
-        static readonly Dictionary<string, UniqueDef> uniqueMap = ById(UNIQUES, x => x.Id);
-        static readonly Dictionary<string, MonsterDef> monsterMap = ById(MONSTERS, x => x.Id);
-        static readonly Dictionary<string, SkillDef> skillMap = ById(SKILLS, x => x.Id);
-        static readonly Dictionary<string, SkillCardDef> cardMap = ById(CARDS, x => x.Id);
+        static Dictionary<string, RuneDef> runeMap = ById(RUNES, x => x.Id);
+        static Dictionary<string, RunewordDef> runewordMap = ById(RUNEWORDS, x => x.Id);
+        static Dictionary<string, BaseItemDef> baseMap = ById(BASES, x => x.Id);
+        static Dictionary<string, UniqueDef> uniqueMap = ById(UNIQUES, x => x.Id);
+        static Dictionary<string, MonsterDef> monsterMap = ById(MONSTERS, x => x.Id);
+        static Dictionary<string, SkillDef> skillMap = ById(SKILLS, x => x.Id);
+        static Dictionary<string, SkillCardDef> cardMap = ById(CARDS, x => x.Id);
 
         static T Must<T>(Dictionary<string, T> m, string id, string kind)
         {

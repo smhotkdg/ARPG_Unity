@@ -12,7 +12,7 @@ namespace Game.Core
 
     public static class Traps
     {
-        public static readonly JObject TRAPS = Db.Raw("traps");
+        public static JObject TRAPS = Db.Raw("traps");
         public static TrapCounts TrapCountsFor(double depth)
         {
             var a = (JArray)TRAPS["byDepth"];

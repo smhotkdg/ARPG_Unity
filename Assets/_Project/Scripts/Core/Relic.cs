@@ -35,9 +35,9 @@ namespace Game.Core
 
     public static class Relic
     {
-        public static readonly RelicCfg RELIC = Json.To<RelicCfg>(Items.GAMBLE["relic"]);
-        static readonly string[] GRADES = { "common", "fine", "masterwork" };
-        static readonly string[] CIVS = { "sand", "temple", "abyss" };
+        public static RelicCfg RELIC = Json.To<RelicCfg>(Items.GAMBLE["relic"]);
+        static string[] GRADES = { "common", "fine", "masterwork" };
+        static string[] CIVS = { "sand", "temple", "abyss" };
         static JsDict<double> Norm(JsDict<double> w)
         {
             var t = w.Values.Aggregate(0.0, (a, b) => a + b);

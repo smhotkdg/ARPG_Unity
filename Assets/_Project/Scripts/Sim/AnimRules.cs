@@ -26,7 +26,7 @@ namespace Game.Sim
 
     public static class AnimRules
     {
-        public static readonly Dictionary<string, RcPose> RC_POSES = new Dictionary<string, RcPose>
+        public static Dictionary<string, RcPose> RC_POSES = new Dictionary<string, RcPose>
         {
             ["block"] = new RcPose { Anim = "cast", Frame = 1 },
             ["light"] = new RcPose { Anim = "cast", Frame = 1 },
@@ -36,7 +36,7 @@ namespace Game.Sim
             ["pull"] = new RcPose { Anim = "thrust", Frame = 0, Once = 0.3 },
             ["kick"] = new RcPose { Anim = "slash", Frame = 0, Once = 0.28 },
         };
-        static readonly double[] SHAKE = { 0.5, 1, 1.5, 2.2 };
+        static double[] SHAKE = { 0.5, 1, 1.5, 2.2 };
         public static double ChargeShakePx(double stage) => SHAKE[(int)Math.Max(0, Math.Min(3, stage))];
     }
 }

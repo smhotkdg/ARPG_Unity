@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Town_Empty
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
   View: TownView
-  Title: "RUNE \xB7 ARPG"
+  Title: "저주받은 원정대"
   Sub: "\uBE48 \uC2DC\uC124"
   Lines: "Hint|\uC544\uC9C1 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB2E4"
   Count: 0

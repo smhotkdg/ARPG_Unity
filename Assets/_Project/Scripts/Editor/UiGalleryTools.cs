@@ -137,8 +137,8 @@ namespace Game.EditorTools
             {
                 ("Bag_Full", "InventoryView", "바닥의 아이템", "", L("Section|능력치", "레벨=99", "피해=9,999 - 12,345", "이동 속도=+300%", "골드 (이번 판)=1,234,567"), 60, 1, 1234567),
                 ("Bag_Empty", "InventoryView", "", "", "", 0, 0, 0),
-                ("Town_FullStash", "TownView", "RUNE · ARPG", "석판 보관함", L("Section|석판 80/80", "키=값", LONG), 80, 1, 99999999),
-                ("Town_Empty", "TownView", "RUNE · ARPG", "빈 시설", "Hint|아직 아무것도 없다", 0, 0, 0),
+                ("Town_FullStash", "TownView", "저주받은 원정대", "석판 보관함", L("Section|석판 80/80", "키=값", LONG), 80, 1, 99999999),
+                ("Town_Empty", "TownView", "저주받은 원정대", "빈 시설", "Hint|아직 아무것도 없다", 0, 0, 0),
                 ("Tooltip_LongName", "TooltipView", "", "", L("Name|" + LONG, "Sub|양손 무기 · 고유", "Base|피해 120 - 340", "Mod|+250% 피해", "Mod|+99% 공격 속도",
                     "Unique|고유: 처치 시 3초 동안 무적", "Flavor|“왕은 잠들지 않는다”", "Hint|끌기: 옮기기 · 우클릭: 메뉴"), 4, 1, 0),
                 ("Tooltip_Short", "TooltipView", "", "", L("Name|돌", "Hint|재료"), 0, 0, 0),

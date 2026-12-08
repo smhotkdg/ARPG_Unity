@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b674de21e922d42b1b2d72f57138fe, type: 3}
+  m_Name: WorldConfig
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WorldConfig
+  Prefabs: {fileID: 11400000, guid: 0ffd7f569999d0a44ac4ffaf827e6fb4, type: 2}
+  Feel: {fileID: 11400000, guid: ba1fbebcdaef0804fade72fcbb059a04, type: 2}
+  Audio: {fileID: 11400000, guid: d245fdc910e3c3b4d91334b09400db8d, type: 2}
+  Rig: {fileID: 11400000, guid: 1b1cade9eba68f04185c0c371de63996, type: 2}
+  Tiles: {fileID: 11400000, guid: 7b0aeb108eede3645b350e502c58b709, type: 2}
+  FlashMaterial: {fileID: 2100000, guid: 9294c60fac082204a9d57528767c3ac9, type: 2}
+  SpriteMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  WhitePixel: {fileID: -5542494849302837800, guid: 624098ac04a162046960249ac873803c, type: 3}

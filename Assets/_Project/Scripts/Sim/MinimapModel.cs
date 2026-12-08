@@ -11,7 +11,7 @@ namespace Game.Sim
 
     public class MinimapModel
     {
-        public static readonly JObject CFG = Db.Raw("minimap");
+        public static JObject CFG = Db.Raw("minimap");
         public static double RevealRadius => (double)CFG["revealRadius"];
         readonly GameSession s;
         double mmT;

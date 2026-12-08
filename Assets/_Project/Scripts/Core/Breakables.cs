@@ -14,8 +14,8 @@ namespace Game.Core
 
     public static class Breakables
     {
-        public static readonly JObject BREAKABLES = Db.Raw("breakables");
-        public static readonly List<BreakableType> BREAKABLE_TYPES = Json.To<List<BreakableType>>(BREAKABLES["types"]);
+        public static JObject BREAKABLES = Db.Raw("breakables");
+        public static List<BreakableType> BREAKABLE_TYPES = Json.To<List<BreakableType>>(BREAKABLES["types"]);
         public static BreakableType GetBreakableType(string id) => BREAKABLE_TYPES.FirstOrDefault(x => x.Id == id) ?? throw new ArgumentException($"unknown breakable {id}");
         static int Di(double depth) => (int)(Math.Min(Math.Max(depth, 1), 4) - 1);
         public static int BiomeOf(double depth) => Di(depth);

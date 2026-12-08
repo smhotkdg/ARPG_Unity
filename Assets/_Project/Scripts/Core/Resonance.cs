@@ -19,7 +19,7 @@ namespace Game.Core
 
     public static class Resonance
     {
-        public static readonly List<ResonanceDef> RESONANCES = Db.Get<List<ResonanceDef>>("resonance", "resonances");
+        public static List<ResonanceDef> RESONANCES = Db.Get<List<ResonanceDef>>("resonance", "resonances");
         public static ResonanceDef GetResonance(string id) => RESONANCES.FirstOrDefault(r => r.Id == id);
 
         /// <summary>착용 장비로 활성화된 공명</summary>
@@ -32,9 +32,9 @@ namespace Game.Core
         public static List<ResonanceDef> ResonancesOf(string runewordId) => RESONANCES.Where(r => r.Runewords.Contains(runewordId)).ToList();
 
         // ---------- 도감 마일스톤 ----------
-        public static readonly List<MilestoneDef> MILESTONES = Db.Get<List<MilestoneDef>>("milestones", "milestones");
-        static readonly JObject Facilities = Db.Raw("facilities");
-        static readonly JObject Blacksmith = Db.Raw("blacksmith");
+        public static List<MilestoneDef> MILESTONES = Db.Get<List<MilestoneDef>>("milestones", "milestones");
+        static JObject Facilities = Db.Raw("facilities");
+        static JObject Blacksmith = Db.Raw("blacksmith");
 
         /// <summary>도감 등록 수 = 발견한 고대 주문 + 발견한 공명</summary>
         public static int CodexCount(Profile p) => p.Codex.Count + p.Resonances.Count;

@@ -1,0 +1,152 @@
+{
+  "_comment": "유적 층(깊이)별 설정. 표시는 \"지하 N층\". 몬스터 배율 = monsterMulBase + monsterMulPerDepth × (층−1). 마지막 항목이 더 깊은 층에도. rarity=등급 가중치, maxSockets=각인 홈 상한, runeTierWeights=석판 등급 가중치, biome=바닥·벽·장식 플레이스홀더 색. v0.16.0: 1층 기본 몬스터를 강하게 한 만큼 증가폭 0.4→0.3. xpMul = 층별 경험치 배율(1층 0.85, 1층 완주 Lv 8 안팎).",
+  "monsterMulBase": 1.0,
+  "monsterMulPerDepth": 0.3,
+  "depths": [
+    {
+      "depth": 1,
+      "rarity": {
+        "normal": 68,
+        "magic": 24,
+        "rare": 6.5,
+        "unique": 1.5
+      },
+      "maxSockets": 3,
+      "runeTierWeights": {
+        "lesser": 100
+      },
+      "healthGlobeMul": 1,
+      "fragmentMul": 1,
+      "unlockText": "기본 드랍 · 각인 홈 최대 3 · 하급 석판",
+      "goldMul": 1.0,
+      "biome": {
+        "name": "모래 무덤",
+        "floor": [
+          "#7a5e3a",
+          "#6e5434",
+          "#84663e",
+          "#735a36"
+        ],
+        "wall": "#5a4428",
+        "wallTop": "#8a6e46",
+        "accent": "#ff9a40",
+        "decor": [
+          "sarcophagus",
+          "jar",
+          "mural"
+        ]
+      },
+      "xpMul": 0.85
+    },
+    {
+      "depth": 2,
+      "rarity": {
+        "normal": 58,
+        "magic": 30,
+        "rare": 9.5,
+        "unique": 2.5
+      },
+      "maxSockets": 4,
+      "runeTierWeights": {
+        "lesser": 88,
+        "middle": 12
+      },
+      "healthGlobeMul": 1,
+      "fragmentMul": 1,
+      "unlockText": "등급 확률 상향 · 각인 홈 최대 4 · 중급 석판",
+      "goldMul": 1.35,
+      "biome": {
+        "name": "침수 신전",
+        "floor": [
+          "#2e5a5a",
+          "#285252",
+          "#326262",
+          "#2a5656"
+        ],
+        "wall": "#1e3c40",
+        "wallTop": "#3a7070",
+        "accent": "#60e0d0",
+        "decor": [
+          "puddle",
+          "fallen_statue",
+          "jar"
+        ]
+      },
+      "xpMul": 1
+    },
+    {
+      "depth": 3,
+      "rarity": {
+        "normal": 50,
+        "magic": 34,
+        "rare": 12.5,
+        "unique": 3.5
+      },
+      "maxSockets": 5,
+      "runeTierWeights": {
+        "lesser": 80,
+        "middle": 20
+      },
+      "healthGlobeMul": 0.5,
+      "fragmentMul": 2,
+      "unlockText": "등급 확률 더 상향 · 각인 홈 최대 5 · 해독 노트 ×2 (구급 상자 ×0.5)",
+      "goldMul": 1.7,
+      "biome": {
+        "name": "밀림 계단 신전",
+        "floor": [
+          "#3e5a30",
+          "#36522a",
+          "#466436",
+          "#3a562c"
+        ],
+        "wall": "#2a3e20",
+        "wallTop": "#4e7038",
+        "accent": "#a0e060",
+        "decor": [
+          "roots",
+          "vines",
+          "steps"
+        ]
+      },
+      "xpMul": 1
+    },
+    {
+      "depth": 4,
+      "rarity": {
+        "normal": 42,
+        "magic": 37,
+        "rare": 16,
+        "unique": 5
+      },
+      "maxSockets": 5,
+      "runeTierWeights": {
+        "lesser": 72,
+        "middle": 25,
+        "greater": 3
+      },
+      "healthGlobeMul": 0.5,
+      "fragmentMul": 2,
+      "uniqueMinDepth": 4,
+      "unlockText": "최상 등급 확률 · 상급 석판(극저확률) · 심연 전용 유품",
+      "goldMul": 2.1,
+      "biome": {
+        "name": "심연 문명 유적",
+        "floor": [
+          "#3a2a52",
+          "#32244a",
+          "#42305c",
+          "#362650"
+        ],
+        "wall": "#221632",
+        "wallTop": "#4a3466",
+        "accent": "#c080ff",
+        "decor": [
+          "twisted_pillar",
+          "glyph_stone",
+          "twisted_pillar"
+        ]
+      },
+      "xpMul": 1
+    }
+  ]
+}

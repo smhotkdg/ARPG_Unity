@@ -21,7 +21,7 @@ namespace Game.EditorTools
         public const string ArtRoot = "Assets/_Project/Art/";
         public const string SettingsPath = "Assets/_Project/Settings/PixelArtImport.json";
         // 설정이 바뀌면 다시 임포트되도록 버전 번호를 올린다
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         public class Settings
         {
@@ -58,6 +58,7 @@ namespace Game.EditorTools
             if (rects == null || rects.Count == 0)
             {
                 ti.spriteImportMode = SpriteImportMode.Single;
+                ApplyPivotJson(ti);
                 return;
             }
             ti.spriteImportMode = SpriteImportMode.Multiple;
@@ -74,6 +75,28 @@ namespace Game.EditorTools
                 ids.SetNameFileIdPairs(pairs);
             }
             dp.Apply();
+        }
+
+        /// <summary>u0.12.0 Art/Placeholders·Overrides: 같은 이름 .json(없으면 Placeholders/<키>.json)의 pivot [x, y](왼쪽 위 기준 비율)를 쓴다. 메시는 FullRect</summary>
+        void ApplyPivotJson(TextureImporter ti)
+        {
+            var p = assetPath.Replace('\\', '/');
+            if (!p.StartsWith(ArtRoot + "Placeholders/") && !p.StartsWith(ArtRoot + "Overrides/")) return;
+            var key = Path.GetFileNameWithoutExtension(p);
+            foreach (var jp in new[] { Path.ChangeExtension(p, ".json"), ArtRoot + "Placeholders/" + key + ".json" })
+            {
+                if (!File.Exists(jp)) continue;
+                try
+                {
+                    if (!(JObject.Parse(File.ReadAllText(jp))["pivot"] is JArray pv)) continue;
+                    var st = new TextureImporterSettings(); ti.ReadTextureSettings(st);
+                    st.spriteAlignment = (int)SpriteAlignment.Custom; st.spritePivot = new Vector2((float)pv[0], 1f - (float)pv[1]);
+                    st.spriteMeshType = SpriteMeshType.FullRect;
+                    ti.SetTextureSettings(st);
+                    return;
+                }
+                catch (Exception e) { Debug.LogWarning($"[Art] {jp}: {e.Message}"); }
+            }
         }
 
         /// <summary>이 PNG의 슬라이스 (없으면 null = 단일 스프라이트)</summary>

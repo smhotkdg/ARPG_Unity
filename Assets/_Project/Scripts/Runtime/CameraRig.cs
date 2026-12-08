@@ -10,13 +10,16 @@ namespace Game.Runtime
     [RequireComponent(typeof(Camera))]
     public class CameraRig : MonoBehaviour
     {
-        public static readonly Vector2Int[] ZOOMS = { new Vector2Int(960, 540), new Vector2Int(640, 360) };
+        /// <summary>화면 크기 단계 = FeelSettings.ZoomLevels</summary>
+        public static Vector2Int[] ZOOMS => Tune.Feel.ZoomLevels;
+        static FeelSettings Feel => Tune.Feel;
         public Camera Cam;
         public PixelPerfectCamera Ppc;
         Vector3 follow; bool hasFollow;
         Vector2 look;
         float shakeK, shakeLeft, shakeDur;
-        SpriteRenderer flash; float flashLeft, flashDur; Color flashColor;
+        [SerializeField, Tooltip("화면 번쩍임 (카메라 앞 흰 판). 비면 ScreenFlash 프리팹을 붙인다")] SpriteRenderer flash;
+        float flashLeft, flashDur; Color flashColor;
         public int ZoomPunches;
         public bool LookAheadEnabled = true;
 
@@ -31,9 +34,8 @@ namespace Game.Runtime
             Ppc.assetsPPU = 64;
             Ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
             SetZoom(0);
-            var go = new GameObject("ScreenFlash"); go.transform.SetParent(transform, false); go.transform.localPosition = new Vector3(0, 0, 1);
-            flash = go.AddComponent<SpriteRenderer>(); flash.sprite = ActorView.White; flash.sortingOrder = 32700; flash.enabled = false;
-            go.transform.localScale = new Vector3(40, 40, 1);
+            if (flash == null) flash = WorldConfig.I.Prefabs.Spawn("ScreenFlash", transform, "ScreenFlash").GetComponent<SpriteRenderer>();   // 흰 판 40×40, 순서 32700 (프리팹)
+            flash.enabled = false;
         }
         /// <summary>0 = 보통(960×540), 1 = 크게(640×360)</summary>
         public void SetZoom(int i)
@@ -46,7 +48,7 @@ namespace Game.Runtime
         public void Follow(Vector3 target, float dt, bool lookBlocked)
         {
             if (!hasFollow) { follow = target; hasFollow = true; }
-            var k = 1 - Mathf.Pow(1 - 0.14f, dt * 60);
+            var k = 1 - Mathf.Pow(1 - Feel.FollowLerp, dt * 60);
             follow = Vector3.Lerp(follow, target, k);
             // 커서 쪽 앞당기기 (웹 px → 유닛)
             Vector2 n = Vector2.zero;
@@ -55,8 +57,8 @@ namespace Game.Runtime
                 var m = Mouse.current.position.ReadValue();
                 n = new Vector2(Mathf.Clamp((m.x - Screen.width / 2f) / (Screen.width / 2f), -1, 1), Mathf.Clamp((m.y - Screen.height / 2f) / (Screen.height / 2f), -1, 1));
             }
-            var tx = n.x * 90f; var ty = n.y * 55f;
-            var lk = Mathf.Min(1, dt * 5);
+            var tx = n.x * Feel.LookAhead.x; var ty = n.y * Feel.LookAhead.y;
+            var lk = Mathf.Min(1, dt * Feel.LookAheadSpeed);
             look += (new Vector2(tx, ty) - look) * lk;
             var p = follow + new Vector3(look.x / Coords.PPU, look.y / Coords.PPU, 0);
             if (shakeLeft > 0)
@@ -64,6 +66,7 @@ namespace Game.Runtime
                 shakeLeft -= dt;
                 // Phaser shake: 화면 크기 × 세기 만큼 무작위로 흔든다
                 var amp = shakeK * Ppc.refResolutionX / Coords.PPU;
+                if (Feel.ShakeDecay > 0 && shakeDur > 0) amp *= Mathf.Lerp(1, Mathf.Clamp01(shakeLeft / shakeDur), Feel.ShakeDecay);
                 p += new Vector3(Random.Range(-amp, amp), Random.Range(-amp, amp) * Ppc.refResolutionY / Ppc.refResolutionX, 0);
             }
             p.z = -10;
@@ -77,7 +80,7 @@ namespace Game.Runtime
         public void Snap() { hasFollow = false; look = Vector2.zero; }
         public void Shake(double k, double sec) { shakeK = (float)k; shakeLeft = shakeDur = (float)sec; }
         public void ZoomPunch(double amount, double sec) { ZoomPunches++; }
-        public void Flash(Color c, double sec) { flashColor = c; flashLeft = flashDur = Mathf.Max(0.01f, (float)sec); flash.enabled = true; }
+        public void Flash(Color c, double sec) { flashColor = c; flashLeft = flashDur = Mathf.Max(Feel.ScreenFlashMin, (float)sec); flash.enabled = true; }
 
         /// <summary>화면 픽셀 → 웹 화면 px(월드)</summary>
         public Game.Core.Vec ScreenToWorldPx(Vector2 screen)

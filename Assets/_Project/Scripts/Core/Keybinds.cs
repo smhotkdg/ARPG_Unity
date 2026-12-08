@@ -11,12 +11,12 @@ namespace Game.Core
 
     public static class Keybinds
     {
-        static readonly JObject DATA = Db.Raw("keybinds");
+        static JObject DATA = Db.Raw("keybinds");
         /// <summary>v0.17.0 문맥 키: 다른 행동과 키를 같이 써도 된다</summary>
-        public static readonly string[] CONTEXT_ACTIONS = { "interact" };
-        public static readonly List<string> BIND_ACTIONS = ((JObject)DATA["actions"]).Properties().Select(p => p.Name).ToList();
-        public static readonly JsDict<string> BIND_NAMES = Json.To<JsDict<string>>(DATA["actions"]);
-        public static readonly string[] SKILL_ACTIONS = { "skill1", "skill2", "skill3", "skill4" };
+        public static string[] CONTEXT_ACTIONS = { "interact" };
+        public static List<string> BIND_ACTIONS = ((JObject)DATA["actions"]).Properties().Select(p => p.Name).ToList();
+        public static JsDict<string> BIND_NAMES = Json.To<JsDict<string>>(DATA["actions"]);
+        public static string[] SKILL_ACTIONS = { "skill1", "skill2", "skill3", "skill4" };
         public static JsDict<string> DefaultKeymap(string mode) => Json.To<JsDict<string>>(DATA["defaults"][mode]);
         public static List<string> ReservedKeys(string mode) => ((JArray)DATA["reserved"][mode]).Select(x => (string)x).ToList();
 

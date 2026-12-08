@@ -16,55 +16,53 @@ namespace Game.Runtime
         int lastPx = int.MinValue, lastPy = int.MinValue;
         public int FloorCount, WallCount;
 
-        /// <summary>grid: 씬의 Grid (Isometric, cellSize 1×0.5). 없으면 만든다</summary>
-        public MapView(World world, Grid grid, Transform parent)
+        /// <summary>지도 프리팹(Map: Grid + 바닥 Tilemap + 벽·장식 부모)을 만들고 칸을 채운다. 타일은 TileSet.asset, 비어 있으면 코드 그림</summary>
+        public MapView(World world, Transform parent)
         {
             w = world;
-            Root = new GameObject("Map"); Root.transform.SetParent(parent, false);
+            var prefabs = WorldConfig.I.Prefabs;
+            var parts = prefabs.Spawn("Map", parent, "Map").GetComponent<MapParts>();
+            Root = parts.gameObject;
             ArtLib.EnsureBiome(w.Run.Depth);
             var bi = w.BiomeIndex; var map = w.Map;
-            if (grid == null)
-            {
-                var g = new GameObject("Grid"); g.transform.SetParent(Root.transform, false);
-                grid = g.AddComponent<Grid>(); grid.cellLayout = GridLayout.CellLayout.Isometric; grid.cellSize = new Vector3(1, 0.5f, 1);
-            }
+            var set = WorldConfig.I.Tiles != null ? WorldConfig.I.Tiles.Get(bi) : null;
             // 바닥 타일맵
-            var tmGo = new GameObject("Floor"); tmGo.transform.SetParent(grid.transform, false);
-            var tm = tmGo.AddComponent<Tilemap>();
-            var tr = tmGo.AddComponent<TilemapRenderer>();
-            tr.sortingOrder = Coords.FLOOR_ORDER; tr.mode = TilemapRenderer.Mode.Chunk;
-            tm.tileAnchor = new Vector3(0.5f, 0.5f, 0);
-            var tiles = new Tile[4];
-            for (int i = 0; i < 4; i++) { tiles[i] = ScriptableObject.CreateInstance<Tile>(); tiles[i].sprite = ArtLib.Code($"floor_b{bi}_{i}"); tiles[i].colliderType = Tile.ColliderType.None; }
+            var tm = parts.Floor;
+            var tr = tm.GetComponent<TilemapRenderer>(); tr.sortingOrder = Coords.FLOOR_ORDER;
+            TileBase[] tiles;
+            if (set != null && set.Floors.Count > 0 && set.Floors.TrueForAll(t => t != null)) tiles = set.Floors.ToArray();
+            else
+            {
+                tiles = new TileBase[4];
+                for (int i = 0; i < 4; i++) { var t = ScriptableObject.CreateInstance<Tile>(); t.sprite = ArtLib.Code($"floor_b{bi}_{i}"); t.colliderType = Tile.ColliderType.None; tiles[i] = t; }
+            }
             // 웹 칸 (x,y) 화면 = ((x−y)·32, (x+y)·16) px → 등각 칸 (−y, −x). 남는 오프셋은 칸 (0,0) 중심으로 한 번 맞춘다
             var cells = new List<Vector3Int>(); var tl = new List<TileBase>();
             for (int y = 0; y < map.Height; y++)
                 for (int x = 0; x < map.Width; x++)
-                    if (w.ViewFloor(x, y)) { cells.Add(new Vector3Int(-y, -x, 0)); tl.Add(tiles[(x * 7 + y * 13 + ((x * y) % 5)) % 4]); }
+                    if (w.ViewFloor(x, y)) { cells.Add(new Vector3Int(-y, -x, 0)); tl.Add(tiles[(x * 7 + y * 13 + ((x * y) % 5)) % tiles.Length]); }
             tm.SetTiles(cells.ToArray(), tl.ToArray());
             FloorCount = cells.Count;
             var want = Coords.Tile(0, 0); var got = tm.GetCellCenterWorld(new Vector3Int(0, 0, 0));
-            tmGo.transform.position += want - got;
-            // 벽
-            var wallSp = ArtLib.Code($"wall_b{bi}");
-            var wallRoot = new GameObject("Walls").transform; wallRoot.SetParent(Root.transform, false);
+            tm.transform.position += want - got;
+            // 벽 (칸마다 프리팹 — 앞 벽 반투명·깊이 정렬)
+            var wallSp = set != null && set.Wall != null ? set.Wall : ArtLib.Code($"wall_b{bi}");
             for (int y = 0; y < map.Height; y++)
                 for (int x = 0; x < map.Width; x++)
                 {
                     if (!w.ViewWall(x, y)) continue;
-                    var sr = Make(wallRoot, $"w{x}_{y}", wallSp, Coords.Tile(x, y), Coords.OrderAt(x, y, 0.4));
+                    var sr = Make(prefabs, "Wall", parts.Walls, $"w{x}_{y}", wallSp, Coords.Tile(x, y), Coords.OrderAt(x, y, 0.4));
                     walls[y * map.Width + x] = sr;
                 }
             WallCount = walls.Count;
             // 장식
-            var decRoot = new GameObject("Decor").transform; decRoot.SetParent(Root.transform, false);
-            foreach (var d in w.Decorations) Make(decRoot, d.Id, ArtLib.Code($"decor_{d.Id}"), Coords.Tile(d.X, d.Y), Coords.OrderAt(d.X, d.Y, 0.3));
+            foreach (var d in w.Decorations) Make(prefabs, "Decor", parts.Decor, d.Id, ArtLib.Code($"decor_{d.Id}"), Coords.Tile(d.X, d.Y), Coords.OrderAt(d.X, d.Y, 0.3));
         }
 
-        static SpriteRenderer Make(Transform parent, string name, Sprite sp, Vector3 pos, int order)
+        static SpriteRenderer Make(WorldPrefabs prefabs, string kind, Transform parent, string name, Sprite sp, Vector3 pos, int order)
         {
-            var go = new GameObject(name); go.transform.SetParent(parent, false); go.transform.position = pos;
-            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = sp; sr.sortingOrder = order;
+            var go = prefabs.Spawn(kind, parent, name); go.transform.position = pos;
+            var sr = go.GetComponent<SpriteRenderer>(); sr.sprite = sp; sr.sortingOrder = order;
             return sr;
         }
 

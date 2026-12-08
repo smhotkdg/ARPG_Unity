@@ -27,7 +27,7 @@ namespace Game.Core
         /// <summary>활성 주문 공명 id</summary>
         public List<string> Resonances = new List<string>();
 
-        static readonly Dictionary<string, FieldInfo> fields = typeof(Stats).GetFields(BindingFlags.Public | BindingFlags.Instance)
+        static Dictionary<string, FieldInfo> fields = typeof(Stats).GetFields(BindingFlags.Public | BindingFlags.Instance)
             .Where(f => f.FieldType == typeof(double)).ToDictionary(f => char.ToLowerInvariant(f.Name[0]) + f.Name.Substring(1), f => f);
         /// <summary>stats[key] (TS 키 이름: 'maxHp' …). 없는 키는 null (undefined)</summary>
         public double? Get(string key) => fields.TryGetValue(key, out var f) ? (double)f.GetValue(this) : (double?)null;
@@ -50,14 +50,14 @@ namespace Game.Core
         public static class PLAYER_BASE
         {
             public const double maxHp = 130, maxMana = 50, hpRegen = 1.4, critChance = 5, critDamage = 50, moveSpeed = 5.0;
-            public static readonly double manaRegen = (double)Db.Raw("combat")["resource"]["manaRegen"];
+            public static double manaRegen = (double)Db.Raw("combat")["resource"]["manaRegen"];
             public const double unarmedMin = 1, unarmedMax = 3, unarmedAttackSpeed = 1.3;
         }
         public const double RES_CAP = 75;
         /// <summary>기본 스탯 상한</summary>
         public const double CAP_DamageReductionPct = 50, CAP_CooldownReduction = 40;
 
-        static readonly Dictionary<string, AffixDef> affixMap = GameData.AFFIXES.GroupBy(a => a.Id).ToDictionary(g => g.Key, g => g.Last());
+        static Dictionary<string, AffixDef> affixMap = GameData.AFFIXES.GroupBy(a => a.Id).ToDictionary(g => g.Key, g => g.Last());
         static AffixDef AffixById(string id) => id != null && affixMap.TryGetValue(id, out var a) ? a : null;
 
         /// <summary>품질이 반영된 베이스 스탯 (피해·방어도에 배율, 공격 속도는 그대로)</summary>
@@ -91,7 +91,7 @@ namespace Game.Core
             return outL;
         }
 
-        static readonly string[] WEAPON_BASE_KEYS = { "minDamage", "maxDamage", "attackSpeed" };
+        static string[] WEAPON_BASE_KEYS = { "minDamage", "maxDamage", "attackSpeed" };
 
         public static JsDict<double> SumEffects(IEnumerable<Effect> effects)
         {
@@ -185,7 +185,7 @@ namespace Game.Core
 
         public class CompareKey { public string Key, Label; public Func<double, string> Fmt; public CompareKey(string k, string l, Func<double, string> f = null) { Key = k; Label = l; Fmt = f; } }
         /// <summary>비교 툴팁용: 장착 교체 시 스탯 변화</summary>
-        public static readonly CompareKey[] COMPARE_KEYS =
+        public static CompareKey[] COMPARE_KEYS =
         {
             new CompareKey("minDamage", "최소 피해"), new CompareKey("maxDamage", "최대 피해"),
             new CompareKey("attacksPerSecond", "초당 공격", n => JsFmt.Fixed(n, 2)),
@@ -245,7 +245,7 @@ namespace Game.Core
         static string Sign(LV v) => (v.Numeric || v.Range) && v.Num >= 0 ? "+" + v.Text : v.Text;
         static string N(LV v) => v.Text;
         /// <summary>스탯 문구. value는 숫자를 문자열로 (describeRange는 '8~14'를 넣는다)</summary>
-        public static readonly Dictionary<string, Func<LV, string>> STAT_LABELS = new Dictionary<string, Func<LV, string>>
+        public static Dictionary<string, Func<LV, string>> STAT_LABELS = new Dictionary<string, Func<LV, string>>
         {
             ["minDamage"] = v => $"최소 피해 +{N(v)}", ["maxDamage"] = v => $"최대 피해 +{N(v)}", ["attackSpeed"] = v => $"공격 속도 {N(v)}",
             ["flatDamage"] = v => $"피해 +{N(v)}", ["damagePct"] = v => $"피해 {Sign(v)}%",

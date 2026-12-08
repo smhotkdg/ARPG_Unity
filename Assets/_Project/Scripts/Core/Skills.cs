@@ -17,7 +17,7 @@ namespace Game.Core
 
     public static class Skills
     {
-        static readonly Dictionary<string, List<SkillCardDef>> bySkill = Build();
+        static Dictionary<string, List<SkillCardDef>> bySkill = Build();
         static Dictionary<string, List<SkillCardDef>> Build()
         {
             var d = new Dictionary<string, List<SkillCardDef>>();
@@ -91,9 +91,9 @@ namespace Game.Core
         }
 
         // ================= v0.16.0 계열 =================
-        public static readonly JsDict<string> FAMILY_NAMES = new JsDict<string> { ["fire"] = "화염", ["cold"] = "냉기", ["poison"] = "독", ["bleed"] = "출혈", ["earth"] = "대지", ["light"] = "빛", ["curse"] = "저주", ["physical"] = "물리" };
-        public static readonly JsDict<string> FAMILY_COLORS = new JsDict<string> { ["fire"] = "#ff8a40", ["cold"] = "#8fd8ff", ["poison"] = "#a8e060", ["bleed"] = "#ff5060", ["earth"] = "#d8a868", ["light"] = "#fff0a0", ["curse"] = "#c080ff", ["physical"] = "#d8d0c0" };
-        public static readonly JsDict<string> FAMILY_STAT = new JsDict<string> { ["fire"] = "fireSkillPct", ["cold"] = "coldSkillPct", ["poison"] = "poisonSkillPct", ["bleed"] = "bleedSkillPct", ["earth"] = "earthSkillPct", ["light"] = "lightSkillPct", ["curse"] = "curseSkillPct" };
+        public static JsDict<string> FAMILY_NAMES = new JsDict<string> { ["fire"] = "화염", ["cold"] = "냉기", ["poison"] = "독", ["bleed"] = "출혈", ["earth"] = "대지", ["light"] = "빛", ["curse"] = "저주", ["physical"] = "물리" };
+        public static JsDict<string> FAMILY_COLORS = new JsDict<string> { ["fire"] = "#ff8a40", ["cold"] = "#8fd8ff", ["poison"] = "#a8e060", ["bleed"] = "#ff5060", ["earth"] = "#d8a868", ["light"] = "#fff0a0", ["curse"] = "#c080ff", ["physical"] = "#d8d0c0" };
+        public static JsDict<string> FAMILY_STAT = new JsDict<string> { ["fire"] = "fireSkillPct", ["cold"] = "coldSkillPct", ["poison"] = "poisonSkillPct", ["bleed"] = "bleedSkillPct", ["earth"] = "earthSkillPct", ["light"] = "lightSkillPct", ["curse"] = "curseSkillPct" };
 
         /// <summary>계열 숙련: 같은 계열 스킬에 붙인 강화 카드 1장마다 그 계열 피해 +perCard% (최대 max%)</summary>
         public static double FamilyMastery(string family, JsDict<double> cards, SkillConfig.MasteryCfg cfg = null, bool useDefault = true)

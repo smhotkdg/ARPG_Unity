@@ -10,7 +10,7 @@ namespace Game.Sim
     public class PlayerController
     {
         public static class DASH { public const double Distance = 3.2, Duration = 0.17, Cooldown = 1.1, Invuln = 0.3; }
-        static readonly Dictionary<string, Vec> SCREEN_DIRS = new Dictionary<string, Vec> { ["W"] = new Vec(-1, -1), ["S"] = new Vec(1, 1), ["A"] = new Vec(-1, 1), ["D"] = new Vec(1, -1) };
+        static Dictionary<string, Vec> SCREEN_DIRS = new Dictionary<string, Vec> { ["W"] = new Vec(-1, -1), ["S"] = new Vec(1, 1), ["A"] = new Vec(-1, 1), ["D"] = new Vec(1, -1) };
         static double CTRL(string k) => (double)Controls.CONTROLS[k];
 
         // ---- 입력 상태 ----

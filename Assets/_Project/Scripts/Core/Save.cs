@@ -344,7 +344,7 @@ namespace Game.Core
             if (!string.IsNullOrEmpty(r)) AddRunes(p, new[] { r });
         }
         public const double SYNTH_COST = 3;
-        static readonly JObject altarFx = (JObject)Db.Raw("facilities")["facilities"]["altar"]["effects"];
+        static JObject altarFx = (JObject)Db.Raw("facilities")["facilities"]["altar"]["effects"];
         /// <summary>합성 비용 (해독 탁자 단계 반영)</summary>
         public static SynthCostInfo SynthCost(Profile p = null)
         {

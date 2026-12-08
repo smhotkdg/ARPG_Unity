@@ -13,35 +13,19 @@ namespace Game.Runtime
         public static float Scale = 1f;
         static float Size(double px) => (float)(px / 64f * 10f * Scale);
 
+        /// <summary>월드 글자 하나 (u0.12.0: 프리팹 WorldLabel = 글자 + 그림자, PileLabel = 그림자 없음). 정렬·줄바꿈·글꼴은 프리팹에</summary>
         public static TextMeshPro Make(Transform parent, string text, double px, Color color, int order, bool shadow = true)
         {
-            var go = new GameObject("text"); go.transform.SetParent(parent, false);
-            var tm = Setup(go, text, px, color, order);
-            if (shadow)
-            {
-                var sh = new GameObject("shadow"); sh.transform.SetParent(go.transform, false);
-                var off = 1.5f / 64f;   // 그림자 1.5px 오른쪽 아래
-                sh.transform.localPosition = new Vector3(off, -off, 0.001f);
-                Setup(sh, text, px, new Color(0, 0, 0, color.a * 0.9f), order - 1);
-            }
-            return tm;
-        }
-        static TextMeshPro Setup(GameObject go, string text, double px, Color color, int order)
-        {
-            var tm = go.AddComponent<TextMeshPro>();
-            if (Font != null) tm.font = Font;
-            tm.fontSize = Size(px); tm.text = text; tm.color = color;
-            tm.alignment = TextAlignmentOptions.Center; tm.textWrappingMode = TextWrappingModes.NoWrap; tm.overflowMode = TextOverflowModes.Overflow;
-            tm.richText = true; tm.raycastTarget = false;
-            tm.rectTransform.sizeDelta = new Vector2(8, 1);
-            tm.sortingOrder = order;
+            var tm = WorldConfig.I.Prefabs.Spawn(shadow ? "WorldLabel" : "PileLabel", parent, "text").GetComponent<TextMeshPro>();
+            Reset(tm, text, px, color, order);
             return tm;
         }
         /// <summary>풀에서 다시 쓸 때: 크기·색·순서를 Make와 같게 되돌린다</summary>
         public static void Reset(TextMeshPro tm, string text, double px, Color color, int order)
         {
+            if (Font != null && tm.font != Font) tm.font = Font;
             tm.fontSize = Size(px); tm.sortingOrder = order;
-            if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s) { s.fontSize = tm.fontSize; s.sortingOrder = order - 1; } }
+            if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s) { if (Font != null && s.font != Font) s.font = Font; s.fontSize = tm.fontSize; s.sortingOrder = order - 1; } }
             Set(tm, text, color);
         }
         /// <summary>글자와 그림자를 함께 바꾼다</summary>

@@ -33,13 +33,13 @@ namespace Game.Core
 
     public static class Items
     {
-        static int uidCounter = 1;
+        [KeepOnReload] static int uidCounter = 1;
         public static int NextUid() => uidCounter++;
         /// <summary>테스트용: uid 카운터 되돌리기</summary>
         public static void ResetUid(int next = 1) => uidCounter = next;
-        public static readonly string[] RARITIES = { "normal", "magic", "rare", "unique" };
+        public static string[] RARITIES = { "normal", "magic", "rare", "unique" };
 
-        public static readonly JObject GAMBLE = Db.Raw("gamble");
+        public static JObject GAMBLE = Db.Raw("gamble");
 
         public static EquipItem CreateItem(string baseId, string rarity = "normal", int sockets = 0)
         {
@@ -312,7 +312,7 @@ namespace Game.Core
         /// <summary>v0.17.0 기본 보급품인가</summary>
         public static bool IsSupply(Item item) => item is EquipItem e && e.Supply == true;
         public const string SUPPLY_REASON = "보급품 — 가치 없음 · 판매·분해·납품·기증 불가";
-        static readonly Dictionary<string, string> SupplyMsgs = new Dictionary<string, string>
+        static Dictionary<string, string> SupplyMsgs = new Dictionary<string, string>
         {
             ["sell"] = "보급품은 팔 수 없습니다 (가치 없음)", ["salvage"] = "보급품은 분해할 수 없습니다", ["deliver"] = "보급품은 납품할 수 없습니다",
             ["donate"] = "보급품은 기증할 수 없습니다", ["gamble"] = "보급품은 도박 대상이 될 수 없습니다", ["socket"] = "보급품에는 석판을 박을 수 없습니다 (석판 낭비 방지)",
@@ -340,7 +340,7 @@ namespace Game.Core
             return !string.IsNullOrEmpty(e.MainSkill) ? $"{b} [{GameData.GetSkill(e.MainSkill).Name}]" : b;
         }
 
-        public static readonly JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
+        public static JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
 
         // ---------- 가치 (골드 환산) ----------
         public static double RuneValue(string runeId)

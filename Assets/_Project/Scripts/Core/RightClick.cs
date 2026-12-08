@@ -14,14 +14,14 @@ namespace Game.Core
 
     public static class RightClick
     {
-        public static readonly JObject RC = Db.Raw("rightClick");
+        public static JObject RC = Db.Raw("rightClick");
         static double R(string a, string b) => (double)RC[a][b];
         static List<double> L(string a, string b) => ((JArray)RC[a][b]).Select(x => (double)x).ToList();
 
-        public static readonly JsDict<string> RC_NAMES = new JsDict<string> { ["dig"] = "발굴", ["block"] = "막기", ["light"] = "비추기", ["charge"] = "차지 강타", ["pull"] = "끌어당기기", ["aim"] = "정조준", ["kick"] = "밀쳐내기" };
-        public static readonly JsDict<string> RC_GLYPH = new JsDict<string> { ["dig"] = "⛏", ["block"] = "⛨", ["light"] = "☀", ["charge"] = "⚒", ["pull"] = "⚓", ["aim"] = "⌖", ["kick"] = "➹" };
+        public static JsDict<string> RC_NAMES = new JsDict<string> { ["dig"] = "발굴", ["block"] = "막기", ["light"] = "비추기", ["charge"] = "차지 강타", ["pull"] = "끌어당기기", ["aim"] = "정조준", ["kick"] = "밀쳐내기" };
+        public static JsDict<string> RC_GLYPH = new JsDict<string> { ["dig"] = "⛏", ["block"] = "⛨", ["light"] = "☀", ["charge"] = "⚒", ["pull"] = "⚓", ["aim"] = "⌖", ["kick"] = "➹" };
         /// <summary>hold: 누르고 있는 동안 / press: 누르는 순간 / release: 떼면 발동</summary>
-        public static readonly JsDict<string> RC_STYLE = new JsDict<string> { ["dig"] = "hold", ["block"] = "hold", ["light"] = "hold", ["charge"] = "release", ["pull"] = "press", ["aim"] = "hold", ["kick"] = "press" };
+        public static JsDict<string> RC_STYLE = new JsDict<string> { ["dig"] = "hold", ["block"] = "hold", ["light"] = "hold", ["charge"] = "release", ["pull"] = "press", ["aim"] = "hold", ["kick"] = "press" };
 
         /// <summary>보조구 종류: lantern | shield | null</summary>
         public static string OffhandKind(EquipItem it)
@@ -97,7 +97,7 @@ namespace Game.Core
         }
 
         // ---------- 장비 옵션 (우클릭 연결) ----------
-        public static readonly JsDict<string> RC_STAT_ACTION = new JsDict<string>
+        public static JsDict<string> RC_STAT_ACTION = new JsDict<string>
         {
             ["parryHealPct"] = "block", ["blockDrPct"] = "block", ["lightDamagePct"] = "light", ["oilEfficiencyPct"] = "light",
             ["chargeStaggerPct"] = "charge", ["chargeSpeedPct"] = "charge", ["pullStunSec"] = "pull", ["pullCdPct"] = "pull",

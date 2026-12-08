@@ -25,7 +25,7 @@ namespace Game.Runtime
     {
         class Playing { public string Name; public AnimDef Def; public List<double> Durs; public double T; public Pose Start; public bool Driven; }
         class WDef { public Vec Grip, Tip, Support; public bool TwoHanded; public string AttackAnim; public double W, H; }
-        static readonly HashSet<string> DRAWN = new HashSet<string> { "s", "se", "e", "ne", "n" };
+        static HashSet<string> DRAWN = new HashSet<string> { "s", "se", "e", "ne", "n" };
 
         public string WeaponId, OffId;
         public Action OnTurn, OnStep;
@@ -48,24 +48,26 @@ namespace Game.Runtime
         readonly JObject R = (JObject)HandAnims.HAND["rig"];
         readonly JObject meta;
 
-        public HandRigView(ActorView view, Transform fxParent)
+        static HandRigFeel F => Tune.Rig;
+        readonly TrailParts trailParts;
+        readonly Transform fxParent;
+
+        /// <summary>플레이어 프리팹의 손 리그(HandRigParts)에 붙인다. 궤적은 fxParent 아래 Fx_WeaponTrail 프리팹</summary>
+        public HandRigView(ActorView view, HandRigParts parts, Transform fxParent)
         {
-            v = view;
+            v = view; this.fxParent = fxParent;
             ArtLib.LoadChibi(); meta = ArtLib.ChibiMeta;
             Game.Art.Textures.EnsureFist((int)(double)R["handSize"], (string)R["outline"], (string)R["skin"], (string)R["skinShade"]);
-            weaponImg = Child("weapon"); offImg = Child("offhand"); offHand = Child("offHand"); mainHand = Child("mainHand"); glowImg = Child("glow");
-            offHand.sprite = mainHand.sprite = ArtLib.Code("hand_fist");
-            glowImg.sprite = ArtLib.Code("glow"); glowImg.enabled = false; weaponImg.enabled = false; offImg.enabled = false;
+            weaponImg = parts.Weapon; offImg = parts.Offhand; offHand = parts.OffHand; mainHand = parts.MainHand; glowImg = parts.Glow;
+            foreach (var sr in new[] { weaponImg, offImg, offHand, mainHand, glowImg }) if (ActorView.FlashMat && sr.sharedMaterial != ActorView.FlashMat) sr.sharedMaterial = ActorView.FlashMat;
+            if (offHand.sprite == null) offHand.sprite = ArtLib.Code("hand_fist");
+            if (mainHand.sprite == null) mainHand.sprite = ArtLib.Code("hand_fist");
+            if (glowImg.sprite == null) glowImg.sprite = ArtLib.Code("glow");
+            glowImg.enabled = false; weaponImg.enabled = false; offImg.enabled = false;
             v.Extras.AddRange(new[] { weaponImg, offImg, offHand, mainHand });
-            trailA = Line(fxParent, "trail"); trailB = Line(fxParent, "trailCore");
+            trailParts = WorldConfig.I.Prefabs.Spawn("Fx_WeaponTrail", fxParent, "trail").GetComponent<TrailParts>();
+            trailA = trailParts.Outer; trailB = trailParts.Core; trailA.positionCount = 0; trailB.positionCount = 0;
             cur = HandAnims.RestPose("none", null);
-        }
-        SpriteRenderer Child(string n) { var go = new GameObject(n); go.transform.SetParent(v.Root.transform, false); var sr = go.AddComponent<SpriteRenderer>(); if (ActorView.FlashMat) sr.sharedMaterial = ActorView.FlashMat; return sr; }
-        static LineRenderer Line(Transform parent, string n)
-        {
-            var go = new GameObject(n); go.transform.SetParent(parent, false);
-            var l = go.AddComponent<LineRenderer>(); l.useWorldSpace = true; l.sharedMaterial = ArtLib.SpriteMat; l.positionCount = 0;
-            l.numCapVertices = 2; l.alignment = LineAlignment.TransformZ; return l;
         }
 
         // ---------------- 장비 ----------------
@@ -126,7 +128,7 @@ namespace Game.Runtime
         public void Update(double dt, RigState s)
         {
             clock += dt; sinceTurn += dt;
-            recoil = Math.Max(0, recoil - dt / 0.09);
+            recoil = Math.Max(0, recoil - dt / F.RecoilSec);
             var look = Has(s.Aim) ? s.Aim : Has(s.Face) ? s.Face : null;
             if (look != null && !s.Dead)
             {
@@ -181,7 +183,7 @@ namespace Game.Runtime
                 var p = playing;
                 var t0 = prevPlay.HasValue && prevPlay.Value.p == p ? prevPlay.Value.t : p.T;
                 if (!p.Driven) p.T += dt;
-                const int N = 6;
+                var N = Math.Max(1, F.TrailSamples);
                 for (int k = 1; k <= N; k++) { var sm = HandAnims.SampleAnim(p.Def, p.Durs, t0 + (p.T - t0) * k / N, p.Start, rest); if (sm.Trail) trailPoses.Add(sm.Pose); }
                 prevPlay = (p, p.T);
                 var smp = HandAnims.SampleAnim(p.Def, p.Durs, p.T, p.Start, rest);
@@ -227,7 +229,7 @@ namespace Game.Runtime
             var sp = ArtLib.Chibi(key); if (sp != null) b.sprite = sp;
             b.flipX = flip;
             var foot = meta["foot"]; double footX = (double)foot[0], footY = (double)foot[1];
-            var chestJ = meta["chest"]?[draw]; double chX = chestJ != null ? (double)chestJ["x"] : 24, chY = chestJ != null ? (double)chestJ["y"] : 27;
+            var chestJ = meta["chest"]?[draw]; double chX = chestJ != null ? (double)chestJ["x"] : F.ChestDefault.x, chY = chestJ != null ? (double)chestJ["y"] : F.ChestDefault.y;
             var aimR = aimDeg * Math.PI / 180;
             double ux = Math.Cos(aimR), uy = Math.Sin(aimR) * Rd("ySquash");
             var side = Math.Cos(aimR) < 0 ? -1 : 1;
@@ -262,10 +264,10 @@ namespace Game.Runtime
             if (s.RcKind == "charge") { var a = (double)R["chargeShakePx"][(int)Math.Max(0, Math.Min(3, s.RcStage))]; shakeX = (UnityEngine.Random.value * 2 - 1) * a; shakeY = (UnityEngine.Random.value * 2 - 1) * a; }
             var mx = JsMath.Round(cx + mainP.X + shakeX); var my = JsMath.Round(cy + mainP.Y + shakeY);
             var wd = Wd; var wm = WeaponId != null ? ArtLib.Weapons32[WeaponId] : null;
-            var wAng = HandAnims.PoseAngle(aimDeg, P["w"], mirrored) - recoil * 8 * (mirrored ? -1 : 1);
+            var wAng = HandAnims.PoseAngle(aimDeg, P["w"], mirrored) - recoil * F.RecoilDeg * (mirrored ? -1 : 1);
             if (idleMode && !run) wAng += Math.Sin(t * Math.PI * 2 * (double)R["idle"]["breathHz"] + 1) * (double)R["idle"]["tipDeg"];
             var carryT = idleMode && playing == null && s.Aiming == false && !s.Dead ? 1 : 0;
-            var csm = (double?)R["carry"]?["smooth"] ?? 14;
+            var csm = (double?)R["carry"]?["smooth"] ?? F.CarrySmooth;
             carryK = carryT > carryK ? carryK + (carryT - carryK) * (1 - Math.Exp(-csm * dt)) : carryT;
             var ca = HandAnims.CarryAngle(GripCls, mirrored);
             if (ca.HasValue && carryK > 0.001) wAng = HandAnims.LerpDeg(wAng, ca.Value, carryK);
@@ -292,8 +294,8 @@ namespace Game.Runtime
                 if (gl)
                 {
                     glowImg.transform.localPosition = L(tip.X * S, tip.Y * S);
-                    var c = Coords.Col(0xffd27a); c.a = (float)(Math.Min(1, P["glow"]) * (0.5 + 0.12 * s.RcStage)); glowImg.color = c;
-                    glowImg.transform.localScale = Vector3.one * (float)(0.25 + 0.12 * s.RcStage);
+                    var c = F.GlowColor; c.a = (float)(Math.Min(1, P["glow"]) * (F.GlowAlpha + F.GlowAlphaPerStage * s.RcStage)); glowImg.color = c;
+                    glowImg.transform.localScale = Vector3.one * (float)(F.GlowScale + F.GlowScalePerStage * s.RcStage);
                 }
             }
             else { lastTipLocal = null; glowImg.enabled = false; }
@@ -336,15 +338,15 @@ namespace Game.Runtime
             DrawTrail();
         }
 
-        static readonly JObject TRAIL = (JObject)Db.Raw("fx")["weaponTrail"];
+        static JObject TRAIL = (JObject)Db.Raw("fx")["weaponTrail"];
         void DrawTrail()
         {
             var sec = Rd("trailSec"); var now = clock;
             trail.RemoveAll(p => now - p.t > sec);
             if (trail.Count < 2) { trailA.positionCount = 0; trailB.positionCount = 0; return; }
             var cfg = WeaponId != null ? TRAIL?[WeaponId] : null;
-            var col = Coords.Css(cfg != null ? (string)cfg["color"] : "#fff0d0"); var width = cfg != null ? (double)cfg["width"] : 2;
-            var order = v.Root.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder + 4;
+            var col = cfg != null ? Coords.Css((string)cfg["color"]) : F.TrailDefaultColor; var width = cfg != null ? (double)cfg["width"] : F.TrailDefaultWidth;
+            var order = v.Parts.Group.sortingOrder + 4;
             void Fill(LineRenderer l, double wMul, Color c, float aMul)
             {
                 l.sortingOrder = order;
@@ -360,7 +362,7 @@ namespace Game.Runtime
                 l.widthCurve = wc; l.widthMultiplier = 1;
                 var gr = new Gradient(); gr.SetKeys(new[] { new GradientColorKey(c, 0), new GradientColorKey(c, 1) }, keys.ToArray()); l.colorGradient = gr;
             }
-            Fill(trailA, 1.6, col, 0.85f); Fill(trailB, 0.5, Color.white, 0.9f);
+            Fill(trailA, F.TrailOuterWidth, col, F.TrailOuterAlpha); Fill(trailB, F.TrailCoreWidth, Color.white, F.TrailCoreAlpha);
         }
 
         // ---------------- 조회 ----------------
@@ -376,36 +378,19 @@ namespace Game.Runtime
             if (WeaponId == null || dropped) return;
             dropped = true;
             var sp = ArtLib.Flat(WeaponId); if (sp == null) return;
-            var go = new GameObject("droppedWeapon"); go.transform.position = weaponImg.transform.position;
-            var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = sp; sr.sortingOrder = v.Root.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder + 2;
+            var go = WorldConfig.I.Prefabs.Spawn("Fx_DroppedWeapon", fxParent, "droppedWeapon"); go.transform.position = weaponImg.transform.position;
+            var sr = go.GetComponent<SpriteRenderer>(); sr.sprite = sp; sr.sortingOrder = v.Parts.Group.sortingOrder + 2;
             var fl = mirrored ? -1 : 1;
             go.transform.localScale = new Vector3((float)(S * fl), (float)S, 1);
-            var drop = go.AddComponent<TweenDrop>();
-            drop.Init(go.transform.position, go.transform.position + new Vector3(Coords.U(22 * fl), 0, 0), v.Root.transform.position.y + Coords.U(2), fl);
-            UnityEngine.Object.Destroy(go, 6);
+            var drop = go.GetComponent<TweenDrop>();
+            drop.Init(go.transform.position, go.transform.position + new Vector3(Coords.U(F.DropSlidePx * fl), 0, 0), v.Root.transform.position.y + Coords.U(2), fl);
+            UnityEngine.Object.Destroy(go, F.DropLife);
         }
 
         public void Destroy()
         {
             foreach (var o in new[] { weaponImg, offImg, offHand, mainHand }) v.Extras.Remove(o);
-            if (trailA) UnityEngine.Object.Destroy(trailA.gameObject); if (trailB) UnityEngine.Object.Destroy(trailB.gameObject);
-        }
-    }
-
-    /// <summary>사망 시 떨어진 무기: 옆으로 미끄러지며 바닥에 튕겨 구른다</summary>
-    public class TweenDrop : MonoBehaviour
-    {
-        Vector3 from, to; float groundY, t; int fl;
-        public void Init(Vector3 f, Vector3 x, float gy, int flip) { from = f; to = x; groundY = gy; fl = flip; transform.rotation = ActorView.Rot(30 * flip); }
-        static float Bounce(float x) { const float n = 7.5625f, d = 2.75f; if (x < 1 / d) return n * x * x; if (x < 2 / d) { x -= 1.5f / d; return n * x * x + 0.75f; } if (x < 2.5f / d) { x -= 2.25f / d; return n * x * x + 0.9375f; } x -= 2.625f / d; return n * x * x + 0.984375f; }
-        void Update()
-        {
-            t += Time.deltaTime;
-            float kx = Mathf.Min(1, t / 0.52f), ky = Mathf.Min(1, t / 0.36f);
-            var qx = 1 - (1 - kx) * (1 - kx);
-            var p = transform.position; p.x = Mathf.Lerp(from.x, to.x, qx); p.y = Mathf.Lerp(from.y, groundY, Bounce(ky)); transform.position = p;
-            var c = 1 - Mathf.Pow(1 - kx, 3);
-            transform.rotation = ActorView.Rot(Mathf.Lerp(30 * fl, 170 * fl, c));
+            if (trailParts) UnityEngine.Object.Destroy(trailParts.gameObject);
         }
     }
 }

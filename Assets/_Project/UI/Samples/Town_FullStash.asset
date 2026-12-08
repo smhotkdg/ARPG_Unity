@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Town_FullStash
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
   View: TownView
-  Title: "RUNE \xB7 ARPG"
+  Title: "저주받은 원정대"
   Sub: "\uC11D\uD310 \uBCF4\uAD00\uD568"
   Lines: "Section|\uC11D\uD310 80/80\n\uD0A4=\uAC12\n\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778"
   Count: 80

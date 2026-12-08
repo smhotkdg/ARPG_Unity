@@ -38,7 +38,7 @@ namespace Game.Sim
 
         public LootModel(World w) { this.w = w; }
 
-        static readonly Dictionary<string, string> RARITY_CSS = new Dictionary<string, string>
+        static Dictionary<string, string> RARITY_CSS = new Dictionary<string, string>
         {
             ["normal"] = "#d8d8d8", ["magic"] = "#6f8cff", ["rare"] = "#ffe14a", ["unique"] = "#c8853c",
             ["runeword"] = "#d4af37", ["rune"] = "#ff8c1a", ["socket"] = "#a8a8a8", ["consumable"] = "#5fd08a",

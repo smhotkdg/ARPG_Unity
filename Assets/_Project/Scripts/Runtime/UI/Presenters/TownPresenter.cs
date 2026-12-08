@@ -91,7 +91,7 @@ namespace Game.Runtime.UI
         {
             if (!v) return;
             var p = P; var st = p.Stats;
-            v.SetHeader("RUNE · ARPG\n<size=13><color=#9a917e>저주받은 원정대 — 다크 고고학 핵앤슬래시 (Unity u0.11.0 · 웹 v0.19.1)</color></size>",
+            v.SetHeader("저주받은 원정대\n<size=13><color=#9a917e>다크 고고학 핵앤슬래시 (Unity u0.12.0 · 웹 v0.19.1)</color></size>",
                 $"{(p.Title != null ? $"<b><color=#ffd84a>「{p.Title}」</color></b> " : "")}런 {N(st.Runs)} · 탈출 {N(st.Extracts)} · 사망 {N(st.Deaths)} · 보스 {N(st.BossKills)} · 최고 지하 {N(st.MaxDepth)}층 · 도감 {Resonance.CodexCount(p)}/{Resonance.CodexTotal()}");
             v.SetStashInfo($"은행 골드 <b><color=#e8d070>{N(p.Gold)}</color></b>", string.Join(" · ", Salvage.MATERIAL_IDS.Select(m => $"{Salvage.MaterialName(m)} <b>{N(p.Materials.Get(m, 0))}</b>")),
                 $"창고 <color=#9a917e><size=11>{p.Stash.Cols}×{p.Stash.Rows}</size></color>");

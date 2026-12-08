@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcedd84891ff0f740aa522a1a0197a78, type: 3}
+  m_Name: TileSet
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.TileSet
+  Biomes:
+  - Index: 0
+    Name: "\uBAA8\uB798 \uBB34\uB364"
+    Floors:
+    - {fileID: 11400000, guid: 60ce8350e3d128943a9d7093bdce508c, type: 2}
+    - {fileID: 11400000, guid: 45c94fe9c38774e49badceb58638b429, type: 2}
+    - {fileID: 11400000, guid: 66cc92cc994f2ba44849915a26f4978a, type: 2}
+    - {fileID: 11400000, guid: 87100dbee1854da4ab07ec96108cefe5, type: 2}
+    Wall: {fileID: 21300000, guid: b4f9a963170d2a24e91d9c8fa3730550, type: 3}
+  - Index: 1
+    Name: "\uCE68\uC218 \uC2E0\uC804"
+    Floors:
+    - {fileID: 11400000, guid: ffcdb1375de0cfa4a90edbe401157a9a, type: 2}
+    - {fileID: 11400000, guid: d9636efdc646d7249b7fd41eb6c17c27, type: 2}
+    - {fileID: 11400000, guid: 120aee006fb932c449c5dd8a62e1aebc, type: 2}
+    - {fileID: 11400000, guid: 0911ca172d59ac747bec45bc21716902, type: 2}
+    Wall: {fileID: 21300000, guid: 7a54d519888675743a2508cf87ccdecb, type: 3}
+  - Index: 2
+    Name: "\uBC00\uB9BC \uACC4\uB2E8 \uC2E0\uC804"
+    Floors:
+    - {fileID: 11400000, guid: 0c608052bcf929a4d9e6b63e02786c37, type: 2}
+    - {fileID: 11400000, guid: 686aca71e21b2e343a7b9c8847a728e1, type: 2}
+    - {fileID: 11400000, guid: 29235a3a7878d8d47ba80db4648ed2b3, type: 2}
+    - {fileID: 11400000, guid: bcd2ecc400349e047b895241a2b6fa60, type: 2}
+    Wall: {fileID: 21300000, guid: 5a3ee7a324c9c7946b7f62e09b3aec98, type: 3}
+  - Index: 3
+    Name: "\uC2EC\uC5F0 \uBB38\uBA85 \uC720\uC801"
+    Floors:
+    - {fileID: 11400000, guid: 54f8795214da9b242b3be4f0df340057, type: 2}
+    - {fileID: 11400000, guid: ce5a72f9360dec54b8517ae5d95a6e6c, type: 2}
+    - {fileID: 11400000, guid: 1fff5c9b9db32fb4abb715b1b4815853, type: 2}
+    - {fileID: 11400000, guid: e3ac6df2a17fa47448e060bf70cb12cf, type: 2}
+    Wall: {fileID: 21300000, guid: 63c6d01e2f925ff4a80ea12d99c617d6, type: 3}

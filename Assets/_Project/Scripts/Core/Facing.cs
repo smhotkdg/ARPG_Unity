@@ -10,10 +10,10 @@ namespace Game.Core
 
     public static class Facing
     {
-        public static readonly JObject RIG = Db.Raw("playerRig");
-        public static readonly JsDict<double> DIRS = Items.JWeights((JObject)RIG["dirs"]);
-        public static readonly JsDict<string> MIRROR = Json.To<JsDict<string>>(RIG["mirror"]) ?? new JsDict<string>();
-        public static readonly List<string> DIR8 = DIRS.KeysInOrder();
+        public static JObject RIG = Db.Raw("playerRig");
+        public static JsDict<double> DIRS = Items.JWeights((JObject)RIG["dirs"]);
+        public static JsDict<string> MIRROR = Json.To<JsDict<string>>(RIG["mirror"]) ?? new JsDict<string>();
+        public static List<string> DIR8 = DIRS.KeysInOrder();
 
         /// <summary>각도 차이 (−180~180]</summary>
         public static double AngDiff(double a, double b)

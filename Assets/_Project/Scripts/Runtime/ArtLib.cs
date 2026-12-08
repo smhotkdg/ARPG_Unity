@@ -11,11 +11,10 @@ namespace Game.Runtime
 {
     public static class ArtLib
     {
-        static readonly Dictionary<string, Sprite> code = new Dictionary<string, Sprite>();
-        static readonly Dictionary<string, Sprite> chibi = new Dictionary<string, Sprite>();
-        static readonly Dictionary<string, Sprite[]> w32 = new Dictionary<string, Sprite[]>();
-        static readonly Dictionary<string, Sprite> flat = new Dictionary<string, Sprite>();
-        static Material spriteMat;
+        static Dictionary<string, Sprite> code = new Dictionary<string, Sprite>();
+        static Dictionary<string, Sprite> chibi = new Dictionary<string, Sprite>();
+        static Dictionary<string, Sprite[]> w32 = new Dictionary<string, Sprite[]>();
+        static Dictionary<string, Sprite> flat = new Dictionary<string, Sprite>();
         public static JObject ChibiMeta, Weapons32, Anchors;
 
         public static string ArtDir
@@ -30,15 +29,8 @@ namespace Game.Runtime
             }
         }
 
-        /// <summary>기본 스프라이트 재질 (URP 2D 기본) — LineRenderer 등에 쓴다</summary>
-        public static Material SpriteMat
-        {
-            get
-            {
-                if (spriteMat == null) { var go = new GameObject("tmp"); spriteMat = go.AddComponent<SpriteRenderer>().sharedMaterial; Object.Destroy(go); }
-                return spriteMat;
-            }
-        }
+        /// <summary>기본 스프라이트 재질 (URP 2D 기본) — LineRenderer·메시 연출에 쓴다 (WorldConfig.SpriteMaterial)</summary>
+        public static Material SpriteMat => WorldConfig.I.SpriteMaterial;
 
         static Texture2D Tex(int w, int h, byte[] rgbaBottomUp)
         {
@@ -53,18 +45,54 @@ namespace Game.Runtime
             return t;
         }
 
-        /// <summary>코드 그림 (키 = 웹 텍스처 키). 피벗은 웹 setOrigin 값</summary>
+        /// <summary>그림 키 → 스프라이트. 찾는 순서 (u0.12.0):
+        /// 1) Art/Overrides/&lt;키&gt;.png (사용자 그림, 피벗 = 같은 이름 .json 또는 Placeholders/&lt;키&gt;.json 또는 코드 그림 피벗)
+        /// 2) Generated/Textures/&lt;키&gt;.png (구워 둔 그림)  3) 코드 그림 (Game.Art.Textures — 웹 textures.ts)</summary>
         public static Sprite Code(string key)
         {
             if (code.TryGetValue(key, out var s)) return s;
             var d = Textures.Get(key);
-            if (d == null) { code[key] = null; return null; }
-            var c = Textures.Render(d);
-            var t = Tex(d.W, d.H, c.ToBytes(flipY: true)); t.name = key;
-            s = Sprite.Create(t, new Rect(0, 0, d.W, d.H), new Vector2((float)d.PivotX, 1 - (float)d.PivotY), Coords.PPU, 0, SpriteMeshType.FullRect);
-            s.name = key; code[key] = s;
+            s = FromFile(key, OverridePath(key), d) ?? FromFile(key, GeneratedPath(key), d);
+            if (s == null && d != null)
+            {
+                var c = Textures.Render(d);
+                var t = Tex(d.W, d.H, c.ToBytes(flipY: true)); t.name = key;
+                s = Sprite.Create(t, new Rect(0, 0, d.W, d.H), new Vector2((float)d.PivotX, 1 - (float)d.PivotY), Coords.PPU, 0, SpriteMeshType.FullRect);
+                s.name = key;
+            }
+            code[key] = s;
             return s;
         }
+        /// <summary>이 키가 어디서 왔나 (갤러리·도구용): override · generated · code · none</summary>
+        public static string SourceOf(string key) => File.Exists(OverridePath(key)) ? "override" : File.Exists(GeneratedPath(key)) ? "generated" : Textures.Get(key) != null ? "code" : "none";
+        public static string OverrideDir => Path.Combine(ArtDir, "Overrides");
+        public static string PlaceholderDir => Path.Combine(ArtDir, "Placeholders");
+        static string OverridePath(string key) => Path.Combine(OverrideDir, key + ".png");
+        static string GeneratedPath(string key)
+        {
+#if UNITY_EDITOR
+            return Path.Combine(Application.dataPath, "_Project", "Generated", "Textures", key + ".png");
+#else
+            return Path.Combine(Application.streamingAssetsPath, "Generated", "Textures", key + ".png");
+#endif
+        }
+        /// <summary>PNG 파일 → 스프라이트. 피벗: 옆 .json(pivot [x,y] 비율, 왼쪽 위 기준) → Placeholders .json → 코드 그림 피벗 → 가운데</summary>
+        static Sprite FromFile(string key, string path, TexDef d)
+        {
+            if (!File.Exists(path)) return null;
+            var t = Png(path); t.name = key;
+            double px = d?.PivotX ?? 0.5, py = d?.PivotY ?? 0.5;
+            foreach (var jp in new[] { Path.ChangeExtension(path, ".json"), Path.Combine(PlaceholderDir, key + ".json") })
+            {
+                if (!File.Exists(jp)) continue;
+                try { var j = JObject.Parse(File.ReadAllText(jp)); if (j["pivot"] is JArray pv) { px = (double)pv[0]; py = (double)pv[1]; break; } }
+                catch (System.Exception e) { Debug.LogWarning($"[Art] {jp}: {e.Message}"); }
+            }
+            var sp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2((float)px, 1 - (float)py), Coords.PPU, 0, SpriteMeshType.FullRect);
+            sp.name = key; return sp;
+        }
+        /// <summary>그림 캐시를 비운다 (Overrides PNG를 바꾼 뒤 — 다음에 만드는 것부터)</summary>
+        public static void ClearCache() { code.Clear(); }
 
         public static void EnsureBiome(double depth)
         {

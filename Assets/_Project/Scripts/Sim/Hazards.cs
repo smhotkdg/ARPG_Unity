@@ -10,7 +10,7 @@ namespace Game.Sim
     public class TrapSystem
     {
         static Rng rng => GlobalRng.Instance;
-        static readonly Newtonsoft.Json.Linq.JObject T = Traps.TRAPS;
+        static Newtonsoft.Json.Linq.JObject T = Traps.TRAPS;
         static double C(string kind, string k) => (double)T[kind][k];
         static double[] P(string kind, string k) => ((Newtonsoft.Json.Linq.JArray)T[kind][k]).Select(x => (double)x).ToArray();
 
@@ -25,7 +25,7 @@ namespace Game.Sim
         public readonly List<Pit> Pits = new List<Pit>();
         public readonly List<TrapDef> Defs;
         readonly World w; readonly double mul;
-        static int keySeq = 800000;
+        [KeepOnReload] static int keySeq = 800000;
 
         public TrapSystem(World w, double depth)
         {
@@ -163,7 +163,7 @@ namespace Game.Sim
     public class BreakableSystem
     {
         static Rng rng => GlobalRng.Instance;
-        static readonly Newtonsoft.Json.Linq.JObject B = Breakables.BREAKABLES;
+        static Newtonsoft.Json.Linq.JObject B = Breakables.BREAKABLES;
         public class Gas { public double X, Y, R, Until, Tick; }
 
         public readonly List<BreakableSpawn> Spawns;

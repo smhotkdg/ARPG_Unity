@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27332cbf582c9f64ca21430f081f2819, type: 3}
+  m_Name: WorldPrefabs
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WorldPrefabs
+  Kinds:
+  - Id: WorldLabel
+    Prefab: {fileID: 3823392018925893591, guid: cda82c0f9186ca448818784ac5bc5442, type: 3}
+  - Id: DamageNumber
+    Prefab: {fileID: 1332114177839827921, guid: 95ae13e7ea2674045a47099012288e73, type: 3}
+  - Id: PileLabel
+    Prefab: {fileID: 5786714621470972316, guid: 43150eba8c247d34ebfdc78401b2eb54, type: 3}
+  - Id: Monster
+    Prefab: {fileID: 3628966703404305975, guid: 87c4af8c71b418d4ea7e9dbfac201e26, type: 3}
+  - Id: Boss
+    Prefab: {fileID: 3290930562747114479, guid: 5400276317aa1e649b840ff47cff7f5a, type: 3}
+  - Id: Breakable
+    Prefab: {fileID: 4836180126598712092, guid: 3d3d2f01c76bb634abca2fee7d7fc701, type: 3}
+  - Id: Player
+    Prefab: {fileID: 3601278145589318172, guid: 2f75c82cb7bd4ea44b20b861f18cc588, type: 3}
+  - Id: Projectile
+    Prefab: {fileID: 570686290295991656, guid: 03de27a2bde60d040904c458df8b535e, type: 3}
+  - Id: Trap
+    Prefab: {fileID: 8838494834366224804, guid: 3502c241dc83e7a4fb65f5b68cd42e53, type: 3}
+  - Id: Banner
+    Prefab: {fileID: 8979075694153885965, guid: 53431002006e49c4bb4b8e253f6c92d1, type: 3}
+  - Id: Turret
+    Prefab: {fileID: 7901601864094177998, guid: 0c335ce850407364ea6714f9876f02d9, type: 3}
+  - Id: Glow
+    Prefab: {fileID: 4119408699930113124, guid: 5fd734fbc1111e34aa1ec9f1557f664c, type: 3}
+  - Id: Portal
+    Prefab: {fileID: 716792182134324643, guid: 3bba80ea78051b94d99b44c3173d2607, type: 3}
+  - Id: Exit
+    Prefab: {fileID: 2143781862688369049, guid: 3d519c301e1342542a8857d073ac65d9, type: 3}
+  - Id: Sealed
+    Prefab: {fileID: 3018414237344310417, guid: 9d3e7d8ec90536f4d9fc66667daf0d28, type: 3}
+  - Id: TargetRing
+    Prefab: {fileID: 4418379660880006784, guid: c3b6db7d95acde2489d58a3bda7c2c15, type: 3}
+  - Id: LabelBg
+    Prefab: {fileID: 8030449143435555701, guid: eb49b9197204dff4fb6f3984bd97b053, type: 3}
+  - Id: Wall
+    Prefab: {fileID: 4118452672687258782, guid: c67d22424ce2ea6408764b916f07a2d1, type: 3}
+  - Id: Decor
+    Prefab: {fileID: 2945569412891237916, guid: a8c2685b989442843b20c89872ac7140, type: 3}
+  - Id: Field
+    Prefab: {fileID: 2331472751642615805, guid: c766ebff14602224c9630d021d3e6e23, type: 3}
+  - Id: Loot
+    Prefab: {fileID: 5023073504286007693, guid: f7c8054836c87fc42aa790b83ae45291, type: 3}
+  - Id: Fx_Sprite
+    Prefab: {fileID: 6869785244579794663, guid: 92124d1ce2050a542ae11292611781e2, type: 3}
+  - Id: Fx_Warning
+    Prefab: {fileID: 260193270983946859, guid: 8d7b4ae9389927b42890bfa6414dc7dd, type: 3}
+  - Id: Fx_WarningLine
+    Prefab: {fileID: 15265951741525690, guid: e274c1292cf767d43a6b8d26a7cefd95, type: 3}
+  - Id: Fx_Beam
+    Prefab: {fileID: 1328702999003496656, guid: 8bc4cfb8fb2802649af1ca3db6b99871, type: 3}
+  - Id: Fx_Shell
+    Prefab: {fileID: 4428198370782050503, guid: 8ab35ad9cdb2337488cbe8edc27c4dbd, type: 3}
+  - Id: Fx_Afterimage
+    Prefab: {fileID: 2802183263437195082, guid: 0c4b1b379a14d6c40a6992e0d0affb6c, type: 3}
+  - Id: Fx_WeaponTrail
+    Prefab: {fileID: 7341452805802587933, guid: a452685b0e02afe47a13a5856f261045, type: 3}
+  - Id: Fx_DroppedWeapon
+    Prefab: {fileID: 7105453044025343998, guid: b79f96ded192e194880b9bf26870ead2, type: 3}
+  - Id: Gfx
+    Prefab: {fileID: 6126791367748902294, guid: dc170c1d9b85cf44d8d9efb0a4e72027, type: 3}
+  - Id: Group
+    Prefab: {fileID: 6437511508213971451, guid: e8278bb166f1e034b982cc9f5434ede7, type: 3}
+  - Id: Map
+    Prefab: {fileID: 21384716611764826, guid: 8d8ac36d13ad4a54d8d3082dc46eec59, type: 3}
+  - Id: TownBackdrop
+    Prefab: {fileID: 2632478382684701081, guid: 0088c66326af6b64b886c08e53fc31e8, type: 3}
+  - Id: Audio
+    Prefab: {fileID: 3786436825305030085, guid: 7b9f4b4f768ffff4283ea805a7d22cdb, type: 3}
+  - Id: ScreenFlash
+    Prefab: {fileID: 2667129778012834754, guid: 4aee86dbde6620346b52006be3c16a4b, type: 3}
+  Monsters: []
+  Fx:
+  - Id: spark
+    Prefab: {fileID: 6070914886662261756, guid: 294baf844bba08949988cc36d99f61e3, type: 3}
+  - Id: slash
+    Prefab: {fileID: 5334124416107929847, guid: eefd4e8f780cac840a099afd199f50e7, type: 3}
+  - Id: ring
+    Prefab: {fileID: 5875445519284501830, guid: 9480c7837e880ed4083db7bcf32a90f3, type: 3}
+  - Id: disc
+    Prefab: {fileID: 2420054470445740856, guid: 9e43dd008c287564bbb99de6923571a9, type: 3}
+  - Id: shard
+    Prefab: {fileID: 1399934318650692951, guid: 5113816912cc00f44861fe9f29956bf3, type: 3}
+  - Id: streak
+    Prefab: {fileID: 1375923212627814760, guid: 6dcb09aa3fdb3684e911cc659d1d7c5e, type: 3}

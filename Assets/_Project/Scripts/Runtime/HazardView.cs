@@ -14,16 +14,18 @@ namespace Game.Runtime
         readonly Dictionary<object, SpriteRenderer> imgs = new Dictionary<object, SpriteRenderer>();
         readonly HashSet<object> seen = new HashSet<object>();
         readonly Gfx floorG, rcG, gaugeG, rangeG;
+        readonly FxPool pool;
         double clock;
 
         public HazardView(GameSession s, Transform parent)
         {
             this.s = s;
-            root = new GameObject("Hazards").transform; root.SetParent(parent, false);
-            floorG = new Gfx(root, "gas", Coords.Order(-3400));
-            rcG = new Gfx(root, "rc", Coords.Order(-3320));
-            gaugeG = new Gfx(root, "digGauge", Coords.Order(1e7 - 40));
-            rangeG = new Gfx(root, "range", Coords.Order(-3310));
+            root = WorldConfig.I.Prefabs.Spawn("Group", parent, "Hazards").transform;
+            pool = new FxPool(root);
+            floorG = Gfx.Make(root, "gas", Coords.Order(-3400));
+            rcG = Gfx.Make(root, "rc", Coords.Order(-3320));
+            gaugeG = Gfx.Make(root, "digGauge", Coords.Order(1e7 - 40));
+            rangeG = Gfx.Make(root, "range", Coords.Order(-3310));
         }
 
         static Vec S(double tx, double ty) => Iso.TileToScreen(tx, ty);
@@ -31,8 +33,8 @@ namespace Game.Runtime
         {
             seen.Add(key);
             if (imgs.TryGetValue(key, out var sr) && sr) return sr;
-            var go = new GameObject(name?.Invoke() ?? tex); go.transform.SetParent(root, false);
-            sr = go.AddComponent<SpriteRenderer>(); sr.sharedMaterial = ArtLib.SpriteMat; sr.sprite = tex.StartsWith("dig_") ? DigSprite(tex) : ArtLib.Code(tex);
+            sr = pool.Sprite(tex); sr.gameObject.name = name?.Invoke() ?? tex;
+            if (tex.StartsWith("dig_")) sr.sprite = DigSprite(tex);
             imgs[key] = sr; return sr;
         }
         static void Place(SpriteRenderer sr, double sx, double sy, uint tint, double alpha, double scx, double scy, int order, double rot = 0)
@@ -153,7 +155,7 @@ namespace Game.Runtime
             }
             // 안 쓰인 그림 정리
             var drop = new List<object>();
-            foreach (var kv in imgs) if (!seen.Contains(kv.Key)) { if (kv.Value) UnityEngine.Object.Destroy(kv.Value.gameObject); drop.Add(kv.Key); }
+            foreach (var kv in imgs) if (!seen.Contains(kv.Key)) { if (kv.Value) pool.Release(kv.Value.gameObject); drop.Add(kv.Key); }
             foreach (var k in drop) imgs.Remove(k);
             floorG.Apply(); rangeG.Apply(); rcG.Apply(); gaugeG.Apply();
         }

@@ -4,6 +4,9 @@
 //   <webRepo>/assets/sprites/**    → Assets/_Project/Art/
 // 내용이 바뀐 파일만 복사하고, 복사한 웹 저장소 커밋 해시를 Assets/_Project/Data/SOURCE.txt에 기록한다.
 // 웹 저장소에서 사라진 파일은 지우지 않고 목록만 보여 준다 (--prune 을 주면 .meta와 함께 지운다).
+//
+// u0.12.0~ 데이터 원본은 Unity다 (웹 v0.19.1 동결). 이 스크립트는 Unity에서 고친 밸런스·그림을 웹 값으로 덮어쓴다.
+// 그래서 --overwrite-unity-data 를 줄 때만 실행한다. Art/Overrides·Placeholders·Tiles, Data/Overrides 는 건드리지 않는다.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -15,6 +18,10 @@ const root = path.resolve(here, '..');
 const paths = JSON.parse(fs.readFileSync(path.join(here, 'paths.json'), 'utf8'));
 const web = path.resolve(root, paths.webRepo);
 const prune = process.argv.includes('--prune');
+if (!process.argv.includes('--overwrite-unity-data')) {
+  console.error('경고: 데이터 원본은 이제 Unity입니다 (u0.12.0). 동기화하면 Assets/_Project/Data·Art 의 Unity 쪽 수정이 웹 v0.19.1 값으로 덮어써집니다. 정말 하려면: node sync.mjs --overwrite-unity-data  (에디터: Tools/Sync Data & Art 의 경고창)');
+  process.exit(2);
+}
 
 if (!fs.existsSync(path.join(web, 'src', 'data'))) {
   console.error(`웹 저장소를 찾을 수 없습니다: ${web}\n tools/paths.json 의 webRepo 를 확인하거나 git clone https://github.com/smhotkdg/ARPG ${paths.webRepo}`);
@@ -39,6 +46,9 @@ const jobs = [
 ];
 // 동기화본 폴더에 원래 있는 파일 (웹 저장소에 없어도 정상)
 const OWN = new Set(['SOURCE.txt', 'README.md']);
+// Unity에서 만든 폴더 (웹 저장소에 없다 — 지우지 않는다)
+const OWN_DIRS = ['Overrides', 'Placeholders', 'Tiles'];
+const isOwn = (rel) => OWN_DIRS.some((d) => rel === d || rel.startsWith(d + path.sep) || rel.startsWith(d + '/'));
 
 let total = { copied: 0, same: 0, stale: 0 };
 for (const j of jobs) {
@@ -55,7 +65,7 @@ for (const j of jobs) {
   }
   const srcRel = new Set(files.map((f) => path.relative(j.src, f)));
   const stale = walk(j.dst, (p) => !p.endsWith('.meta') && !OWN.has(path.basename(p)))
-    .map((p) => path.relative(j.dst, p)).filter((r) => !srcRel.has(r));
+    .map((p) => path.relative(j.dst, p)).filter((r) => !srcRel.has(r) && !isOwn(r));
   if (prune) for (const r of stale) { const p = path.join(j.dst, r); fs.rmSync(p); if (fs.existsSync(`${p}.meta`)) fs.rmSync(`${p}.meta`); }
   console.log(`[${j.name}] 원본 ${files.length}개 · 복사 ${copied} · 같음 ${same}${stale.length ? ` · 원본에 없음 ${stale.length}${prune ? ' (삭제함)' : ' (--prune 으로 삭제)'}` : ''}`);
   for (const r of changed.slice(0, 20)) console.log(`   + ${r.replaceAll('\\', '/')}`);

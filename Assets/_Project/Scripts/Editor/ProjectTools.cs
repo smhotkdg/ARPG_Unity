@@ -21,8 +21,13 @@ namespace Game.EditorTools
         [MenuItem("Tools/Sync Data & Art")]
         public static void SyncDataAndArt()
         {
+            // u0.12.0~ 데이터 원본은 Unity. 웹 v0.19.1 값으로 덮어쓰기 전에 꼭 묻는다 (배치 모드에서는 실행하지 않는다)
+            if (Application.isBatchMode || !EditorUtility.DisplayDialog("웹 데이터로 덮어쓰기",
+                "데이터 원본은 이제 Unity입니다.\n\n동기화하면 Assets/_Project/Data 와 Art 에서 Unity 쪽에서 고친 값·그림이 웹 저장소(v0.19.1) 내용으로 덮어써집니다.\n(Art/Overrides·Placeholders·Tiles 는 그대로)\n\n정말 동기화할까요?",
+                "덮어쓰기", "취소"))
+            { Debug.Log("[Sync] 취소함"); return; }
             var root = Path.GetFullPath(".");
-            var psi = new ProcessStartInfo("node", "tools/sync.mjs")
+            var psi = new ProcessStartInfo("node", "tools/sync.mjs --overwrite-unity-data")
             {
                 WorkingDirectory = root,
                 RedirectStandardOutput = true,
@@ -47,6 +52,16 @@ namespace Game.EditorTools
                 return;
             }
             AssetDatabase.Refresh();
+        }
+
+        [MenuItem("Tools/Data/Reload")]
+        public static void ReloadData() => Debug.Log(Game.Runtime.DataTools.Reload());
+
+        [MenuItem("Tools/Data/Check")]
+        public static void CheckData()
+        {
+            var n = Game.Runtime.DataTools.CheckAndLog();
+            Debug.Log(n == 0 ? "[Data] 문제 없음" : $"[Data] 문제 {n}건 (위 경고)");
         }
 
         [MenuItem("Tools/Reimport Art (pixel settings)")]

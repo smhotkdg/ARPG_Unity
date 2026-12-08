@@ -13,10 +13,10 @@ namespace Game.Core
 
     public static class Controls
     {
-        public static readonly JObject CONTROLS = Db.Raw("controls");
+        public static JObject CONTROLS = Db.Raw("controls");
         static double C(string k) => (double)CONTROLS[k];
         /// <summary>줍기 우선순위: 숫자가 클수록 먼저</summary>
-        public static readonly JsDict<double> PICK_RANK = new JsDict<double> { ["runeword"] = 9, ["unique"] = 8, ["rune"] = 7, ["rare"] = 6, ["consumable"] = 5, ["magic"] = 4, ["fragment"] = 3, ["socket"] = 2, ["normal"] = 1, ["gold"] = 0 };
+        public static JsDict<double> PICK_RANK = new JsDict<double> { ["runeword"] = 9, ["unique"] = 8, ["rune"] = 7, ["rare"] = 6, ["consumable"] = 5, ["magic"] = 4, ["fragment"] = 3, ["socket"] = 2, ["normal"] = 1, ["gold"] = 0 };
 
         static double Or(double a, double b) => a != 0 && !double.IsNaN(a) ? a : b;
 

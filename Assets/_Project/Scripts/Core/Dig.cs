@@ -11,7 +11,7 @@ namespace Game.Core
 
     public static class Dig
     {
-        public static readonly JObject DIG = (JObject)RightClick.RC["dig"];
+        public static JObject DIG = (JObject)RightClick.RC["dig"];
         static double D(string k) => (double)DIG[k];
         static List<double> DL(string k) => ((JArray)DIG[k]).Select(x => (double)x).ToList();
 
@@ -115,7 +115,7 @@ namespace Game.Core
             o.Add(Gold(t["bonusGold"]));
             return o;
         }
-        public static readonly JsDict<string> DIG_OUTCOME_TEXT = new JsDict<string>
+        public static JsDict<string> DIG_OUTCOME_TEXT = new JsDict<string>
         {
             ["gold"] = "골드 주머니", ["fragment"] = "해독 노트", ["rune"] = "고대 석판", ["relic"] = "미확인 유물", ["magicItem"] = "묻힌 장비",
             ["rareItem"] = "희귀한 장비", ["greaterRune"] = "상급 석판", ["relicPair"] = "유물 두 점", ["jackpot"] = "잭팟 — 원정대의 은닉처!", ["scarabs"] = "무너짐 — 스카라베 떼!", ["cave_in"] = "무너짐!",

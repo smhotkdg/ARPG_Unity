@@ -10,16 +10,20 @@ namespace Game.Runtime
 {
     public class AudioBank
     {
-        static readonly JObject SFX = Db.Raw("sfx");
+        static JObject SFX = Db.Raw("sfx");
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         readonly List<AudioSource> pool = new List<AudioSource>();
         readonly Dictionary<AudioSource, string> owner = new Dictionary<AudioSource, string>();
         readonly Transform root;
         public int Played, Skipped;
+        readonly AudioRig rig;
+        static AudioMix Mix => Tune.Audio;
+        /// <summary>Audio 프리팹 (효과음 소스 여러 개 + 환경음 소스)</summary>
         public AudioBank(Transform parent)
         {
-            root = new GameObject("Audio").transform; root.SetParent(parent, false);
-            for (int i = 0; i < 24; i++) { var s = root.gameObject.AddComponent<AudioSource>(); s.playOnAwake = false; s.spatialBlend = 0; pool.Add(s); }
+            rig = WorldConfig.I.Prefabs.Spawn("Audio", parent, "Audio").GetComponent<AudioRig>();
+            root = rig.transform;
+            foreach (var s in rig.Sfx) { s.playOnAwake = false; s.spatialBlend = 0; pool.Add(s); }
         }
         static (string key, JObject def) Resolve(string name)
         {
@@ -43,13 +47,16 @@ namespace Game.Runtime
             if (key == null || st == null || st.Muted) { Skipped++; return; }
             var lim = (int?)SFX["maxConcurrent"]?[key] ?? (int)SFX["maxConcurrent"]["_default"];
             int busy = 0; AudioSource free = null;
-            foreach (var s in pool) { if (s.isPlaying) { if (owner.TryGetValue(s, out var o) && o == key) busy++; } else if (free == null) free = s; }
+            var voices = Mathf.Min(pool.Count, Mathf.Max(1, Mix.Voices));
+            for (int i = 0; i < voices; i++) { var s = pool[i]; if (s.isPlaying) { if (owner.TryGetValue(s, out var o) && o == key) busy++; } else if (free == null) free = s; }
             if (busy >= lim || free == null) { Skipped++; return; }
             var clip = Clip(key, d); if (clip == null) { Skipped++; return; }
             double pv = (double)SFX["pitchVar"], vv = (double)SFX["volVar"];
             free.clip = clip;
             free.pitch = (float)(pitch * (1 + (Random.value * 2 - 1) * pv));
-            free.volume = Mathf.Clamp01((float)(((double?)d["vol"] ?? 1) * vol * (1 + (Random.value * 2 - 1) * vv) * st.MasterVolume * (bus == "ambient" ? st.AmbientVolume : st.SfxVolume)));
+            var mix = bus == "ambient" ? Mix.AmbientMul : Mix.SfxMul; var per = Mix.VolumeOf(key);
+            var vol0 = ((double?)d["vol"] ?? 1) * vol * (1 + (Random.value * 2 - 1) * vv) * st.MasterVolume * (bus == "ambient" ? st.AmbientVolume : st.SfxVolume);
+            free.volume = Mathf.Clamp01((float)(mix == 1 && per == 1 ? vol0 : vol0 * mix * per));
             owner[free] = key;
             if (delay > 0) free.PlayDelayed((float)delay); else free.Play();
             Played++;
@@ -83,13 +90,13 @@ namespace Game.Runtime
                     double b0 = al, b2 = -al, a0 = 1 + al, a1 = -2 * System.Math.Cos(w0), a2 = 1 - al;
                     var y = (b0 * x + b2 * x2 - a1 * y1 - a2 * y2) / a0;
                     x2 = x1; x1 = x; y2 = y1; y1 = y;
-                    v += y * wind * 0.5;
+                    v += y * wind * Mix.WindGain;
                 }
                 if (hum > 0)
                 {
                     foreach (var (f, d) in new[] { (48.0, 0.0), (48.75, 0.0), (96.25, 0.25) })
                     {
-                        var g = hum * (d > 0 ? 0.06 : 0.14) + hum * 0.05 * System.Math.Sin(2 * System.Math.PI * (0.25 + d) * t);
+                        var g = hum * (d > 0 ? Mix.HumOvertoneGain : Mix.HumGain) + hum * Mix.HumWobble * System.Math.Sin(2 * System.Math.PI * (0.25 + d) * t);
                         v += System.Math.Sin(2 * System.Math.PI * f * t) * g;
                     }
                 }
@@ -98,12 +105,12 @@ namespace Game.Runtime
             // 이음매: 앞뒤 50ms 교차
             int fade = rate / 20; for (int i = 0; i < fade; i++) { var k = (float)i / fade; data[i] = data[i] * k + data[len - fade + i] * (1 - k); }
             var clip = AudioClip.Create("ambient_" + key, len - fade, 1, rate, false); var trimmed = new float[len - fade]; System.Array.Copy(data, trimmed, len - fade); clip.SetData(trimmed, 0);
-            ambSrc = root.gameObject.AddComponent<AudioSource>(); ambSrc.clip = clip; ambSrc.loop = true; ambSrc.playOnAwake = false;
-            ambSrc.volume = Mathf.Clamp01((float)(st.MasterVolume * st.AmbientVolume)); ambSrc.mute = st.Muted; ambSrc.Play();
+            ambSrc = rig.Ambient; ambSrc.clip = clip; ambSrc.loop = true; ambSrc.playOnAwake = false;
+            ambSrc.volume = Mathf.Clamp01((float)(st.MasterVolume * st.AmbientVolume * Mix.AmbientMul)); ambSrc.mute = st.Muted; ambSrc.Play();
         }
         public void StopAmbient()
         {
-            if (ambSrc) { ambSrc.Stop(); Object.Destroy(ambSrc.clip); Object.Destroy(ambSrc); }
+            if (ambSrc) { ambSrc.Stop(); Object.Destroy(ambSrc.clip); ambSrc.clip = null; }
             ambSrc = null; ambCfg = null; AmbientKey = null;
         }
 
@@ -115,20 +122,20 @@ namespace Game.Runtime
         {
             if (ambCfg != null)
             {
-                if (ambSrc) { ambSrc.volume = Mathf.Clamp01((float)(st.MasterVolume * st.AmbientVolume)); ambSrc.mute = st.Muted; }
+                if (ambSrc) { ambSrc.volume = Mathf.Clamp01((float)(st.MasterVolume * st.AmbientVolume * Mix.AmbientMul)); ambSrc.mute = st.Muted; }
                 ambTick -= dt;
                 while (ambTick <= 0)
                 {
-                    ambTick += 0.25;
+                    var tick = Mathf.Max(0.01f, Mix.AmbientTick); ambTick += tick;
                     double drips = (double)ambCfg["drips"], insects = (double)ambCfg["insects"];
-                    if (drips > 0 && Random.value < drips * 0.25) Play("drip", 0.5 + Random.value * 0.5, 0.7 + Random.value * 0.8, st, "ambient");
-                    if (insects > 0 && Random.value < insects * 0.25) Play("insect", 0.6, 0.8 + Random.value * 0.5, st, "ambient");
+                    if (drips > 0 && Random.value < drips * tick) Play("drip", Mix.DripVolume.x + Random.value * (Mix.DripVolume.y - Mix.DripVolume.x), 0.7 + Random.value * 0.8, st, "ambient");
+                    if (insects > 0 && Random.value < insects * tick) Play("insect", Mix.InsectVolume, 0.8 + Random.value * 0.5, st, "ambient");
                 }
             }
             if (beatRate > 0)
             {
                 beatT -= dt;
-                if (beatT <= 0) { Play("heartbeat", 0.6 + beatInt * 0.5, 1, st); Play("heartbeat", 0.4, 0.9, st, null, 0.16); beatT = beatRate; }
+                if (beatT <= 0) { Play("heartbeat", Mix.HeartbeatVolume + beatInt * Mix.HeartbeatBoost, 1, st); Play("heartbeat", Mix.Heartbeat2Volume, Mix.Heartbeat2Pitch, st, null, Mix.Heartbeat2Delay); beatT = beatRate; }
             }
         }
         /// <summary>intensity 0이면 멈춤, 0~1이면 낮을수록 느리게</summary>

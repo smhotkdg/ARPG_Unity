@@ -13,7 +13,7 @@ namespace Game.Sim
     public class RightClickSystem : PlayerController.IRc
     {
         static Rng rng => GlobalRng.Instance;
-        static readonly Newtonsoft.Json.Linq.JObject RC = RightClick.RC;
+        static Newtonsoft.Json.Linq.JObject RC = RightClick.RC;
         static double R(string a, string b) => (double)RC[a][b];
         const double DEG = Math.PI / 180;
 

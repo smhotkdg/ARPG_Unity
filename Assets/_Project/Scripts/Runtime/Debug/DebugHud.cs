@@ -43,6 +43,20 @@ namespace Game.Runtime
             return $"{c.Type} {c.SkillId ?? c.CardId}";
         }
 
+        /// <summary>접힌 버튼: 오른쪽 아래 구석 (u0.12.0 — 왼쪽 위 지도 정보와 겹치지 않게)</summary>
+        static Rect Corner() => new Rect(Screen.width - 88, Screen.height - 30, 80, 22);
+
+        /// <summary>Feel 에셋 열기 · 데이터 다시 읽기 (u0.12.0)</summary>
+        static void ToolRow(GameRunner g)
+        {
+            GUILayout.BeginHorizontal();
+#if UNITY_EDITOR
+            if (GUILayout.Button("Feel 에셋 열기")) { var f = Tune.Feel; UnityEditor.Selection.activeObject = f; UnityEditor.EditorGUIUtility.PingObject(f); }
+#endif
+            if (GUILayout.Button("데이터 다시 읽기 (F5)")) g.Status = DataTools.Reload();
+            GUILayout.EndHorizontal();
+        }
+
         void OnGUI()
         {
             var g = GameRunner.Instance; rects.Clear();
@@ -51,8 +65,8 @@ namespace Game.Runtime
             if (g.Session == null)
             {
                 // 베이스캠프: 개발 메뉴만
-                if (!Open) { var r1 = new Rect(8, 690, 80, 22); rects.Add(r1); if (GUI.Button(r1, "개발 (F1)")) Open = true; return; }
-                var pr = new Rect(8, 590, 330, 122); rects.Add(pr); GUI.Box(pr, GUIContent.none);
+                if (!Open) { var r1 = Corner(); rects.Add(r1); if (GUI.Button(r1, "개발 (F1)")) Open = true; return; }
+                var pr = new Rect(8, 566, 330, 146); rects.Add(pr); GUI.Box(pr, GUIContent.none);
                 GUILayout.BeginArea(new Rect(pr.x + 6, pr.y + 4, pr.width - 12, pr.height - 8));
                 GUILayout.Label($"<b>베이스캠프</b>  FPS {fps:0}  {g.Status}", small);
                 if (GUILayout.Button("웹 세이브 가져오기 (import/v3.json)")) g.Status = g.ImportWebSave();
@@ -61,11 +75,12 @@ namespace Game.Runtime
                 if (GUILayout.Button("튜토리얼 끄기")) { UI.TutorialsPresenter.Disabled = !UI.TutorialsPresenter.Disabled; g.Status = UI.TutorialsPresenter.Disabled ? "튜토리얼 끔" : "튜토리얼 켬"; }
                 if (GUILayout.Button("닫기")) Open = false;
                 GUILayout.EndHorizontal();
+                ToolRow(g);
                 GUILayout.EndArea();
                 return;
             }
             var s = g.Session; var w = s.World; var p = w.Player; var run = g.Run;
-            if (!Open) { var r0 = new Rect(8, 8, 80, 22); rects.Add(r0); if (GUI.Button(r0, "HUD (F1)")) Open = true; return; }
+            if (!Open) { var r0 = Corner(); rects.Add(r0); if (GUI.Button(r0, "HUD (F1)")) Open = true; return; }
             var sb = new StringBuilder();
             sb.AppendLine($"<b>{s.MapName}</b>  FPS {fps:0}");
             sb.AppendLine($"HP {p.Hp:0}/{p.MaxHp:0}  마나 {p.Mana:0}  Lv {run.Level} ({run.Xp:0}/{StatCalc.XpToNext(run.Level):0})  처치 {run.Kills}");
@@ -86,7 +101,7 @@ namespace Game.Runtime
             if (!string.IsNullOrEmpty(g.Status)) sb.AppendLine($"<color=#ffe080>{g.Status}</color>");
             if (s.ChannelProgress.HasValue) sb.AppendLine($"탈출 정신 집중 {s.ChannelProgress.Value * 100:0}%");
             var text = sb.ToString();
-            var h = small.CalcHeight(new GUIContent(text), panel.width - 12) + 190;
+            var h = small.CalcHeight(new GUIContent(text), panel.width - 12) + 216;
             panel.height = h; rects.Add(panel);
             GUI.Box(panel, GUIContent.none);
             GUILayout.BeginArea(new Rect(panel.x + 6, panel.y + 4, panel.width - 12, panel.height - 8));
@@ -112,6 +127,7 @@ namespace Game.Runtime
             if (GUILayout.Button("저장")) { g.Persist(); g.Status = "저장함: " + (g.Store is FileSaveStore fs ? fs.Dir : "메모리"); }
             if (GUILayout.Button(g.Profile.Settings.ControlMode == "classic" ? "조작: 클래식" : "조작: 액션")) { g.Profile.Settings.ControlMode = g.Profile.Settings.ControlMode == "classic" ? "action" : "classic"; g.RebuildInput(); g.Persist(); }
             GUILayout.EndHorizontal();
+            ToolRow(g);
             GUILayout.EndArea();
 
             // 레벨업 선택

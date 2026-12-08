@@ -20,6 +20,7 @@ namespace Game.Sim
             var profile = Save.DefaultProfile();
             var run = Departure.Depart(profile, out _);
             GlobalRng.Instance.Reseed(seed * 7919 + depth);
+            World.HitstopScale = 1;   // 화면 손맛 배율은 봇에 쓰지 않는다
             World.MathRandom = new Rng(12345);   // 연출용 무작위(web Math.random)도 판마다 같은 값에서 — 같은 프로세스에서 다시 돌려도 같은 결과
             if (CombatBot.BASES.TryGetValue(weapon, out var b) && b != null) Departure.EquipWeapon(run, b);
             run.Depth = depth;

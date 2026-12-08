@@ -21,12 +21,12 @@ namespace Game.Core
 
     public static class ItemSkills
     {
-        public static readonly JsDict<string> SPECIAL_GRANTS = new JsDict<string>
+        public static JsDict<string> SPECIAL_GRANTS = new JsDict<string>
         {
             ["__dash_teleport"] = "구르기가 순간이동으로 바뀐다 (무적 유지, 벽 너머로는 못 감)",
             ["__potion_poison"] = "구급 상자를 쓰면 주변 적에게 독 장판 (4초, 0.5초마다 공격력 40%)",
         };
-        static readonly Dictionary<string, SkillCardDef> cardById = GameData.CARDS.GroupBy(c => c.Id).ToDictionary(g => g.Key, g => g.Last());
+        static Dictionary<string, SkillCardDef> cardById = GameData.CARDS.GroupBy(c => c.Id).ToDictionary(g => g.Key, g => g.Last());
         static SkillCardDef Card(string id) => id != null && cardById.TryGetValue(id, out var c) ? c : null;
 
         /// <summary>장착 중인 장비의 발동·변환·변형 부여·구급 상자 칸</summary>
@@ -59,7 +59,7 @@ namespace Game.Core
             return (fire, cold);
         }
 
-        static readonly Dictionary<string, string> TRIGGER_TEXT = new Dictionary<string, string> { ["hit"] = "적중", ["struck"] = "피격", ["kill"] = "처치", ["dash"] = "구르기", ["potion"] = "구급 상자 사용" };
+        static Dictionary<string, string> TRIGGER_TEXT = new Dictionary<string, string> { ["hit"] = "적중", ["struck"] = "피격", ["kill"] = "처치", ["dash"] = "구르기", ["potion"] = "구급 상자 사용" };
         /// <summary>이 아이템이 강화·발동하는 스킬 목록 (툴팁·바닥 라벨·스킬 정보 창)</summary>
         public static List<SkillLink> ItemSkillLinks(Item item)
         {

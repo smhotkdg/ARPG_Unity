@@ -1,6 +1,6 @@
 // u0.8.0 Windows 빌드: 메뉴 Tools/Build/Windows (IL2CPP x64) · 배치 모드 -executeMethod Game.EditorTools.BuildScript.BuildWindows
 //   Unity.exe -batchmode -quit -projectPath . -executeMethod Game.EditorTools.BuildScript.BuildWindows [-mono] [-buildOut Build/Win64]
-// Data/·Art/ 동기화본을 StreamingAssets 로 복사(빌드가 끝나면 지운다) → Build/Win64/ARPG.exe
+// Data/·Art/(+ Art/Overrides)·Generated/Textures 를 StreamingAssets 로 복사(빌드가 끝나면 지운다) → Build/Win64/ARPG.exe
 // IL2CPP 백엔드가 설치되지 않았으면 Mono로 다시 시도하고 그 이유를 Build/build-report.txt 에 남긴다.
 using System;
 using System.IO;
@@ -92,6 +92,7 @@ namespace Game.EditorTools
             if (Directory.Exists(Streaming)) { Log("Assets/StreamingAssets 가 이미 있어 그대로 씀 (복사 생략)"); return false; }
             CopyDir("Assets/_Project/Data", Path.Combine(Streaming, "Data"));
             CopyDir("Assets/_Project/Art", Path.Combine(Streaming, "Art"));
+            if (Directory.Exists("Assets/_Project/Generated/Textures")) CopyDir("Assets/_Project/Generated/Textures", Path.Combine(Streaming, "Generated", "Textures"));   // u0.12.0 ArtLib 2순위 (구운 코드 그림)
             AssetDatabase.Refresh();
             Log("Data·Art → StreamingAssets 복사");
             return true;

@@ -14,7 +14,7 @@ namespace Game.Runtime
     {
         public const int FXO = 31000;   // 웹 FX_DEPTH
         static readonly double ISO_RX = 32 * Math.Sqrt(2), ISO_RY = 16 * Math.Sqrt(2);
-        static readonly JObject FX = Db.Raw("fx");
+        static JObject FX = Db.Raw("fx");
 
         class Piece { public GameObject Go; public double T; public Func<double, bool> Step; }
         readonly List<Piece> pieces = new List<Piece>();
@@ -33,14 +33,22 @@ namespace Game.Runtime
         double lastShakeAt = -1, lastShakeK; double lastZoom = -1;
 
         public readonly FxPool Pool;
-        public FxView(Transform parent) { root = new GameObject("Fx").transform; root.SetParent(parent, false); Pool = new FxPool(root); }
+        public FxView(Transform parent) { root = WorldConfig.I.Prefabs.Spawn("Group", parent, "Fx").transform; Pool = new FxPool(root); }
+        static FeelSettings Feel => Tune.Feel;
         public int Live => pieces.Count;
 
         // ---------------- 도구 ----------------
         SpriteRenderer Img(string key, double sx, double sy, uint tint, int order, double alpha = 1)
         {
             var sr = Pool.Sprite(key); sr.transform.position = Coords.Screen(sx, sy);
-            sr.sprite = ArtLib.Code(key); sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
+            sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
+            return sr;
+        }
+        /// <summary>프리팹 안 스프라이트에 값 넣기 (그림이 비어 있으면 코드 그림)</summary>
+        static SpriteRenderer Part(SpriteRenderer sr, string key, double sx, double sy, uint tint, int order, double alpha)
+        {
+            if (sr.sprite == null) sr.sprite = ArtLib.Code(key);
+            sr.transform.position = Coords.Screen(sx, sy); sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
             return sr;
         }
         void Run(GameObject go, Func<double, bool> step) { pieces.Add(new Piece { Go = go, Step = step }); }
@@ -102,16 +110,16 @@ namespace Game.Runtime
                 case FxKind.TelegraphCircle:
                     {
                         var p = S(e.X, e.Y); double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64;
-                        var go = new GameObject("telegraph"); go.transform.SetParent(root, false);
-                        var b = Img("disc", p.X, p.Y, e.Color, -30000, 0.22); b.transform.SetParent(go.transform, true); Scale(b, sx, sy);
-                        var g = Img("disc", p.X, p.Y, e.Color, -29999, 0.35); g.transform.SetParent(go.transform, true); Scale(g, 0, 0);
-                        var ed = Img("ring", p.X, p.Y, e.Color, -29998, 0.9); ed.transform.SetParent(go.transform, true); Scale(ed, sx, sy);
+                        var tp = Pool.Spawn("Fx_Warning").GetComponent<TelegraphParts>(); var go = tp.gameObject; go.transform.localPosition = Vector3.zero;
+                        var b = Part(tp.Fill, "disc", p.X, p.Y, e.Color, -30000, 0.22); Scale(b, sx, sy);
+                        var g = Part(tp.Grow, "disc", p.X, p.Y, e.Color, -29999, 0.35); Scale(g, 0, 0);
+                        var ed = Part(tp.Edge, "ring", p.X, p.Y, e.Color, -29998, 0.9); Scale(ed, sx, sy);
                         var dur = Math.Max(0.05, e.Ms / 1000);
                         Run(go, t => { var k = Math.Min(1, t / dur); if (g) Scale(g, sx * k, sy * k); return t < dur; });
                         break;
                     }
                 case FxKind.TelegraphLine: TelegraphLine(e); break;
-                case FxKind.ClearTelegraph: if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) UnityEngine.Object.Destroy(tg); telegraphs.Remove(e.Key); } break;
+                case FxKind.ClearTelegraph: if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) Pool.Release(tg); telegraphs.Remove(e.Key); } break;
                 case FxKind.Crack:
                     {
                         var p = S(e.X, e.Y); var d = Img("disc", p.X, p.Y, e.Color, -29000, 0.7); Scale(d, 0.35, 0.35);
@@ -159,9 +167,9 @@ namespace Game.Runtime
                 case FxKind.Afterimage:
                     {
                         var v = e.Actor != null ? ViewOf?.Invoke(e.Actor) : null; if (v == null || v.Body.sprite == null) break;
-                        var go = new GameObject("afterimage"); go.transform.SetParent(root, false);
+                        var go = Pool.Spawn("Fx_Afterimage", null, "afterimage");
                         go.transform.position = v.Body.transform.position; go.transform.rotation = v.Body.transform.rotation; go.transform.localScale = v.Body.transform.lossyScale;
-                        var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = v.Body.sprite; sr.flipX = v.Body.flipX; sr.sortingOrder = v.Root.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder - 4;
+                        var sr = go.GetComponent<SpriteRenderer>(); sr.sprite = v.Body.sprite; sr.flipX = v.Body.flipX; sr.sortingOrder = v.Parts.Group.sortingOrder - 4;
                         if (ActorView.FlashMat) { sr.sharedMaterial = ActorView.FlashMat; var mpb = new MaterialPropertyBlock(); mpb.SetFloat("_Flash", 1); mpb.SetColor("_FlashColor", Coords.Col(e.Color)); sr.SetPropertyBlock(mpb); }
                         sr.color = new Color(1, 1, 1, 0.55f);
                         Tween(go, e.Ms / 1000, k => Alpha(sr, 0.55 * (1 - k)));
@@ -216,8 +224,8 @@ namespace Game.Runtime
                     {
                         var p = S(e.X, e.Y); var side = Math.Cos(e.A) >= 0 ? -1 : 1;
                         double fx0 = e.Flag ? e.X2 : p.X, fy0 = e.Flag ? e.Y2 : p.Y - 34, x1 = p.X + side * (14 + Random.value * 8), yTop = fy0 - 14, yEnd = p.Y - 2 + Random.value * 4;
-                        var go = new GameObject("shell"); go.transform.SetParent(root, false);
-                        var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = ActorView.White; sr.color = Coords.Col(0xd8b050); sr.sortingOrder = FXO - 2; go.transform.localScale = new Vector3(Coords.U(3), Coords.U(2), 1);
+                        var go = Pool.Spawn("Fx_Shell", null, "shell");   // 색·크기·순서는 프리팹 (탄피 0xd8b050, 3×2px, FXO−2)
+                        var sr = go.GetComponent<SpriteRenderer>();
                         Run(go, t =>
                         {
                             var x = fx0 + (x1 - fx0) * QuadOut(Math.Min(1, t / 0.32));
@@ -238,14 +246,14 @@ namespace Game.Runtime
                 case FxKind.Beam:
                     {
                         Vec a = S(e.X, e.Y), b = S(e.X2, e.Y2);
-                        var go = new GameObject("beam"); go.transform.SetParent(root, false);
+                        var bp = Pool.Spawn("Fx_Beam", null, "beam").GetComponent<BeamParts>(); var go = bp.gameObject;
                         var ls = new[] { (e.R * 2.2, 0.35f, e.Color), (e.R, 1f, e.Color), (Math.Max(1, e.R / 3), 1f, 0xffffffu) };
+                        var lines = new[] { bp.Wide, bp.Body, bp.Core };
                         var lrs = new List<(LineRenderer l, float a)>();
                         int o = 0;
                         foreach (var (wd, al, c) in ls)
                         {
-                            var lg = new GameObject("l"); lg.transform.SetParent(go.transform, false);
-                            var l = lg.AddComponent<LineRenderer>(); l.sharedMaterial = ArtLib.SpriteMat; l.useWorldSpace = true; l.positionCount = 2;
+                            var l = lines[o]; l.positionCount = 2;
                             l.SetPosition(0, Coords.Screen(a.X, a.Y - e.H)); l.SetPosition(1, Coords.Screen(b.X, b.Y - e.H));
                             l.widthMultiplier = Coords.U(wd); l.startColor = l.endColor = Coords.Col(c, al); l.sortingOrder = FXO - 2 + o++;
                             lrs.Add((l, al));
@@ -261,7 +269,7 @@ namespace Game.Runtime
                         break;
                     }
                 // ---- ActorView ----
-                case FxKind.Flash: ViewOf?.Invoke(e.Actor)?.Flash(e.Ms > 0 ? e.Ms : 110); break;
+                case FxKind.Flash: ViewOf?.Invoke(e.Actor)?.Flash(e.Ms > 0 ? e.Ms : Feel.FlashMs); break;
                 case FxKind.HitReact: ViewOf?.Invoke(e.Actor)?.HitReact(e.A, e.Flag); break;
                 case FxKind.FallDown: ViewOf?.Invoke(e.Actor)?.FallDown(e.Ms); break;
                 case FxKind.Lunge: ViewOf?.Invoke(e.Actor)?.AttackLunge(e.X, e.Y, e.R, e.Ms); break;
@@ -281,11 +289,12 @@ namespace Game.Runtime
         {
             if (Settings?.DamageNumbers == "off") return;
             var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
-            var color = e.Css ?? (e.Flag2 ? "#ff4040" : crit ? "#ffe14a" : "#ffffff");
-            double x0 = p.X + Random.Range(-10, 11), y0 = p.Y - e.H - (reaction ? 18 : 6);
-            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? 32 : crit ? 36 : 22, Coords.Css(color), FXO + 10);
+            var F = Feel;
+            var color = e.Css != null ? Coords.Css(e.Css) : e.Flag2 ? F.HurtColor : crit ? F.CritColor : F.NumberColor;
+            double x0 = p.X + Random.Range(-F.NumberJitter, F.NumberJitter + 1), y0 = p.Y - e.H - (reaction ? 18 : 6);
+            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize, color, FXO + 10);
             if (e.Key != 0) numbers[e.Key] = t;
-            var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-14, 15), rise = big ? 52 : 38, dur = big ? 0.9 : 0.7, delay = big ? 0.12 : 0;
+            var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-F.NumberDrift, F.NumberDrift + 1), rise = big ? F.BigRise : F.NumberRise, dur = big ? F.BigDur : F.NumberDur, delay = big ? F.BigDelay : 0;
             double s0 = big ? 0.4 : 0.6, s1 = big ? 1.3 : 1.05, sd = big ? 0.12 : 0.09; var key = e.Key;
             Run(go, tt =>
             {
@@ -341,16 +350,16 @@ namespace Game.Runtime
             double dx = e.X2 - e.X, dy = e.Y2 - e.Y; var len = JsMath.Hypot(dx, dy); if (len == 0) len = 1;
             double nx = -dy / len * e.R / 2, ny = dx / len * e.R / 2;
             var pts = new[] { S(e.X + nx, e.Y + ny), S(e.X2 + nx, e.Y2 + ny), S(e.X2 - nx, e.Y2 - ny), S(e.X - nx, e.Y - ny) };
-            var go = new GameObject("telegraphLine"); go.transform.SetParent(root, false);
-            // 채움: 네 점 다각형 메시
-            var mf = go.AddComponent<MeshFilter>(); var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = ArtLib.SpriteMat; mr.sortingOrder = -29998;
-            var m = new Mesh(); m.vertices = Array.ConvertAll(pts, q => Coords.Screen(q.X, q.Y)); m.triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 };
-            var col = Coords.Col(e.Color, 0.3f); m.colors = new[] { col, col, col, col }; m.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero }; mf.mesh = m;
-            var lg = new GameObject("edge"); lg.transform.SetParent(go.transform, false);
-            var l = lg.AddComponent<LineRenderer>(); l.sharedMaterial = ArtLib.SpriteMat; l.loop = true; l.useWorldSpace = true; l.positionCount = 4;
+            var lp = Pool.Spawn("Fx_WarningLine", null, "telegraphLine").GetComponent<LineFxParts>(); var go = lp.gameObject; go.transform.localPosition = Vector3.zero;
+            // 채움: 네 점 다각형 메시 (풀에서 다시 쓰면 메시도 다시 쓴다)
+            var mf = lp.Fill; var mr = lp.FillRenderer; mr.sortingOrder = -29998;
+            var m = mf.sharedMesh; if (m == null) { m = new Mesh(); mf.sharedMesh = m; } m.Clear();
+            m.vertices = Array.ConvertAll(pts, q => Coords.Screen(q.X, q.Y)); m.triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 };
+            var col = Coords.Col(e.Color, 0.3f); m.colors = new[] { col, col, col, col }; m.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
+            var l = lp.Edge; l.positionCount = 4;
             for (int i = 0; i < 4; i++) l.SetPosition(i, Coords.Screen(pts[i].X, pts[i].Y));
             l.widthMultiplier = Coords.U(2); l.startColor = l.endColor = Coords.Col(e.Color, 0.9f); l.sortingOrder = -29997;
-            if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) UnityEngine.Object.Destroy(old); telegraphs[e.Key] = go; }
+            if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) Pool.Release(old); telegraphs[e.Key] = go; }
             var dur = e.Ms / 1000;
             if (dur > 0) Run(go, t => t < dur);
         }
@@ -386,7 +395,7 @@ namespace Game.Runtime
         {
             var levels = (JArray)FX["levels"]; var lvl = (int)Math.Max(0, Math.Min(levels.Count - 1, Settings?.Shake ?? 1));
             var sc = (double)levels[lvl]; if (sc <= 0) return;
-            var k = Math.Min((double)FX["maxIntensity"], intensity * (double)FX["baseScale"] * sc);
+            var k = Math.Min((double)FX["maxIntensity"], intensity * (double)FX["baseScale"] * sc) * Feel.ShakeMul;
             if (now - lastShakeAt < (double)FX["cooldown"] && k <= lastShakeK) return;
             lastShakeAt = now; lastShakeK = k;
             Cam?.Shake(k, ms / 1000);
@@ -396,7 +405,7 @@ namespace Game.Runtime
         {
             foreach (var p in pieces) Pool.Release(p.Go);
             pieces.Clear();
-            foreach (var t in telegraphs.Values) if (t) UnityEngine.Object.Destroy(t);
+            foreach (var t in telegraphs.Values) if (t) Pool.Release(t);
             telegraphs.Clear(); numbers.Clear(); Corpses.Clear();
         }
     }

@@ -15,8 +15,8 @@ namespace Game.Core
     public static class Hideout
     {
         // ---------- 시설 ----------
-        public static readonly string[] FACILITY_IDS = { "stash", "blacksmith", "appraiser", "altar" };
-        public static readonly JObject FACILITIES = (JObject)Db.Raw("facilities")["facilities"];
+        public static string[] FACILITY_IDS = { "stash", "blacksmith", "appraiser", "altar" };
+        public static JObject FACILITIES = (JObject)Db.Raw("facilities")["facilities"];
         public static double FacilityLevel(Profile p, string id) => p.Facilities?.Get(id, 0) ?? 0;
         public static double FacilityEffect(Profile p, string id, string key)
         {

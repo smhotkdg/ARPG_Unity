@@ -5,6 +5,80 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.12.0] — 2026-12-08 — 월드 프리팹·튜닝 에셋·그림 교체·데이터 원본 Unity
+
+### 요청 배경
+- 지시서 `claude-code-prompt-unity-u0.12.0-u0.13.0.md`: UI처럼 월드도 에디터에서 고칠 수 있게 한다. 대상은 프리팹, 손맛 값, 그림 교체, 데이터 원본.
+- 동작(골든·Sim·봇 결과)은 바꾸지 않는다.
+
+### 바뀐 것
+- **§0 UI (프리팹·문구만)**
+  - 접힌 디버그 버튼 "HUD (F1)"를 오른쪽 아래 구석으로 옮겼다.
+  - 베이스캠프 창고 칸을 900에서 1020으로 넓히고 시설 패널 시작점을 939에서 1059로 옮겼다. 창고 10×8이 가로 스크롤 없이 다 보인다.
+  - 제목을 「저주받은 원정대」로 바꾸고 뒤에 반투명 띠(`TitleBand`)를 깔았다. 화면에 남은 옛 이름(RUNE · ARPG)도 바꿨다. 세이브 키와 폴더 이름은 그대로다.
+- **§1 월드 프리팹**
+  - `World/Prefabs/`에 35종 + 이펙트 변형 6종을 만들었다:
+    - 캐릭터: Player(손 리그), Monster·Boss·Breakable
+    - 물건: Loot(라벨), Portal·Exit·Sealed·TargetRing, Projectile·Trap·Banner·Turret·Glow·Field, Wall·Decor
+    - 글자: DamageNumber·WorldLabel·PileLabel·LabelBg
+    - 이펙트: Fx_Sprite·Fx_Hit·Fx_Slash·Fx_Ring·Fx_Disc·Fx_Shard·Fx_Streak, Fx_Warning·Fx_WarningLine·Fx_Beam·Fx_Shell·Fx_Afterimage·Fx_WeaponTrail·Fx_DroppedWeapon
+    - 그 밖: Gfx·Group·Map(Grid+바닥 Tilemap)·TownBackdrop·Audio·ScreenFlash, 씬용 Main Camera·Game
+  - 등록표 `World/WorldPrefabs.asset`: 종류 ID → 프리팹. 몬스터 id별·그림 키별 변형 목록이 있고, 비면 기본 프리팹을 쓴다.
+  - 묶음 `Resources/WorldConfig.asset`: 등록표, Feel 3종, TileSet, SpriteFlash 재질, 흰 점 스프라이트.
+  - 부품 컴포넌트 `Runtime/World/Parts/*Parts.cs`(ViewBase: 참조 + Set): ActorParts, HandRigParts, LootParts, TelegraphParts, LineFxParts, BeamParts, TrailParts, FieldParts, MapParts, GfxParts, AudioRig.
+  - `FxPool`을 프리팹 풀로 바꿨다(`PoolItem`이 처음 모양을 기억했다가 되돌린다). 런타임의 `new GameObject`·`AddComponent`는 타일맵 채우기와 카메라 없는 경우의 대비만 남았다.
+  - 1회용 생성기 `Editor/WorldPrefabBuilder.cs`는 프리팹을 만든 뒤 지웠다.
+- **§2 튜닝 에셋** `Settings/Feel/`. 기본값은 이전 코드 상수와 같다.
+  - FeelSettings: 카메라 따라가기·앞보기·줌 단계, 흔들림 배율·감쇠, 히트스톱 배율, 번쩍임, 피해 숫자 크기·높이·시간·색, 커서 반응, ADD 블렌드·줌 펀치 토글(u0.13용).
+  - AudioMix: 버스 배율, 동시 재생 수, 소리별 배율, 바람·웅웅·물방울·벌레·심장 박동 값.
+  - HandRigFeel: 반동, 궤적 표본 수·두께·색, 차지 빛, 운반 부드러움, 무기 떨어뜨리기.
+  - 메뉴 `Tools/Feel/Select Feel Settings`(+ Audio Mix·Hand Rig Feel)와 F1 디버그 "Feel 에셋 열기" 버튼을 추가했다.
+- **§3 그림·타일**
+  - ArtLib가 그림을 찾는 순서: `Art/Overrides/<키>.png` → `Generated/Textures` → 코드 그림. 피벗은 같은 이름 .json → Placeholders .json → 코드 정의 순서로 정한다.
+  - `Tools/Art/Export Placeholders`는 98장을 같은 크기로 내보내고 `<키>.json`(pivot·foot)을 함께 쓴다. `List Overrides`와 `Open Overrides Folder`도 추가했다.
+  - PixelArtImporter가 Placeholders·Overrides에 .json 피벗과 FullRect를 적용한다.
+  - 타일: `Art/Tiles/floor_b{0..3}_{0..3}.asset` 16장, `TileSet.asset`(바이옴 → 바닥 4장 + 벽), `Palette.prefab`. MapView와 TownBackdrop이 TileSet을 쓴다.
+  - 빌드는 Generated/Textures도 StreamingAssets로 복사한다.
+- **§4 데이터 원본 = Unity**
+  - `sync.mjs`는 `--overwrite-unity-data`가 있어야만 돈다. 에디터 메뉴는 경고 창을 띄운다.
+  - Unity 쪽 폴더(Overrides·Placeholders·Tiles)는 지우지 않는다.
+  - `Tests/GoldenData/`는 Data 사본이다. 전역 SetUpFixture가 Game.Core.Tests를 이 사본으로 돌린다.
+  - `Tools/Data/Reload`, F5, F1 버튼을 추가했다. 다음 스폰·층·드롭부터 반영된다(`Core/DataReload.cs`).
+  - 불러올 때 검사(`Core/DataCheck.cs`)를 한다:
+    - 형식, 빠진 값, 없는 id 참조, 중복 id
+    - 결과는 `파일 · 위치 · 값 — 이유` 줄로 나온다.
+    - `Tools/Data/Check`로도 돌린다.
+- **§5 씬**
+  - `World_Gallery.unity`(`Tools/World/Gallery Scene`)를 만들었다. 등록표의 프리팹을 늘어놓고 공격·피격·치명타·사망 버튼이 있다. Feel 값은 바로 반영된다.
+  - GameSceneSetup은 씬이 없을 때만 프리팹으로 씬을 만든다.
+- **§6** Sim `World.cs`(7개)와 `SkillRunner.cs`(6개)를 partial로 나눴다. 600줄 넘는 파일은 이제 없다.
+- **§7 문서**
+  - 새 문서: `docs/how-to-modify.md`(몬스터 그림, 흔들림·히트스톱, 새 몬스터, 어픽스, 스킬, 손 리그, 데이터 확인, 월드 갤러리).
+  - 갱신: AGENTS.md(§1 데이터 원본, §2 폴더, §2-2 월드 규칙, 결정 기록), game-map.md.
+
+### 구현 메모
+- **데이터 다시 읽기는 정적 초기화를 다시 돌린다.**
+  - 처음에는 readonly 정적 필드를 데이터 표시로 썼다. 그런데 Mono JIT는 초기화된 readonly 정적 참조를 상수로 접어 넣는다. 다시 읽은 뒤에는 컴파일된 코드가 수거된 옛 개체를 가리킨다.
+  - 그 결과 새 도메인에서 `Relic` 초기화가 NullReferenceException을 냈고, 테스트 중 에디터가 멈췄다(Mono 스택 추적 중 충돌).
+  - 고친 방법:
+    - 다시 읽는 형식(Core·Sim 전체 + ArtLib·FxView·AudioBank·HandRigView의 JSON 필드)의 참조 정적 필드에서 readonly를 뺐다.
+    - 진행 중 상태(uid·keySeq·MathRandom·DataDir·Reader·HitstopScale)는 `[KeepOnReload]`로 표시했다.
+    - 컴파일러가 만든 람다 캐시 형식(`<>c`)은 대상에서 뺐다. 처음에는 68종이었는데 지금은 38종이다.
+  - 테스트 `다시_읽는_형식에_readonly_참조_정적_필드가_없다`가 이 규칙을 지킨다.
+- 손맛 값과 Sim:
+  - Sim이 받는 값은 `World.HitstopScale`(기본 1) 하나뿐이다. 1이면 계산식도 바뀌지 않는다(`HitstopScale == 1 ? ms : …`).
+  - BotRunner는 판마다 1로 되돌린다. 오디오·흔들림 배율도 1이면 같은 식을 쓴다.
+- 화면 번쩍임 판을 하나 고쳤다. 흰 점 피벗이 왼쪽 가운데라 예전에는 카메라 오른쪽 반만 덮었다. 프리팹에서 가운데로 옮겨 이제 화면 전체를 덮는다(웹 `cam.flash`와 같음).
+- 프리팹의 그림 칸은 비워 둔다. 그러면 코드 그림이 들어간다. 그림을 넣은 변형 프리팹을 만들면 코드 그림 대신 그 그림을 쓴다.
+- TownBackdrop은 프리팹 위치가 원본이다. 천막은 Gfx 부품 위치를 기준으로 그린다.
+
+### 검증 (MCP)
+- 컴파일 오류 0. EditMode **2,740/2,740** 통과(Game.Core.Tests + Game.Sim.Tests). `Tools/UI/Validate` 0건.
+- 봇 5무기 × 3시드: 분할 전 기준(`docs/reports/bot/baseline.json`)과 **같음**. 분할 뒤, 프리팹 전환 뒤, readonly 정리 뒤에 각각 다시 확인했다.
+- 플레이 흐름(베이스캠프 → 출발 → 전투 → 처치·전리품 → 레벨업 → 가방 → 탈출 → 정산 → 베이스캠프)에서 오류와 경고 0. 스크린샷은 `docs/screenshots/u0.12.0/`.
+
+---
+
 ## [u0.11.0] — 2026-12-08 — UI 프리팹 단순화 (View·Presenter 분리, 공용 위젯, 갤러리, 검사기)
 
 ### 요청 배경

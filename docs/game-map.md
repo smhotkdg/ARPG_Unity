@@ -11,9 +11,9 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | 웹 파일 | Unity | 상태 |
 |---|---|---|
 | game/actors.ts | Sim/Actors.cs | ✅ (뷰 메서드 → `ActorViewState` + `SimFx`) |
-| game/World.ts | Sim/World.cs (로직) · Runtime/MapView·EntityViews·GameRunner.SyncPlayer (renderMap·syncViews·syncRig·fadeWalls) | ✅ |
+| game/World.ts | Sim/World*.cs (로직, partial: Spawn·Movement·Combat·CombatFeel·Resonance·Placeables) · Runtime/MapView·EntityViews·GameRunner.SyncPlayer (renderMap·syncViews·syncRig·fadeWalls) | ✅ |
 | game/PlayerController.ts | Sim/PlayerController.cs · 입력은 Runtime/GameRunner + InputBridge | ✅ |
-| game/SkillRunner.ts | Sim/SkillRunner.cs | ✅ |
+| game/SkillRunner.ts | Sim/SkillRunner*.cs (partial: Primary·Common·ActiveMelee·ActiveRanged·OnKill) | ✅ |
 | game/MonsterAI.ts · BossAI.ts | Sim/MonsterAI.cs | ✅ |
 | game/Procs.ts | Sim/Procs.cs | ✅ |
 | game/Loot.ts | Sim/Loot.cs (LootModel) · Runtime/EntityViews (그림·라벨) | ✅ 아이콘은 U3 |
@@ -63,5 +63,12 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | (UI 공용 위젯) | UI/Prefabs/Widgets/*.prefab + Runtime/UI/Widgets/*View.cs | ✅ u0.11 |
 | (UI 검사·갤러리) | Editor/UiValidator.cs (Tools/UI/Validate) · Editor/UiGalleryTools.cs · Runtime/UI/UiGallery.cs · Scenes/UI_Gallery.unity · Tests/EditMode/UiPrefabTests.cs | ✅ u0.11 |
 | (월드 글자) | Runtime/WorldText.cs (TextMeshPro) · FxPool(피해 숫자 풀) | ✅ u0.10 |
+| (월드 프리팹) | World/Prefabs/*.prefab · World/WorldPrefabs.asset · Runtime/World/WorldPrefabs.cs · WorldConfig.cs · PoolItem.cs · Parts/*Parts.cs | ✅ u0.12 |
+| (손맛 튜닝) | Settings/Feel/{FeelSettings,AudioMix,HandRigFeel}.asset · Runtime/Feel/*.cs (`Tune.Feel/Audio/Rig`) | ✅ u0.12 |
+| (타일) | Art/Tiles/*.asset · TileSet.asset · Palette.prefab · Runtime/World/TileSet.cs | ✅ u0.12 |
+| (그림 교체) | ArtLib.Code: Art/Overrides → Generated/Textures → 코드 · Editor/ArtTools.cs (Export Placeholders) · PixelArtImporter(피벗 .json) | ✅ u0.12 |
+| (데이터 원본·검사) | Core/DataReload.cs · Core/DataCheck.cs · Runtime/DataTools.cs (F5) · Tools/Data/{Reload,Check} · Tests/GoldenData/ | ✅ u0.12 |
+| (월드 갤러리) | Runtime/World/WorldGallery.cs · Scenes/World_Gallery.unity · Editor/WorldTools.cs | ✅ u0.12 |
+| (봇 기준) | Editor/BotSetTools.cs · docs/reports/bot/baseline.json | ✅ u0.12 |
 
 > 경로의 `Screens/`·`Widgets/`는 `Assets/_Project/UI/Prefabs/` 아래, `Views/`·`Widgets/*.cs`·`Presenters/`·`UI/Core/`는 `Assets/_Project/Scripts/Runtime/UI/` 아래.

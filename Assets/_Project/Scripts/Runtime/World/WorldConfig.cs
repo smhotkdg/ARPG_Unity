@@ -1,0 +1,47 @@
+// u0.12.0 월드 설정 묶음: Resources/WorldConfig.asset 하나가 등록표·튜닝 에셋·타일 세트·재질을 가리킨다.
+// 실제 에셋은 World/WorldPrefabs.asset · Settings/Feel/*.asset · Art/Tiles/TileSet.asset 에 있다 (여기서는 연결만).
+// 어떤 칸이 비어 있으면 그 기능은 코드 기본값(= u0.11.0 동작)으로 돈다.
+using UnityEngine;
+
+namespace Game.Runtime
+{
+    [CreateAssetMenu(menuName = "Game/World Config", fileName = "WorldConfig")]
+    public class WorldConfig : ScriptableObject
+    {
+        public WorldPrefabs Prefabs;
+        public FeelSettings Feel;
+        public AudioMix Audio;
+        public HandRigFeel Rig;
+        public TileSet Tiles;
+        [Tooltip("흰색 번쩍임 재질 (Game/SpriteFlash)")] public Material FlashMaterial;
+        [Tooltip("선·메시 연출 재질 (URP 2D 기본 스프라이트 재질)")] public Material SpriteMaterial;
+        [Tooltip("1×1 흰 점 (피벗 왼쪽 가운데) — 체력바·라벨 바탕·탄피")] public Sprite WhitePixel;
+
+        static WorldConfig current;
+        /// <summary>Resources/WorldConfig (없으면 빈 설정 = 코드 기본값)</summary>
+        public static WorldConfig I
+        {
+            get
+            {
+                if (current == null) current = Resources.Load<WorldConfig>("WorldConfig");
+                if (current == null) { current = CreateInstance<WorldConfig>(); current.name = "WorldConfig (기본값)"; }
+                return current;
+            }
+            set => current = value;
+        }
+
+        // 비어 있으면 기본값 인스턴스 (값 = 코드에 있던 상수)
+        FeelSettings feelDefault; AudioMix audioDefault; HandRigFeel rigDefault;
+        public FeelSettings FeelOrDefault => Feel != null ? Feel : feelDefault != null ? feelDefault : (feelDefault = CreateInstance<FeelSettings>());
+        public AudioMix AudioOrDefault => Audio != null ? Audio : audioDefault != null ? audioDefault : (audioDefault = CreateInstance<AudioMix>());
+        public HandRigFeel RigOrDefault => Rig != null ? Rig : rigDefault != null ? rigDefault : (rigDefault = CreateInstance<HandRigFeel>());
+    }
+
+    /// <summary>짧게 쓰는 길: Tune.Feel.ShakeMul …</summary>
+    public static class Tune
+    {
+        public static FeelSettings Feel => WorldConfig.I.FeelOrDefault;
+        public static AudioMix Audio => WorldConfig.I.AudioOrDefault;
+        public static HandRigFeel Rig => WorldConfig.I.RigOrDefault;
+    }
+}

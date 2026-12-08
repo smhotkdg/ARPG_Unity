@@ -25,9 +25,9 @@ namespace Game.Core
 
     public static class Slots
     {
-        public static readonly string[] SLOTS = { "weapon", "helm", "armor", "shield", "gloves", "amulet", "ring1", "ring2", "belt", "boots" };
-        public static readonly string[] BASE_SLOTS = { "weapon", "helm", "armor", "shield", "gloves", "amulet", "ring", "belt", "boots" };
-        public static readonly JsDict<string> SLOT_NAMES = new JsDict<string>
+        public static string[] SLOTS = { "weapon", "helm", "armor", "shield", "gloves", "amulet", "ring1", "ring2", "belt", "boots" };
+        public static string[] BASE_SLOTS = { "weapon", "helm", "armor", "shield", "gloves", "amulet", "ring", "belt", "boots" };
+        public static JsDict<string> SLOT_NAMES = new JsDict<string>
         {
             ["weapon"] = "무기", ["helm"] = "모자", ["armor"] = "작업복", ["shield"] = "보조구", ["gloves"] = "장갑",
             ["amulet"] = "목걸이", ["ring"] = "반지", ["ring1"] = "반지", ["ring2"] = "반지", ["belt"] = "벨트", ["boots"] = "신발",
