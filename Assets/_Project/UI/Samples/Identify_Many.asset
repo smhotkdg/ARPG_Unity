@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Identify_Many
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: IdentifyView
+  Title: "\uAC10\uC815 (12)"
+  Sub: "\uCE74\uB4DC\uB97C \uB20C\uB7EC \uD558\uB098\uC529 \uB4A4\uC9D1\uB294\uB2E4"
+  Lines: "Name|\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778\nMod|+12% \uD53C\uD574"
+  Count: 12
+  Value: 0
+  Number: 0

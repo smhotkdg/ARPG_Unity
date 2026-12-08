@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Tooltip_Short
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: TooltipView
+  Title: 
+  Sub: 
+  Lines: "Name|\uB3CC\nHint|\uC7AC\uB8CC"
+  Count: 0
+  Value: 0
+  Number: 0

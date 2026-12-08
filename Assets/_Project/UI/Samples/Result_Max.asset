@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Result_Max
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: DocScreenView
+  Title: "\uD0C8\uCD9C \uC131\uACF5"
+  Sub: 
+  Lines: "\uAC00\uC838\uC628 \uAC83 \uCD1D \uAC00\uCE58=<b>99,999,999 \uACE8\uB4DC</b>\n\uB3C4\uB2EC\uD55C \uCE35=\uC9C0\uD558 99\uCE35\n\uCC98\uCE58 \uC218 \xB7 \uB808\uBCA8=9,999 \xB7 Lv 99\n\uD50C\uB808\uC774 \uC2DC\uAC04=99\uBD84 59\uCD08\nSection|\uAC00\uC838\uC628 \uAC83\n\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778\n\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778\n[\uBCA0\uC774\uC2A4\uCEA0\uD504\uB85C]\n[\uC77C\uAD04 \uC815\uB9AC \u25B6]"
+  Count: 0
+  Value: 1
+  Number: 0

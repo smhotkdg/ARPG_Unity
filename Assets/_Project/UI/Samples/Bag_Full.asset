@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Bag_Full
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: InventoryView
+  Title: "\uBC14\uB2E5\uC758 \uC544\uC774\uD15C"
+  Sub: 
+  Lines: "Section|\uB2A5\uB825\uCE58\n\uB808\uBCA8=99\n\uD53C\uD574=9,999 - 12,345\n\uC774\uB3D9 \uC18D\uB3C4=+300%\n\uACE8\uB4DC (\uC774\uBC88 \uD310)=1,234,567"
+  Count: 60
+  Value: 1
+  Number: 1234567

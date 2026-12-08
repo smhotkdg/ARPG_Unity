@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Menu_Long
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: ContextMenuView
+  Title: "\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778"
+  Sub: 
+  Lines: "\uBC18\uC785 \uC7A5\uBE44\uB85C\n\uD310\uB9E4  9,999,999 \uACE8\uB4DC\n\uBD84\uD574 \u2192 \uC815\uC81C \uBD80\uD488 \xD712\n\uC7A0\uAE08\n\uBC84\uB9AC\uAE30"
+  Count: 4
+  Value: 0
+  Number: 0

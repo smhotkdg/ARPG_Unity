@@ -5,6 +5,54 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.11.0] — 2026-12-08 — UI 프리팹 단순화 (View·Presenter 분리, 공용 위젯, 갤러리, 검사기)
+
+### 요청 배경
+- 사용자 결정: UI 보기를 쉽게 바꿀 수 있어야 한다.
+  - 프리팹을 원본으로 한다.
+  - 코드는 값만 넣는다.
+  - 이름으로 찾는 코드는 없앤다.
+- u0.10.0과 같은 작업에서 이어서 했다.
+
+### 바뀐 것
+- 화면 생성기 `Editor/UiPrefabBuilder*.cs`를 지웠다. 이제 프리팹(`UI/Prefabs/`)이 원본이다. 1회용 `UiSetup`(TMP·글꼴·스프라이트)만 남았다.
+- 검사기 `Tools/UI/Validate`(`Editor/UiValidator.cs`)가 보는 것:
+  - 필수 참조, Missing Script, 깊이 ≤ 6
+  - 이름: PascalCase·기본 이름
+  - 글자: 레거시 Text, 장식 Raycast, 투명 글자, 한글 대체 글꼴
+  - UiScreens 항목, View 줄 수·금지 코드
+  - 콘솔 줄을 클릭하면 그 오브젝트로 간다.
+- View Inspector: 필수 참조 상태, Auto Bind, Preview Sample, 참조 선택, 샘플 버튼.
+- Hierarchy: View가 참조하는 오브젝트를 굵게 표시한다.
+- 샘플:
+  - `UiSample`(ScriptableObject) + `UI/Samples/*.asset` 10개(가방 가득·빈 상태·긴 이름·최대 수치 등).
+  - View마다 `ApplySample`이 있다.
+  - 프리팹 편집 중 넣은 샘플은 저장할 때 되돌린다(`Editor/UiSamplePreview`).
+- 갤러리: `Scenes/UI_Gallery.unity` + `UiGallery`.
+  - 화면·위젯 목록, 샘플, 해상도 버튼.
+  - `Tools/UI/Capture Gallery`로 세 해상도 PNG를 만든다.
+- 테스트: EditMode `UiPrefabTests` 5개.
+- 고친 것:
+  - 문서 글자 스타일 색이 투명하던 문제(결과 화면 목록이 비어 보임)
+  - 아이콘 없는 칸이 흰 사각형으로 그려지던 문제
+  - 기본 이름 `Text`·`Panel`
+- 문서: `docs/ui-guide.md`(사용자용), AGENTS.md §2-1 UI 규칙·§7 결정, `docs/game-map.md`.
+
+### 구현 메모
+- 투명 글자의 원인: 생성기의 정적 스타일 배열이 색 상수보다 먼저 초기화됐다(C# 정적 필드는 적힌 순서대로 초기화). 생성기는 지웠지만 같은 실수를 검사기가 잡도록 규칙을 남겼다.
+- Preview Sample 되돌림은 넣기 전에 모든 컴포넌트를 JSON으로 저장하는 방식이다. 샘플을 넣은 뒤 같은 오브젝트를 손으로 고치면 그 수정도 되돌아간다(ui-guide에 적음).
+- 에디터 Game 뷰 해상도는 공개 API로 바꿀 수 없다. 그래서 갤러리 해상도 버튼은 빌드에서만 창 크기를 바꾸고, 에디터 확인은 캡처 도구로 한다.
+- 깊이 규칙은 중첩 프리팹 인스턴스 루트에서 멈춘다. 안쪽은 원본 위젯 프리팹이 따로 검사된다.
+
+### 검증
+- 컴파일 오류 0
+- `Tools/UI/Validate` 0건
+- EditMode 테스트 2,735개 모두 통과
+- 스크린샷: `docs/screenshots/u0.11.0/`(해상도마다 40장 + 흐름 6장)
+- 보고서: `docs/reports/u0.11.0.md`
+
+---
+
 ## [u0.10.0] — 2026-12-08 — UI를 uGUI(Canvas) + TextMeshPro로 전환
 
 ### 요청 배경

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5eb1bcd31dd8684ab68bab305fa84b3, type: 3}
+  m_Name: Tooltip_LongName
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSample
+  View: TooltipView
+  Title: 
+  Sub: 
+  Lines: "Name|\uC544\uC8FC\uC544\uC8FC \uAE34 \uC774\uB984\uC758 \uACE0\uB300 \uC655\uAC00\uC758 \uC800\uC8FC\uBC1B\uC740 \uC758\uC2DD\uC6A9 \uD751\uC694\uC11D \uB2E8\uAC80 \u2014 \uC904\uBC14\uAFC8\uACFC \uC798\uB9BC \uD655\uC778\nSub|\uC591\uC190 \uBB34\uAE30 \xB7 \uACE0\uC720\nBase|\uD53C\uD574 120 - 340\nMod|+250% \uD53C\uD574\nMod|+99% \uACF5\uACA9 \uC18D\uB3C4\nUnique|\uACE0\uC720: \uCC98\uCE58 \uC2DC 3\uCD08 \uB3D9\uC548 \uBB34\uC801\nFlavor|\u201C\uC655\uC740 \uC7A0\uB4E4\uC9C0 \uC54A\uB294\uB2E4\u201D\nHint|\uB04C\uAE30: \uC62E\uAE30\uAE30 \xB7 \uC6B0\uD074\uB9AD: \uBA54\uB274"
+  Count: 4
+  Value: 1
+  Number: 0

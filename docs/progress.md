@@ -2,7 +2,7 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.10.0 + u0.11.0 진행 중 (claude-code-prompt-unity-u0.10.0-ugui.md + u0.11.0-ui-prefab.md 합쳐서)
+## 지금 버전: u0.11.0 완료 (u0.10.0 + u0.11.0, 2026-12-08)
 
 ### u0.10/u0.11 계획 (2026-12-08)
 - MCP 붙음(ARPG_Unity@bbd6333a, stdio). com.unity.ugui 2.6.0 추가함. 활성 씬 = Game.unity(사용자).
@@ -56,5 +56,9 @@
 ## u0.10.0 완료 (2026-12-08) — MCP로 실행 확인
 - uGUI + TMP 전환, 화면 20개 프리팹, UiRoot 캔버스 6층, TMP 글꼴, 월드 글자 TMP, UI Toolkit 삭제. EditMode 2,734 통과. 보고서 docs/reports/u0.10.0.md
 
+## u0.11.0 완료 (2026-12-08)
+- 생성기 삭제(프리팹이 원본), Tools/UI/Validate 0건, UiPrefabTests, UI_Gallery 씬, UI/Samples 10개, Preview Sample 되돌림, Hierarchy 참조 표시, docs/ui-guide.md. EditMode 2,735 통과. 보고서 docs/reports/u0.11.0.md
+
 ## 다음 할 일
+- 사용자 확인: u0.10.0·u0.11.0 보고서 1장 체크리스트 (호버·휠·키 설정·튜토리얼, Hierarchy 굵은 표시, Preview Sample 되돌림)
 - 사용자 확인 대기: FINAL.md "사용자가 할 일" (에디터 Test Runner·플레이·빌드·봇 비교)
