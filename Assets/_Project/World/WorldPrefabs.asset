@@ -83,6 +83,12 @@ MonoBehaviour:
     Prefab: {fileID: 3786436825305030085, guid: 7b9f4b4f768ffff4283ea805a7d22cdb, type: 3}
   - Id: ScreenFlash
     Prefab: {fileID: 2667129778012834754, guid: 4aee86dbde6620346b52006be3c16a4b, type: 3}
+  - Id: Fx_Invert
+    Prefab: {fileID: 8714147500761138498, guid: 3d63b0c448a0be34daa0771af5f013c1, type: 3}
+  - Id: Fx_Lightning
+    Prefab: {fileID: 5140479484439016465, guid: 26c11c609c5a5924c83cbb59c7c94c57, type: 3}
+  - Id: Fx_InkParticles
+    Prefab: {fileID: 6660667435560695204, guid: 835ea64723e551e42b2d680785c886ec, type: 3}
   Monsters: []
   Fx:
   - Id: spark

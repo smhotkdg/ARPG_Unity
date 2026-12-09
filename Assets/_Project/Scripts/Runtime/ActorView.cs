@@ -90,7 +90,10 @@ namespace Game.Runtime
             Root.transform.position = Coords.Tile(tx, ty);
             group.sortingOrder = Coords.Order(Iso.DepthOf(tx, ty, depthBias));
             var bobY = flying ? -18 + Math.Sin(nowMs / 120 + bob) * 5 : 0;
-            Body.transform.localPosition = Coords.Screen(lunge.x + RigOffset.x, lunge.y + bobY - Lift - Bob + RigOffset.y);
+            // u0.15.0 잉크: 맞는 동안 손그림 선 떨림 (0.05초마다 1~2px)
+            double jx = 0, jy = 0;
+            if (flashLeft > 0 && ArtLib.IsCartoon) { var f = (int)(nowMs / 50) * 7919 + (int)(bob * 1000); jx = (((f * 13) & 0x7fffffff) % 5 - 2) * 0.7; jy = (((f * 29) & 0x7fffffff) % 5 - 2) * 0.5; }
+            Body.transform.localPosition = Coords.Screen(lunge.x + RigOffset.x + jx, lunge.y + bobY - Lift - Bob + RigOffset.y + jy);
         }
         public Vector3 BodyLocalPx => new Vector3(Body.transform.localPosition.x * Coords.PPU, -Body.transform.localPosition.y * Coords.PPU, 0);
         public void SetFacing(double dx) { if (Math.Abs(dx) > 0.01) Body.flipX = dx < 0; }

@@ -28,6 +28,8 @@ namespace Game.Runtime.UI
         void Awake() { Instance = this; if (colors != null) UiColors.Current = colors; if (worldFont != null) WorldText.Font = worldFont; }
         /// <summary>화면 목록이 있는가</summary>
         public bool HasScreens => screens != null && screens.Screens.Count > 0;
+        /// <summary>화면 목록에 이 ID가 있는가 (u0.15.0: 새 화면은 없어도 경고 없이 끈다)</summary>
+        public bool Has(string id) => screens != null && screens.Find(id)?.Prefab != null;
 
         /// <summary>씬에 UiRoot가 있으면 그것, 없으면 Resources/UiRoot 프리팹을 만든다 (씬에는 UiRoot 프리팹 하나만 둔다)</summary>
         public static UiRoot Create(Transform parent)

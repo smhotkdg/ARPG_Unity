@@ -2,6 +2,7 @@
 //   Tools/Capture/Dungeon Compare  — 베이스캠프면 출발하고, 몬스터를 조금 불러 세운 뒤 두 스타일로 찍는다
 //   Tools/Capture/Gallery Compare  — World_Gallery 씬(플레이 중)에서 두 스타일
 //   Tools/Capture/Game View        — 지금 화면 한 장
+//   Tools/Capture/Ink Effects      — u0.15.0 잉크 이펙트: 연쇄 단계 4개(콘솔 cascade) · 타격 얼룩 (Cartoon)
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.14.0";
+        public const string VERSION = "u0.15.0";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -69,11 +70,40 @@ namespace Game.EditorTools
             Start(new[]
             {
                 new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
-                Console("spawn mummy_laborer 3"), Console("spawn sand_jackal 2"), new Step { Wait = 1.5 },
+                NoTutorials(), Console("spawn mummy_laborer 3"), Console("spawn sand_jackal 2"), new Step { Wait = 1.5 },
                 Style(ArtStyleKind.Cartoon), Shot("dungeon_cartoon"),
                 Style(ArtStyleKind.Pixel), Shot("dungeon_pixel"),
                 Style(before),
             });
+        }
+
+        /// <summary>튜토리얼 창이 게임을 멈추지 않게 (캡처 동안만)</summary>
+        static Step NoTutorials() => new Step { Wait = 0.2, Do = () => { Game.Runtime.UI.TutorialsPresenter.Disabled = true; Game.Runtime.UI.TutorialsPresenter.ClearQueue(); var g = GameRunner.Instance; if (g?.Session != null) g.Session.Paused = false; } };
+        static Step Console(string line, double wait) { var st = Console(line); st.Wait = wait; return st; }
+
+        [MenuItem("Tools/Capture/Ink Effects")]
+        public static void Ink()
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            Start(new[]
+            {
+                new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(),
+                Console("spawn mummy_laborer 4"), Console("spawn sand_jackal 4"), new Step { Wait = 2.0 }, NoTutorials(),
+                Console("killall", 0.3), Shot("ink_kill_splats"), new Step { Wait = 0.5 },
+                Console("cascade 2 lightning lightning", 0.1), Shot("ink_tier1_lightning"), new Step { Wait = 1.0 },
+                Console("cascade 5 cold chain", 0.22), Shot("ink_tier2_chain"), new Step { Wait = 1.0 },
+                Console("cascade 8 fire spread", 0.33), Shot("ink_tier3_spread"), new Step { Wait = 1.2 },
+                Console("cascade 12 lightning lightning", 0.47), Shot("ink_tier4_overload"), new Step { Wait = 1.5 },
+            });
+        }
+
+        /// <summary>HUD 연쇄 카운터·조합 배너 데모 (화면 UI는 MCP/게임 뷰 스크린샷으로)</summary>
+        [MenuItem("Tools/Capture/Ink Hud Demo")]
+        public static void InkHud()
+        {
+            if (!EditorApplication.isPlaying) return;
+            Start(new[] { NoTutorials(), Console("cascade 10 lightning lightning", 0.05), Console("combo 천둥_사슬 first", 0.05) });
         }
 
         [MenuItem("Tools/Capture/Gallery Compare")]

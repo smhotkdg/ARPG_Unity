@@ -1,0 +1,115 @@
+// u0.15.0 잉크 이펙트 규칙: fx.json "ink"를 읽어 값만 계산한다 (그리기 없음 — 테스트 가능).
+// 연쇄 단계(cascadeTiers)·원소 색·얼룩/파티클 상한·반음. 화면 연출 전용이라 Sim 결과에는 영향이 없다.
+using System;
+using System.Collections.Generic;
+using Game.Core;
+using Newtonsoft.Json.Linq;
+
+namespace Game.Runtime
+{
+    public class CascadeTier
+    {
+        public int Index, Min; public string Name = "";
+        public double Width = 1, Bright = 1, Splat = 1, Shake, Darken; public bool EdgeScribble, Glow;
+    }
+
+    public static class InkRules
+    {
+        static JObject Ink => (JObject)Db.Raw("fx")["ink"] ?? new JObject();
+
+        /// <summary>원소 → 색 (없으면 물리 = 진한 회색)</summary>
+        public static uint ElementColor(string element)
+        {
+            var el = Ink["elements"] as JObject;
+            var css = (string)el?[element ?? "physical"] ?? (string)el?["physical"] ?? "#2b2b2b";
+            return Css(css);
+        }
+        public static uint Blood => Css((string)Ink["blood"] ?? "#b3221a");
+        public static uint Telegraph => Css((string)Ink["telegraph"] ?? "#e0302a");
+        public static double HopDelay => (double?)Ink["hopDelay"] ?? 0.04;
+        public static double SplatFade => (double?)Ink["splat"]?["fadeSec"] ?? 4.5;
+        public static double SplatSize(bool kill) => (double?)Ink["splat"]?[kill ? "killSize" : "hitSize"] ?? (kill ? 0.9 : 0.45);
+        public static int ImpactFrames => (int?)Ink["impactFrame"]?["frames"] ?? 2;
+        public static double ImpactCooldown => (double?)Ink["impactFrame"]?["cooldown"] ?? 0.45;
+
+        /// <summary>품질 이름 정리: low / med / high (모르는 값은 high)</summary>
+        public static string Quality(string q) => q == "low" || q == "med" ? q : "high";
+        public static int SplatMax(string quality) => (int?)Ink["splat"]?["max"]?[Quality(quality)] ?? 48;
+        public static int Budget(string quality) => (int?)Ink["budget"]?[Quality(quality)] ?? 2500;
+        /// <summary>임팩트 프레임을 이 품질에서 쓰는가 (낮음은 impactFrame.low)</summary>
+        public static bool ImpactAllowed(string quality) => Quality(quality) != "low" || ((bool?)Ink["impactFrame"]?["low"] ?? false);
+
+        static List<CascadeTier> tiers;   // 다시 읽기 때 비워진다 (readonly 아님)
+        public static List<CascadeTier> Tiers
+        {
+            get
+            {
+                if (tiers != null) return tiers;
+                var l = new List<CascadeTier>();
+                if (Ink["cascadeTiers"] is JArray a)
+                    foreach (var t in a)
+                        l.Add(new CascadeTier
+                        {
+                            Index = l.Count, Min = (int?)t["min"] ?? 1, Name = (string)t["name"] ?? "",
+                            Width = (double?)t["width"] ?? 1, Bright = (double?)t["bright"] ?? 1, Splat = (double?)t["splat"] ?? 1,
+                            EdgeScribble = (bool?)t["edgeScribble"] ?? false, Shake = (double?)t["shake"] ?? 0, Darken = (double?)t["darken"] ?? 0, Glow = (bool?)t["glow"] ?? false,
+                        });
+                if (l.Count == 0) l.Add(new CascadeTier());
+                l.Sort((x, y) => x.Min.CompareTo(y.Min));
+                for (int i = 0; i < l.Count; i++) l[i].Index = i;
+                return tiers = l;
+            }
+        }
+        public static void Reset() => tiers = null;
+
+        /// <summary>연쇄 깊이(1부터) → 단계</summary>
+        public static CascadeTier Tier(int depth)
+        {
+            var l = Tiers; var r = l[0];
+            foreach (var t in l) if (depth >= t.Min) r = t;
+            return r;
+        }
+        /// <summary>연쇄 소리 피치: 깊이마다 +1반음 (깊이 1 = 원래 음, 최대 semitoneMax)</summary>
+        public static double Pitch(int depth)
+        {
+            var max = (int?)Ink["semitoneMax"] ?? 12;
+            var st = Math.Max(0, Math.Min(max, depth - 1));
+            return Math.Pow(2, st / 12.0);
+        }
+
+        /// <summary>잉크 색: 종이 위에서 읽히게 채도를 올리고 너무 밝은 색은 조금 누른다. 회색(채도 낮음)은 그대로</summary>
+        public static uint Saturate(uint rgb)
+        {
+            double r = (rgb >> 16 & 255) / 255.0, g = (rgb >> 8 & 255) / 255.0, b = (rgb & 255) / 255.0;
+            double mx = Math.Max(r, Math.Max(g, b)), mn = Math.Min(r, Math.Min(g, b)), d = mx - mn;
+            double s = mx <= 0 ? 0 : d / mx, v = mx;
+            if (s < 0.12) return rgb;
+            double h;
+            if (d == 0) h = 0; else if (mx == r) h = ((g - b) / d % 6 + 6) % 6; else if (mx == g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+            s = Math.Min(1, s * 1.5 + 0.2); v = Math.Min(v, 0.95);
+            double c = v * s, x = c * (1 - Math.Abs(h % 2 - 1)), m = v - c;
+            double rr, gg, bb;
+            switch ((int)h) { case 0: rr = c; gg = x; bb = 0; break; case 1: rr = x; gg = c; bb = 0; break; case 2: rr = 0; gg = c; bb = x; break; case 3: rr = 0; gg = x; bb = c; break; case 4: rr = x; gg = 0; bb = c; break; default: rr = c; gg = 0; bb = x; break; }
+            uint R(double q) => (uint)Math.Max(0, Math.Min(255, Math.Round((q + m) * 255)));
+            return R(rr) << 16 | R(gg) << 8 | R(bb);
+        }
+        /// <summary>거의 흰색·회색이면 true (얼룩을 피 색으로 바꿀 때)</summary>
+        public static bool IsPale(uint rgb)
+        {
+            double r = (rgb >> 16 & 255), g = (rgb >> 8 & 255), b = (rgb & 255);
+            double mx = Math.Max(r, Math.Max(g, b)), mn = Math.Min(r, Math.Min(g, b));
+            return mx <= 0 || (mx - mn) / mx < 0.25;
+        }
+
+        public static uint Css(string css)
+        {
+            if (string.IsNullOrEmpty(css)) return 0;
+            var s = css.TrimStart('#');
+            if (s.Length == 3) s = $"{s[0]}{s[0]}{s[1]}{s[1]}{s[2]}{s[2]}";
+            return Convert.ToUInt32(s.Length >= 6 ? s.Substring(0, 6) : "000000", 16);
+        }
+
+        /// <summary>얼룩 상한 넘침: 넣은 순서 목록에서 지울 개수</summary>
+        public static int Overflow(int count, int max) => Math.Max(0, count - Math.Max(0, max));
+    }
+}

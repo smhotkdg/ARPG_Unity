@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.14.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.15.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -98,6 +98,7 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 찾는 순서: `Art/Overrides` → `Art/Cartoon/**/<키>.png`(Process Cartoon Sources 결과) → 구운 그림 → 코드 그림. 카툰 그림이 없으면 EPX×2 + 잉크 필터(`InkArt`).
 - 카툰 그림 크기는 같은 키의 도트 그림 크기에 맞춘다(월드 단위 불변). 원본 시트는 `ArtSource/cartoon/`(Assets 밖), 칸 규칙 `layout.json`.
 - 스타일 전환 `GameRunner.SetArtStyle` = 화면만 다시 만든다(Sim 그대로). 새 화면 코드는 `ArtLib.IsCartoon`으로 갈래를 나눈다.
+- 잉크 이펙트(u0.15.0~): 값은 `fx.json ink`(`InkRules`), 연출은 `FxView.Ink`(`InkFx`). 가산 블렌드는 심연·폭주 단계만. 적 경고는 항상 내 이펙트 위. 이펙트 설정은 `Settings.Extra`(`FxPrefs`).
 
 ## 3. Core 이식 원칙 (U1)
 

@@ -33,7 +33,11 @@ namespace Game.Runtime
         double lastShakeAt = -1, lastShakeK; double lastZoom = -1;
 
         public readonly FxPool Pool;
-        public FxView(Transform parent) { root = WorldConfig.I.Prefabs.Spawn("Group", parent, "Fx").transform; Pool = new FxPool(root); }
+        /// <summary>u0.15.0 잉크 이펙트 (Cartoon): 얼룩·임팩트 프레임·파티클·연쇄 연출</summary>
+        public readonly InkFx Ink;
+        public FxView(Transform parent) { root = WorldConfig.I.Prefabs.Spawn("Group", parent, "Fx").transform; Pool = new FxPool(root); Ink = new InkFx(this, Pool, root); }
+        /// <summary>내 이펙트 불투명도 (설정 fxOpacity) — Img·Alpha가 곱한다. 적 경고·피해 숫자는 곱하지 않는다</summary>
+        static float mine = 1;
         static FeelSettings Feel => Tune.Feel;
         public int Live => pieces.Count;
 
@@ -41,7 +45,8 @@ namespace Game.Runtime
         SpriteRenderer Img(string key, double sx, double sy, uint tint, int order, double alpha = 1)
         {
             var sr = Pool.Sprite(key); sr.transform.position = Coords.Screen(sx, sy);
-            sr.color = Coords.Col(tint, (float)alpha); sr.sortingOrder = order;
+            if (InkFx.On) tint = InkRules.Saturate(tint);
+            sr.color = Coords.Col(tint, (float)alpha * mine); sr.sortingOrder = order;
             return sr;
         }
         /// <summary>프리팹 안 스프라이트에 값 넣기 (그림이 비어 있으면 코드 그림)</summary>
@@ -59,7 +64,7 @@ namespace Game.Runtime
         static double QuadOut(double t) => 1 - (1 - t) * (1 - t);
         static double BackOut(double t) { const double c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.Pow(t - 1, 3) + c1 * Math.Pow(t - 1, 2); }
         static double Bounce(double x) { const double n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) { x -= 1.5 / d; return n * x * x + 0.75; } if (x < 2.5 / d) { x -= 2.25 / d; return n * x * x + 0.9375; } x -= 2.625 / d; return n * x * x + 0.984375; }
-        static void Alpha(SpriteRenderer s, double a) { var c = s.color; c.a = (float)a; s.color = c; }
+        static void Alpha(SpriteRenderer s, double a) { var c = s.color; c.a = (float)a * mine; s.color = c; }
         static void Scale(Component c, double sx, double sy) => c.transform.localScale = new Vector3((float)sx, (float)sy, 1);
         static void Pos(Component c, double sx, double sy) => c.transform.position = Coords.Screen(sx, sy);
         static Vec S(double tx, double ty) => Iso.TileToScreen(tx, ty);
@@ -84,6 +89,7 @@ namespace Game.Runtime
         public void Update(double dt, SimFx fx, World w)
         {
             now += dt;
+            mine = (float)FxPrefs.Opacity(Settings); Ink.Settings = Settings;
             foreach (var e in fx.Events) { Counts[e.Kind] = (Counts.TryGetValue(e.Kind, out var n) ? n : 0) + 1; try { Handle(e, w); } catch (Exception ex) { Debug.LogException(ex); } }
             fx.Events.Clear();
             for (int i = pieces.Count - 1; i >= 0; i--)
@@ -93,6 +99,7 @@ namespace Game.Runtime
                 if (!p.Go) alive = false; else alive = p.Step(p.T);
                 if (!alive) { Pool.Release(p.Go); pieces.RemoveAt(i); }
             }
+            Ink.Update(dt);
         }
 
         void Handle(FxEvent e, World w)
@@ -112,9 +119,15 @@ namespace Game.Runtime
                     {
                         var p = S(e.X, e.Y); var s = Img("spark", p.X, p.Y - e.H * 0.6, e.Color, FXO);
                         Tween(s.gameObject, 0.14, k => { var sc = 0.6 + 1.6 * k; Scale(s, sc, sc); Alpha(s, 1 - k); });
+                        if (InkFx.On) { var ic = InkRules.IsPale(e.Color) ? InkRules.Blood : InkRules.Saturate(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(false)); Ink.Burst(p.X, p.Y - e.H * 0.6, ic, 5, 0.8, 0.8); }
                         break;
                     }
-                case FxKind.DeathBurst: DeathBurst(e); break;
+                case FxKind.DeathBurst:
+                    DeathBurst(e);
+                    if (InkFx.On) { var ic = InkRules.IsPale(e.Color) ? InkRules.Blood : InkRules.Saturate(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(true)); var dp = S(e.X, e.Y); Ink.Burst(dp.X, dp.Y - e.H * 0.5, ic, 12, 1.2, 1.1, -30); }
+                    break;
+                case FxKind.CascadeHop: Ink.Hop(e.X, e.Y, e.X2, e.Y2, e.H, Math.Max(1, e.Count), e.Text, e.Css, e.Key); if (e.Count > 0) OnSfx?.Invoke(e.Css == "chain" || e.Css == "tether" || e.Css == "pull" ? "chain_bind" : e.Css == "spread" || e.Css == "detonate" ? "spread" : "zap_hop", 0.7, InkRules.Pitch(e.Count), "sfx", InkRules.HopDelay * Math.Max(0, e.Key)); break;
+                case FxKind.Combo: Ink.Combo(e.Text, e.Flag, e.Css); OnSfx?.Invoke("combo_found", e.Flag ? 1 : 0.7, 1, "sfx", 0); break;
                 case FxKind.Ring:
                     {
                         var p = S(e.X, e.Y); var s = Img(e.Flag ? "disc" : "ring", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, -2)), e.Flag ? 0.5 : 1);
@@ -126,9 +139,12 @@ namespace Game.Runtime
                     {
                         var p = S(e.X, e.Y); double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64;
                         var tp = Pool.Spawn("Fx_Warning").GetComponent<TelegraphParts>(); var go = tp.gameObject; go.transform.localPosition = Vector3.zero;
-                        var b = Part(tp.Fill, "disc", p.X, p.Y, e.Color, -30000, 0.22); Scale(b, sx, sy);
-                        var g = Part(tp.Grow, "disc", p.X, p.Y, e.Color, -29999, 0.35); Scale(g, 0, 0);
-                        var ed = Part(tp.Edge, "ring", p.X, p.Y, e.Color, -29998, 0.9); Scale(ed, sx, sy);
+                        // u0.15.0 잉크: 빨간 빗금 + 빨간 펜 외곽선, 항상 맨 위 (바닥 → 개체 → 내 이펙트 → 적 경고 → UI)
+                        bool ink = InkFx.On; var tc = ink ? InkRules.Telegraph : e.Color; int to = ink ? FXO + 200 : -30000;
+                        tp.Fill.sprite = ArtLib.Code(ink ? "hatch_disc" : "disc"); tp.Grow.sprite = ArtLib.Code("disc"); tp.Edge.sprite = ArtLib.Code("ring");
+                        var b = Part(tp.Fill, "disc", p.X, p.Y, tc, to, ink ? 0.75 : 0.22); Scale(b, sx, sy);
+                        var g = Part(tp.Grow, "disc", p.X, p.Y, tc, to + 1, ink ? 0.22 : 0.35); Scale(g, 0, 0);
+                        var ed = Part(tp.Edge, "ring", p.X, p.Y, tc, to + 2, ink ? 1 : 0.9); Scale(ed, sx, sy);
                         FxBlend.Apply(tp.Fill, tp.Grow, tp.Edge);
                         var dur = Math.Max(0.05, e.Ms / 1000);
                         Run(go, t => { var k = Math.Min(1, t / dur); if (g) Scale(g, sx * k, sy * k); return t < dur; });
@@ -152,7 +168,7 @@ namespace Game.Runtime
                 case FxKind.ZoomPunch:
                     if (Settings?.ZoomFx == false) break;
                     if (now - lastZoom < (double)FX["zoomCooldown"]) break;
-                    lastZoom = now; Cam?.ZoomPunch(e.A * (double)FX["zoomScale"], e.Ms / 1000); break;
+                    lastZoom = now; Cam?.ZoomPunch(e.A * (double)FX["zoomScale"], e.Ms / 1000); Ink.Impact(); break;
                 case FxKind.ScreenFlash: Cam?.Flash(Coords.Col(e.Color, (float)e.A), e.Ms / 1000); break;
                 case FxKind.Slash:
                     {
@@ -307,8 +323,16 @@ namespace Game.Runtime
             var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
             var F = Feel;
             var color = e.Css != null ? Coords.Css(e.Css) : e.Flag2 ? F.HurtColor : crit ? F.CritColor : F.NumberColor;
+            // u0.15.0 잉크: 손글씨 글꼴, 보통 = 검정 · 치명타 = 빨강(크게) · 원소 = 원소 색
+            bool ink = InkFx.On; Color? shadow = null;
+            if (ink)
+            {
+                color = e.Css != null ? Coords.Col(InkRules.Saturate(InkRules.Css(e.Css)), 1) : e.Flag2 ? Coords.Col(InkRules.Blood, 1) : crit ? Coords.Col(0xd8202a, 1) : new Color(0.08f, 0.08f, 0.08f, 1);
+                shadow = new Color(1, 1, 1, 0.9f);
+            }
             double x0 = p.X + Random.Range(-F.NumberJitter, F.NumberJitter + 1), y0 = p.Y - e.H - (reaction ? 18 : 6);
-            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize, color, FXO + 10);
+            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", (reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize) * (ink ? 1.25 : 1) * (ink && crit ? 1.2 : 1), color, FXO + 10);
+            if (ink) WorldText.UseFont(t, WorldConfig.I.InkFont);
             if (e.Key != 0) numbers[e.Key] = t;
             var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-F.NumberDrift, F.NumberDrift + 1), rise = big ? F.BigRise : F.NumberRise, dur = big ? F.BigDur : F.NumberDur, delay = big ? F.BigDelay : 0;
             double s0 = big ? 0.4 : 0.6, s1 = big ? 1.3 : 1.05, sd = big ? 0.12 : 0.09; var key = e.Key;
@@ -317,7 +341,7 @@ namespace Game.Runtime
                 var sk = s0 + (s1 - s0) * BackOut(Math.Min(1, tt / sd)); go.transform.localScale = Vector3.one * (float)(baseS * sk);
                 var k = Math.Max(0, Math.Min(1, (tt - delay) / dur)); var c = CubicOut(k);
                 go.transform.position = Coords.Screen(x0 + dx * c, y0 - rise * c);
-                var col = t.color; col.a = (float)(1 - k); WorldText.Set(t, t.text, col);
+                var col = t.color; col.a = (float)(1 - k); WorldText.Set(t, t.text, col, shadow);
                 var alive = tt < delay + dur; if (!alive && key != 0) numbers.Remove(key);
                 return alive;
             });
@@ -368,13 +392,14 @@ namespace Game.Runtime
             var pts = new[] { S(e.X + nx, e.Y + ny), S(e.X2 + nx, e.Y2 + ny), S(e.X2 - nx, e.Y2 - ny), S(e.X - nx, e.Y - ny) };
             var lp = Pool.Spawn("Fx_WarningLine", null, "telegraphLine").GetComponent<LineFxParts>(); var go = lp.gameObject; go.transform.localPosition = Vector3.zero;
             // 채움: 네 점 다각형 메시 (풀에서 다시 쓰면 메시도 다시 쓴다)
-            var mf = lp.Fill; var mr = lp.FillRenderer; mr.sortingOrder = -29998;
+            bool ink = InkFx.On; var tc = ink ? InkRules.Telegraph : e.Color;
+            var mf = lp.Fill; var mr = lp.FillRenderer; mr.sortingOrder = ink ? FXO + 200 : -29998;
             var m = mf.sharedMesh; if (m == null) { m = new Mesh(); mf.sharedMesh = m; } m.Clear();
             m.vertices = Array.ConvertAll(pts, q => Coords.Screen(q.X, q.Y)); m.triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2 };
-            var col = Coords.Col(e.Color, 0.3f); m.colors = new[] { col, col, col, col }; m.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
+            var col = Coords.Col(tc, ink ? 0.22f : 0.3f); m.colors = new[] { col, col, col, col }; m.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
             var l = lp.Edge; l.positionCount = 4;
             for (int i = 0; i < 4; i++) l.SetPosition(i, Coords.Screen(pts[i].X, pts[i].Y));
-            l.widthMultiplier = Coords.U(2); l.startColor = l.endColor = Coords.Col(e.Color, 0.9f); l.sortingOrder = -29997;
+            l.widthMultiplier = Coords.U(ink ? 3 : 2); l.startColor = l.endColor = Coords.Col(tc, ink ? 1f : 0.9f); l.sortingOrder = ink ? FXO + 201 : -29997;
             FxBlend.Apply(mr, l);
             if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) Pool.Release(old); telegraphs[e.Key] = go; }
             var dur = e.Ms / 1000;
@@ -424,6 +449,7 @@ namespace Game.Runtime
             pieces.Clear();
             foreach (var t in telegraphs.Values) if (t) Pool.Release(t);
             telegraphs.Clear(); numbers.Clear(); Corpses.Clear();
+            Ink.Clear();
         }
     }
 }

@@ -121,6 +121,7 @@ namespace Game.Runtime
             // 2) 카툰 그림
             var cs = CartoonSprite(key, d != null ? d.H / (double)Coords.PPU : (double?)null); if (cs != null) return cs;
             // 3)·4) 기존 그림 → 부드럽게 키우기 (특별한 키는 잉크 코드 그림)
+            var ink = InkCode(key); if (ink != null) return ink;
             if (d == null && !File.Exists(GeneratedPath(key))) return null;
             int W = (d?.W ?? 32) * 4, H = (d?.H ?? 32) * 4; double px = d?.PivotX ?? 0.5, py = d?.PivotY ?? 0.5;
             Img outImg = null;
@@ -138,9 +139,21 @@ namespace Game.Runtime
             }
             return Make(key, outImg, px, py, Coords.PPU * 4);
         }
+        /// <summary>u0.15.0 잉크 이펙트 전용 코드 그림 (도트 그림이 없는 키): 바닥 얼룩·적 경고 빗금 원판·사슬 고리</summary>
+        static Sprite InkCode(string key)
+        {
+            if (key.StartsWith("ink_splat_")) return Make(key, InkArt.Splat(192, StableHash(key)), 0.5, 0.5, Coords.PPU * 4);
+            if (key == "hatch_disc") return Make(key, InkArt.HatchDisc(512, 256), 0.5, 0.5, Coords.PPU * 4);
+            if (key == "ink_dot") return Make(key, InkArt.InkDot(40), 0.5, 0.5, Coords.PPU * 4);
+            if (key == "chain_link") return Make(key, InkArt.ChainLink(64, 40), 0.5, 0.5, Coords.PPU * 4);
+            return null;
+        }
+        /// <summary>검은 펜 외곽선을 두르는 이펙트 그림 (흰 그림 + 원소 색 물들이기 = 진한 색 + 검은 테). 부드러운 빛·원판은 넣지 않는다</summary>
+        static HashSet<string> OUTLINE_FX = new HashSet<string> { "spark", "slash", "shard", "streak", "arrow", "bullet", "fragment", "player_arrow", "guard_arc" };
+        public static bool IsOutlinedFx(string key) => OUTLINE_FX.Contains(key);
         static Img Inkify(string key, Img up, bool userArt)
         {
-            if (!IsWorldKey(key)) return up;
+            if (!IsWorldKey(key)) return OUTLINE_FX.Contains(key) && !userArt ? InkArt.OutlineFx(up) : up;
             if (userArt && InkArt.IsGrayscale(up)) return up;
             return InkArt.InkFilter(up);
         }

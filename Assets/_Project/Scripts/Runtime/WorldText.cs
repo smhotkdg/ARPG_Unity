@@ -29,11 +29,18 @@ namespace Game.Runtime
             Set(tm, text, color);
         }
         /// <summary>글자와 그림자를 함께 바꾼다</summary>
-        public static void Set(TextMeshPro tm, string text, Color? color = null)
+        public static void Set(TextMeshPro tm, string text, Color? color = null, Color? shadow = null)
         {
             if (tm.text != text) tm.text = text;
             if (color.HasValue) tm.color = color.Value;
-            if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s) { if (s.text != text) s.text = text; var a = tm.color.a; s.color = new Color(0, 0, 0, a * 0.9f); } }
+            if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s) { if (s.text != text) s.text = text; var a = tm.color.a; var sc = shadow ?? new Color(0, 0, 0, 0.9f); s.color = new Color(sc.r, sc.g, sc.b, a * sc.a); } }
+        }
+        /// <summary>u0.15.0 글꼴 바꾸기 (잉크 피해 숫자 = 손글씨). 다음 Reset 때 기본 글꼴로 돌아간다</summary>
+        public static void UseFont(TextMeshPro tm, TMP_FontAsset f)
+        {
+            if (f == null || tm == null) return;
+            if (tm.font != f) tm.font = f;
+            if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s && s.font != f) s.font = f; }
         }
         /// <summary>글자 크기 (웹 px): 라벨 바탕 크기용</summary>
         public static Vector2 SizePx(TextMeshPro t)

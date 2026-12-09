@@ -15,6 +15,8 @@ namespace Game.Sim
         Sfx,
         // 리그 (몸체 동작 재생)
         RigPlay, RigFire, RigPlayRc,
+        // u0.15.0 연쇄 연출 (화면만: Sim은 u0.16.0부터 보낸다)
+        CascadeHop, Combo,
     }
 
     public class FxEvent
@@ -67,6 +69,12 @@ namespace Game.Sim
         public void ShellCasing(double tx, double ty, double rot, Game.Core.Vec from = null) { var e = E(FxKind.ShellCasing); e.X = tx; e.Y = ty; e.A = rot; if (from != null) { e.X2 = from.X; e.Y2 = from.Y; e.Flag = true; } }
         public void StuckArrow(double tx, double ty, double h, double rot) { var e = E(FxKind.StuckArrow); e.X = tx; e.Y = ty; e.H = h; e.A = rot; }
         public void Beam(double ax, double ay, double bx, double by, uint color = 0xfff0a0, double width = 6, double ms = 220, double height = 30) { var e = E(FxKind.Beam); e.X = ax; e.Y = ay; e.X2 = bx; e.Y2 = by; e.Color = color; e.R = width; e.Ms = ms; e.H = height; }
+
+        /// <summary>u0.15.0 연쇄 한 번: a → b, depth(1~), 원소, 종류(lightning·chain·bounce·split·spread·detonate·tether·echo·pull), order = 같은 프레임 안 순서(연출 지연)</summary>
+        public void CascadeHop(double ax, double ay, double bx, double by, double h, int depth, string element, string kind, int order = 0)
+        { var e = E(FxKind.CascadeHop); e.X = ax; e.Y = ay; e.X2 = bx; e.Y2 = by; e.H = h; e.Count = depth; e.Text = element; e.Css = kind; e.Key = order; }
+        /// <summary>u0.15.0 조합 발동 배너: 이름 · 처음 발견인가 · 색</summary>
+        public void Combo(string name, bool first, string color) { var e = E(FxKind.Combo); e.Text = name; e.Flag = first; e.Css = color; }
 
         // ActorView
         public void Flash(Actor a, double ms = 0) { var e = E(FxKind.Flash); e.Actor = a; e.Ms = ms; }

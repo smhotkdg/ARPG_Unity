@@ -16,7 +16,7 @@ namespace Game.Runtime
         {
             "Player", "Monster", "Boss", "Breakable", "Projectile", "Trap", "Banner", "Turret", "Glow", "Field", "Loot",
             "Portal", "Exit", "Sealed", "TargetRing", "DamageNumber", "WorldLabel", "PileLabel", "LabelBg",
-            "Fx_Sprite", "Fx_Warning", "Fx_WarningLine", "Fx_Beam", "Fx_Shell", "Fx_Afterimage", "Fx_WeaponTrail", "Fx_DroppedWeapon",
+            "Fx_Sprite", "Fx_Warning", "Fx_WarningLine", "Fx_Beam", "Fx_Shell", "Fx_Afterimage", "Fx_WeaponTrail", "Fx_DroppedWeapon", "Fx_Lightning", "Fx_InkParticles", "Fx_Invert",
             "Gfx", "Map", "Wall", "Decor", "TownBackdrop", "Audio", "ScreenFlash", "Group",
         };
 

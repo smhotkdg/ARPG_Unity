@@ -17,6 +17,7 @@ namespace Game.Runtime
         [Tooltip("흰색 번쩍임 재질 (Game/SpriteFlash)")] public Material FlashMaterial;
         [Tooltip("선·메시 연출 재질 (URP 2D 기본 스프라이트 재질)")] public Material SpriteMaterial;
         [Tooltip("가산(ADD) 스프라이트 재질 (Game/SpriteAdd) — FeelSettings.AddBlend")] public Material AddMaterial;
+        [Tooltip("u0.15.0 잉크 피해 숫자 손글씨 글꼴 (Gaegu SDF, OFL). 비면 기본 글꼴")] public TMPro.TMP_FontAsset InkFont;
         [Tooltip("1×1 흰 점 (피벗 왼쪽 가운데) — 체력바·라벨 바탕·탄피")] public Sprite WhitePixel;
 
         static WorldConfig current;

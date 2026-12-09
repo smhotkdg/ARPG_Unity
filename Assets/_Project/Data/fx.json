@@ -36,5 +36,22 @@
       "width": 2,
       "ms": 110
     }
+  },
+  "ink": {
+    "_comment": "u0.15.0 잉크 이펙트 (Cartoon 스타일에서만). elements: 원소 → 색(진한 채도, 검은 펜 외곽선과 함께). blood: 피 얼룩. telegraph: 적 경고(빨간 빗금 + 펜 외곽선). splat: 바닥 잉크 얼룩 최대 개수(품질별)·사라지는 시간(초)·크기. budget: 파티클 상한(품질별, 넘으면 오래되고 작은 것부터). impactFrame: 흑백 반전 프레임 수·최소 간격(초)·낮음 품질에서도 쓰는가. hopDelay: 연쇄 한 번마다 연출·소리 지연(초, 판정은 그대로). semitoneMax: 연쇄 소리 최대 반음. cascadeTiers: 깊이 min부터 그 단계 — width 선 굵기 배율, bright 밝기, splat 얼룩·방울 배율, edgeScribble 화면 가장자리 낙서, shake 흔들림, darken 종이 어둡게, glow 가산(빛남).",
+    "elements": { "physical": "#2b2b2b", "fire": "#ff6a1a", "cold": "#3fb4ff", "lightning": "#ffd21a", "poison": "#8fdc1e", "bleed": "#d8202a", "curse": "#9a3cff", "light": "#f2b81c", "earth": "#9a5a2a" },
+    "blood": "#b3221a",
+    "telegraph": "#e0302a",
+    "splat": { "max": { "low": 12, "med": 28, "high": 48 }, "fadeSec": 4.5, "hitSize": 0.45, "killSize": 0.9 },
+    "budget": { "low": 500, "med": 1200, "high": 2500 },
+    "impactFrame": { "frames": 2, "cooldown": 0.45, "low": false },
+    "hopDelay": 0.04,
+    "semitoneMax": 12,
+    "cascadeTiers": [
+      { "min": 1, "name": "기본", "width": 1.0, "bright": 1.0, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },
+      { "min": 3, "name": "밝게", "width": 1.4, "bright": 1.25, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },
+      { "min": 6, "name": "거세게", "width": 1.6, "bright": 1.35, "splat": 1.6, "edgeScribble": true, "shake": 0.002, "darken": 0, "glow": false },
+      { "min": 9, "name": "폭주", "width": 2.0, "bright": 1.5, "splat": 2.0, "edgeScribble": true, "shake": 0.0045, "darken": 0.35, "glow": true }
+    ]
   }
 }

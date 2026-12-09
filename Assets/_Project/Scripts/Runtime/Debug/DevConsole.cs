@@ -50,6 +50,9 @@ namespace Game.Runtime
             Add("levelup", "[번]", "레벨업 (여러 번 가능)", a => Sess(s => { var n = (int)Num(a, 0, 1); for (int k = 0; k < n; k++) s.GainXp(StatCalc.XpToNext(s.Run.Level) - s.Run.Xp + 0.01); return $"레벨 {s.Run.Level}"; }));
             Add("reload", "", "데이터 다시 읽기 (F5와 같음)", a => DataTools.Reload());
             Add("heal", "", "체력·마나 채우기", a => Sess(s => { var p = s.World.Player; p.Hp = p.MaxHp; p.Mana = p.Stats?.MaxMana ?? p.Mana; return "회복"; }));
+            Add("cascade", "<깊이> [원소] [종류]", "u0.15.0 연쇄 연출 데모 (화면만): 가까운 몬스터를 차례로 잇는다. 종류 lightning·chain·bounce·spread·detonate", Cascade,
+                i => i == 1 ? new[] { "lightning", "fire", "cold", "poison", "bleed", "curse", "light", "earth" } : i == 2 ? new[] { "lightning", "chain", "bounce", "spread", "detonate" } : null);
+            Add("combo", "<이름> [first]", "u0.15.0 조합 배너 데모", a => Sess(s => { s.World.Fx.Combo(a.Length > 0 ? a[0].Replace('_', ' ') : "천둥 사슬", a.Length > 1 && a[1] == "first", "#ffd21a"); return "배너"; }));
             Add("clear", "", "기록 지우기", a => { Log.Clear(); return null; });
         }
 
@@ -198,5 +201,24 @@ namespace Game.Runtime
             for (int y = 0; y < m.Height; y += R) for (int x = 0; x < m.Width; x += R) s.Minimap.Reveal(new Vec(x, y));
             return "지도 밝힘";
         }
-    }
+    
+        /// <summary>연쇄 데모: 플레이어 → 가까운 몬스터 → 그다음 가까운 몬스터 … 깊이만큼 (몬스터가 모자라면 주변 점)</summary>
+        string Cascade(string[] a) => Sess(s =>
+        {
+            var w = s.World; int depth = Math.Max(1, Math.Min(20, (int)Num(a, 0, 5)));
+            var el = a.Length > 1 ? a[1] : "lightning"; var kind = a.Length > 2 ? a[2] : el == "lightning" ? "lightning" : "chain";
+            double x = w.Player.X, y = w.Player.Y; var used = new HashSet<object>();
+            for (int d = 1; d <= depth; d++)
+            {
+                Game.Sim.Actor best = null; double bd = 1e9;
+                foreach (var m in w.Monsters) if (!m.Dead && m.Breakable == null && !used.Contains(m)) { var dd = (m.X - x) * (m.X - x) + (m.Y - y) * (m.Y - y); if (dd < bd) { bd = dd; best = m; } }
+                double nx, ny;
+                if (best != null) { used.Add(best); nx = best.X; ny = best.Y; }
+                else { var ang = d * 2.4; nx = w.Player.X + Math.Cos(ang) * (1.5 + d * 0.4); ny = w.Player.Y + Math.Sin(ang) * (1.5 + d * 0.4); }
+                w.Fx.CascadeHop(x, y, nx, ny, 30, d, el, kind, d - 1);
+                x = nx; y = ny;
+            }
+            return $"연쇄 ×{depth} ({el}, {kind})";
+        });
+}
 }

@@ -10,7 +10,9 @@ namespace Game.Runtime
         // 렌더러 → 원래 재질 (끌 때 되돌리려고). 렌더러가 지워지면 키도 의미가 없어지므로 가끔 비운다
         static Dictionary<Renderer, Material> original = new Dictionary<Renderer, Material>();
 
-        public static bool On => Tune.Feel.AddBlend && WorldConfig.I.AddMaterial != null;
+        /// <summary>u0.15.0 잉크(Cartoon)에서는 기본 알파 블렌드 — 가산은 어두운 바이옴(심연)이나 연쇄 "폭주" 단계에서만</summary>
+        public static bool Overload, DarkBiome;
+        public static bool On => Tune.Feel.AddBlend && WorldConfig.I.AddMaterial != null && (!ArtLib.IsCartoon || Overload || DarkBiome);
 
         /// <summary>렌더러 하나에 지금 설정을 적용한다 (생성·풀에서 꺼낼 때 부른다)</summary>
         public static void Apply(Renderer r)

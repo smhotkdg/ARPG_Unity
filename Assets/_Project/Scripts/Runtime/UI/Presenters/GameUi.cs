@@ -13,6 +13,8 @@ namespace Game.Runtime.UI
         public const string HUD = "hud", MINIMAP = "minimap", NOTIFY = "notify";
         public readonly UiRoot Root;
         public readonly NotifyPresenter Notify;
+        /// <summary>u0.15.0 연쇄 카운터 + 조합 배너 (UiScreens "Cascade", 없으면 꺼짐)</summary>
+        public readonly CascadePresenter Cascade;
         public readonly LevelUpPresenter LevelUp;
         public readonly GatePresenter Gate;
         public readonly ResultPresenter Result;
@@ -43,6 +45,7 @@ namespace Game.Runtime.UI
         {
             Root = root; this.g = g;
             Notify = new NotifyPresenter(root.Show<NotifyView>(NOTIFY));
+            Cascade = new CascadePresenter(root.Has("Cascade") ? root.Show<CascadeView>("Cascade") : null);
             LevelUp = new LevelUpPresenter(root, g);
             Gate = new GatePresenter(root);
             Result = new ResultPresenter(root);
@@ -215,7 +218,7 @@ namespace Game.Runtime.UI
 
         public void Update()
         {
-            Notify.Update(); LevelUp.Update(); Gate.Update(); Identify.Update(); Menus.Update();
+            Notify.Update(); Cascade.Update(); LevelUp.Update(); Gate.Update(); Identify.Update(); Menus.Update();
             TutorialsPresenter.Update();
             Pause?.PollCapture();
             Town?.Update();

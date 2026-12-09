@@ -101,3 +101,13 @@
 - 무기 쥐는 점: `Data/weaponAnchors.json` → `cartoon.types.<무기 종류>`(기본) 또는 `cartoon.grips.<그림 키>`(그림별). 같은 종류의 다른 바탕은 `typeKeys` 그림을 `tints` 색으로 씁니다.
 - 손 그림 고르기: `Data/handAnims.json` → `rig.cartoonHands`(동작 이름 → open·fist·grip·point).
 - 스타일 바꾸기: `Resources/WorldConfig.asset` → *Art Style*, 게임 중에는 F1 → **그림** 버튼. 비교 스크린샷: 플레이 중 **Tools/Capture/Dungeon Compare**.
+
+## 10. 잉크 이펙트 값 고치기 (u0.15.0~)
+
+- `Data/fx.json` → `ink`:
+  - `elements`: 원소 색 (`"fire": "#ff6a1a"`). 새 원소는 줄 하나 추가.
+  - `cascadeTiers`: 연쇄 깊이 `min`부터 그 단계. `width` 선 굵기, `bright` 밝기, `splat` 얼룩·방울 배율, `edgeScribble` 화면 가장자리 낙서, `shake` 흔들림, `darken` 종이 어둡게(0~1), `glow` 가산 빛남.
+  - `splat.max`(품질별 얼룩 수)·`fadeSec`, `budget`(품질별 파티클 수), `impactFrame`, `hopDelay`(연쇄 한 번마다 연출 지연 초), `semitoneMax`.
+- 연쇄 소리: `Data/sfx.json` → `zap_hop`·`chain_bind`·`spread`·`overload`·`combo_found`.
+- 모양: 번개 `World/Prefabs/Fx/Fx_Lightning`(줄 재질·끝 모양), 방울 `Fx_InkParticles`(중력·크기 곡선), HUD `UI/Prefabs/Screens/Cascade`(카운터·배너 위치·글꼴).
+- 확인: 플레이 중 \` 콘솔 `cascade 9 lightning` / `cascade 6 fire spread` / `combo 이름 first`.

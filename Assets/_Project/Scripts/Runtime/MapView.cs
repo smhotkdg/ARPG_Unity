@@ -27,6 +27,7 @@ namespace Game.Runtime
             Root = parts.gameObject;
             ArtLib.EnsureBiome(w.Run.Depth);
             var bi = w.BiomeIndex; var map = w.Map;
+            FxBlend.DarkBiome = bi >= 3;   // u0.15.0 심연(어두운 바이옴)만 가산 블렌드
             var set = WorldConfig.I.Tiles != null ? WorldConfig.I.Tiles.Get(bi) : null;
             // 바닥 타일맵
             var tm = parts.Floor;

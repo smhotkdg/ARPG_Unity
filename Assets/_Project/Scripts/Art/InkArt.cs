@@ -266,5 +266,101 @@ namespace Game.Art
             for (int k = 0; k < 4; k++) { var yy = th + (h - th * 1.5) * (k + 0.5) / 4; Line(o, 8 + J(), yy + J(), hw - 10, yy + th / 2 * 0.6 + J(), 2, 90, 200); }
             return o;
         }
-    }
+    
+        // ---------------- u0.15.0 잉크 이펙트 ----------------
+        /// <summary>이펙트 그림에 검은 펜 외곽선을 두른다 (안쪽 색은 그대로 — 흰 그림이면 코드가 원소 색으로 물들인다).
+        /// alphaCut보다 진한 픽셀 바깥 width 픽셀을 검게. 부드러운 빛(glow)은 넣지 않는다</summary>
+        public static Img OutlineFx(Img src, int width = 4, int alphaCut = 90)
+        {
+            int w = src.W, h = src.H; var o = src.Copy(); var p = src.Px;
+            bool Solid(int x, int y) => x >= 0 && y >= 0 && x < w && y < h && p[(y * w + x) * 4 + 3] >= alphaCut;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    if (Solid(x, y)) continue;
+                    bool near = false;
+                    for (int dy = -width; dy <= width && !near; dy++)
+                        for (int dx = -width; dx <= width && !near; dx++)
+                            if (dx * dx + dy * dy <= width * width && Solid(x + dx, y + dy)) near = true;
+                    if (!near) continue;
+                    var i = (y * w + x) * 4; o.Px[i] = o.Px[i + 1] = o.Px[i + 2] = 20; o.Px[i + 3] = 255;
+                }
+            return o;
+        }
+
+        /// <summary>바닥 잉크 얼룩: 흰 덩어리(코드가 색을 입힌다) + 튄 방울 몇 개. 테두리는 살짝 진하게(흰 그림이라 물들면 진한 테)</summary>
+        public static Img Splat(int size, int seed)
+        {
+            var o = new Img(size, size); var rnd = new Random(seed); double c = size / 2.0;
+            var rs = new double[20]; for (int i = 0; i < rs.Length; i++) rs[i] = 0.55 + rnd.NextDouble() * 0.4;
+            void Blob(double cx, double cy, double rad, double[] rr)
+            {
+                for (int y = (int)Math.Max(0, cy - rad - 1); y < Math.Min(size, cy + rad + 1); y++)
+                    for (int x = (int)Math.Max(0, cx - rad - 1); x < Math.Min(size, cx + rad + 1); x++)
+                    {
+                        double dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.Sqrt(dx * dx + dy * dy) / rad;
+                        double r = 1;
+                        if (rr != null)
+                        {
+                            var a = (Math.Atan2(dy, dx) + Math.PI) / (Math.PI * 2) * rr.Length; int ia = (int)a % rr.Length; var t = a - Math.Floor(a);
+                            r = rr[ia] * (1 - t) + rr[(ia + 1) % rr.Length] * t;
+                        }
+                        if (d > r) continue;
+                        var edge = d > r - 0.12 ? 150 : 255;   // 가장자리 = 진하게 (흰색보다 어두움 → 물들면 진한 테)
+                        var i = (y * size + x) * 4; var v = (byte)Math.Min(o.Px[i + 3] > 0 ? o.Px[i] : 255, edge);
+                        o.Px[i] = o.Px[i + 1] = o.Px[i + 2] = v; o.Px[i + 3] = 235;
+                    }
+            }
+            Blob(c, c, c * 0.62, rs);
+            int n = 4 + rnd.Next(5);
+            for (int k = 0; k < n; k++)
+            {
+                var a = rnd.NextDouble() * Math.PI * 2; var dist = c * (0.62 + rnd.NextDouble() * 0.3);
+                Blob(c + Math.Cos(a) * dist, c + Math.Sin(a) * dist, c * (0.04 + rnd.NextDouble() * 0.07), null);
+            }
+            return o;
+        }
+
+        /// <summary>적 경고 장판: 흰 빗금 원판 + 진한 펜 테두리 (코드가 빨강으로 물들인다)</summary>
+        public static Img HatchDisc(int w, int h, int gap = 9, double width = 2.4)
+        {
+            var o = new Img(w, h); double cx = w / 2.0, cy = h / 2.0, rx = w / 2.0 - 3, ry = h / 2.0 - 3;
+            bool In(double x, double y) => (x - cx) * (x - cx) / (rx * rx) + (y - cy) * (y - cy) / (ry * ry) <= 1;
+            for (int k = -h; k < w + h; k += gap)
+            {
+                double? sx = null, sy = null, ex = 0, ey = 0;
+                for (double t = 0; t <= h; t += 0.5) { double x = k + t, y = h - t; if (In(x, y)) { if (sx == null) { sx = x; sy = y; } ex = x; ey = y; } }
+                if (sx != null) Line(o, sx.Value, sy.Value, ex.Value, ey.Value, width, 255, 200);
+            }
+            for (double a = 0; a < Math.PI * 2; a += 0.01) Dot(o, cx + Math.Cos(a) * rx, cy + Math.Sin(a) * ry, 2.6, 200, 255);
+            return o;
+        }
+
+        /// <summary>파티클 잉크 방울: 흰 원 + 검은 테 (물들이면 색 방울)</summary>
+        public static Img InkDot(int size)
+        {
+            var o = new Img(size, size); double c = size / 2.0;
+            Dot(o, c, c, c - 1, 20, 255);
+            for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
+                {
+                    double dx = x + 0.5 - c, dy = y + 0.5 - c; if (dx * dx + dy * dy > (c - 5) * (c - 5)) continue;
+                    var i = (y * size + x) * 4; o.Px[i] = o.Px[i + 1] = o.Px[i + 2] = 255; o.Px[i + 3] = 255;
+                }
+            return o;
+        }
+
+        /// <summary>사슬 고리 한 칸 (가로로 이어 붙인다): 흰 타원 고리 + 검은 테</summary>
+        public static Img ChainLink(int w, int h)
+        {
+            var o = new Img(w, h); double cx = w / 2.0, cy = h / 2.0, rx = w / 2.0 - 3, ry = h / 2.0 - 3;
+            // 흰 고리 먼저, 검은 테는 안팎 두 줄 (진한 쪽이 이긴다)
+            for (double a = 0; a < Math.PI * 2; a += 0.01) Dot(o, cx + Math.Cos(a) * rx, cy + Math.Sin(a) * ry, 3.4, 255, 255);
+            for (double a = 0; a < Math.PI * 2; a += 0.01)
+            {
+                Dot(o, cx + Math.Cos(a) * (rx + 2.6), cy + Math.Sin(a) * (ry + 2.6), 1.2, 20, 255);
+                Dot(o, cx + Math.Cos(a) * (rx - 2.6), cy + Math.Sin(a) * (ry - 2.6), 1.2, 20, 255);
+            }
+            return o;
+        }
+}
 }

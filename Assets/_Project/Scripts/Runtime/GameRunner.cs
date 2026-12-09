@@ -177,6 +177,8 @@ namespace Game.Runtime
             Entities = new EntityViews(s, worldRoot);
             Fx = new FxView(worldRoot) { Cam = CameraRig, Settings = Profile.Settings, ViewOf = a => a == s.World.Player ? PlayerView : Entities.ViewOf(a) };
             Fx.OnSfx = (n, v, p, bus, delay) => Audio.Play(n, v, p, Profile.Settings, bus, delay);
+            Fx.Ink.OnHop = d => Ui?.Cascade?.Hop(d);
+            Fx.Ink.OnCombo = (n, first, css) => Ui?.Cascade?.Combo(n, first, css);
             Audio.StartAmbient(JsFmt.Num(Math.Min(4, Run.Depth)), Profile.Settings);
             Fx.OnRigPlay = (a, ms) => Rig?.Play(a, ms.HasValue ? ms.Value / 1000 : (double?)null);
             Fx.OnRigFire = () => Rig?.Fire();

@@ -102,6 +102,9 @@ namespace Game.Runtime.UI
             Row("자동 줍기", "석판·해독 노트를 밟으면 줍는다 (골드·구급 상자·심연 파편은 항상)", ("켬", () => s.AutoPickup, () => s.AutoPickup = true), ("끔", () => !s.AutoPickup, () => s.AutoPickup = false));
             Row("바닥 라벨 항상 표시", "", ("켬", () => s.AlwaysLabels, () => s.AlwaysLabels = true), ("끔 (Alt)", () => !s.AlwaysLabels, () => s.AlwaysLabels = false));
             Row("화면 흔들림", "기본: 약하게", ("끔", () => s.Shake == 0, () => s.Shake = 0), ("약하게", () => s.Shake == 1, () => s.Shake = 1), ("보통", () => s.Shake == 2, () => s.Shake = 2), ("강하게", () => s.Shake == 3, () => s.Shake = 3));
+            Row("내 이펙트 불투명도", "내 공격·스킬 이펙트만 옅게 (적 경고 표시는 그대로)", new[] { 0.25, 0.5, 0.75, 1.0 }.Select(v => ($"{v * 100}%", (Func<bool>)(() => Math.Abs(FxPrefs.Opacity(s) - v) < 0.13), (Action)(() => FxPrefs.SetOpacity(s, v)))).ToArray());
+            Row("이펙트 품질", "파티클 수·바닥 잉크 얼룩 수·임팩트 프레임", ("낮음", () => FxPrefs.Quality(s) == "low", () => FxPrefs.SetQuality(s, "low")), ("보통", () => FxPrefs.Quality(s) == "med", () => FxPrefs.SetQuality(s, "med")), ("높음", () => FxPrefs.Quality(s) == "high", () => FxPrefs.SetQuality(s, "high")));
+            Row("임팩트 프레임", "강한 타격 순간 1~2프레임 흑백 반전", ("켬", () => FxPrefs.ImpactFrame(s), () => FxPrefs.SetImpactFrame(s, true)), ("끔", () => !FxPrefs.ImpactFrame(s), () => FxPrefs.SetImpactFrame(s, false)));
             Row("줌 효과", "강한 타격 때 화면이 살짝 당겨짐", ("켬", () => s.ZoomFx, () => s.ZoomFx = true), ("끔", () => !s.ZoomFx, () => s.ZoomFx = false));
             Row("스킬 시전", "누르고 떼서: 누르는 동안 바닥에 범위 표시", ("즉시", () => s.CastMode == "instant", () => s.CastMode = "instant"), ("누르고 떼서", () => s.CastMode == "release", () => s.CastMode = "release"));
             Row("허공 공격 방지", "액션 모드: 적이 없는 바닥을 누르면 휘두르지 않고 걷는다 · Shift+클릭 = 제자리 공격", ("켬", () => s.WhiffGuard, () => s.WhiffGuard = true), ("끔", () => !s.WhiffGuard, () => s.WhiffGuard = false));
