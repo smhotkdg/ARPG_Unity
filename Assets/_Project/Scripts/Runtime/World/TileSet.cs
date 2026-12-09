@@ -18,6 +18,9 @@ namespace Game.Runtime
             public string Name;
             [Tooltip("바닥 타일 (보통 4개)")] public List<TileBase> Floors = new List<TileBase>();
             [Tooltip("벽 그림 (칸마다 스프라이트 — 앞 벽 반투명 때문에 타일이 아니다)")] public Sprite Wall;
+            [Header("u0.14.0 카툰 (비면 코드 그림: 종이 칸·잉크 벽)")]
+            [Tooltip("카툰 바닥 타일 (경계선 없는 종이 칸)")] public List<TileBase> CartoonFloors = new List<TileBase>();
+            [Tooltip("카툰 벽 그림 (흰 면 + 검은 펜 외곽선 + 회색 빗금)")] public Sprite CartoonWall;
         }
         public List<Biome> Biomes = new List<Biome>();
 

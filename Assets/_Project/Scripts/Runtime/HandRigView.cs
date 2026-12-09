@@ -1,6 +1,8 @@
 // view/HandRig.ts 이식 — 손 분리형 플레이어 리그: 팔 없는 칩 몸체(대기·달리기 5방향 + 반전 3) + 떠 있는 주먹 2개 + 무기 32방향 회전본.
 // 자세·동작은 Core/HandAnims(data/handAnims.json + Overrides)에서. 그리는 순서는 ActorView.Root의 SortingGroup 안에서 sortingOrder로.
 // 좌우 반전: 몸 = SpriteRenderer.flipX 하나만, 무기 = 회전본 프레임 거울(왼쪽 위 피벗 + x배율 −1)로 하나만.
+// u0.14.0 카툰(ArtLib.IsCartoon): 몸통 5방향 × 3프레임(대기·걸음 A·B) 그림이 있으면 그것, 손은 4자세(handAnims rig.cartoonHands),
+//   무기는 카툰 한 장을 쥐는 점 피벗으로 회전(왼쪽을 보면 y배율 −S 하나만 — flipX와 섞지 않는다). 튀기·늘어나기·찌그러짐은 코드(HandRigFeel).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -72,8 +74,10 @@ namespace Game.Runtime
 
         // ---------------- 장비 ----------------
         static string Str(JToken t) => t != null && t.Type == JTokenType.String ? (string)t : null;
-        public void SetEquipment(string weaponBase, string weaponType, string offBase)
+        string baseId, wType, uniqueId; ArtLib.CartoonWeaponArt cw;
+        public void SetEquipment(string weaponBase, string weaponType, string offBase, string unique = null)
         {
+            baseId = weaponBase; wType = weaponType; uniqueId = unique; cw = null; cwFor = null;
             var A = ArtLib.Anchors;
             string w = null;
             if (weaponBase != null && Str(A["byBase"]?[weaponBase]) is string b) w = b;
@@ -97,6 +101,41 @@ namespace Game.Runtime
                 wdefCache = new WDef { Grip = P(j["grip"]), Tip = P(j["tip"]), Support = P(j["supportGrip"]) ?? P(j["foreGrip"]), TwoHanded = (bool?)j["twoHanded"] ?? false, AttackAnim = Str(j["attackAnim"]), W = (double)j["size"][0], H = (double)j["size"][1] };
                 wdefFor = WeaponId; return wdefCache;
             }
+        }
+        string cwFor;
+        /// <summary>카툰 무기 그림 (없으면 null → 도트 회전본)</summary>
+        ArtLib.CartoonWeaponArt CW
+        {
+            get
+            {
+                if (!ArtLib.IsCartoon || Wd == null) return null;
+                var k = WeaponId + baseId + uniqueId;
+                if (cwFor != k) { cw = ArtLib.CartoonWeapon(baseId, wType, uniqueId, Math.Max(4, Wd.Tip.X - Wd.Grip.X)); cwFor = k; }
+                return cw;
+            }
+        }
+        // ---------------- 카툰 몸 (용수철 찌그러짐) ----------------
+        double cSq, cSqV, cStepT; bool wasMoving; string lastAttack;
+        /// <summary>피격: 찌그러짐 (흰 번쩍임은 ActorView.Flash)</summary>
+        public void CartoonHit() { if (ArtLib.IsCartoon) cSq = -F.CartoonStopSquash * 1.4; }
+        void CartoonTick(double dt, RigState s)
+        {
+            if (!ArtLib.IsCartoon) { cSq = cSqV = 0; return; }
+            var moving = s.Moving && !s.Dead && !s.Rolling;
+            if (wasMoving && !moving) cSq = -F.CartoonStopSquash;
+            if (s.AttackAnim != null && s.AttackAnim != lastAttack) cSq = F.CartoonAttackStretch;
+            wasMoving = moving; lastAttack = s.AttackAnim;
+            var acc = -F.CartoonSpring * cSq - F.CartoonDamping * cSqV;
+            cSqV += acc * dt; cSq += cSqV * dt;
+            if (moving) cStepT += dt; else cStepT = 0;
+        }
+        string HandPose(bool main, bool weapon, bool support)
+        {
+            var map = R["cartoonHands"]?[main ? "main" : "off"];
+            if (map == null) return null;
+            if (main && weapon && map["weapon"] != null && (Mode == "idle" || Mode == "run" || map[Mode] == null)) return (string)map["weapon"];
+            if (!main && support && map["support"] != null) return (string)map["support"];
+            return (string)(map[Mode] ?? map["default"]);
         }
         public string AttackAnim => Wd?.AttackAnim ?? "slash";
         string GripCls { get { var d = Wd; return HandAnims.GripClass(d != null, d?.TwoHanded ?? false, d?.AttackAnim); } }
@@ -200,6 +239,7 @@ namespace Game.Runtime
                 cur = HandAnims.LerpPose(cur, t, 1 - Math.Exp(-Rd("smooth") * dt));
             }
             UpdateBody(dt, s);
+            CartoonTick(dt, s);
             Apply(s, trailPoses, dt);
         }
 
@@ -228,7 +268,14 @@ namespace Game.Runtime
             Counters["frames"]++;
             if (keyAnim != lastBodyAnim || keyDraw != draw || keyFrame != bodyFrame)   // u0.13.0 바뀔 때만 키 글자를 만든다
             { keyAnim = lastBodyAnim; keyDraw = draw; keyFrame = bodyFrame; keySprite = ArtLib.Chibi($"{lastBodyAnim}_{draw}_{bodyFrame}"); }
-            var sp = keySprite; if (sp != null) b.sprite = sp;
+            var sp = keySprite;
+            if (ArtLib.IsCartoon)
+            {
+                // 카툰 몸통: 대기 0 · 걸음 A 1 · 걸음 B 2 (그림이 없으면 칩 몸체를 부드럽게 키운 것)
+                var cf = lastBodyAnim == "run" ? 1 + (int)(cStepT / Math.Max(0.02, F.CartoonStepSec)) % 2 : 0;
+                var cb = ArtLib.CartoonBody(draw, cf); if (cb != null) sp = cb;
+            }
+            if (sp != null) b.sprite = sp;
             b.flipX = flip;
             var foot = meta["foot"]; double footX = (double)foot[0], footY = (double)foot[1];
             var chestJ = meta["chest"]?[draw]; double chX = chestJ != null ? (double)chestJ["x"] : F.ChestDefault.x, chY = chestJ != null ? (double)chestJ["y"] : F.ChestDefault.y;
@@ -237,11 +284,14 @@ namespace Game.Runtime
             var side = Math.Cos(aimR) < 0 ? -1 : 1;
             var run = lastBodyAnim == "run";
             var bounce = run ? -(bodyFrame % 2 == 1 ? (double)R["run"]["bouncePx"] : 0) : 0;
+            double cStep = 0;
+            if (ArtLib.IsCartoon && run) { cStep = Math.Abs(Math.Sin(cStepT / Math.Max(0.02, F.CartoonStepSec) * Math.PI)); bounce = -cStep * F.CartoonBouncePx; }
             double bx = JsMath.Round(ux * P["push"]), by = JsMath.Round(uy * P["push"] + bounce);
             var prevOff = v.RigOffset;
             v.RigOffset = new Vector2((float)(bx * S), (float)(by * S));
             var sq = P["sq"];
             rigSx = 1 + (1 - sq) * 0.6; rigSy = sq; rigAng = P["lean"] * side + P["spin"] * side;
+            if (ArtLib.IsCartoon) { var k = cSq + cStep * F.CartoonStepStretch; rigSy *= 1 + k; rigSx *= 1 - k * 0.5; }
             if (P["flash"] > 0.5) { v.TintFill(b, true); tinted = true; }
             else if (P["dark"] > 0.02) { var c = (float)Math.Round(255 * (1 - P["dark"])) / 255f; v.TintFill(b, false); v.SetBodyRgb(new Color(c, c, Mathf.Round(c * 255 * 0.95f) / 255f)); tinted = true; }
             else if (tinted) { v.TintFill(b, false); v.SetBodyRgb(Color.white); tinted = false; }
@@ -273,11 +323,38 @@ namespace Game.Runtime
             carryK = carryT > carryK ? carryK + (carryT - carryK) * (1 - Math.Exp(-csm * dt)) : carryT;
             var ca = HandAnims.CarryAngle(GripCls, mirrored);
             if (ca.HasValue && carryK > 0.001) wAng = HandAnims.LerpDeg(wAng, ca.Value, carryK);
-            var showW = wd != null && wm != null && !hide;
+            var cwa = CW;
+            var showW = wd != null && (wm != null || cwa != null) && !hide;
             weaponVisible = showW; weaponImg.enabled = showW;
             Vec supportLocal = null;
-            if (showW)
+            if (showW && cwa != null)
             {
+                // 카툰 무기: 한 장, 피벗 = 쥐는 점, 손 위치에 두고 각도만 돌린다. 왼쪽을 보면 y배율 −S (위아래 뒤집기) 하나만
+                weaponImg.sprite = cwa.Sprite; weaponImg.flipX = false;
+                weaponImg.transform.localPosition = L(mx * S, my * S);
+                weaponImg.transform.localRotation = ActorView.Rot(wAng);
+                weaponImg.transform.localScale = new Vector3((float)S, (float)(mirrored ? -S : S), 1);
+                var wc = cwa.Tint; wc.a = weaponImg.color.a; weaponImg.color = wc;
+                var a = wAng * Math.PI / 180; double len = wd.Tip.X - wd.Grip.X;
+                var tip = new Vec(mx + Math.Cos(a) * len, my + Math.Sin(a) * len);
+                lastTipLocal = new Vector2((float)(tip.X * S), (float)(tip.Y * S));
+                if (TwoHandGrip && cwa.Support.HasValue)
+                {
+                    var ls = (cwa.Support.Value.x - cwa.Grip.x) / Math.Max(0.01, cwa.Tip.x - cwa.Grip.x) * len;
+                    supportLocal = new Vec(mx + Math.Cos(a) * ls, my + Math.Sin(a) * ls);
+                }
+                else if (TwoHandGrip && wd.Support != null) { var ls = wd.Support.X - wd.Grip.X; supportLocal = new Vec(mx + Math.Cos(a) * ls, my + Math.Sin(a) * ls); }
+                var gl = P["glow"] > 0.05; glowImg.enabled = gl;
+                if (gl)
+                {
+                    glowImg.transform.localPosition = L(tip.X * S, tip.Y * S);
+                    var c = F.GlowColor; c.a = (float)(Math.Min(1, P["glow"]) * (F.GlowAlpha + F.GlowAlphaPerStage * s.RcStage)); glowImg.color = c;
+                    glowImg.transform.localScale = Vector3.one * (float)(F.GlowScale + F.GlowScalePerStage * s.RcStage);
+                }
+            }
+            else if (showW)
+            {
+                weaponImg.transform.localRotation = Quaternion.identity;
                 int cell = (int)wm["cell"], dirs = (int)wm["dirs"];
                 var f = HandAnims.WeaponFrame(wAng, mirrored, dirs);
                 var g = HandAnims.RotPoint(wd.W, wd.H, cell, dirs, f.Frame, wd.Grip);
@@ -305,6 +382,12 @@ namespace Game.Runtime
             var ox = useSup ? JsMath.Round(supportLocal.X) : JsMath.Round(cx + offP.X + shakeX * 0.5);
             var oy = useSup ? JsMath.Round(supportLocal.Y) : JsMath.Round(cy + offP.Y + shakeY * 0.5);
             mainHand.enabled = !hide; offHand.enabled = !hide;
+            if (ArtLib.IsCartoon)
+            {
+                var mh = ArtLib.CartoonHand(HandPose(true, showW, false)); var oh = ArtLib.CartoonHand(HandPose(false, showW, useSup));
+                mainHand.sprite = mh ?? ArtLib.Code("hand_fist"); offHand.sprite = oh ?? ArtLib.Code("hand_fist");
+                mainHand.flipX = side < 0; offHand.flipX = side < 0;
+            }
             // 주먹 그림 피벗 = 가운데
             mainHand.transform.localPosition = L(mx * S, my * S); mainHand.transform.localScale = Vector3.one * (float)S;
             offHand.transform.localPosition = L(ox * S, oy * S); offHand.transform.localScale = Vector3.one * (float)S;

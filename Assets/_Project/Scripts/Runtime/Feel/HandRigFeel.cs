@@ -23,6 +23,14 @@ namespace Game.Runtime
         public float GlowAlpha = 0.5f, GlowAlphaPerStage = 0.12f;
         public float GlowScale = 0.25f, GlowScalePerStage = 0.12f;
 
+        [Header("u0.14.0 카툰 몸 (그림 스타일 Cartoon일 때만)")]
+        [Tooltip("걸을 때 위아래로 튀는 높이 (px)")] public float CartoonBouncePx = 2.5f;
+        [Tooltip("걸을 때 튈 때마다 늘어나는 정도 (세로 배율 +)")] public float CartoonStepStretch = 0.05f;
+        [Tooltip("멈출 때 찌그러짐 (세로 배율 −)")] public float CartoonStopSquash = 0.12f;
+        [Tooltip("공격할 때 늘어남 (세로 배율 +)")] public float CartoonAttackStretch = 0.10f;
+        [Tooltip("찌그러짐이 돌아오는 용수철 세기 / 감쇠")] public float CartoonSpring = 180, CartoonDamping = 14;
+        [Tooltip("걸음 프레임 시간 (초) — 걸음 A·B를 번갈아")] public float CartoonStepSec = 0.14f;
+
         [Header("기타")]
         [Tooltip("무기 내려놓기 부드러움 (handAnims rig.carry.smooth가 없을 때)")] public float CarrySmooth = 14;
         [Tooltip("가슴 위치 기본값 (칩 메타에 없을 때, px)")] public Vector2 ChestDefault = new Vector2(24, 27);

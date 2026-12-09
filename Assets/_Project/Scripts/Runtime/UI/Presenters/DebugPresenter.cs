@@ -162,6 +162,7 @@ namespace Game.Runtime.UI
 #if UNITY_EDITOR
             Add("Feel 에셋 열기", () => { var f = Tune.Feel; UnityEditor.Selection.activeObject = f; UnityEditor.EditorGUIUtility.PingObject(f); });
 #endif
+            Add(ArtLib.IsCartoon ? "그림: Cartoon → Pixel" : "그림: Pixel → Cartoon", () => g.SetArtStyle(ArtLib.IsCartoon ? ArtStyleKind.Pixel : ArtStyleKind.Cartoon));
             Add("다시 읽기 (F5)", () => g.Status = DataTools.Reload());
             if (DevConsole.Allowed) Add("콘솔 (`)", () => ToggleConsole(!v.ConsoleOpen));
             return b;

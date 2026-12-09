@@ -150,6 +150,28 @@ namespace Game.Runtime
             s.EquipmentChanged += SyncEquipment;
             s.GateRequested += kind => { if (Ui != null) Ui.ShowGate(kind); else if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
             s.OnEquipmentChanged();
+            BuildViews();
+            dragPicked.Clear();
+            CameraRig.Snap();
+            rigInit = false;
+            Ui?.OnSession(s);
+            s.Announce();
+        }
+
+        /// <summary>u0.14.0 그림 스타일 전환: 세션은 그대로 두고 화면(지도·개체·이펙트·플레이어)만 다시 만든다</summary>
+        public void SetArtStyle(ArtStyleKind style)
+        {
+            ArtLib.SetStyle(style);
+            if (Session == null) return;
+            Fx?.Clear(); Rig?.Destroy(); Rig = null;
+            if (worldRoot) DestroyImmediate(worldRoot.gameObject);
+            BuildViews(); rigInit = false;
+            Status = "그림: " + style;
+        }
+
+        void BuildViews()
+        {
+            var s = Session;
             worldRoot = WorldConfig.I.Prefabs.Spawn("Group", null, "World").transform;
             Map = new MapView(s.World, worldRoot);
             Entities = new EntityViews(s, worldRoot);
@@ -168,11 +190,6 @@ namespace Game.Runtime
             s.Ctrl.UpdatePointerHook = UpdatePointer;
             s.Ctrl.InputBlocked = () => Session.Modal || Session.Gate || PendingChoices != null;
             s.Ctrl.ClickResolver = ResolveClick;
-            dragPicked.Clear();
-            CameraRig.Snap();
-            rigInit = false;
-            Ui?.OnSession(s);
-            s.Announce();
         }
 
         // ---------------- 클릭 대상 (web GameScene clickResolver · interactAt) ----------------
@@ -242,6 +259,7 @@ namespace Game.Runtime
             if (useRig)
             {
                 Rig = new HandRigView(PlayerView, rigParts, worldRoot);
+                PlayerView.OnFlash = () => Rig?.CartoonHit();
                 var dust = Game.Art.ColorUtil.Lighten(Game.Art.ColorUtil.Hex((string)GameData.GetDepth(Run.Depth).Biome["floor"][0]), 25);
                 Rig.OnTurn = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.35, dust);
                 Rig.OnStep = () => w.Fx.Dust(w.Player.X, w.Player.Y, 1, 0.25, dust);
@@ -255,7 +273,7 @@ namespace Game.Runtime
         {
             if (Rig == null || Run == null) return;
             var wpn = Run.Equipment.Get("weapon"); var off = Run.Equipment.Get("shield");
-            Rig.SetEquipment(wpn?.BaseId, wpn != null ? GameData.GetBase(wpn.BaseId)?.WeaponType : null, off?.BaseId);
+            Rig.SetEquipment(wpn?.BaseId, wpn != null ? GameData.GetBase(wpn.BaseId)?.WeaponType : null, off?.BaseId, wpn?.UniqueId);
         }
 
         void TearDown()

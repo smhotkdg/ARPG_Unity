@@ -29,6 +29,8 @@ namespace Game.Runtime
         /// <summary>리그가 더하는 몸 밀림(px, 화면)</summary>
         public Vector2 RigOffset;
         public double Lift;
+        /// <summary>u0.14.0 카툰 튀기 (px, 위로 +)</summary>
+        public double Bob;
         Vector2 lunge;
         // 몸 트윈 상태
         double scaleX = 1, scaleY = 1, angle;   // 배율은 BaseScale 곱하기 전, 각도는 Phaser 도(시계 +)
@@ -88,7 +90,7 @@ namespace Game.Runtime
             Root.transform.position = Coords.Tile(tx, ty);
             group.sortingOrder = Coords.Order(Iso.DepthOf(tx, ty, depthBias));
             var bobY = flying ? -18 + Math.Sin(nowMs / 120 + bob) * 5 : 0;
-            Body.transform.localPosition = Coords.Screen(lunge.x + RigOffset.x, lunge.y + bobY - Lift + RigOffset.y);
+            Body.transform.localPosition = Coords.Screen(lunge.x + RigOffset.x, lunge.y + bobY - Lift - Bob + RigOffset.y);
         }
         public Vector3 BodyLocalPx => new Vector3(Body.transform.localPosition.x * Coords.PPU, -Body.transform.localPosition.y * Coords.PPU, 0);
         public void SetFacing(double dx) { if (Math.Abs(dx) > 0.01) Body.flipX = dx < 0; }
@@ -116,8 +118,11 @@ namespace Game.Runtime
             sr.GetPropertyBlock(mpb); mpb.SetFloat("_Flash", f); sr.SetPropertyBlock(mpb);
         }
         public void TintFill(SpriteRenderer sr, bool on) { if (sr.sharedMaterial != FlashMat && FlashMat != null) sr.sharedMaterial = FlashMat; SetFlash(sr, on ? 1 : 0); }
+        /// <summary>번쩍일 때 (u0.14.0 플레이어 카툰 찌그러짐)</summary>
+        public Action OnFlash;
         public void Flash(double ms = 110)
         {
+            OnFlash?.Invoke();
             SetFlash(Body, 1); foreach (var e in Extras) TintFill(e, true);
             flashLeft = ms / 1000;
         }
@@ -169,7 +174,9 @@ namespace Game.Runtime
         public void Windup(double ms)
         {
             var from = scaleY;
-            Add(ms * 0.8, SineInOut, k => scaleY = from * (1 - 0.12 * k), yoyo: true, done: () => scaleY = from);
+            // u0.14.0 카툰: 공격 직전에 늘어난다 (도트는 웹처럼 움츠림)
+            var k0 = ArtLib.IsCartoon ? Tune.Feel.MonsterWindupStretch : -0.12;
+            Add(ms * 0.8, SineInOut, k => { scaleY = from * (1 + k0 * k); if (ArtLib.IsCartoon) scaleX = 1 - k0 * 0.5 * k; }, yoyo: true, done: () => { scaleY = from; scaleX = 1; });
         }
         public void FallDown(double ms)
         {
@@ -177,6 +184,13 @@ namespace Game.Runtime
             KillBody();
             Add(110, QuadIn, k => { angle = 78 * sx * k; scaleY = 1 - 0.15 * k; });
             Add(160, BackOut, k => { angle = 78 * sx * (1 - k); scaleY = 0.85 + 0.15 * k; }, delayMs: Math.Max(120, ms - 160), done: () => { angle = 0; scaleY = 1; });
+        }
+        /// <summary>u0.14.0 카툰 사망: 살짝 부풀었다가 작아지며 사라진다</summary>
+        public void Poof(double sec)
+        {
+            KillBody();
+            Add(sec * 1000, QuadIn, k => { var g = k < 0.2 ? 1 + k * 1.2 : 1.24 * (1 - (k - 0.2) / 0.8); scaleX = scaleY = Math.Max(0.01, g); }, done: () => { scaleX = scaleY = 0.01; });
+            Add(sec * 1000, Lin, k => SetAlpha(1 - k * k));
         }
         /// <summary>spin(회전 한 바퀴)·knockup(띄우기)</summary>
         public void Anim(string name, double ms)

@@ -65,6 +65,21 @@ namespace Game.Runtime
         static Vec S(double tx, double ty) => Iso.TileToScreen(tx, ty);
         static double R(double a, double b) => a + Random.value * (b - a);
 
+        /// <summary>u0.14.0 카툰 사망 "펑": 회색 연기 뭉치가 퍼지고 검은 고리 (화면만)</summary>
+        public void Poof(double tx, double ty, double size = 1)
+        {
+            var p = S(tx, ty); var order = Coords.Order(Iso.DepthOf(tx, ty, 2.5));
+            for (int i = 0; i < 7; i++)
+            {
+                var s = Img("glow", p.X, p.Y - 18, 0xd8d8d8, order, 0.9); Scale(s, 0.3, 0.3);
+                var a = i / 7.0 * Math.PI * 2 + R(-0.3, 0.3); var r = R(14, 26) * size; var dur = R(0.3, 0.45);
+                double x1 = p.X + Math.Cos(a) * r, y1 = p.Y - 18 + Math.Sin(a) * r * 0.6;
+                Tween(s.gameObject, dur, k => { var c = CubicOut(k); Pos(s, p.X + (x1 - p.X) * c, p.Y - 18 + (y1 - p.Y + 18) * c); Scale(s, (0.3 + 0.6 * c) * size, (0.3 + 0.6 * c) * size); Alpha(s, 0.9 * (1 - k * k)); });
+            }
+            var ring = Img("ring", p.X, p.Y - 18, 0x202020, order + 1, 0.8);
+            Tween(ring.gameObject, 0.25, k => { Scale(ring, (0.2 + 0.6 * k) * size, (0.2 + 0.6 * k) * size * 0.6); Alpha(ring, 0.8 * (1 - k)); });
+        }
+
         // ---------------- 매 프레임 ----------------
         public void Update(double dt, SimFx fx, World w)
         {

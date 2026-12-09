@@ -127,6 +127,8 @@ namespace Game.EditorTools
             EditorGUILayout.BeginHorizontal();
             for (int i = 0; i < DRAWS.Length; i++) if (GUILayout.Toggle(drawIdx == i, DRAWS[i], "Button")) drawIdx = i;
             flip = GUILayout.Toggle(flip, "좌우 반전", "Button");
+            var cartoon = GUILayout.Toggle(ArtLib.IsCartoon, "카툰 몸통", "Button");
+            if (cartoon != ArtLib.IsCartoon) ArtLib.SetStyle(cartoon ? ArtStyleKind.Cartoon : ArtStyleKind.Pixel);
             EditorGUILayout.EndHorizontal();
             var rect = GUILayoutUtility.GetRect(420, 380);
             Preview(rect);
@@ -157,12 +159,14 @@ namespace Game.EditorTools
             var meta = ArtLib.ChibiMeta; var foot = meta?["foot"];
             double fx = foot != null ? (double)foot[0] : 24, fy = foot != null ? (double)foot[1] : 46;
             var ch = meta?["chest"]?[draw]; double cx = ch != null ? (double)ch["x"] : 24, cy = ch != null ? (double)ch["y"] : 27;
-            var sp = ArtLib.Chibi($"idle_{draw}_0");
+            // u0.14.0 카툰이면 카툰 몸통(없으면 칩 몸체를 부드럽게 키운 것). 크기는 스프라이트 PPU로 도트 px에 맞춘다
+            var sp = ArtLib.CartoonBody(draw, 0) ?? ArtLib.Chibi($"idle_{draw}_0");
             if (sp != null)
             {
-                var tr = sp.textureRect; var tex = sp.texture;
-                var size = new Vector2(tr.width, tr.height) * SCALE;
-                var left = origin.x - (float)(flip ? (tr.width - fx) : fx) * SCALE; var top = origin.y - (float)fy * SCALE;
+                var tr = sp.textureRect; var tex = sp.texture; var k = Game.Runtime.Coords.PPU / sp.pixelsPerUnit;
+                var size = new Vector2(tr.width, tr.height) * k * SCALE;
+                var pvx = sp.pivot.x * k; var pvy = (tr.height - sp.pivot.y) * k;
+                var left = origin.x - (float)(flip ? (tr.width * k - pvx) : pvx) * SCALE; var top = origin.y - (float)pvy * SCALE;
                 var uv = new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height);
                 if (flip) uv = new Rect(uv.xMax, uv.y, -uv.width, uv.height);
                 GUI.DrawTextureWithTexCoords(new Rect(left, top, size.x, size.y), tex, uv);

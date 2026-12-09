@@ -13,6 +13,8 @@ namespace Game.Runtime
         [Tooltip("커서 쪽 앞당기기 최대 (웹 px)")] public Vector2 LookAhead = new Vector2(90, 55);
         [Tooltip("앞당기기 속도 (초당)")] public float LookAheadSpeed = 5;
         [Tooltip("화면 크기 단계 (Pixel Perfect 기준 해상도): 0 = 보통, 1 = 크게")] public Vector2Int[] ZoomLevels = { new Vector2Int(960, 540), new Vector2Int(640, 360) };
+        [Tooltip("u0.14.0 자유 배율 (Pixel Perfect 끔 — 카툰): 단계별 확대 배율. 1 = 세로 540 웹 px가 화면에 들어온다")] public float[] FreeZoom = { 1f, 1.5f };
+        [Tooltip("자유 배율이 바뀔 때 부드럽게 따라가는 속도 (초당)")] public float FreeZoomLerp = 8;
 
         [Header("흔들림")]
         [Tooltip("흔들림 세기 배율 (fx.json 세기 × 설정 단계 × 이 값)")] public float ShakeMul = 1;
@@ -41,7 +43,14 @@ namespace Game.Runtime
 
         [Header("u0.13.0 연출 켜고 끄기")]
         [Tooltip("경고 장판·포탈·번쩍임을 가산(ADD)으로 밝게 겹친다. 끄면 일반 알파")] public bool AddBlend = true;
-        [Tooltip("줌 펀치 (최종 화면을 순간 확대). 설정의 '줌 연출'도 켜져 있어야 한다. 기본 끔: 확대하는 0.1초 동안 도트 크기가 고르지 않다 (u0.13.0 보고서)")] public bool ZoomPunch = false;
+        [Tooltip("줌 펀치 (최종 화면을 순간 확대). 설정의 '줌 연출'도 켜져 있어야 한다. u0.14.0부터 기본 켬 (카툰은 자유 배율이라 도트가 깨지지 않는다)")] public bool ZoomPunch = true;
         [Tooltip("줌 펀치 세기 배율 (fx.json zoomScale × 이 값)")] public float ZoomPunchMul = 1;
+
+        [Header("u0.14.0 카툰 몬스터")]
+        [Tooltip("이동할 때 위아래로 튀는 높이 (px)")] public float MonsterBouncePx = 3;
+        [Tooltip("튀는 빠르기 (초당 번)")] public float MonsterBounceHz = 4;
+        [Tooltip("공격 직전 늘어나기 (세로 배율 +)")] public float MonsterWindupStretch = 0.14f;
+        [Tooltip("사망: 작아지며 사라지는 시간 (초)")] public float MonsterPoofSec = 0.28f;
+        [Tooltip("이동 프레임 바꾸는 간격 (초)")] public float MonsterStepSec = 0.16f;
     }
 }

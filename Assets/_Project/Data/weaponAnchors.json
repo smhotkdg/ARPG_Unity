@@ -3209,5 +3209,19 @@
     "storm_lantern": "lantern",
     "miners_lantern": "lantern",
     "oil_lantern": "lantern"
+  },
+  "cartoon": {
+    "_comment": "u0.14.0 카툰 무기 (Art/Cartoon/weapons/wpn_<바탕id>.png · relic_<유물id>.png). 그림은 손잡이가 왼쪽, 끝이 오른쪽(수평). grip·tip·support = 그림 안 비율(왼쪽 위 0,0 → 오른쪽 아래 1,1). 길이는 도트 무기(weapons.<id>.tip−grip)에 맞춘다",
+    "typeKeys": { "_comment": "바탕별 전용 그림이 없을 때 같은 무기 종류가 함께 쓰는 기본 그림 (wpn_<값>)", "machete": "rusty_machete", "cleaver": "rusty_cleaver", "pickaxe": "dig_pickaxe", "harpoon": "harpoon", "firearm": "six_shooter" },
+    "tints": { "_comment": "기본 그림을 함께 쓸 때 바탕별 색 (흑백 규칙: 아주 옅게 — 흰색이면 그대로)", "field_machete": "#f2f2f2", "officers_sabre": "#fff4d8", "kukri": "#f0e6e0", "great_cleaver": "#e8e8e8", "expedition_cleaver": "#f4f0e8", "hand_pick": "#f4f4f4", "great_pickaxe": "#e6e6e6", "mining_pick": "#efe9df", "crowbar": "#ececec", "whaling_harpoon": "#e4e8ec", "boat_hook": "#f0ece4", "lever_rifle": "#ebebeb", "double_shotgun": "#e2e2e2", "flare_pistol": "#ffe8d8" },
+    "types": {
+      "default": { "grip": [0.15, 0.5], "tip": [0.98, 0.5] },
+      "machete": { "grip": [0.12, 0.55], "tip": [0.98, 0.45] },
+      "cleaver": { "grip": [0.14, 0.6], "tip": [0.97, 0.45], "support": [0.32, 0.6] },
+      "pickaxe": { "grip": [0.1, 0.5], "tip": [0.95, 0.5], "support": [0.4, 0.5] },
+      "harpoon": { "grip": [0.18, 0.5], "tip": [0.99, 0.5], "support": [0.45, 0.5] },
+      "firearm": { "grip": [0.22, 0.7], "tip": [0.98, 0.3] }
+    },
+    "grips": { "_comment": "그림별로 고칠 때: \"wpn_flare_pistol\": { \"grip\": [0.2, 0.75], \"tip\": [0.98, 0.35] }" }
   }
 }

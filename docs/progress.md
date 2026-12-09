@@ -2,7 +2,15 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.13.0 완료 (2026-12-09) — 지시서 u0.12.0~u0.13.0 끝
+## 지금 버전: u0.14.0 완료 (2026-12-09) — 지시서 u0.14.0~u0.16.0 진행 중 (claude-code-prompt-unity-u0.14.0-u0.16.0.md)
+
+### u0.14.0~u0.16.0 진행 (흑백 잉크 낙서풍 · 잉크 이펙트 · 연쇄 반응)
+- MCP 서버(HTTP)가 안 붙으면: 에디터 안 브리지 TCP 127.0.0.1:6400에 직접 (8바이트 길이 + JSON {type, params}). 명령: refresh_unity, read_console, run_tests/get_test_job, execute_menu_item, manage_editor play/stop, manage_scene screenshot/load.
+- 에디터 포커스가 없으면 플레이 프레임이 거의 안 돈다 → `Tools/Capture/*`는 QueuePlayerLoopUpdate로 돌린다.
+- [x] u0.14.0 카툰 파이프라인 (보고서 docs/reports/u0.14.0.md)
+- [ ] u0.15.0 잉크 이펙트 (화면만, 봇 기준 같아야 함)
+- [ ] u0.16.0 연쇄 엔진·체인 스킬·유물·반지·조합 (규칙 변경, 봇 기준 새로)
+
 
 ### u0.13.0 요약 (보고서 docs/reports/u0.13.0.md)
 - 디버그 패널(uGUI)·콘솔(`), Hand Rig Editor, ADD 블렌드(기본 켬)·줌 펀치(기본 끔), PlayMode 입력 테스트 6개, 성능 도구·할당 줄이기, Mono 빌드·smoke ok

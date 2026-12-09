@@ -13,6 +13,7 @@ namespace Game.Runtime
         public AudioMix Audio;
         public HandRigFeel Rig;
         public TileSet Tiles;
+        [Tooltip("u0.14.0 그림 스타일: Pixel(도트) / Cartoon(흑백 잉크 낙서풍). 실행 중 전환: F1 → 그림 버튼")] public ArtStyleKind ArtStyle = ArtStyleKind.Cartoon;
         [Tooltip("흰색 번쩍임 재질 (Game/SpriteFlash)")] public Material FlashMaterial;
         [Tooltip("선·메시 연출 재질 (URP 2D 기본 스프라이트 재질)")] public Material SpriteMaterial;
         [Tooltip("가산(ADD) 스프라이트 재질 (Game/SpriteAdd) — FeelSettings.AddBlend")] public Material AddMaterial;

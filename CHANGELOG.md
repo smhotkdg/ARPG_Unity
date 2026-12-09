@@ -5,6 +5,22 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.14.0] — 2026-12-09 — 카툰(흑백 잉크 낙서풍) 아트 파이프라인
+
+### 요청 배경
+- 그림을 도트에서 흑백 잉크 낙서풍으로 바꾼다(밝은 회색 종이 바닥, 흰 덩어리 + 검은 펜 선, 색은 이펙트·숫자·등급·유물 포인트에만). 그림이 아직 없어도 도구와 대체 경로로 게임이 돌아야 한다.
+
+### 바뀐 것
+- `WorldConfig.ArtStyle`(Pixel/Cartoon, 기본 Cartoon), 찾는 순서 Overrides → Art/Cartoon → 구운 그림 → 코드 그림. 카툰 그림이 없으면 EPX×2 + 잉크 필터.
+- `Tools/Art/Process Cartoon Sources`(+ `ArtSource/cartoon/layout.json`, `docs/art/cartoon-status.md`), `ArtImporter`(Bilinear·BC7·PPU 256), 분류별 Sprite Atlas.
+- 종이 바닥·잉크 벽·낙서 장식·빗금 그림자, 카툰 플레이어(몸통 프레임·손 4자세·무기 한 장 회전·찌그러짐), 카툰 몬스터(프레임·튀기·늘어나기·"펑" 사망).
+- 카메라 자유 배율, 줌 펀치 기본 켬. F1 "그림: Pixel ↔ Cartoon", 손 리그 편집 창 카툰 몸통, `Tools/Capture/*`.
+
+### 검증
+- EditMode 2,750 · PlayMode 6 · UI Validate 0 · 봇 기준과 같음. 보고서 `docs/reports/u0.14.0.md`.
+
+---
+
 ## [u0.13.2] — 2026-12-09 — 처치 때 화면 왼쪽 절반 흰 판·흰 시체 버그
 
 ### 요청 배경

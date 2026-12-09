@@ -87,3 +87,17 @@
   - 등록된 프리팹(플레이어, 몬스터, 보스, 전리품, 포탈, 이펙트…)이 한 줄로 나옵니다.
   - **공격 / 피격 / 치명타 / 사망** 버튼으로 연출을 봅니다. Feel 값을 고치면 다음 버튼부터 반영됩니다.
 - 프리팹 목록은 `World/WorldPrefabs.asset`입니다. 칸이 비면 기본 프리팹을 씁니다.
+
+## 9. 카툰(흑백 잉크 낙서풍) 그림 넣기 (u0.14.0~)
+
+1. GPT로 만든 시트를 `ArtSource/cartoon/<분류>/<이름>.png`에 넣습니다(Assets 밖). 이름과 칸 수는 `ArtSource/cartoon/layout.json`의 `sheets`에 있습니다.
+2. 메뉴 **Tools/Art/Process Cartoon Sources**를 누릅니다.
+   - 칸을 잘라 여백을 지우고, 발 위치를 피벗으로, 고품질로 줄여 `Assets/_Project/Art/Cartoon/<분류>/<키>.png`(+ `.json`)에 둡니다.
+   - 결과 표는 `docs/art/cartoon-status.md`(있음 / 없음 / 크기가 이상함). 칸이 빠진 시트는 빠진 키를 적습니다.
+3. 플레이하면 바로 바뀝니다. 그림이 없는 키는 기존 그림을 부드럽게 키워 잉크로 씁니다.
+- 크기는 같은 키의 도트 그림에 맞춥니다. 더 크게: 그 그림의 `.json`에 `"scale": 1.2`.
+- 피벗: `.json`의 `"pivot": [x, y]`(왼쪽 위 0,0 → 오른쪽 아래 1,1).
+- 선이 너무 가늘면: `layout.json` 분류의 `lineTargetPx`(1080p 화면 굵기 목표)·`screenPxPerOutPx`를 고친 뒤 다시 처리합니다.
+- 무기 쥐는 점: `Data/weaponAnchors.json` → `cartoon.types.<무기 종류>`(기본) 또는 `cartoon.grips.<그림 키>`(그림별). 같은 종류의 다른 바탕은 `typeKeys` 그림을 `tints` 색으로 씁니다.
+- 손 그림 고르기: `Data/handAnims.json` → `rig.cartoonHands`(동작 이름 → open·fist·grip·point).
+- 스타일 바꾸기: `Resources/WorldConfig.asset` → *Art Style*, 게임 중에는 F1 → **그림** 버튼. 비교 스크린샷: 플레이 중 **Tools/Capture/Dungeon Compare**.

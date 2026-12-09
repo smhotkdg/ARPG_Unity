@@ -70,3 +70,11 @@
 ## ~~9. 성능 전후 비교표 (u0.8.0)~~ — 해결 u0.13.0 (0 B 목표는 남음)
 - u0.13.0: 게임 쪽 GC 할당 가만히 37.7→21.0 KB/프레임, 전투(40마리 추가) 86→28 KB/프레임. 남은 할당과 다음 순서는 u0.13.0.md §5·§4.
 - Profiler 수치가 필요하지만 #1·#3으로 측정하지 못했다. 바꾼 곳과 기대 효과만 보고서에 적었다(u0.8.0.md). 측정은 F1 HUD의 FPS·이펙트 수·풀 재사용 수와 Profiler `GC.Alloc`으로 한다.
+
+## 10. 카툰 그림 원본·프롬프트 문서 없음 (u0.14.0)
+- `ArtSource/cartoon/`에 시트가 없고, 지시서가 말한 `docs/art/gpt-cartoon-art-prompts.md`도 저장소에 없다.
+- 대신: 파일 이름·칸 규칙을 `ArtSource/cartoon/layout.json`에 적었고, 처리 도구·대체 경로(EPX×2 + 잉크 필터)로 게임은 카툰 스타일로 돈다.
+- **풀기 (사용자)**: 시트를 넣고 `Tools/Art/Process Cartoon Sources` → `docs/art/cartoon-status.md` 확인.
+
+## 11. MCP 서버(HTTP 8080) 연결 거부 (u0.14.0)
+- Claude Code의 UnityMCP 등록(HTTP)이 ECONNREFUSED. 에디터 쪽 브리지(stdio용 TCP 6400)는 살아 있어 그쪽에 직접 명령을 보내 진행했다(progress.md 메모).

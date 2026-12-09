@@ -1,0 +1,42 @@
+{
+  "_comment": "u0.14.0 카툰(흑백 잉크 낙서풍) 시트 칸 나누기 규칙. Tools/Art/Process Cartoon Sources가 읽는다. 파일 = ArtSource/cartoon/<file>.png. names = 읽는 순서(왼쪽→오른쪽, 위→아래) 칸 이름 = 그림 키. 칸 수가 다르면 불투명 덩어리 수로 자동 감지하고 빠진 키를 docs/art/cartoon-status.md에 적는다. 바탕이 불투명(흰 종이)이면 테두리 색으로 지운다(bgTolerance).",
+  "_fit": "fit: height(키를 target[1]로, 폭이 target[0]을 넘으면 폭에 맞춤) · box(target 상자 안) · exact(자르지 않고 target 크기 — 타일·종이). pivot: foot(아래 불투명 줄 가운데) · center · bottom",
+  "_line": "선 굵기: 결과 그림의 외곽선 굵기를 재서(stroke) screenPxPerOutPx(결과 1px가 1920×1080에서 몇 px인가)를 곱한 값이 lineTargetPx의 80%보다 가늘면 선을 굵게 한다. 크기(월드 단위)는 게임이 같은 키의 도트 그림 크기에 맞춘다 — 더 크게/작게는 scale.",
+  "categories": {
+    "player":   { "fit": "height", "target": [320, 384], "pivot": "foot", "sheetSize": [1536, 1024], "lineTargetPx": 2.5, "screenPxPerOutPx": 0.3125 },
+    "hands":    { "fit": "box", "target": [96, 96], "pivot": "center", "sheetSize": [1024, 1024], "lineTargetPx": 2.5, "screenPxPerOutPx": 0.3 },
+    "weapons":  { "fit": "box", "target": [256, 112], "pivot": "center", "sheetSize": [1536, 1024], "lineTargetPx": 2.5, "screenPxPerOutPx": 0.375 },
+    "monsters": { "fit": "height", "target": [320, 256], "pivot": "foot", "sheetSize": [1536, 1024], "lineTargetPx": 2.5, "screenPxPerOutPx": 0.375 },
+    "props":    { "fit": "height", "target": [256, 192], "pivot": "foot", "sheetSize": [1024, 1024], "lineTargetPx": 2.5, "screenPxPerOutPx": 0.42 },
+    "tiles":    { "fit": "exact", "target": [256, 128], "pivot": "center" },
+    "paper":    { "fit": "exact", "target": [512, 512], "pivot": "center" },
+    "decor":    { "fit": "box", "target": [192, 128], "pivot": "center", "lineTargetPx": 2.5, "screenPxPerOutPx": 0.5 },
+    "fx":       { "fit": "box", "target": [128, 128], "pivot": "center" },
+    "style":    { }
+  },
+  "sheets": [
+    { "file": "style/style_sheet", "category": "style", "skip": true },
+    { "file": "player/body_s", "category": "player", "cols": 3, "rows": 1, "names": ["body_s_0", "body_s_1", "body_s_2"] },
+    { "file": "player/body_se", "category": "player", "cols": 3, "rows": 1, "names": ["body_se_0", "body_se_1", "body_se_2"] },
+    { "file": "player/body_e", "category": "player", "cols": 3, "rows": 1, "names": ["body_e_0", "body_e_1", "body_e_2"] },
+    { "file": "player/body_ne", "category": "player", "cols": 3, "rows": 1, "names": ["body_ne_0", "body_ne_1", "body_ne_2"] },
+    { "file": "player/body_n", "category": "player", "cols": 3, "rows": 1, "names": ["body_n_0", "body_n_1", "body_n_2"] },
+    { "file": "player/hands", "category": "hands", "cols": 2, "rows": 2, "names": ["hand_open", "hand_fist", "hand_grip", "hand_point"] },
+    { "file": "weapons/weapons_base", "category": "weapons", "cols": 3, "rows": 2, "names": ["wpn_rusty_machete", "wpn_rusty_cleaver", "wpn_dig_pickaxe", "wpn_harpoon", "wpn_flare_pistol", "wpn_six_shooter"] },
+    { "file": "weapons/weapons_relic", "category": "weapons", "cols": 4, "rows": 2, "names": ["relic_tesla_harpoon", "relic_twin_revolver", "relic_echo_pickaxe", "relic_blood_kukri", "relic_powder_cleaver", "relic_frost_hook", "relic_scarab_flare", "relic_chain_sabre"] },
+    { "file": "monsters/mummy_laborer", "category": "monsters", "cols": 3, "rows": 2, "names": ["mummy_laborer_se_0", "mummy_laborer_se_1", "mummy_laborer_se_2", "mummy_laborer_ne_0", "mummy_laborer_ne_1", "mummy_laborer_ne_2"] },
+    { "file": "monsters/sand_jackal", "category": "monsters", "cols": 3, "rows": 2, "names": ["sand_jackal_se_0", "sand_jackal_se_1", "sand_jackal_se_2", "sand_jackal_ne_0", "sand_jackal_ne_1", "sand_jackal_ne_2"] },
+    { "file": "monsters/cursed_marksman", "category": "monsters", "cols": 3, "rows": 2, "names": ["cursed_marksman_se_0", "cursed_marksman_se_1", "cursed_marksman_se_2", "cursed_marksman_ne_0", "cursed_marksman_ne_1", "cursed_marksman_ne_2"] },
+    { "file": "monsters/scarab_swarm", "category": "monsters", "cols": 3, "rows": 2, "names": ["scarab_swarm_se_0", "scarab_swarm_se_1", "scarab_swarm_se_2", "scarab_swarm_ne_0", "scarab_swarm_ne_1", "scarab_swarm_ne_2"] },
+    { "file": "monsters/shield_mummy", "category": "monsters", "cols": 3, "rows": 2, "names": ["shield_mummy_se_0", "shield_mummy_se_1", "shield_mummy_se_2", "shield_mummy_ne_0", "shield_mummy_ne_1", "shield_mummy_ne_2"] },
+    { "file": "monsters/blast_scarab", "category": "monsters", "cols": 3, "rows": 2, "names": ["blast_scarab_se_0", "blast_scarab_se_1", "blast_scarab_se_2", "blast_scarab_ne_0", "blast_scarab_ne_1", "blast_scarab_ne_2"] },
+    { "file": "monsters/tomb_robber", "category": "monsters", "cols": 3, "rows": 2, "names": ["tomb_robber_se_0", "tomb_robber_se_1", "tomb_robber_se_2", "tomb_robber_ne_0", "tomb_robber_ne_1", "tomb_robber_ne_2"] },
+    { "file": "monsters/cursed_high_priest", "category": "monsters", "cols": 3, "rows": 2, "names": ["cursed_high_priest_se_0", "cursed_high_priest_se_1", "cursed_high_priest_se_2", "cursed_high_priest_ne_0", "cursed_high_priest_ne_1", "cursed_high_priest_ne_2"] },
+    { "file": "tiles/paper_b0", "category": "paper", "cols": 1, "rows": 1, "names": ["paper_b0"] },
+    { "file": "tiles/walls", "category": "tiles", "cols": 4, "rows": 1, "names": ["wall_b0", "wall_b1", "wall_b2", "wall_b3"], "fit": "height", "target": [256, 384], "pivot": "bottom" },
+    { "file": "tiles/marks", "category": "decor", "cols": 4, "rows": 2, "names": ["ink_crack_0", "ink_crack_1", "ink_crack_2", "ink_crack_3", "ink_stain_0", "ink_stain_1", "ink_stain_2", "ink_stain_3"] },
+    { "file": "tiles/scribbles", "category": "decor", "cols": 2, "rows": 2, "names": ["decor_vines", "decor_roots", "ink_scribble_0", "ink_scribble_1"], "pivot": "foot" },
+    { "file": "props/props_b0", "category": "props", "cols": 3, "rows": 2, "names": ["brk_clay_jar", "brk_rubble_clay_jar", "brk_supply_crate", "brk_rubble_supply_crate", "brk_small_sarcophagus", "brk_rubble_small_sarcophagus"] },
+    { "file": "fx/fx_parts", "category": "fx", "cols": 4, "rows": 4, "names": ["fxp_spark", "fxp_ring", "fxp_splat", "fxp_smoke", "fxp_bolt", "fxp_chain_link", "fxp_ember", "fxp_drop", "fxp_shard", "fxp_star", "fxp_slash", "fxp_swirl", "fxp_skull", "fxp_leaf", "fxp_scribble", "fxp_dot"] }
+  ]
+}

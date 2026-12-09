@@ -73,6 +73,27 @@ namespace Game.Runtime
 
         public ActorView ViewOf(Actor a) => a is Monster m && Monsters.TryGetValue(m, out var v) ? v : null;
 
+        // ---------------- u0.14.0 카툰 몬스터: se·ne × 대기·이동·공격 프레임, 이동하면 튀기 ----------------
+        class CMotion { public double X, Y, T, Step; public string Dir = "se"; public bool Moving; }
+        readonly Dictionary<Monster, CMotion> cmotion = new Dictionary<Monster, CMotion>();
+        readonly HashSet<ActorView> poofing = new HashSet<ActorView>();
+        void CartoonMonster(Monster m, ActorView v, double dt)
+        {
+            if (m.Breakable != null) return;
+            if (!cmotion.TryGetValue(m, out var c)) { c = new CMotion { X = m.X, Y = m.Y }; cmotion[m] = c; }
+            double dx = m.X - c.X, dy = m.Y - c.Y; c.X = m.X; c.Y = m.Y;
+            var sp = dt > 0 ? Math.Sqrt(dx * dx + dy * dy) / dt : 0;
+            c.Moving = sp > 0.3;
+            var sdy = (dx + dy) * 16;   // 화면 세로 이동 (웹 px)
+            if (Math.Abs(sdy) > 0.05 * dt * 60) c.Dir = sdy < 0 ? "ne" : "se";
+            var F = Tune.Feel;
+            if (c.Moving) { c.T += dt; c.Step += dt; } else { c.T = 0; }
+            v.Bob = c.Moving ? Math.Abs(Math.Sin(c.T * F.MonsterBounceHz * Math.PI)) * F.MonsterBouncePx : 0;
+            if (!ArtLib.HasMonsterFrames(m.Def.Id)) return;
+            int frame = m.Windup > 0 ? 2 : c.Moving ? ((int)(c.Step / Math.Max(0.04, F.MonsterStepSec)) % 2 == 0 ? 1 : 0) : 0;
+            var spr = ArtLib.CartoonMonster(m.Def.Id, c.Dir, frame); if (spr != null) v.Body.sprite = spr;
+        }
+
         public void Sync(double dt, FxView fx)
         {
             now += dt; var w = W; var nowMs = w.Time * 1000;
@@ -89,12 +110,13 @@ namespace Game.Runtime
                 if (m.Def.FrontBlock.HasValue && m.PatternData.Has("face")) v.SetShieldDir(m.PatternData["face"], m.Windup > 0 || w.Time < m.StunUntil);
                 if (m.Stagger != null && !m.IsBoss) v.SetStagger(stg ? 1 : m.Stagger.Value / m.Stagger.Max, stg, nowMs);
                 v.SetAlpha(m.View.Alpha);
+                if (ArtLib.IsCartoon) CartoonMonster(m, v, dt);
                 v.Tick(dt);
             }
             goneBuf.Clear(); foreach (var k in Monsters.Keys) if (!alive.Contains(k)) goneBuf.Add(k);
             foreach (var m in goneBuf)
             {
-                var v = Monsters[m]; Monsters.Remove(m);
+                var v = Monsters[m]; Monsters.Remove(m); cmotion.Remove(m);
                 var corpse = fx.Corpses.FirstOrDefault(e => e.Actor == m && e.Kind == FxKind.Corpse);
                 var rubble = fx.Corpses.FirstOrDefault(e => e.Actor == m && e.Kind == FxKind.Rubble);
                 fx.Corpses.RemoveAll(e => e.Actor == m);
@@ -103,6 +125,7 @@ namespace Game.Runtime
                     v.Body.sprite = ArtLib.Code("brk_rubble_" + m.Breakable.Type); v.SetHp(0);
                     dying.Add((v.Root, 8, v));
                 }
+                else if (corpse != null && ArtLib.IsCartoon) { var sec = Tune.Feel.MonsterPoofSec; v.Poof(sec); fx.Poof(m.X, m.Y, m.IsBoss ? 2 : 1); dying.Add((v.Root, sec + 0.05, v)); poofing.Add(v); }
                 else if (corpse != null) StartCorpse(v, corpse);
                 else dying.Add((v.Root, 0.25, v));
             }
@@ -110,8 +133,8 @@ namespace Game.Runtime
             {
                 var (go, left, dv) = dying[i]; left -= dt;
                 if (!go) { dying.RemoveAt(i); continue; }
-                if (left <= 0) { UnityEngine.Object.Destroy(go); dying.RemoveAt(i); }
-                else { dv?.TickFlash(dt); dying[i] = (go, left, dv); }   // 맞아 죽은 순간의 흰색 번쩍임이 시체에 남지 않게
+                if (left <= 0) { UnityEngine.Object.Destroy(go); dying.RemoveAt(i); if (dv != null) poofing.Remove(dv); }
+                else { if (dv != null && poofing.Contains(dv)) dv.Tick(dt); else dv?.TickFlash(dt); dying[i] = (go, left, dv); }   // 맞아 죽은 순간의 흰색 번쩍임이 시체에 남지 않게
             }
             // ---- 몬스터 투사체 ----
             SyncSet(proj, w.Projectiles, p => p.Id, p => PImg("Projectile", "arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });

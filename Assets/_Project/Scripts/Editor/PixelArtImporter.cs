@@ -41,6 +41,7 @@ namespace Game.EditorTools
         void OnPreprocessTexture()
         {
             if (!assetPath.Replace('\\', '/').StartsWith(ArtRoot, StringComparison.Ordinal)) return;
+            if (assetPath.Replace('\\', '/').StartsWith(ArtRoot + "Cartoon/", StringComparison.Ordinal)) return;   // u0.14.0 ArtImporter가 맡는다
             var s = LoadSettings();
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;

@@ -4,6 +4,7 @@
     "references": [
         "Game.Core",
         "Game.Sim",
+        "Game.Art",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Game.Runtime",

@@ -14,7 +14,15 @@ namespace Game.Runtime
         readonly List<(ActorView v, double tx, double ty)> actors = new List<(ActorView, double, double)>();
         FxPool pool;
 
-        void Start()
+        void Start() { Build(); ArtLib.StyleChanged += Rebuild; }
+        void OnDestroy() { ArtLib.StyleChanged -= Rebuild; }
+        /// <summary>u0.14.0 그림 스타일을 바꾼 뒤 다시 늘어놓는다</summary>
+        public void Rebuild()
+        {
+            for (int c = transform.childCount - 1; c >= 0; c--) DestroyImmediate(transform.GetChild(c).gameObject);
+            items.Clear(); actors.Clear(); pool = null; Build();
+        }
+        void Build()
         {
             var reg = WorldConfig.I.Prefabs;
             // 미리보기는 줄 전체가 보이게: 픽셀 퍼펙트 끄고 넓게
@@ -101,6 +109,7 @@ namespace Game.Runtime
             GUILayout.Label($"월드 프리팹 {items.Count}개 · Feel: {(WorldConfig.I.Feel ? WorldConfig.I.Feel.name : "기본값")}");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("공격")) foreach (var x in actors) x.v.AttackLunge(1, 0);
+            if (GUILayout.Button(ArtLib.IsCartoon ? "그림: Cartoon → Pixel" : "그림: Pixel → Cartoon")) ArtLib.SetStyle(ArtLib.IsCartoon ? ArtStyleKind.Pixel : ArtStyleKind.Cartoon);
             if (GUILayout.Button("피격")) foreach (var x in actors) { x.v.Flash(Tune.Feel.FlashMs); x.v.HitReact(1, false); Number(x.v.Root.transform.position, false); }
             if (GUILayout.Button("치명타")) foreach (var x in actors) { x.v.Flash(Tune.Feel.FlashMs); x.v.HitReact(1, true); Number(x.v.Root.transform.position, true); }
             if (GUILayout.Button("사망")) foreach (var x in actors) x.v.FallDown(600);

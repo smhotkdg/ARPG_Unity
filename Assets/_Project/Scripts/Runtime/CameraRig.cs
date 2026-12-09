@@ -2,6 +2,7 @@
 // 웹 cam.startFollow(lerp 0.14/프레임) · updateLookAhead(VIEW.lookAhead) · shake · flash 이식.
 // 줌 펀치(u0.13.0): Upscale Render Texture는 기준 해상도 크기로 그린 뒤 화면에 늘리므로, 기준 해상도를 잠깐 (1 + 세기)만큼 줄여
 // 최종 화면을 확대한다 (짝수 픽셀로 반올림). Pixel Perfect가 꺼져 있으면 orthographicSize를 줄인다. FeelSettings.ZoomPunch로 끈다.
+// u0.14.0 카툰(ArtLib.IsCartoon)은 Pixel Perfect를 쓰지 않는다: 자유 배율(FeelSettings.FreeZoom) — orthographicSize = 270 웹 px / 배율, 부드럽게 따라간다.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -25,6 +26,11 @@ namespace Game.Runtime
         int zoomIdx; float punchAmt, punchLeft, punchDur, punchBaseOrtho;
         public bool LookAheadEnabled = true;
 
+        float freeOrtho;
+        /// <summary>자유 배율 모드 (Pixel Perfect 꺼짐)</summary>
+        public bool FreeZoomMode => Ppc == null || !Ppc.isActiveAndEnabled;
+        float FreeTarget { get { var z = Feel.FreeZoom; var k = z != null && z.Length > 0 ? z[Mathf.Clamp(zoomIdx, 0, z.Length - 1)] : 1; return 540f / 2 / Coords.PPU / Mathf.Max(0.1f, k); } }
+
         void Awake() { Setup(); }
         public void Setup()
         {
@@ -35,10 +41,14 @@ namespace Game.Runtime
             if (Ppc == null) Ppc = gameObject.AddComponent<PixelPerfectCamera>();
             Ppc.assetsPPU = 64;
             Ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            if (ArtLib.IsCartoon) Ppc.enabled = false;   // u0.14.0 카툰은 자유 배율
+            ArtLib.StyleChanged += OnStyle;
             SetZoom(0);
             if (flash == null) flash = WorldConfig.I.Prefabs.Spawn("ScreenFlash", transform, "ScreenFlash").GetComponent<SpriteRenderer>();   // 흰 판 40×40, 순서 32700 (프리팹)
             flash.enabled = false;
         }
+        void OnDestroy() { ArtLib.StyleChanged -= OnStyle; }
+        void OnStyle() { if (ArtLib.IsCartoon && Ppc != null) Ppc.enabled = false; freeOrtho = 0; ApplyRes(0); }
         /// <summary>0 = 보통(960×540), 1 = 크게(640×360)</summary>
         public void SetZoom(int i)
         {
@@ -48,11 +58,12 @@ namespace Game.Runtime
         /// <summary>기준 해상도 = 단계 해상도 / (1 + 확대). 짝수로 맞춰 가운데가 반 픽셀 밀리지 않게</summary>
         void ApplyRes(float zoom)
         {
-            if (!Ppc.isActiveAndEnabled)
+            if (FreeZoomMode)
             {
-                // Pixel Perfect를 끈 씬(사용자 설정): 화면 크기를 직접 줄였다가 되돌린다
-                if (zoom > 0) { if (punchBaseOrtho == 0) punchBaseOrtho = Cam.orthographicSize; Cam.orthographicSize = punchBaseOrtho / (1 + zoom); }
-                else if (punchBaseOrtho > 0) { Cam.orthographicSize = punchBaseOrtho; punchBaseOrtho = 0; }
+                // 자유 배율: 단계 배율로 부드럽게 따라가는 기준 크기 × 줌 펀치
+                if (freeOrtho <= 0) freeOrtho = FreeTarget;
+                punchBaseOrtho = 0;
+                Cam.orthographicSize = freeOrtho / (1 + Mathf.Max(0, zoom));
                 return;
             }
             var r = ZOOMS[zoomIdx];
@@ -83,12 +94,19 @@ namespace Game.Runtime
             {
                 shakeLeft -= dt;
                 // Phaser shake: 화면 크기 × 세기 만큼 무작위로 흔든다
-                var amp = shakeK * Ppc.refResolutionX / Coords.PPU;
+                var refX = FreeZoomMode ? Cam.orthographicSize * 2 * Cam.aspect * Coords.PPU : Ppc.refResolutionX; var refY = FreeZoomMode ? Cam.orthographicSize * 2 * Coords.PPU : Ppc.refResolutionY;
+                var amp = shakeK * refX / Coords.PPU;
                 if (Feel.ShakeDecay > 0 && shakeDur > 0) amp *= Mathf.Lerp(1, Mathf.Clamp01(shakeLeft / shakeDur), Feel.ShakeDecay);
-                p += new Vector3(Random.Range(-amp, amp), Random.Range(-amp, amp) * Ppc.refResolutionY / Ppc.refResolutionX, 0);
+                p += new Vector3(Random.Range(-amp, amp), Random.Range(-amp, amp) * refY / refX, 0);
             }
             p.z = -10;
             transform.position = p;
+            if (FreeZoomMode)
+            {
+                var tgt = FreeTarget; if (freeOrtho <= 0) freeOrtho = tgt;
+                freeOrtho += (tgt - freeOrtho) * Mathf.Min(1, dt * Feel.FreeZoomLerp);
+                if (punchLeft <= 0) ApplyRes(0);
+            }
             if (punchLeft > 0)
             {
                 // 웹 zoomTo(1 + 세기) 갔다가 돌아오기: 반은 들어가고 반은 나온다
