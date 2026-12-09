@@ -134,6 +134,8 @@ namespace Game.Sim
         public double BurnUntil, PoisonUntil;
         public Dictionary<string, double> ReactCd = new Dictionary<string, double>();
         public double LitUntil;
+        /// <summary>u0.16.0 연쇄 상태: 감전·젖음·냉기 (cascade.json statuses)</summary>
+        public double ShockedUntil, WetUntil, ChillUntil;
 
         public Monster(MonsterDef def, ElitePrefixDef elite, double hpMul, double dmgMul)
         {

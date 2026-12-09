@@ -2,14 +2,17 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.15.0 완료 (2026-12-09) — 지시서 u0.14.0~u0.16.0 진행 중 (claude-code-prompt-unity-u0.14.0-u0.16.0.md)
+## 지금 버전: u0.16.0 완료 (2026-12-09) — 지시서 u0.14.0~u0.16.0 끝 (claude-code-prompt-unity-u0.14.0-u0.16.0.md)
 
 ### u0.14.0~u0.16.0 진행 (흑백 잉크 낙서풍 · 잉크 이펙트 · 연쇄 반응)
 - MCP 서버(HTTP)가 안 붙으면: 에디터 안 브리지 TCP 127.0.0.1:6400에 직접 (8바이트 길이 + JSON {type, params}). 명령: refresh_unity, read_console, run_tests/get_test_job, execute_menu_item, manage_editor play/stop, manage_scene screenshot/load.
 - 에디터 포커스가 없으면 플레이 프레임이 거의 안 돈다 → `Tools/Capture/*`는 QueuePlayerLoopUpdate로 돌린다.
 - [x] u0.14.0 카툰 파이프라인 (보고서 docs/reports/u0.14.0.md)
 - [x] u0.15.0 잉크 이펙트 (보고서 docs/reports/u0.15.0.md)
-- [ ] u0.16.0 연쇄 엔진·체인 스킬·유물·반지·조합 (규칙 변경, 봇 기준 새로)
+- [x] u0.16.0 연쇄 엔진·체인 스킬·유물·반지·조합 (보고서 docs/reports/u0.16.0.md, 밸런스 docs/reports/bot/u0.16-balance.md, 성능 docs/reports/perf/u0.16-cascade.md)
+- 테스트: 헤드리스 DLL은 이 PC에서 액세스 거부 → 에디터 브리지 `run_tests`(EditMode 2,820 · PlayMode 8).
+- 조합 캡처: 플레이 → `Tools/Capture/Combo Step`을 부를 때마다 다음 조합. 로그 "조합 데모"가 뜨면 1.3초 뒤(우로보로스 2.6초) 게임 뷰 스크린샷.
+- 다음 후보: 유물 그림 17장, 봇이 유물 줍기·장착, 연쇄 이펙트 그리기 포함 성능(`perf`), 조합 배너 빈도 조정.
 
 
 ### u0.13.0 요약 (보고서 docs/reports/u0.13.0.md)

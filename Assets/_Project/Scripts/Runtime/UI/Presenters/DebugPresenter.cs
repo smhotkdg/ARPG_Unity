@@ -19,6 +19,8 @@ namespace Game.Runtime.UI
         DebugPanelView v;
         public readonly DevConsole Console;
         public bool Open = true;
+        /// <summary>패널 펴기/접기 (캡처 도구)</summary>
+        public void SetOpen(bool o) { Open = o; Refresh(true); }
         double fps; int frames; float acc, infoT;
         int weaponIdx;
         string lastLog;

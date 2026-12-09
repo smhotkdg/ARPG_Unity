@@ -26,6 +26,7 @@ namespace Game.Sim
             if (statsDirty) RefreshStats();
             for (int i = scheduled.Count - 1; i >= 0; i--)
                 if (i < scheduled.Count && scheduled[i].at <= Time) { var s = scheduled[i]; scheduled.RemoveAt(i); s.fn(); }
+            Cascade.Update();
             playerUpdate?.Invoke(dt);
             // u0.8.0: 매 프레임 ToList 대신 재사용 버퍼에 복사 (순서·내용 같음)
             monsterSnap.Clear(); monsterSnap.AddRange(Monsters);

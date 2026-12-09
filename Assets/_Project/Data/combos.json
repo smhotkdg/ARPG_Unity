@@ -1,0 +1,21 @@
+{
+  "_comment": "u0.16.0 조합 16종. 한 연쇄 안에서 requires를 모두 만족하면 한 번 발동하고 도감에 기록된다. requires: tags(체인 변형·skill:<id>·passive:<id>, a|b = 둘 중 하나), elements(원소), items(장착한 유물/유니크 id), reactions(이 연쇄에서 일어난 반응), minDepth(이 깊이 이상). bonus: damagePct(이 연쇄의 남은 피해 +%), explode {radius, pct}(마지막 대상 자리 폭발), healPct(최대 체력 %), mana(기력). banner: 배너 작은 글, hint: 도감에서 아직 모를 때 보이는 힌트, color: 배너 색.",
+  "combos": [
+    { "id": "thunder_chain", "name": "천둥 사슬", "requires": { "elements": ["lightning"], "tags": ["chain"], "minDepth": 3 }, "bonus": { "damagePct": 30 }, "banner": "번개가 사슬처럼 이어진다", "hint": "번개를 세 번 이어 보라", "color": "#ffd21a" },
+    { "id": "steam_blast", "name": "증기 폭발", "requires": { "elements": ["fire", "water"], "minDepth": 2 }, "bonus": { "explode": { "radius": 2, "pct": 80 } }, "banner": "물과 불이 만나 터진다", "hint": "젖은 것을 불태우면?", "color": "#f0f0f0" },
+    { "id": "endless_fireworks", "name": "끝없는 불꽃놀이", "requires": { "elements": ["fire"], "tags": ["split|bounce"], "minDepth": 4 }, "bonus": { "damagePct": 25, "explode": { "radius": 1.6, "pct": 50 } }, "banner": "갈라진 불꽃이 또 갈라진다", "hint": "갈라지는 불을 깊게", "color": "#ff6a1a" },
+    { "id": "plague_storm", "name": "역병 폭풍", "requires": { "reactions": ["plague_flame"], "tags": ["spread"] }, "bonus": { "explode": { "radius": 2.6, "pct": 60 } }, "banner": "독불이 번져 폭풍이 된다", "hint": "역병 불꽃을 번지게", "color": "#c8e040" },
+    { "id": "blood_circus", "name": "피의 서커스", "requires": { "elements": ["bleed"], "tags": ["bounce"], "minDepth": 4 }, "bonus": { "healPct": 5, "damagePct": 20 }, "banner": "피가 튀며 춤춘다", "hint": "출혈을 튕겨 보라", "color": "#d8202a" },
+    { "id": "ouroboros", "name": "우로보로스", "requires": { "items": ["ouroboros_ring"], "minDepth": 8 }, "bonus": { "damagePct": 50 }, "banner": "끝이 처음을 삼킨다", "hint": "끝까지 이어진 연쇄가 다시 시작된다면", "color": "#9a3cff" },
+    { "id": "superconductor_web", "name": "초전도 그물", "requires": { "reactions": ["superconduct"], "tags": ["tether"] }, "bonus": { "damagePct": 30 }, "banner": "얼어붙은 번개가 엮인다", "hint": "초전도를 묶어 두면", "color": "#a0e0ff" },
+    { "id": "drowned_storm", "name": "물먹은 폭풍", "requires": { "reactions": ["conduct"], "minDepth": 3 }, "bonus": { "damagePct": 35 }, "banner": "젖은 무리 전체가 감전된다", "hint": "젖은 무리에게 번개를", "color": "#6ad0ff" },
+    { "id": "glacier_cage", "name": "빙하 감옥", "requires": { "reactions": ["flash_freeze"], "tags": ["pull"] }, "bonus": { "explode": { "radius": 2.2, "pct": 70 } }, "banner": "끌려온 적이 한꺼번에 언다", "hint": "끌어모아 얼려라", "color": "#d0f4ff" },
+    { "id": "red_thunder", "name": "붉은 천둥", "requires": { "reactions": ["blood_lightning"], "minDepth": 3 }, "bonus": { "healPct": 4, "damagePct": 20 }, "banner": "피가 번개로 운다", "hint": "피 흘리는 적에게 번개를", "color": "#ff3a6a" },
+    { "id": "echo_chamber", "name": "메아리 방", "requires": { "tags": ["echo"], "minDepth": 5 }, "bonus": { "damagePct": 40 }, "banner": "울림이 울림을 부른다", "hint": "메아리를 깊게 쌓아라", "color": "#c0c0ff" },
+    { "id": "powder_trail", "name": "화약 길", "requires": { "elements": ["fire"], "tags": ["detonate"], "minDepth": 3 }, "bonus": { "explode": { "radius": 2.4, "pct": 90 } }, "banner": "불붙은 화약이 줄지어 터진다", "hint": "터지는 불을 잇는다면", "color": "#ff9a2a" },
+    { "id": "twin_storm", "name": "쌍둥이 폭풍", "requires": { "items": ["twin_ring_a", "twin_ring_b"], "minDepth": 3 }, "bonus": { "damagePct": 40, "mana": 10 }, "banner": "두 반지가 같은 노래를 부른다", "hint": "짝을 찾은 반지", "color": "#80ffd0" },
+    { "id": "prism_burst", "name": "프리즘 폭발", "requires": { "elements": ["fire", "cold", "lightning"] }, "bonus": { "explode": { "radius": 2.6, "pct": 100 } }, "banner": "세 빛이 하나로 터진다", "hint": "불·얼음·번개를 한 연쇄에", "color": "#ffffff" },
+    { "id": "grave_tide", "name": "무덤 물결", "requires": { "elements": ["water"], "tags": ["pull"] }, "bonus": { "damagePct": 30 }, "banner": "물결이 무덤으로 끌고 간다", "hint": "물로 끌어당겨라", "color": "#5aa0d8" },
+    { "id": "overload_cascade", "name": "폭주 연쇄", "requires": { "reactions": ["overload"], "minDepth": 6 }, "bonus": { "damagePct": 50, "explode": { "radius": 3, "pct": 80 } }, "banner": "과부하가 멈추지 않는다", "hint": "과부하를 깊게", "color": "#ffb020" }
+  ]
+}

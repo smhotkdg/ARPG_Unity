@@ -31,6 +31,8 @@ namespace Game.Sim
         [KeepOnReload] public static Rng MathRandom = new Rng(12345);
 
         public readonly SimFx Fx = new SimFx();
+        /// <summary>u0.16.0 연쇄 엔진 (Sim/Cascade)</summary>
+        public readonly CascadeEngine Cascade;
         public readonly GameMap Map;
         public readonly RunState Run;
         public readonly Settings Settings;
@@ -104,6 +106,7 @@ namespace Game.Sim
         public World(GameMap map, RunState run, Settings settings)
         {
             Map = map; Run = run; Settings = settings ?? new Settings();
+            Cascade = new CascadeEngine(this);
             var dc = GameData.GetDepth(run.Depth);
             BiomeIndex = (int)Math.Min(run.Depth, 4) - 1;
             // renderMap의 장식: 방 모서리에만 (rng 소비 + 막힘)

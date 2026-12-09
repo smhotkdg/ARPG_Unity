@@ -111,3 +111,89 @@
 - 연쇄 소리: `Data/sfx.json` → `zap_hop`·`chain_bind`·`spread`·`overload`·`combo_found`.
 - 모양: 번개 `World/Prefabs/Fx/Fx_Lightning`(줄 재질·끝 모양), 방울 `Fx_InkParticles`(중력·크기 곡선), HUD `UI/Prefabs/Screens/Cascade`(카운터·배너 위치·글꼴).
 - 확인: 플레이 중 \` 콘솔 `cascade 9 lightning` / `cascade 6 fire spread` / `combo 이름 first`.
+
+## 11. 체인 스킬 추가하기 (u0.16.0~)
+
+1. `Data/skills.json` → `skills`에 한 항목 추가. 일반 액티브(`impl`: cone·nova·blast·line·projectile·turret…)에 두 칸을 더하면 연쇄 스킬이 됩니다:
+   ```json
+   { "id": "my_bolt", "name": "내 번개", "kind": "active", "tag": "common", "icon": "flare", "target": "point",
+     "mana": 12, "cooldown": 1.2, "family": "lightning", "stagger": 70, "anim": "shoot", "impl": "projectile",
+     "params": { "damage": 70, "speed": 18, "range": 9 },
+     "element": "lightning",
+     "mods": [ { "mod": "chain", "n": 2 }, { "mod": "detonate" } ],
+     "description": "번개 화살 {damage}% …", "color": "#ffd21a" }
+   ```
+   - `element`: lightning·fire·cold·water·poison·bleed·curse·earth·physical. 맞은 적에 남는 상태는 `cascade.json elementStatus`.
+   - `mods`: chain·bounce·split·spread·detonate·tether·echo·pull. 빈 칸(range·pct·radius…)은 `cascade.json mods` 기본값.
+2. `Data/skillCards.json` → `cards`에 강화 카드. `"param": "modN", "add": 1`이면 연쇄 수 +1.
+3. 확인: `Tools/Data/Check` → EditMode `CascadeTests` → 플레이 중 레벨업 또는 콘솔 `levelup`.
+4. 아이콘: `icon`은 기존 스킬 그림 키 중에서 고릅니다 (`SkillArt`).
+
+## 12. 반지(유물) 효과 추가하기 (u0.16.0~)
+
+`Data/uniques.json` → `uniques`에 `relic: true` 항목을 추가합니다. 일반 유니크 드랍에서는 빠지고, 유물 드랍(깊이 2+ · 보스 · 암시장 · 수집가)으로 나옵니다.
+```json
+{ "id": "storm_ring", "name": "폭풍 반지", "base": "brass_ring", "relic": true, "art": "relic_storm_ring",
+  "effects": [ { "stat": "damagePct", "value": 8 } ],
+  "mechanics": { "on": "kill", "chance": 30, "element": "lightning", "pct": 60, "mods": [ { "mod": "chain", "n": 2 } ], "text": "처치 30%: 번개 연쇄 2" },
+  "flavor": "…", "minDepth": 2 }
+```
+- **`on`** (언제 발동하나)
+
+  | 값 | 발동 시점 |
+  |---|---|
+  | `main` | 주력 적중 |
+  | `kill` | 처치 |
+  | `struck` | 피격 (가장 가까운 적에게) |
+  | `cascade` | 연쇄 전체를 바꾸는 반지 |
+
+  `chance`(%) · `pct`(첫 타격 피해 %) · `element` · `mods`는 스킬과 같은 모양입니다.
+- **`on: "cascade"`일 때 쓰는 칸**
+
+  | 칸 | 효과 |
+  |---|---|
+  | `addChain` + `elements` | 그 원소의 연쇄·튕김·분열·속박 수 +n |
+  | `echoChance` · `echoMul` | 메아리 확률·피해 |
+  | `prism` | 깊이마다 바꿔 입힐 원소 목록 |
+  | `cascadePct` | 연쇄 피해 +% |
+
+- **`special`** (코드에 이름이 있는 동작)
+
+  | 값 | 동작 |
+  |---|---|
+  | `ouroboros` | 한 번 다시 시작 |
+  | `twin` | 짝을 끼면 한 갈래 더 |
+  | `void` | 깊이 감소 없음 + `depthPenalty` |
+
+  새 special은 `Sim/Cascade/CascadeEngine.cs`에 한 줄을 추가해야 합니다.
+- **그림**: `Art/Overrides/relic_<id>.png`. 없으면 바탕 아이템 그림을 씁니다.
+- **드랍 확률**: `Data/cascade.json` → `drops` (normal·elite·boss·bossCount·minDepth).
+- **확인**: 플레이 중 콘솔 `relic storm_ring` → `cascadestats`.
+
+## 13. 조합 추가하기 (u0.16.0~)
+
+`Data/combos.json` → `combos`에 한 항목을 추가합니다. 한 연쇄 안에서 `requires`를 모두 채우면 한 번 터지고, 처음이면 도감에 기록됩니다.
+```json
+{ "id": "my_combo", "name": "내 조합",
+  "requires": { "elements": ["lightning", "water"], "tags": ["chain|bounce"], "reactions": ["conduct"], "items": ["conductor_ring"], "minDepth": 3 },
+  "bonus": { "damagePct": 30, "explode": { "radius": 2, "pct": 80 }, "healPct": 3, "mana": 10 },
+  "banner": "배너 작은 글", "hint": "도감에서 모를 때 보이는 힌트", "color": "#6ad0ff" }
+```
+- **`requires` 칸** (쓴 칸은 모두 채워야 합니다)
+
+  | 칸 | 뜻 |
+  |---|---|
+  | `tags` | 체인 변형 이름. `a\|b`는 둘 중 하나. `skill:<id>` · `item:<id>`도 됩니다 |
+  | `elements` | 이 연쇄에 나온 원소 |
+  | `reactions` | 이 연쇄에서 일어난 반응 (`cascade.json reactions`의 id) |
+  | `items` | 장착한 유물 id |
+  | `minDepth` | 연쇄 깊이 |
+
+- **`bonus`**: 남은 연쇄 피해 +%, 마지막 대상 자리 폭발, 체력·기력 회복.
+- **반복**: 같은 조합은 `cascade.json limits.comboCooldown`초 안에 다시 터지지 않습니다.
+- **확인**:
+  1. EditMode `CascadeTests.조합마다_조건을_채울_수_있다` · `조합마다_엔진에서_실제로_터진다`. 새 조합도 자동으로 들어가서, 채울 수 없는 조건이면 실패합니다.
+  2. 플레이 중 콘솔 `spawn sand_jackal 8` → `monsterhp 100` → `combodemo my_combo`.
+  3. 도감은 `codex combos`.
+
+**값 고치기**: 연쇄 한도·상태 시간·반응 수치는 `Data/cascade.json`입니다 (`limits`·`statuses`·`reactions`). 고친 뒤 `Tools/Bot/Cascade Balance`로 처치 속도를 확인합니다 (켬/끔 +40% 이하).

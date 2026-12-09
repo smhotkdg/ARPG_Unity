@@ -448,7 +448,458 @@
       ],
       "flavor": "동생의 반지는 아직 찾지 못했다.",
       "minDepth": 3
+    },
+    {
+      "id": "tesla_harpoon",
+      "name": "테슬라 작살",
+      "base": "whaling_harpoon",
+      "relic": true,
+      "art": "relic_tesla_harpoon",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 30
+        },
+        {
+          "stat": "attackSpeedPct",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 30,
+        "element": "lightning",
+        "pct": 60,
+        "mods": [
+          {
+            "mod": "chain",
+            "n": 3
+          }
+        ],
+        "text": "주력 적중 30%: 번개가 적 3명에게 이어진다"
+      },
+      "flavor": "고래잡이 배의 발전기에서 뜯어낸 코일이 감겨 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "twin_revolver",
+      "name": "쌍둥이 리볼버",
+      "base": "six_shooter",
+      "relic": true,
+      "art": "relic_twin_revolver",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "critChance",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 25,
+        "element": "physical",
+        "pct": 40,
+        "mods": [
+          {
+            "mod": "bounce",
+            "n": 2
+          }
+        ],
+        "text": "주력 적중 25%: 탄이 두 번 튕긴다"
+      },
+      "flavor": "총열 두 개, 방아쇠 하나.",
+      "minDepth": 2
+    },
+    {
+      "id": "echo_pickaxe",
+      "name": "메아리 곡괭이",
+      "base": "great_pickaxe",
+      "relic": true,
+      "art": "relic_echo_pickaxe",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 35
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 40,
+        "element": "earth",
+        "pct": 60,
+        "mods": [
+          {
+            "mod": "echo"
+          }
+        ],
+        "text": "주력 적중 40%: 잠시 뒤 메아리가 한 번 더 친다"
+      },
+      "flavor": "동굴 벽을 치면 같은 소리가 두 번 돌아온다.",
+      "minDepth": 2
+    },
+    {
+      "id": "blood_kukri",
+      "name": "피의 쿠크리",
+      "base": "kukri",
+      "relic": true,
+      "art": "relic_blood_kukri",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "bleedChance",
+          "value": 15
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 20,
+        "element": "bleed",
+        "pct": 30,
+        "mods": [
+          {
+            "mod": "chain",
+            "n": 2
+          }
+        ],
+        "text": "주력 적중 20%: 출혈이 2명에게 이어진다 (감전된 적이면 피의 번개)"
+      },
+      "flavor": "칼날이 마르지 않는다.",
+      "minDepth": 2
+    },
+    {
+      "id": "powder_cleaver",
+      "name": "화약 벌목도",
+      "base": "great_cleaver",
+      "relic": true,
+      "art": "relic_powder_cleaver",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 30
+        },
+        {
+          "stat": "fireDamage",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 25,
+        "element": "fire",
+        "pct": 70,
+        "mods": [
+          {
+            "mod": "detonate"
+          }
+        ],
+        "text": "주력 적중 25%: 맞은 적이 터진다"
+      },
+      "flavor": "날 등에 화약 홈이 파여 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "frost_hook",
+      "name": "서리 갈고리",
+      "base": "boat_hook",
+      "relic": true,
+      "art": "relic_frost_hook",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "coldDamage",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 35,
+        "element": "water",
+        "pct": 40,
+        "mods": [
+          {
+            "mod": "pull"
+          }
+        ],
+        "text": "주력 적중 35%: 적을 적시고 주변 적을 끌어당긴다 (냉기면 급랭)"
+      },
+      "flavor": "얼음 바다에서 건져 올린 갈고리.",
+      "minDepth": 2
+    },
+    {
+      "id": "scarab_flare",
+      "name": "풍뎅이 조명총",
+      "base": "flare_pistol",
+      "relic": true,
+      "art": "relic_scarab_flare",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "attackSpeedPct",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 30,
+        "element": "poison",
+        "pct": 45,
+        "mods": [
+          {
+            "mod": "split",
+            "n": 3
+          }
+        ],
+        "text": "주력 적중 30%: 독 풍뎅이가 세 갈래로 흩어진다"
+      },
+      "flavor": "쏠 때마다 무언가 기어 나온다.",
+      "minDepth": 2
+    },
+    {
+      "id": "chain_sabre",
+      "name": "사슬 군도",
+      "base": "officers_sabre",
+      "relic": true,
+      "art": "relic_chain_sabre",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "critChance",
+          "value": 4
+        }
+      ],
+      "mechanics": {
+        "on": "main",
+        "chance": 30,
+        "element": "curse",
+        "pct": 40,
+        "mods": [
+          {
+            "mod": "tether",
+            "n": 3
+          }
+        ],
+        "text": "주력 적중 30%: 맞은 적을 이웃과 사슬로 묶는다"
+      },
+      "flavor": "장교의 칼집에 녹슨 사슬이 감겨 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "conductor_ring",
+      "name": "전도체 반지",
+      "base": "brass_ring",
+      "relic": true,
+      "art": "relic_conductor_ring",
+      "effects": [
+        {
+          "stat": "maxMana",
+          "value": 10
+        }
+      ],
+      "mechanics": {
+        "on": "cascade",
+        "addChain": 1,
+        "elements": [
+          "lightning"
+        ],
+        "text": "번개 연쇄가 한 번 더 이어진다"
+      },
+      "flavor": "끼면 손끝이 찌릿하다.",
+      "minDepth": 2
+    },
+    {
+      "id": "echo_ring",
+      "name": "메아리 반지",
+      "base": "bone_ring",
+      "relic": true,
+      "art": "relic_echo_ring",
+      "effects": [
+        {
+          "stat": "attackSpeedPct",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "on": "cascade",
+        "echoChance": 15,
+        "echoMul": 50,
+        "text": "연쇄 타격이 15% 확률로 메아리친다"
+      },
+      "flavor": "귀에 대면 바다 소리가 난다.",
+      "minDepth": 2
+    },
+    {
+      "id": "prism_ring",
+      "name": "프리즘 반지",
+      "base": "gold_band",
+      "relic": true,
+      "art": "relic_prism_ring",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 8
+        }
+      ],
+      "mechanics": {
+        "on": "cascade",
+        "prism": [
+          "fire",
+          "cold",
+          "lightning"
+        ],
+        "text": "연쇄가 깊어질 때마다 불·얼음·번개를 번갈아 덧입힌다"
+      },
+      "flavor": "빛을 셋으로 쪼갠다.",
+      "minDepth": 2
+    },
+    {
+      "id": "ouroboros_ring",
+      "name": "우로보로스 반지",
+      "base": "signet_ring",
+      "relic": true,
+      "art": "relic_ouroboros_ring",
+      "effects": [
+        {
+          "stat": "maxHp",
+          "value": 15
+        }
+      ],
+      "mechanics": {
+        "special": "ouroboros",
+        "text": "연쇄가 최대 깊이에 닿으면 한 번 처음부터 다시 시작한다"
+      },
+      "flavor": "제 꼬리를 문 뱀.",
+      "minDepth": 4
+    },
+    {
+      "id": "twin_ring_a",
+      "name": "쌍둥이 반지 (해)",
+      "base": "turquoise_ring",
+      "relic": true,
+      "art": "relic_twin_ring_a",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "special": "twin",
+        "cascadePct": 10,
+        "text": "연쇄 피해 +10%. 짝(달)과 함께 끼면 연쇄가 시작할 때 한 갈래 더"
+      },
+      "flavor": "짝이 있다.",
+      "minDepth": 3
+    },
+    {
+      "id": "twin_ring_b",
+      "name": "쌍둥이 반지 (달)",
+      "base": "turquoise_ring",
+      "relic": true,
+      "art": "relic_twin_ring_b",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "special": "twin",
+        "cascadePct": 10,
+        "text": "연쇄 피해 +10%. 짝(해)과 함께 끼면 연쇄가 시작할 때 한 갈래 더"
+      },
+      "flavor": "짝이 있다.",
+      "minDepth": 3
+    },
+    {
+      "id": "lightning_rod_ring",
+      "name": "피뢰침 반지",
+      "base": "brass_ring",
+      "relic": true,
+      "art": "relic_lightning_rod_ring",
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 10
+        }
+      ],
+      "mechanics": {
+        "on": "struck",
+        "chance": 30,
+        "element": "lightning",
+        "pct": 80,
+        "mods": [
+          {
+            "mod": "chain",
+            "n": 3
+          }
+        ],
+        "text": "맞으면 30%: 가까운 적에게 번개가 떨어져 3번 이어진다"
+      },
+      "flavor": "폭풍 치는 밤엔 빼 두는 게 좋다.",
+      "minDepth": 2
+    },
+    {
+      "id": "ember_ring",
+      "name": "잉걸불 반지",
+      "base": "gold_band",
+      "relic": true,
+      "art": "relic_ember_ring",
+      "effects": [
+        {
+          "stat": "fireDamage",
+          "value": 4
+        }
+      ],
+      "mechanics": {
+        "on": "kill",
+        "chance": 35,
+        "element": "fire",
+        "pct": 50,
+        "mods": [
+          {
+            "mod": "spread"
+          }
+        ],
+        "text": "처치 35%: 불씨가 주변으로 번진다"
+      },
+      "flavor": "식지 않는다.",
+      "minDepth": 2
+    },
+    {
+      "id": "void_ring",
+      "name": "공허 반지",
+      "base": "bone_ring",
+      "relic": true,
+      "art": "relic_void_ring",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 10
+        }
+      ],
+      "mechanics": {
+        "special": "void",
+        "depthPenalty": 2,
+        "text": "연쇄 피해가 깊이에 따라 줄지 않지만 최대 깊이 -2"
+      },
+      "flavor": "안을 들여다보면 바닥이 없다.",
+      "minDepth": 4
     }
   ],
-  "_comment": "유니크 = 실종된 원정대원의 유품. minDepth 이상의 층에서만 드랍. v0.12.0: 유니크마다 스킬 동작을 바꾸는 효과(grantVariant = 그 스킬의 변형 카드 효과를 장비로 부여, __로 시작하면 전용 효과) 최소 1개."
+  "_comment": "유니크 = 실종된 원정대원의 유품. minDepth 이상의 층에서만 드랍. v0.12.0: 유니크마다 스킬 동작을 바꾸는 효과(grantVariant = 그 스킬의 변형 카드 효과를 장비로 부여, __로 시작하면 전용 효과) 최소 1개. u0.16.0: relic=true는 유물(연쇄 무기·반지) — 일반 유니크 드랍에서 빠지고 깊이 2+ 유물 드랍·보스·도박·수집가로 나온다. mechanics = 연쇄 동작(cascade.json·Sim/Cascade), art = 그림 키."
 }

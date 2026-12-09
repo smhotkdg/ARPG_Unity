@@ -15,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.15.0";
+        public const string VERSION = "u0.16.0";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -57,7 +57,8 @@ namespace Game.EditorTools
             Wait = 1.2,
             Do = () => { var g = GameRunner.Instance; if (g != null && g.Session != null) g.SetArtStyle(k); else ArtLib.SetStyle(k); }
         };
-        static Step Console(string line) => new Step { Wait = 0.1, Do = () => { var g = GameRunner.Instance; if (g != null) Debug.Log("[Capture] " + new DevConsole(() => g).Execute(line)); } };
+        /// <summary>실행 중인 콘솔(무적 같은 상태가 남는 것)에 친다. 없으면 임시 콘솔</summary>
+        static Step Console(string line) => new Step { Wait = 0.1, Do = () => { var g = GameRunner.Instance; if (g != null) Debug.Log("[Capture] " + (DebugHud.Panel?.Console ?? new DevConsole(() => g)).Execute(line)); } };
 
         [MenuItem("Tools/Capture/Game View")]
         public static void GameView() { if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; } Start(new[] { Shot("shot_" + DateTime.Now.ToString("HHmmss")) }); }
@@ -104,6 +105,52 @@ namespace Game.EditorTools
         {
             if (!EditorApplication.isPlaying) return;
             Start(new[] { NoTutorials(), Console("cascade 10 lightning lightning", 0.05), Console("combo 천둥_사슬 first", 0.05) });
+        }
+
+        /// <summary>u0.16.0 조합 6종: 몬스터를 모으고 콘솔 combodemo로 실제 연쇄를 터뜨려 월드를 찍는다 (배너 UI는 Combo Hud + 게임 뷰 스크린샷)</summary>
+        public static readonly string[] COMBO_SHOTS = { "thunder_chain", "steam_blast", "endless_fireworks", "plague_storm", "blood_circus", "ouroboros" };
+        [MenuItem("Tools/Capture/Combos")]
+        public static void Combos()
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            var s = new List<Step>
+            {
+                new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(),
+            };
+            foreach (var id in COMBO_SHOTS)
+            {
+                s.Add(Console("killall", 0.6)); s.Add(NoTutorials());
+                s.Add(Console("spawn sand_jackal 8")); s.Add(Console("spawn mummy_laborer 8", 1.6)); s.Add(NoTutorials());
+                s.Add(Console("combodemo " + id, 0.28)); s.Add(Shot("combo_" + id)); s.Add(new Step { Wait = 1.2 });
+            }
+            Start(s);
+        }
+        /// <summary>조합 하나씩 (부를 때마다 다음): 몬스터 모으기 → 느린 시간 → combodemo → 월드 사진. 게임 뷰(UI 포함) 사진은 바깥(MCP)에서</summary>
+        static int comboStep;
+        [MenuItem("Tools/Capture/Combo Step")]
+        public static void ComboStep()
+        {
+            if (!EditorApplication.isPlaying) return;
+            var id = COMBO_SHOTS[comboStep++ % COMBO_SHOTS.Length];
+            Start(new[]
+            {
+                new Step { Wait = 2, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(), Console("time 1"),
+                new Step { Wait = 0.1, Do = () => Game.Runtime.DebugHud.Panel?.SetOpen(false) },
+                Console("despawn", 0.3), Console("spawn sand_jackal 8"), Console("spawn mummy_laborer 8", 1.8), Console("monsterhp 100"), NoTutorials(),
+                Console("time 0.25"), Console("combodemo " + id, 0.35), Shot("combo_" + id + "_world"),
+            });
+        }
+        /// <summary>도감 › 조합 탭 (게임 뷰 스크린샷은 바깥에서)</summary>
+        [MenuItem("Tools/Capture/Codex Combos")]
+        public static void CodexCombos() { if (EditorApplication.isPlaying) Start(new[] { NoTutorials(), Console("time 1"), Console("codex combos", 0.5) }); }
+        /// <summary>조합 배너 + 연쇄 카운터가 뜬 순간 (게임 뷰 스크린샷은 바깥에서)</summary>
+        [MenuItem("Tools/Capture/Combo Hud")]
+        public static void ComboHud()
+        {
+            if (!EditorApplication.isPlaying) return;
+            Start(new[] { NoTutorials(), Console("killall", 0.4), Console("spawn sand_jackal 8"), Console("spawn mummy_laborer 8", 1.5), NoTutorials(), Console("combodemo thunder_chain", 0.05) });
         }
 
         [MenuItem("Tools/Capture/Gallery Compare")]

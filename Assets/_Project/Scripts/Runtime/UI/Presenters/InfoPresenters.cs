@@ -30,6 +30,8 @@ namespace Game.Runtime.UI
             else { UiStack.Instance.Remove(ID); root.Hide(ID); TooltipPresenter.Instance?.Hide(); }
         }
         void Hide() => Toggle(false);
+        /// <summary>그 탭으로 연다 (runewords·resonance·runes·reactions·combos)</summary>
+        public void ShowTab(string t) { tab = t; if (IsOpen) Render(true); else Toggle(true); }
         static string N(double v) => JsFmt.Num(v);
 
         public void Render(bool top = false)
@@ -44,11 +46,12 @@ namespace Game.Runtime.UI
             d.T(string.Join("  ", Resonance.MILESTONES.Select(m => n >= m.Count ? $"<color=#ffd84a>◆ {N(m.Count)}</color>" : $"<color=#5a5048>◇ {N(m.Count)}</color>")), "Hint").Tip = string.Join("\n", Resonance.MILESTONES.Select(m => $"{N(m.Count)}종: {m.Text}"));
             d.T($"등록 <b>{n}</b> / {total} (고대 주문 + 공명) · 해독 노트 누적 <b>{N(p.Fragments)}</b> · " + (next != null ? $"다음 보상 <b>{N(next.Count)}종</b>: {next.Text}" : "<b>모든 보상 해금</b>"), "Sub");
             var rwFound = GameData.RUNEWORDS.Count(rw => p.Codex.Contains(rw.Id));
-            d.Tabs(new[] { ("runewords", $"고대 주문 {rwFound}/{GameData.RUNEWORDS.Count}"), ("resonance", $"주문 공명 {p.Resonances.Count}/{Resonance.RESONANCES.Count}"), ("runes", "석판 사전"), ("reactions", $"상태 반응 {p.Reactions.Count}/{Combat.REACTION_DEFS.Count}") }
+            d.Tabs(new[] { ("runewords", $"고대 주문 {rwFound}/{GameData.RUNEWORDS.Count}"), ("resonance", $"주문 공명 {p.Resonances.Count}/{Resonance.RESONANCES.Count}"), ("runes", "석판 사전"), ("reactions", $"상태 반응 {p.Reactions.Count}/{Combat.REACTION_DEFS.Count}"), ("combos", $"조합 {p.Combos.Count}/{CascadeData.COMBOS.Count}") }
                 .Select(t => new BtnData(t.Item2, () => { tab = t.Item1; Render(true); }) { On = tab == t.Item1 }).ToList());
             if (tab == "runewords") Runewords(d, p);
             else if (tab == "resonance") Resonances(d, p);
             else if (tab == "reactions") Reactions(d, p);
+            else if (tab == "combos") Combos(d, p);
             else Runes(d);
             v.SetBody(d, top);
         }
@@ -103,6 +106,31 @@ namespace Game.Runtime.UI
             }
             Grid(d, cards);
         }
+        /// <summary>u0.16.0 조합: 모르면 실루엣(■■■) + 힌트, 알면 이름·조건·보너스. 아래에 연쇄 반응 6종</summary>
+        void Combos(Doc d, Profile p)
+        {
+            d.T("한 연쇄 안에서 원소·체인 변형·반응·유물이 맞으면 조합이 터집니다. 처음 터뜨린 조합은 여기 기록됩니다.", "Hint");
+            var cards = new List<Blk>();
+            foreach (var c in CascadeData.COMBOS)
+            {
+                var known = p.Combos.Contains(c.Id);
+                var sil = new string('■', Math.Max(2, c.Name.Replace(" ", "").Length));
+                var b = c.Bonus; var bonus = new List<string>();
+                if (b?.DamagePct is double dp) bonus.Add($"연쇄 피해 +{N(dp)}%");
+                if (b?.Explode != null) bonus.Add($"{N(b.Explode.Radius)}타일 폭발 {N(b.Explode.Pct)}%");
+                if (b?.HealPct is double hp) bonus.Add($"체력 {N(hp)}% 회복");
+                if (b?.Mana is double mn) bonus.Add($"기력 +{N(mn)}");
+                cards.Add(Blk.Card(known ? "Known" : "Normal", Blk.T(known ? $"<color={c.Color}>{c.Name}</color>" : $"<color=#5a5048>{sil}</color>", "Title"),
+                    Blk.T(known ? "<color=#d4af37>✦ 발견</color>" : $"힌트: {c.Hint}", "Hint"),
+                    Line("조건", CascadeText.Requirement(c), known), Line("효과", string.Join(" · ", bonus), known)));
+            }
+            Grid(d, cards);
+            d.T("연쇄 반응 — 연쇄 타격이 남긴 상태끼리 만나면 일어난다", "Sub");
+            var rc = new List<Blk>();
+            foreach (var r in CascadeData.REACTIONS)
+                rc.Add(Blk.Card("Normal", Blk.T($"<color={r.Color}>{r.Name}</color>", "Title"), Line("조합", string.Join(" + ", r.Need.Select(CascadeText.StatusName)), true), Line("효과", r.Description, true)));
+            Grid(d, rc);
+        }
         void Runes(Doc d)
         {
             var cells = new List<CellData>();
@@ -136,6 +164,7 @@ namespace Game.Runtime.UI
             ["restore"] = "기력 회복", ["manaGenPct"] = "기력 생성%", ["bleedChance"] = "출혈 확률%", ["fireSkillPct"] = "화염 계열%", ["poisonSkillPct"] = "독 계열%", ["bleedSkillPct"] = "출혈 계열%",
             ["arterialDamagePct"] = "동맥 절단%", ["potionHealPct"] = "구급 상자 회복%", ["potionManaPct"] = "구급 상자 기력%", ["procMul"] = "발동 확률 +%(곱)", ["convertBonus"] = "변환 비율 +%p",
             ["convertDamage"] = "변환 피해%", ["window"] = "강화 시간(초)", ["manaGenMul"] = "기력 생성 배수",
+            ["modN"] = "연쇄 수 +", ["depthBonus"] = "최대 깊이 +", ["falloff"] = "깊이 감소 배율", ["shockedPct"] = "감전 피해%", ["reactionPct"] = "반응 피해%", ["chainChance"] = "반응 연쇄%", ["echoChance"] = "메아리 확률%", ["echoMul"] = "메아리 피해%",
         };
         static string Fmt(double n) => Math.Abs(n - JsMath.Round(n)) < 1e-6 ? JsFmt.Num(JsMath.Round(n)) : JsFmt.Fixed(n, 2);
 
@@ -182,11 +211,22 @@ namespace Game.Runtime.UI
                 var all = new JsDict<double>(run.Cards); foreach (var kv in eqCards) all[kv.Key] = kv.Value;
                 var mods = Skills.SkillMods(id, all);
                 if (mods.Count > 0) card.T(string.Join("\n", mods.Select(m => $"◆ {m.Card.Name} — {m.Card.Text}{(run.Cards.Get(m.Card.Id, 0) > 0 ? "" : " <color=#8fd8ff>(장비)</color>")}")), "Mods");
+                var cl = CascadeText.SkillLines(def);   // u0.16.0 원소·체인 변형·조합 후보
+                if (cl.Count > 0) card.T(string.Join("\n", cl), "Mods");
                 foreach (var src in ItemSkills.EquipSourcesFor(run.Equipment, id))
                 {
                     var it = src.Item;
                     card.T($"⚙ 장비: <b>{src.Item.Name}</b> — {src.Text}", "Link").Click = () => onItem(it);
                 }
+            }
+            // u0.16.0 장착한 유물의 연쇄 동작
+            foreach (var kv in run.Equipment)
+            {
+                var it = kv.Value; if (it?.UniqueId == null || !Items.IsRelic(it)) continue;
+                var u = GameData.GetUnique(it.UniqueId);
+                var card = d.Card();
+                card.T($"<color=#ff5ad0>◆ 유물</color> <b>{u.Name}</b>", "Title");
+                card.T(string.Join("\n", CascadeText.Mechanics(u)), "Mods");
             }
             v.SetBody(d, top);
         }

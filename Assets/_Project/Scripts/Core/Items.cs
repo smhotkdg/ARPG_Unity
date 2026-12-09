@@ -125,7 +125,20 @@ namespace Game.Core
         public static int MaxSocketsFor(EquipItem item) => (int)(GameData.GetBase(item.BaseId).MaxSockets + GameData.GetQuality(item.Quality).SocketBonus);
 
         /// <summary>이 깊이에서 나올 수 있는 유니크 (minDepth 이상만)</summary>
-        public static List<UniqueDef> UniquePool(double depth = 1) => GameData.UNIQUES.Where(u => (u.MinDepth ?? 1) <= depth).ToList();
+        public static List<UniqueDef> UniquePool(double depth = 1) => GameData.UNIQUES.Where(u => (u.MinDepth ?? 1) <= depth && u.Relic != true).ToList();
+        /// <summary>u0.16.0 유물 (연쇄 무기·반지) — 일반 유니크 풀에서는 빠진다</summary>
+        public static List<UniqueDef> RelicPool(double depth = 1) => GameData.UNIQUES.Where(u => u.Relic == true && (u.MinDepth ?? 1) <= depth).ToList();
+        public static bool IsRelic(EquipItem it) => it?.UniqueId != null && GameData.UNIQUES.Any(u => u.Id == it.UniqueId && u.Relic == true);
+        /// <summary>유물 하나 만들기 (등급 = unique, 표시 = 유물)</summary>
+        public static EquipItem CreateRelic(Rng rng, double depth, string id = null)
+        {
+            var pool = RelicPool(depth); if (pool.Count == 0) return null;
+            var u = id != null ? pool.FirstOrDefault(x => x.Id == id) ?? GameData.GetUnique(id) : rng.Pick(pool);
+            var it = CreateItem(u.Base, "unique");
+            it.UniqueId = u.Id; it.Name = u.Name; it.Quality = RollQuality(rng);
+            AssignMainSkill(rng, it);
+            return it;
+        }
 
         public static EquipItem GenerateItem(Rng rng, GenOptions opts = null)
         {
@@ -298,6 +311,7 @@ namespace Game.Core
             var e = (EquipItem)item;
             if (!string.IsNullOrEmpty(e.Runeword)) return "runeword";
             if (e.Rarity == "normal") return e.Sockets > 0 ? "socket" : "normal";
+            if (e.Rarity == "unique" && IsRelic(e)) return "relic";   // u0.16.0
             return e.Rarity;
         }
 
@@ -340,7 +354,7 @@ namespace Game.Core
             return !string.IsNullOrEmpty(e.MainSkill) ? $"{b} [{GameData.GetSkill(e.MainSkill).Name}]" : b;
         }
 
-        public static JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
+        public static JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["relic"] = "유물", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
 
         // ---------- 가치 (골드 환산) ----------
         public static double RuneValue(string runeId)

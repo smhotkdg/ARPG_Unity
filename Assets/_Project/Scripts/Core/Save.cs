@@ -90,6 +90,8 @@ namespace Game.Core
         public ProfileStats Stats = new ProfileStats();
         public Settings Settings = new Settings();
         public List<string> Reactions = new List<string>();
+        /// <summary>u0.16.0 발견한 조합 id (combos.json). 비어 있으면 저장하지 않는다 (웹 세이브와 같은 모양)</summary>
+        public List<string> Combos = new List<string>();
         public bool? SupplyMigrated;
     }
 
@@ -122,7 +124,7 @@ namespace Game.Core
         {
             var loadout = new JObject();
             foreach (var s in Slots.SLOTS) { var it = p.Loadout.Get(s); loadout[s] = it != null ? (JToken)Game.Core.Items.SerializeItem(it) : JValue.CreateNull(); }
-            return new JObject
+            var o = new JObject
             {
                 ["version"] = 2, ["runeStorage"] = Ser(p.RuneStorage), ["codex"] = Ser(p.Codex), ["hints"] = Ser(p.Hints), ["fragments"] = Ser(p.Fragments),
                 ["pouch"] = Ser(p.Pouch), ["gold"] = Ser(p.Gold),
@@ -133,6 +135,8 @@ namespace Game.Core
                 ["collector"] = Ser(p.Collector), ["quests"] = Ser(p.Quests), ["gallery"] = Items(p.Gallery), ["records"] = Ser(p.Records), ["pity"] = Ser(p.Pity), ["museum"] = Ser(p.Museum),
                 ["materials"] = Ser(p.Materials), ["overflow"] = Items(p.Overflow), ["junkCart"] = Ser(p.JunkCart), ["reactions"] = Ser(p.Reactions), ["supplyMigrated"] = true,
             };
+            if (p.Combos != null && p.Combos.Count > 0) o["combos"] = Ser(p.Combos);   // u0.16.0 (비어 있으면 웹과 같은 모양)
+            return o;
         }
 
         static JToken F(JObject s, string k) { var t = s?[k]; return t == null || t.Type == JTokenType.Null ? null : t; }
@@ -192,6 +196,7 @@ namespace Game.Core
                 Museum = new Museum { Fame = Num(museum, "fame"), Donations = ListOf<Donation>(museum, "donations") },
                 Materials = Merge(d.Materials, F(s, "materials")), Overflow = ItemList(s, "overflow"), JunkCart = Json.To<JunkCart>(F(s, "junkCart")),
                 Reactions = ListOf<string>(s, "reactions"),
+                Combos = ListOf<string>(s, "combos"),
             };
             // v0.11.0: 흔들림 단계가 4단계로 바뀌며 기존 프로필도 한 번 '약하게'로 맞춘다
             if (!(settingsIn?["shakeV11"] is JValue sv && JsTruthy(sv))) { p.Settings.Shake = 1; p.Settings.ShakeV11 = true; }

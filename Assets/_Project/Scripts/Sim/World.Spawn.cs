@@ -91,6 +91,7 @@ namespace Game.Sim
             p.Hp = Math.Min(p.Hp, p.MaxHp);
             p.Mana = Math.Min(p.Mana, p.Stats.MaxMana);
             statsDirty = false;
+            Cascade.RefreshItems();
         }
     }
 }

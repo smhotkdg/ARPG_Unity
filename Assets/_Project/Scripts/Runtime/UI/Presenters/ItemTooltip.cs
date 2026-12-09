@@ -90,7 +90,7 @@ namespace Game.Runtime.UI
             }
             var it = (EquipItem)item;
             var b = GameData.GetBase(it.BaseId);
-            var rarityName = it.Runeword != null ? "고대 주문" : Items.RARITY_NAMES.Get(it.Rarity);
+            var rarityName = it.Runeword != null ? "고대 주문" : Items.IsRelic(it) ? Items.RARITY_NAMES.Get("relic") : Items.RARITY_NAMES.Get(it.Rarity);
             var q = GameData.GetQuality(it.Quality);
             var wt = b.WeaponType != null ? GameData.WEAPON_TYPES.Get(b.WeaponType) : null;
             Add("tt-sub", $"{b.Name} · {(wt != null ? wt.Name + (wt.TwoHanded ? " (양손)" : "") : Slots.SLOT_NAMES.Get(b.Slot))} · {rarityName}");
@@ -130,6 +130,7 @@ namespace Game.Runtime.UI
             {
                 var u = GameData.GetUnique(it.UniqueId);
                 foreach (var e in u.Effects) { var lk = Linked(e, owned, "tt-mod unique"); if (lk != null) h.AddRange(lk); else Add("tt-mod unique", StatCalc.DescribeEffect(e)); }
+                foreach (var line in CascadeText.Mechanics(u)) Add("tt-mod unique", line);   // u0.16.0 연쇄 동작·조합
                 Add("tt-flavor", $"\"{u.Flavor}\"");
             }
             if (it.Sockets > 0)

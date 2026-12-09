@@ -45,6 +45,7 @@ namespace Game.Sim
                 }
                 var killed = Hit(m, id, pct, o);
                 if (!killed) ApplyStatus(m, q);
+                if (!o.FromProc && (def.Element != null || def.Mods != null)) w.Cascade.FromSkill(m, def, q);   // u0.16.0 연쇄
                 return killed;
             }
             var after = Mod(id, "aftershock");

@@ -190,6 +190,16 @@ namespace Game.Runtime
         public static string PlaceholderDir => Path.Combine(ArtDir, "Placeholders");
         public static string CartoonDir => Path.Combine(ArtDir, "Cartoon");
         static string OverridePath(string key) => Path.Combine(OverrideDir, key + ".png");
+        static Dictionary<string, Texture2D> overrideTex = new Dictionary<string, Texture2D>();
+        /// <summary>u0.16.0 Art/Overrides/&lt;키&gt;.png 텍스처 (없으면 null) — 유물 아이콘 relic_&lt;id&gt; 등</summary>
+        public static Texture2D OverrideTexture(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (overrideTex.TryGetValue(key, out var t)) return t;
+            var p = OverridePath(key);
+            t = File.Exists(p) ? Png(p) : null;
+            overrideTex[key] = t; return t;
+        }
         static string GeneratedPath(string key)
         {
 #if UNITY_EDITOR
@@ -219,7 +229,7 @@ namespace Game.Runtime
             sp.name = key; return sp;
         }
         /// <summary>그림 캐시를 비운다 (Overrides PNG를 바꾼 뒤 — 다음에 만드는 것부터)</summary>
-        public static void ClearCache() { code.Clear(); cartoon.Clear(); cartoonIndex = null; }
+        public static void ClearCache() { code.Clear(); cartoon.Clear(); cartoonIndex = null; overrideTex.Clear(); }
 
         // ---------------- 카툰 그림 (Art/Cartoon/<분류>/<키>.png + .json) ----------------
         static string CartoonPath(string key)

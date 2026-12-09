@@ -1,0 +1,32 @@
+{
+  "_comment": "u0.16.0 연쇄 엔진. limits: maxDepth 최대 깊이(1부터), childCap 한 번 맞을 때 만드는 자식 최대 수, eventsPerFrame 한 프레임에 처리할 연쇄 수(남으면 다음 프레임), queueMax 대기 최대(넘으면 오래된 것부터 버림), sameTargetCooldown 같은 대상이 연쇄에 다시 맞는 최소 간격(초), depthDamage 깊이마다 피해 배율, hopsPerCascade 한 연쇄의 최대 타격 수, frameDamageCapMul 한 프레임 연쇄 피해 상한 = 이 값 × 플레이어 최대 피해, comboCooldown 같은 조합이 다시 터지기까지(초). statuses: 원소가 남기는 상태(초). mods: 체인 변형 기본값. reactions: 연쇄 반응 6종(need = 대상 상태 전부). passives: 연쇄 패시브 효과 값은 skills.json params. drops: 유물 드랍.",
+  "limits": { "maxDepth": 8, "childCap": 4, "eventsPerFrame": 64, "queueMax": 256, "sameTargetCooldown": 0.12, "depthDamage": 0.85, "hopsPerCascade": 48, "frameDamageCapMul": 60, "comboCooldown": 2 },
+  "statuses": {
+    "shocked": { "duration": 4, "damageTakenPct": 10 },
+    "wet": { "duration": 5 },
+    "chill": { "duration": 2.5, "slow": 1.2 },
+    "burn": { "duration": 3, "dpsPct": 12 },
+    "poison": { "duration": 4, "dpsPct": 10 },
+    "bleed": { "duration": 3, "dpsPct": 15 }
+  },
+  "elementStatus": { "lightning": "shocked", "water": "wet", "cold": "chill", "fire": "burn", "poison": "poison", "bleed": "bleed" },
+  "mods": {
+    "chain": { "n": 3, "range": 4, "pct": 75 },
+    "bounce": { "n": 2, "range": 5, "pct": 70 },
+    "split": { "n": 2, "range": 4.5, "share": 55 },
+    "spread": { "radius": 2.2, "pct": 25 },
+    "detonate": { "radius": 1.8, "pct": 60 },
+    "tether": { "n": 3, "range": 4, "interval": 0.4, "pct": 30 },
+    "echo": { "delay": 0.45, "mul": 55 },
+    "pull": { "radius": 3, "force": 0.8, "pct": 30 }
+  },
+  "reactions": [
+    { "id": "overload", "name": "과부하", "need": ["shocked", "burn"], "pct": 110, "radius": 1.8, "color": "#ff9a2a", "cooldown": 1.2, "description": "감전 + 화염: 폭발해 주변에 피해." },
+    { "id": "superconduct", "name": "초전도", "need": ["shocked", "chill"], "pct": 50, "radius": 1.6, "vuln": 25, "vulnTime": 4, "color": "#a0e0ff", "cooldown": 1.5, "description": "감전 + 냉기: 주변 적이 받는 피해 +25% (4초)." },
+    { "id": "conduct", "name": "전도", "need": ["shocked", "wet"], "pct": 60, "range": 5, "max": 5, "color": "#6ad0ff", "cooldown": 1, "description": "감전 + 젖음: 번개가 근처의 젖은 적 모두에게 퍼진다." },
+    { "id": "flash_freeze", "name": "급랭", "need": ["wet", "chill"], "freeze": 1.4, "pct": 30, "color": "#d0f4ff", "cooldown": 2, "description": "젖음 + 냉기: 얼어붙는다 (젖음이 사라진다)." },
+    { "id": "plague_flame", "name": "역병 불꽃", "need": ["poison", "burn"], "pct": 70, "radius": 2.2, "color": "#c8e040", "cooldown": 1.5, "description": "독 + 화염: 독과 불이 주변으로 번진다." },
+    { "id": "blood_lightning", "name": "피의 번개", "need": ["bleed", "shocked"], "burstMul": 1.2, "healPct": 2, "color": "#ff3a6a", "cooldown": 1.2, "description": "출혈 + 감전: 남은 출혈을 번개로 터뜨리고 체력을 조금 회복." }
+  ],
+  "drops": { "minDepth": 2, "normal": 0.002, "elite": 0.025, "boss": 1, "bossCount": 1 }
+}

@@ -154,6 +154,11 @@ namespace Game.Core
             if (Has("runes")) { var n = N(spec["runes"]); for (int i = 0; i < n; i++) r.Runes.Add(rng.Pick(GameData.RUNES.Where(x => x.Tier == "middle").ToList()).Id); Save.AddRunes(p, r.Runes); }
             if (Has("fragments")) r.Fragments = N(spec["fragments"]);
             if (Has("scrap")) p.Materials["scrap"] = p.Materials.Get("scrap", 0) + N(spec["scrap"]);
+            if (Has("relic"))   // u0.16.0 수집가 보상: 유물 하나
+            {
+                var it = Items.CreateRelic(rng, 99);
+                if (it != null) { if (p.Stash.Add(it)) r.Items.Add(it); else { p.Gold += Items.ItemValue(it); r.Gold += Items.ItemValue(it); } }
+            }
             if (Has("socketBase"))
             {
                 var b = rng.Pick(GameData.BASES);

@@ -5,6 +5,38 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.16.0] — 2026-12-09 — 연쇄 엔진 · 체인 변형 · 전기 계열 · 체인 스킬 24 · 특수 무기 8 · 특수 반지 8 · 조합 16
+
+### 요청 배경
+- 한 번의 적중이 변형·상태 반응·장비로 계속 이어지는 연쇄 전투. u0.15의 잉크 연출·HUD에 실제 판정을 붙인다. Sim 규칙 변경이 허용된 버전.
+
+### 바뀐 것
+- 연쇄 엔진 `Sim/Cascade/CascadeEngine`(`World.Cascade`) + `Data/cascade.json`(한도·상태·변형 기본값·반응 6종·유물 드랍).
+- 체인 변형 8종(chain·bounce·split·spread·detonate·tether·echo·pull), 새 원소 번개(감전)·물(젖음).
+- 반응 6종: 과부하·초전도·전도·급랭·역병 불꽃·피의 번개.
+- 스킬 24종(전기 8, 체인 변형 12, 연쇄 패시브 4) + 카드 37장. 스킬에 `element`·`mods` 칸.
+- 유물 등급 "유물": 무기 8 · 반지 8종(9개). 깊이 2부터 드랍, 보스 반드시 1개, 암시장·수집가. 그림 키 `relic_<id>`.
+- 조합 16종 `Data/combos.json` + 도감 "조합" 탭(실루엣 + 힌트), 발견 기록(`Profile.Combos`).
+- 툴팁(유물 동작·조합 후보), 스킬 정보(원소·변형·장착 유물).
+- 도구: `Tools/Bot/Cascade Balance`, `Tools/Perf/Cascade Stress`, `Tools/Capture/Combos·Combo Step·Codex Combos`.
+- 콘솔: `combodemo`·`relic`·`cascadestats`·`codex`·`despawn`·`monsterhp`.
+
+### 구현 메모
+- 무작위는 전역 rng(World rng) 하나만 → 같은 시드 = 같은 결과.
+- 반응은 들어오는 원소 상태를 먼저 더해 판정한다. 기존 독성 폭발이 독+불을 먼저 지우기 때문.
+- 연쇄·튕김 대상이 방금 맞았거나 죽었으면 가까운 다른 적으로 갈아탄다.
+- 유물은 `unique` 등급 + `relic: true`. 골든 고정 사본에는 없어 골든 결과가 그대로다. 빈 `combos`는 저장하지 않아 웹 세이브 모양을 유지한다.
+- 새 정적 필드는 readonly가 아니다(데이터 다시 읽기 규칙, 테스트가 잡았다).
+- 밸런스: blood_kukri·twin_revolver 발동 확률을 낮췄다. drowned_storm 깊이 조건 4 → 3.
+
+### 검증
+- EditMode 2,820 (연쇄 60 포함, 골든 통과) · PlayMode 8 + 2 건너뜀 · UI Validate 0.
+- 연쇄 켬/끔 처치 속도 +2%(깊이 1·3). 성능: 몬스터 80 + 반지 3 Sim 평균 1.6 ms.
+- 봇 기준 새로 저장. 15판 중 12판 바뀜: 레벨업 후보에 새 스킬. 평균 −2.6%.
+- 보고서 `docs/reports/u0.16.0.md`.
+
+---
+
 ## [u0.15.0] — 2026-12-09 — 잉크 이펙트 시스템
 
 ### 요청 배경

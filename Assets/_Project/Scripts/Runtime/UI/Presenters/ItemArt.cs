@@ -27,6 +27,8 @@ namespace Game.Runtime.UI
         static readonly Dictionary<string, Texture2D> tex = new Dictionary<string, Texture2D>();
         public static Texture2D Texture(Item item)
         {
+            // u0.16.0 유물: Art/Overrides/relic_<id>.png 가 있으면 그것 (없으면 바탕 아이템 그림)
+            if (item is EquipItem eq && Items.IsRelic(eq)) { var ov = ArtLib.OverrideTexture(GameData.GetUnique(eq.UniqueId).Art); if (ov != null) return ov; }
             var art = Icons.Of(item);
             if (tex.TryGetValue(art.Key, out var t) && t != null) return t;
             t = new Texture2D(art.Canvas.W, art.Canvas.H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "icon_" + art.Key };

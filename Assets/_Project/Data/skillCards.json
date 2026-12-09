@@ -3601,6 +3601,376 @@
       "modParams": {
         "coldSkillPct": 10
       }
+    },
+    {
+      "id": "spark_bolt.dmg",
+      "skill": "spark_bolt",
+      "kind": "num",
+      "name": "강해진 전기 화살",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "arc_lash.dmg",
+      "skill": "arc_lash",
+      "kind": "num",
+      "name": "강해진 아크 채찍",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "thunder_nova.dmg",
+      "skill": "thunder_nova",
+      "kind": "num",
+      "name": "강해진 천둥 고리",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "ball_lightning.dmg",
+      "skill": "ball_lightning",
+      "kind": "num",
+      "name": "강해진 구전",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "storm_call.dmg",
+      "skill": "storm_call",
+      "kind": "num",
+      "name": "강해진 폭풍 부르기",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "tesla_coil.dmg",
+      "skill": "tesla_coil",
+      "kind": "num",
+      "name": "강해진 테슬라 코일",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "static_lance.dmg",
+      "skill": "static_lance",
+      "kind": "num",
+      "name": "강해진 정전 창",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "overcharge.dmg",
+      "skill": "overcharge",
+      "kind": "num",
+      "name": "강해진 과충전 방전",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "chain_spear.dmg",
+      "skill": "chain_spear",
+      "kind": "num",
+      "name": "강해진 사슬 창",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "ember_ricochet.dmg",
+      "skill": "ember_ricochet",
+      "kind": "num",
+      "name": "강해진 튕기는 불씨",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "frost_web.dmg",
+      "skill": "frost_web",
+      "kind": "num",
+      "name": "강해진 서리 거미줄",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "venom_split.dmg",
+      "skill": "venom_split",
+      "kind": "num",
+      "name": "강해진 갈라지는 독",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "tidal_wave.dmg",
+      "skill": "tidal_wave",
+      "kind": "num",
+      "name": "강해진 물결 파동",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "rain_bolt.dmg",
+      "skill": "rain_bolt",
+      "kind": "num",
+      "name": "강해진 소나기",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "powder_keg.dmg",
+      "skill": "powder_keg",
+      "kind": "num",
+      "name": "강해진 화약통",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "echo_slash.dmg",
+      "skill": "echo_slash",
+      "kind": "num",
+      "name": "강해진 메아리 베기",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "grave_pull.dmg",
+      "skill": "grave_pull",
+      "kind": "num",
+      "name": "강해진 무덤 끌개",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "blood_chain.dmg",
+      "skill": "blood_chain",
+      "kind": "num",
+      "name": "강해진 피의 사슬",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "ember_cascade.dmg",
+      "skill": "ember_cascade",
+      "kind": "num",
+      "name": "강해진 잉걸불 폭포",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "storm_web.dmg",
+      "skill": "storm_web",
+      "kind": "num",
+      "name": "강해진 폭풍 그물",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "cascade_mastery.deep",
+      "skill": "cascade_mastery",
+      "kind": "num",
+      "name": "더 깊은 연쇄",
+      "text": "최대 깊이 +1",
+      "param": "depthBonus",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "static_field.amp",
+      "skill": "static_field",
+      "kind": "num",
+      "name": "강한 정전기",
+      "text": "감전 피해 +5%p",
+      "param": "shockedPct",
+      "max": 3,
+      "add": 5
+    },
+    {
+      "id": "chain_reaction.amp",
+      "skill": "chain_reaction",
+      "kind": "num",
+      "name": "격한 반응",
+      "text": "반응 피해 +15%p",
+      "param": "reactionPct",
+      "max": 3,
+      "add": 15
+    },
+    {
+      "id": "echo_mind.amp",
+      "skill": "echo_mind",
+      "kind": "num",
+      "name": "맑은 메아리",
+      "text": "메아리 확률 +5%p",
+      "param": "echoChance",
+      "max": 3,
+      "add": 5
+    },
+    {
+      "id": "spark_bolt.more",
+      "skill": "spark_bolt",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "arc_lash.more",
+      "skill": "arc_lash",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "ball_lightning.more",
+      "skill": "ball_lightning",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "storm_call.more",
+      "skill": "storm_call",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "tesla_coil.more",
+      "skill": "tesla_coil",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "static_lance.more",
+      "skill": "static_lance",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "chain_spear.more",
+      "skill": "chain_spear",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "ember_ricochet.more",
+      "skill": "ember_ricochet",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "frost_web.more",
+      "skill": "frost_web",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "venom_split.more",
+      "skill": "venom_split",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "blood_chain.more",
+      "skill": "blood_chain",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "ember_cascade.more",
+      "skill": "ember_cascade",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "storm_web.more",
+      "skill": "storm_web",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "연쇄 수 +1",
+      "param": "modN",
+      "max": 2,
+      "add": 1
     }
   ]
 }

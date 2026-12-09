@@ -70,5 +70,6 @@ Core(`src/core`) 대응은 [core-map.md](core-map.md). 이 문서는 그 위 계
 | (데이터 원본·검사) | Core/DataReload.cs · Core/DataCheck.cs · Runtime/DataTools.cs (F5) · Tools/Data/{Reload,Check} · Tests/GoldenData/ | ✅ u0.12 |
 | (월드 갤러리) | Runtime/World/WorldGallery.cs · Scenes/World_Gallery.unity · Editor/WorldTools.cs | ✅ u0.12 |
 | (봇 기준) | Editor/BotSetTools.cs · docs/reports/bot/baseline.json | ✅ u0.12 |
+| (연쇄·조합, Unity 새 기능) | Core/CascadeData.cs · Sim/Cascade/{CascadeEngine,CascadeText}.cs · Data/{cascade,combos}.json · Editor/CascadeBalanceTools.cs · Tests/Sim/CascadeTests.cs | ✅ u0.16 |
 
 > 경로의 `Screens/`·`Widgets/`는 `Assets/_Project/UI/Prefabs/` 아래, `Views/`·`Widgets/*.cs`·`Presenters/`·`UI/Core/`는 `Assets/_Project/Scripts/Runtime/UI/` 아래.

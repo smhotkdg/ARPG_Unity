@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.15.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.16.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -99,6 +99,13 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 카툰 그림 크기는 같은 키의 도트 그림 크기에 맞춘다(월드 단위 불변). 원본 시트는 `ArtSource/cartoon/`(Assets 밖), 칸 규칙 `layout.json`.
 - 스타일 전환 `GameRunner.SetArtStyle` = 화면만 다시 만든다(Sim 그대로). 새 화면 코드는 `ArtLib.IsCartoon`으로 갈래를 나눈다.
 - 잉크 이펙트(u0.15.0~): 값은 `fx.json ink`(`InkRules`), 연출은 `FxView.Ink`(`InkFx`). 가산 블렌드는 심연·폭주 단계만. 적 경고는 항상 내 이펙트 위. 이펙트 설정은 `Settings.Extra`(`FxPrefs`).
+
+## 2-5. 연쇄 (u0.16.0~)
+
+- 엔진 `Sim/Cascade/CascadeEngine`(`World.Cascade`), 값 `Data/cascade.json`(한도·상태·변형·반응·드랍), 조합 `Data/combos.json`, 판정·데이터 `Core/CascadeData`.
+- 스킬은 `element`·`mods` 칸만 붙이면 연쇄한다(`CastGeneric.OnHit`). 유물은 `uniques.json`의 `relic: true` + `mechanics`. 일반 유니크 풀에서 빠진다.
+- 무작위는 전역 rng만. 새 한도는 cascade.json `limits`에. 조합·반응 테스트는 데이터에서 자동으로 늘어난다(`CascadeTests`).
+- 밸런스 확인: `Tools/Bot/Cascade Balance`(켬/끔 처치 속도 +40% 이하) → `Tools/Bot/Run Bot Set`. 규칙을 바꿨으면 이유를 적고 `Save As Baseline`.
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -215,3 +222,7 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.13.0 | PlayMode 입력 테스트 = InputTestFixture + 실제 Game 씬 + `GameRunner.MemorySaves` | 실제 입력 경로를 그대로, 세이브는 건드리지 않게 |
 | u0.13.0 | 성능은 PlayerLoop만 잰다(`Tools/Perf`) | 에디터 자체 할당이 섞이면 판단할 수 없다 |
 | u0.13.0 | 빌드는 `Game.unity`, Player Settings는 사용자 값 유지 | 옛 Boot.unity 빌드는 멈췄고, 화면 설정 덮어쓰기는 사용자 편집을 지웠다 |
+| u0.16.0 | 연쇄 = 대기열 엔진(프레임당 64, 깊이 8, 자식 4, 같은 대상 0.12초, 프레임 피해 상한), 무작위는 전역 rng | 무한 연쇄·프레임 폭주를 막고 봇·테스트가 결정적이게 |
+| u0.16.0 | 유물 = `unique` 등급 + `relic: true`(표시 "유물", 색 키 `relic`) | 세이브·골든 형식을 바꾸지 않고 드랍 경로만 나눈다 |
+| u0.16.0 | 반응은 들어오는 원소 상태를 더해 먼저 판정 | 기존 독성 폭발이 독+불을 먼저 지워 역병 불꽃이 막혔다 |
+| u0.16.0 | 조합 발견은 `Profile.Combos`, 비어 있으면 저장 안 함 | 웹 세이브와 같은 모양 유지 |

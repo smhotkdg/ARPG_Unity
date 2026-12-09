@@ -29,6 +29,8 @@ namespace Game.Runtime.UI
 
         JsDict<string> Keymap => g.Input.Keymap ?? Keybinds.KeymapOf(g.Profile.Settings.ControlMode ?? "action", g.Profile.Settings.Keybinds);
         string KeyOf(string action) => Keybinds.KeyLabel(Keymap.Get(action));
+        /// <summary>u0.16.0 연쇄 스킬 툴팁: 원소·체인 변형·조합 후보</summary>
+        static string CascadeTip(SkillDef def) { var l = CascadeText.SkillLines(def); return l.Count == 0 ? "" : "\n" + string.Join("\n", l); }
         List<string> SkillKeyLabels() => Keybinds.SKILL_ACTIONS.Select(KeyOf).ToList();
 
         public void RefreshKeys()
@@ -156,7 +158,7 @@ namespace Game.Runtime.UI
                     v.SetLook(SkillArt.Glyph(id), def.Name, sl.KeyLabel, SkillArt.BgOf(id));
                     v.SetRank(n > 0 ? JsFmt.Num(n) : "");
                     v.SetTip(locked ? $"{def.Name} — 지금 무기로는 쓸 수 없습니다 ({(def.Tag == "ranged" ? "원거리 전용" : "근접 무기 전용")})"
-                        : $"{def.Name} (기력 {JsFmt.Num(def.Mana ?? 0)}) — {Skills.DescribeSkill(id, run.Cards, p.EquipCards)}\n\n강화 출처\n· 카드 {JsFmt.Num(n)}장");
+                        : $"{def.Name} (기력 {JsFmt.Num(def.Mana ?? 0)}) — {Skills.DescribeSkill(id, run.Cards, p.EquipCards)}{CascadeTip(def)}\n\n강화 출처\n· 카드 {JsFmt.Num(n)}장");
                 }
                 else { v.SetLook("", "", sl.KeyLabel, null); v.SetRank(""); v.SetAvail("Empty"); v.SetTip("빈 슬롯"); }
             }

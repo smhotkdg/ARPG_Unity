@@ -78,3 +78,11 @@
 
 ## 11. MCP 서버(HTTP 8080) 연결 거부 (u0.14.0)
 - Claude Code의 UnityMCP 등록(HTTP)이 ECONNREFUSED. 에디터 쪽 브리지(stdio용 TCP 6400)는 살아 있어 그쪽에 직접 명령을 보내 진행했다(progress.md 메모).
+
+## 12. 유물 그림 `relic_<id>` 없음 (u0.16.0)
+- 유물 17개(무기 8 · 반지 9)의 그림 원본이 없다. 지금은 바탕 아이템 그림 + 유물 색 테두리.
+- **풀기 (사용자)**: `Art/Overrides/relic_<id>.png`를 넣으면 바로 쓰인다 (id 목록은 docs/reports/u0.16.0.md §1).
+
+## 13. 헤드리스 테스트 DLL 실행 거부 (u0.16.0)
+- `tools/simcheck/build-tests.sh`로 만든 `simtests.dll`을 dotnet이 열 때 "액세스가 거부되었습니다" (새로 만든 DLL을 Windows 보안이 막는 것으로 보임). `build-tests.sh`는 EditMode의 Unity 의존 테스트도 함께 컴파일하려다 실패한다.
+- 대신 에디터 Test Runner(브리지 `run_tests`)로 돌렸다. 컴파일 검사 `build.sh`·`build-runtime.sh`는 그대로 된다.

@@ -88,6 +88,7 @@ namespace Game.Sim
                 }
                 else if (Time - m.PatternData.Get("backFx", -9) > 0.5) { m.PatternData["backFx"] = Time; Fx.FloatingText(m.X, m.Y, m.View.Height + 4, "빈틈!", "#ffe080", 12); }
             }
+            if (m.ShockedUntil > Time) vuln *= 1 + CascadeData.Status("shocked", "damageTakenPct", 10) / 100;   // u0.16.0 감전
             var stg = Combat.IsStaggered(m.Stagger, Time) ? 1 + CC("stagger", "damageTakenPct") / 100 : 1;
             var dmg = Math.Max(1, JsMath.Round(amount * m.DamageTakenMul * vuln * stg));
             var hpBefore = m.Hp;

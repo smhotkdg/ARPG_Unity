@@ -81,7 +81,16 @@ namespace Game.Core
         public ProcMeta Proc;
         public ConvertMeta Convert;
     }
-    public class UniqueDef { public string Id, Name, Base, Flavor; public List<Effect> Effects = new List<Effect>(); public double? MinDepth; }
+    public class UniqueDef
+    {
+        public string Id, Name, Base, Flavor; public List<Effect> Effects = new List<Effect>(); public double? MinDepth;
+        /// <summary>u0.16.0 유물 등급(연쇄 무기·반지): 일반 유니크 드랍에서는 빠지고 유물 드랍(깊이 2+·보스·도박·수집가)으로만 나온다</summary>
+        public bool? Relic;
+        /// <summary>u0.16.0 연쇄 동작: { on: main|skill|kill|struck|cascade, chance, element, pct, mods: [ChainMod], … } 또는 special</summary>
+        public JObject Mechanics;
+        /// <summary>그림 키 (relic_&lt;id&gt;)</summary>
+        public string Art;
+    }
 
     public class MonsterDash { public double MinRange, MaxRange, Telegraph, Speed, Distance, Cooldown, DamageMul; }
     public class MonsterBomb { public double Trigger, Fuse, Radius, DamageMul; }
@@ -115,6 +124,15 @@ namespace Game.Core
         public JsDict<double> Params = new JsDict<double>();
         public bool? Hidden;
         public List<string> StatParams;
+        /// <summary>u0.16.0 연쇄: 원소(lightning·fire·cold·poison·bleed·water·curse·physical)와 체인 변형 목록</summary>
+        public string Element;
+        public List<ChainMod> Mods;
+    }
+    /// <summary>u0.16.0 체인 변형 { "mod": "chain", "n": 3, … } — chain·bounce·split·spread·detonate·tether·echo·pull. 빈 값은 cascade.json mods 기본값</summary>
+    public class ChainMod
+    {
+        public string Mod; public double? N, Range, Radius, Pct, Delay, Mul, Interval, Force, Share;
+        public ChainMod Clone() => (ChainMod)MemberwiseClone();
     }
     /// <summary>스킬 강화 카드: num(수치, 중첩) / variant(변형, 그룹 배타)</summary>
     public class SkillCardDef

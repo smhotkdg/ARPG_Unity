@@ -132,6 +132,17 @@ namespace Game.Sim
             };
             World.PlayerDied += OnPlayerDied;
             World.PlayerHitMonster += (m, _) => Procs.Trigger("hit", m);
+            // u0.16.0 연쇄: 유물 반지 발동(처치·피격)과 조합 발견 기록
+            World.MonsterKilled += m => { if (World.Cascade.Items.Count > 0) World.Cascade.OnItemTrigger("kill", m); };
+            World.PlayerDamaged += _ => { if (World.Cascade.Items.Count > 0) World.Cascade.OnItemTrigger("struck", null); };
+            World.Cascade.ComboKnown = id => Profile.Combos.Contains(id);
+            World.Cascade.ComboFound += id =>
+            {
+                if (Profile.Combos.Contains(id)) return;
+                Profile.Combos.Add(id); Persist();
+                var c = CascadeData.GetCombo(id);
+                Toast?.Invoke($"📖 새 조합 발견: {c?.Name ?? id} — 도감(K) › 조합", 3500);
+            };
             World.PlayerDamaged += _ => Procs.Trigger("struck");
             World.PlayerDamaged += _ => { if (ChannelStart != null) CancelChannel("피격 — 탈출 취소"); };
             SyncEquipCards();
@@ -346,6 +357,7 @@ namespace Game.Sim
                 var prm = Resonance.GetResonance("moonlit_treasury").Params;
                 drops.Add(Drop.Of("gold", null, JsMath.Round(rng.Int(prm["goldMin"], prm["goldMax"]) * (1 + s.GoldFind / 100))));
             }
+            RollRelic(m, cat, drops);
             var avoid = new List<AvoidCircle>();
             if (m.IsBoss)
             {
@@ -358,6 +370,20 @@ namespace Game.Sim
             if (m.IsElite) Run.ElitesKilled++;
             if (m.IsBoss && Weapons.WeaponTag(Run.Equipment) == "ranged") Run.BossKilledWithBow = true;
             if (m.IsBoss) OnBossKilled(m);
+        }
+        /// <summary>u0.16.0 유물(연쇄 무기·반지): 깊이 2부터, 정예는 드물게, 보스는 반드시 (cascade.json drops)</summary>
+        void RollRelic(Monster m, string cat, List<Drop> drops)
+        {
+            if (Run.Depth < CascadeData.Drop("minDepth", 2) || m.Breakable != null) return;
+            var chance = m.IsBoss ? CascadeData.Drop("boss", 1) : m.IsElite ? CascadeData.Drop("elite", 0) : CascadeData.Drop("normal", 0);
+            var count = m.IsBoss ? (int)CascadeData.Drop("bossCount", 1) : 1;
+            if (chance <= 0) return;
+            for (int i = 0; i < count; i++)
+            {
+                if (chance < 1 && !rng.Chance(chance)) continue;
+                var it = Game.Core.Items.CreateRelic(rng, Run.Depth);
+                if (it != null) drops.Add(Drop.Of("item", it));
+            }
         }
         void OnBossKilled(Monster m)
         {

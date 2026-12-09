@@ -40,7 +40,7 @@ namespace Game.Sim
 
         static Dictionary<string, string> RARITY_CSS = new Dictionary<string, string>
         {
-            ["normal"] = "#d8d8d8", ["magic"] = "#6f8cff", ["rare"] = "#ffe14a", ["unique"] = "#c8853c",
+            ["normal"] = "#d8d8d8", ["magic"] = "#6f8cff", ["rare"] = "#ffe14a", ["unique"] = "#c8853c", ["relic"] = "#ff5ad0",
             ["runeword"] = "#d4af37", ["rune"] = "#ff8c1a", ["socket"] = "#a8a8a8", ["consumable"] = "#5fd08a",
         };
         public static string RarityCss(string key) => key != null && RARITY_CSS.TryGetValue(key, out var c) ? c : "#d8d8d8";
