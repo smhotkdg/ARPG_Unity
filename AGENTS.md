@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.13.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.13.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -46,6 +46,7 @@ Assets/_Project/
   World/Prefabs/     월드 프리팹 (Player·Monster·Boss·Loot·Fx_*…) ← 모양의 원본    World/WorldPrefabs.asset  종류 ID → 프리팹 (+ 몬스터·이펙트별 변형)
   Settings/Feel/     FeelSettings(흔들림·히트스톱·숫자·카메라)·AudioMix·HandRigFeel — 손맛 값은 여기 (코드 상수 없음)
   Art/Overrides/     교체 그림 <키>.png (ArtLib 1순위)   Art/Placeholders/  Tools/Art/Export Placeholders 결과   Art/Tiles/  타일·TileSet·Palette
+  Scripts/EditorBootstrap/  필수 패키지 지킴이 (Game.PackageGuard, 참조 없음 — manifest에서 빠진 ugui 등을 되살림)
   Scripts/Editor/    에디터 도구 (Game.Editor): 동기화 메뉴, PixelArtImporter, 프로젝트 설정
   Data/              웹 src/data/*.json 동기화본 (직접 수정 금지)
   Art/               웹 assets/sprites 동기화본 (직접 수정 금지, 임포트 설정은 코드)
@@ -88,6 +89,7 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - **손 리그**: `Tools/Art/Hand Rig Editor` → 저장 = `Data/Overrides/handAnims.json`(원본과 다른 부분만).
 - **성능**: `Tools/Perf/Start Recording` → `Tools/Perf/Game GC by Section`(게임 쪽만), 콘솔 `perf <초>`(프레임 전체). 새 매 프레임 코드는 할당하지 않게 쓴다(LINQ·new 목록·문자열 보간 피하기).
 - **빌드**: `Tools/Build/Windows (IL2CPP x64)`(모듈 없으면 Mono로) → `ARPG.exe -smoke -batchmode -nographics` → `smoke.json` ok. 빌드는 `Game.unity`를 쓰고 Player Settings(화면 크기 등)는 바꾸지 않는다.
+- **패키지**: pull은 에디터를 닫고. 필수 패키지 목록은 `Scripts/EditorBootstrap/RequiredPackages.cs`(asmdef `Game.PackageGuard`, 참조 없음 — 다른 코드가 컴파일 실패해도 돈다). 필수 패키지를 manifest에 추가·변경하면 이 목록도 같이 고친다.
 - **런타임 코드에 에디터 전용 API**(`UnityEditor.*`, `alphaIsTransparency` 등)는 `#if UNITY_EDITOR`로 감싼다. `bash tools/simcheck/build-runtime.sh`가 빌드 조건으로 검사한다.
 
 ## 3. Core 이식 원칙 (U1)

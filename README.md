@@ -20,6 +20,16 @@ cd ../ARPG_web && npm install
 
 다른 경로에 두었다면 `tools/paths.json`의 `webRepo`만 고치면 됩니다. Unity 에디터 경로는 `tools/unity-path.json`.
 
+## 다른 PC에서 받기 (패키지)
+
+- **pull·clone은 Unity 에디터를 닫고 한다.** 에디터를 연 채로 pull 하면 Package Manager가 예전 해석 결과로 `Packages/manifest.json`을 다시 써서
+  `com.unity.ugui`(uGUI + TextMeshPro) 같은 줄이 지워질 수 있다 → `TextMeshPro could not be found` 컴파일 오류.
+- 같은 Unity 버전(`ProjectSettings/ProjectVersion.txt`, 지금 6000.6.12f1)으로 연다. `com.unity.ugui`는 에디터 내장 패키지라 버전이 에디터마다 다르다.
+- 그래도 빠지면 `Game.PackageGuard`(`Assets/_Project/Scripts/EditorBootstrap/`)가 에디터를 열 때 빠진 필수 패키지를 manifest에 되살리고 다시 해석한다.
+  이 어셈블리는 아무것도 참조하지 않아 나머지 코드가 컴파일되지 않아도 돈다. 손으로는 `Tools/Packages/Check Required Packages`.
+  Safe Mode 창이 뜨면 **Ignore**로 들어가야 이 스크립트가 돈다.
+- 직접 고치기: `git checkout -- Packages/manifest.json Packages/packages-lock.json` 후 에디터를 다시 연다.
+
 ## 도구
 
 ```bash

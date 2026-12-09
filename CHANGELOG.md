@@ -5,6 +5,33 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.13.1] — 2026-12-09 — 다른 PC에서 pull 했을 때 ugui·TextMeshPro 패키지가 빠지는 문제
+
+### 요청 배경
+- 다른 PC에서 pull 하면 TextMeshPro·uGUI 패키지가 설치되지 않아 `TextMeshPro could not be found` 컴파일 오류가 났다.
+
+### 원인
+- 커밋된 `Packages/manifest.json`에는 `com.unity.ugui` 2.6.0이 있다. 그런데 에디터를 연 채로 u0.9.0 → u0.13.0을 pull 했더니
+  Package Manager가 캐시에 남은 예전 해석 결과(ugui 없음)로 manifest·lock을 다시 써서 ugui 줄이 지워졌다(에디터 로그: ugui가 한 번도 등록되지 않음).
+
+### 바뀐 것
+- `Packages/manifest.json`·`packages-lock.json`을 커밋된 상태(ugui 2.6.0 포함)로 되돌렸다.
+- `Assets/_Project/Scripts/EditorBootstrap/RequiredPackages.cs` + asmdef `Game.PackageGuard`(에디터 전용, **참조 없음**):
+  에디터를 열 때마다 manifest에 필수 패키지(ugui·inputsystem·newtonsoft-json·URP·2d.sprite·2d.tilemap·tilemap.extras·test-framework)가 있는지 보고,
+  빠졌으면 넣은 뒤 `Client.Resolve()`. ugui 버전은 그 에디터의 내장 패키지 버전을 읽는다. 메뉴 `Tools/Packages/Check Required Packages`.
+- README에 "다른 PC에서 받기", AGENTS §2·§2-3에 규칙 한 줄.
+
+### 구현 메모
+- 지킴이를 Game.Editor에 넣지 않은 이유: Game.Editor는 TMP를 참조하므로 ugui가 없으면 같이 컴파일되지 않는다. 참조 없는 별도 어셈블리만 그 상태에서도 돈다.
+- JSON 라이브러리(Newtonsoft는 패키지) 없이 정규식으로 `"dependencies": {` 뒤에 줄을 넣는다. 정리된 형식은 Package Manager가 다음에 쓸 때 맞춘다.
+- 사용자 쪽 MCP 패키지 줄은 여전히 커밋하지 않는다. 지킴이는 필수 목록에 없는 패키지는 건드리지 않는다.
+
+### 검증
+- `RequiredPackages.cs`를 Unity 6000.6.12f1 UnityEngine·UnityEditor DLL에 대고 csc로 컴파일 — 통과.
+- 에디터에서의 실제 동작(빠진 줄 되살리기)은 에디터를 다시 열어 확인해야 한다.
+
+---
+
 ## [u0.13.0] — 2026-12-09 — 디버그 콘솔·손 리그 편집 창·ADD 블렌드·줌 펀치·입력 테스트·성능·빌드
 
 ### 요청 배경
