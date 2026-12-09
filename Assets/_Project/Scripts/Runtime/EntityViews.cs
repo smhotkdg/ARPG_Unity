@@ -22,7 +22,7 @@ namespace Game.Runtime
         readonly Dictionary<int, SpriteRenderer> props = new Dictionary<int, SpriteRenderer>();
         readonly Dictionary<int, GameObject> fields = new Dictionary<int, GameObject>();
         public readonly Dictionary<int, LootView> Loot = new Dictionary<int, LootView>();
-        readonly List<(GameObject go, double left)> dying = new List<(GameObject, double)>();
+        readonly List<(GameObject go, double left, ActorView v)> dying = new List<(GameObject, double, ActorView)>();   // v = 번쩍임을 마저 풀 몸 (없으면 null)
         SpriteRenderer exitImg, sealedImg, targetRing; readonly List<SpriteRenderer> portalImgs = new List<SpriteRenderer>();
         TMPro.TextMeshPro exitLabel, sealedLabel; readonly List<TMPro.TextMeshPro> portalLabels = new List<TMPro.TextMeshPro>();
         readonly Dictionary<TMPro.TextMeshPro, Vector3> baseScale = new Dictionary<TMPro.TextMeshPro, Vector3>();
@@ -101,17 +101,17 @@ namespace Game.Runtime
                 if (rubble != null && m.Breakable != null)
                 {
                     v.Body.sprite = ArtLib.Code("brk_rubble_" + m.Breakable.Type); v.SetHp(0);
-                    dying.Add((v.Root, 8));
+                    dying.Add((v.Root, 8, v));
                 }
                 else if (corpse != null) StartCorpse(v, corpse);
-                else dying.Add((v.Root, 0.25));
+                else dying.Add((v.Root, 0.25, v));
             }
             for (int i = dying.Count - 1; i >= 0; i--)
             {
-                var (go, left) = dying[i]; left -= dt;
+                var (go, left, dv) = dying[i]; left -= dt;
                 if (!go) { dying.RemoveAt(i); continue; }
                 if (left <= 0) { UnityEngine.Object.Destroy(go); dying.RemoveAt(i); }
-                else dying[i] = (go, left);
+                else { dv?.TickFlash(dt); dying[i] = (go, left, dv); }   // 맞아 죽은 순간의 흰색 번쩍임이 시체에 남지 않게
             }
             // ---- 몬스터 투사체 ----
             SyncSet(proj, w.Projectiles, p => p.Id, p => PImg("Projectile", "arrow"), (p, sr) => { At(sr, p.X, p.Y, 1.5, 30); sr.transform.rotation = ActorView.Rot(ScreenAng(p.Vx, p.Vy)); });
@@ -178,9 +178,9 @@ namespace Game.Runtime
             // 시체: 넘어가며 사라짐 (over면 X2,Y2까지 날아간다)
             var go = v.Root; var dur = Math.Max(0.3, e.Ms / 1000);
             var from = go.transform.position; var to = e.Flag ? Coords.Tile(e.X2, e.Y2) : from;
-            var c = v.Parts.Corpse; if (c == null) { dying.Add((go, 0.25)); return; }
+            var c = v.Parts.Corpse; if (c == null) { dying.Add((go, 0.25, v)); return; }
             c.Init(v, from, to, (float)dur);
-            dying.Add((go, dur + 0.6));
+            dying.Add((go, dur + 0.6, v));
         }
 
         void SyncLoot(double dt, FxView fx)
@@ -283,7 +283,7 @@ namespace Game.Runtime
                 lv.Label.gameObject.SetActive(show); lv.LabelBg.enabled = show;
                 if (!show) continue;
                 // 라벨 상자 (l.X,l.Y 왼쪽 위, 크기 l.W×l.H) — 글자는 가운데
-                lv.LabelBg.transform.position = Coords.Screen(l.X + l.W / 2, l.Y + l.H / 2);
+                lv.LabelBg.transform.position = Coords.Screen(l.X, l.Y + l.H / 2);   // 흰 점 피벗 = 왼쪽 가운데
                 lv.LabelBg.transform.localScale = new Vector3(Coords.U(l.W), Coords.U(l.H), 1);
                 lv.Label.transform.position = Coords.Screen(l.X + l.W / 2, l.Y + l.H / 2);
             }
@@ -300,7 +300,7 @@ namespace Game.Runtime
                 }
                 WorldText.Set(ct.t, text);
                 ct.t.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2);
-                ct.bg.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
+                ct.bg.transform.position = Coords.Screen(c.X, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
             }
             if (labelLines == null) labelLines = Gfx.Make(root, "labelLines", 30498);
             labelLines.Clear();

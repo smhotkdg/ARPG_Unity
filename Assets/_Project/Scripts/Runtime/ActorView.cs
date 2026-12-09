@@ -189,7 +189,7 @@ namespace Game.Runtime
         /// <summary>트윈 진행 + 번쩍임 시간. rigScale: 리그가 정한 몸 배율·각도(트윈 중이 아니면 이 값을 쓴다)</summary>
         public void Tick(double dt, double? rigSx = null, double? rigSy = null, double? rigAngle = null)
         {
-            if (flashLeft > 0) { flashLeft -= dt; if (flashLeft <= 0) RestoreTint(); }
+            TickFlash(dt);
             for (int i = tweens.Count - 1; i >= 0; i--)
             {
                 var t = tweens[i];
@@ -206,6 +206,8 @@ namespace Game.Runtime
             Body.transform.localScale = new Vector3((float)(BaseScale * sx), (float)(BaseScale * sy), 1);
             Body.transform.localRotation = Rot(an);
         }
+        /// <summary>흰색 번쩍임 시간만 흘린다 — 죽은 뒤(시체·사라지는 중)에도 불러야 흰색이 풀린다</summary>
+        public void TickFlash(double dt) { if (flashLeft > 0) { flashLeft -= dt; if (flashLeft <= 0) RestoreTint(); } }
         public static Quaternion Rot(double phaserDeg) => Quaternion.Euler(0, 0, (float)-phaserDeg);
 
         /// <summary>방패 미라: 방패가 향한 방향(타일 각도, 라디안)</summary>
