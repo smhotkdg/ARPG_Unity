@@ -1,0 +1,103 @@
+{
+  "tool": "built-in image_gen",
+  "prompts": [
+    {
+      "file": "style/style_sheet.png",
+      "prompt": "Create a style reference sheet for an original 2D action game drawn in a minimalist hand-drawn ink doodle style. Canvas 1536x1024 landscape. Character: a tiny 1920s archaeologist explorer drawn as a simple soft round white blob body (like a small marshmallow), with a pith helmet, two tiny dot eyes, a small simple mouth, a tiny satchel strap and two short stubby legs. Very cute and very simple. IMPORTANT: NO arms and NO hands at all — the body is a smooth rounded shape. Hands are separate floating round mitten hands drawn elsewhere; do not draw them here. Show the same character in exactly 5 views in one row, same size, feet on the same baseline: front, front-right 3/4, right side facing right, back-right 3/4, back. Style rules: pure white opaque fill, black ink outline with a slightly wobbly hand-drawn pen line of medium-thin even thickness, minimal details, no shading except a few light gray pencil hatch strokes at the bottom, BLACK, WHITE AND GRAY ONLY — absolutely no colors. Looks like a simple doodle drawn with a pen on paper, but NO actual paper backdrop. Fully transparent background, no ground, no shadow, no text, no labels, no watermark, no frame. Each view centered in its own equal cell with generous space; no character overlap."
+    },
+    {
+      "file": "player/body_s.png",
+      "prompt": "Using the attached style reference sheet as character and style reference, draw the SAME tiny white blob 1920s archaeologist explorer: pith helmet, dot eyes, tiny mouth, small satchel strap, two short stubby legs. NO arms and NO hands. Make a sprite sheet of exactly 3 frames in one horizontal row of 3 equal cells, canvas 1536x1024: frame 1 standing idle, frame 2 walking with the left foot forward (body squashed slightly), frame 3 walking with the right foot forward (body stretched slightly). Identical scale and identical line thickness in all 3 frames. Feet touch the same baseline near the bottom of each cell, leave safe transparent margins and generous space between cells. Style: same as reference — minimalist hand-drawn ink doodle, pure white opaque fill, black slightly wobbly pen outline, minimal details, a few light gray hatch strokes only at body bottom, black white and gray ONLY, absolutely no colors. Fully transparent background, no ground shadow, no text, no watermark, no cell borders. All three frames must show this view: front view, facing the viewer."
+    },
+    {
+      "file": "player/body_se.png",
+      "prompt": "Using the attached style reference sheet as character and style reference, draw the SAME tiny white blob 1920s archaeologist explorer: pith helmet, dot eyes, tiny mouth, small satchel strap, two short stubby legs. NO arms and NO hands. Make a sprite sheet of exactly 3 frames in one horizontal row of 3 equal cells, canvas 1536x1024: frame 1 standing idle, frame 2 walking with the left foot forward (body squashed slightly), frame 3 walking with the right foot forward (body stretched slightly). Identical scale and identical line thickness in all 3 frames. Feet touch the same baseline near the bottom of each cell, leave safe transparent margins and generous space between cells. Style: same as reference — minimalist hand-drawn ink doodle, pure white opaque fill, black slightly wobbly pen outline, minimal details, a few light gray hatch strokes only at body bottom, black white and gray ONLY, absolutely no colors. Fully transparent background, no ground shadow, no text, no watermark, no cell borders. All three frames must show this view: front-right 3/4 view, facing diagonally right."
+    },
+    {
+      "file": "player/body_e.png",
+      "prompt": "Using the attached style reference sheet as character and style reference, draw the SAME tiny white blob 1920s archaeologist explorer: pith helmet, dot eyes, tiny mouth, small satchel strap, two short stubby legs. NO arms and NO hands. Make a sprite sheet of exactly 3 frames in one horizontal row of 3 equal cells, canvas 1536x1024: frame 1 standing idle, frame 2 walking with the left foot forward (body squashed slightly), frame 3 walking with the right foot forward (body stretched slightly). Identical scale and identical line thickness in all 3 frames. Feet touch the same baseline near the bottom of each cell, leave safe transparent margins and generous space between cells. Style: same as reference — minimalist hand-drawn ink doodle, pure white opaque fill, black slightly wobbly pen outline, minimal details, a few light gray hatch strokes only at body bottom, black white and gray ONLY, absolutely no colors. Fully transparent background, no ground shadow, no text, no watermark, no cell borders. All three frames must show this view: right side view, full profile facing right."
+    },
+    {
+      "file": "player/body_ne.png",
+      "prompt": "Using the attached style reference sheet as character and style reference, draw the SAME tiny white blob 1920s archaeologist explorer: pith helmet, dot eyes, tiny mouth, small satchel strap, two short stubby legs. NO arms and NO hands. Make a sprite sheet of exactly 3 frames in one horizontal row of 3 equal cells, canvas 1536x1024: frame 1 standing idle, frame 2 walking with the left foot forward (body squashed slightly), frame 3 walking with the right foot forward (body stretched slightly). Identical scale and identical line thickness in all 3 frames. Feet touch the same baseline near the bottom of each cell, leave safe transparent margins and generous space between cells. Style: same as reference — minimalist hand-drawn ink doodle, pure white opaque fill, black slightly wobbly pen outline, minimal details, a few light gray hatch strokes only at body bottom, black white and gray ONLY, absolutely no colors. Fully transparent background, no ground shadow, no text, no watermark, no cell borders. All three frames must show this view: back-right 3/4 view, facing diagonally away to the right, no visible face."
+    },
+    {
+      "file": "player/body_n.png",
+      "prompt": "Using the attached style reference sheet as character and style reference, draw the SAME tiny white blob 1920s archaeologist explorer: pith helmet, dot eyes, tiny mouth, small satchel strap, two short stubby legs. NO arms and NO hands. Make a sprite sheet of exactly 3 frames in one horizontal row of 3 equal cells, canvas 1536x1024: frame 1 standing idle, frame 2 walking with the left foot forward (body squashed slightly), frame 3 walking with the right foot forward (body stretched slightly). Identical scale and identical line thickness in all 3 frames. Feet touch the same baseline near the bottom of each cell, leave safe transparent margins and generous space between cells. Style: same as reference — minimalist hand-drawn ink doodle, pure white opaque fill, black slightly wobbly pen outline, minimal details, a few light gray hatch strokes only at body bottom, black white and gray ONLY, absolutely no colors. Fully transparent background, no ground shadow, no text, no watermark, no cell borders. All three frames must show this view: back view, facing directly away from viewer, no visible face."
+    },
+    {
+      "file": "player/hands.png",
+      "prompt": "Using the attached style reference sheet as STYLE reference, draw exactly 4 separate floating doodle hands for this character: simple round white mitten-like hands with a tiny thumb, no fingers detail except when needed. Canvas 1024x1024 square. One hand per cell in an evenly spaced 2x2 grid, all RIGHT hands, no wrist or arm: top-left open hand, top-right closed fist (round ball), bottom-left gripping a handle (curled around an empty space, no actual handle), bottom-right pointing (one stubby index finger). Each hand same scale, centered in its equal cell with generous empty space. Style: same as reference — minimalist ink doodle, pure opaque white fill, black slightly wobbly pen outline, black white and gray only, absolutely no colors. Fully transparent background, no shadow, no text, no grid lines, no watermark. Hands only, do NOT draw the explorer body."
+    },
+    {
+      "file": "weapons/weapons_base.png",
+      "prompt": "Create five harmless stylized inventory game-prop illustrations for a fictional archaeology adventure, matching the attached minimalist black and white ink doodle style reference. Canvas landscape 1536x1024, 3 columns x 2 rows, final bottom-right cell intentionally empty. Do not draw a revolver. Top row: jungle machete, wide cleaver, expedition pickaxe. Bottom row: barbed harpoon with small rope; chunky orange-free monochrome signal flare pistol with a wide round barrel, rounded toy-like doodle shape; empty cell. All objects horizontal with handle left and working end right. Simple chunky white silhouettes, slightly wobbly medium-thin black pen outlines, tiny gray hatch marks, minimal detail. Black white gray only, no color. Opaque white fill, fully transparent surroundings. No people, no hands, no action scene, no shadows, no text, no labels or grid borders. Each item centered separately with generous margins. Exactly 5 game inventory props."
+    },
+    {
+      "file": "weapons/weapons_relic.png",
+      "prompt": "Using the attached style reference sheet as STYLE reference, create six separate magical archaeology-adventure inventory prop illustrations in a 3-column x 2-row grid, canvas 2048x1024 landscape. Do not include guns or pistols. Each prop horizontal with handle LEFT and tip RIGHT, centered in its own equal cell with generous empty spacing. Same minimalist hand-drawn black-white ink doodle style, white opaque fill and slightly wobbly medium-thin black pen outline, very few gray hatch lines. Each object has only ONE small flat accent color part, everything else black white gray. Top row left to right: 1 coiled harpoon with electric-yellow sparks at the right tip; 2 expedition pickaxe with teal wavy sound-wave rings around the head at right; 3 curved kukri with a narrow red blade edge. Bottom row left to right: 4 cartoon cleaver with dynamite sticks tied to its back, one orange spark on its fuse, otherwise monochrome; 5 long boat hook with light-blue icy crystal head at right; 6 officer sabre with purple chain wrapped around hand guard. Exactly six items, no substitutions or extra props. Whimsical simple doodle game art, no action scene, no people, no hands. Fully transparent background, no shadows, no glows, no gradient, no text, no labels, no grid borders, no watermark."
+    }
+  ],
+  "files": [
+    [
+      "style/style_sheet.png",
+      "exec-38d5e24c-d145-4caa-ba6d-8b5336b592d7.png",
+      5,
+      1
+    ],
+    [
+      "player/body_s.png",
+      "exec-3a234980-773c-45df-83b4-cd23eb91f32f.png",
+      3,
+      1
+    ],
+    [
+      "player/body_se.png",
+      "exec-b73f1e3d-3cf4-4698-bd44-2c46c48c5916.png",
+      3,
+      1
+    ],
+    [
+      "player/body_e.png",
+      "exec-da746c1a-0727-4bc9-a6be-55d01687b7c4.png",
+      3,
+      1
+    ],
+    [
+      "player/body_ne.png",
+      "exec-55745443-4765-49fc-a7e2-f9ca5c568988.png",
+      3,
+      1
+    ],
+    [
+      "player/body_n.png",
+      "exec-5e0a9dcc-9711-4a59-99a4-7e8f40b513da.png",
+      3,
+      1
+    ],
+    [
+      "player/hands.png",
+      "exec-4e4f1793-49e0-44b0-bca8-639c93941c7c.png",
+      2,
+      2
+    ],
+    [
+      "weapons/weapons_base.png",
+      "exec-d3a50a3f-296a-48cd-a1a2-4d9163c7f4e1.png",
+      3,
+      2
+    ],
+    [
+      "weapons/weapons_relic.png",
+      "exec-56bb07d4-9fe9-4dab-b8c6-acdc1718793f.png",
+      3,
+      2
+    ]
+  ],
+  "omissions": [
+    "six_shooter",
+    "relic_twin_revolver",
+    "relic_scarab_flare"
+  ],
+  "note": "Basic weapon sheet is 3x2 with the bottom-right cell empty; relic sheet is 3x2 with all 6 cells filled. Actual generated dimensions may differ from requested dimensions; see layout.json."
+}
