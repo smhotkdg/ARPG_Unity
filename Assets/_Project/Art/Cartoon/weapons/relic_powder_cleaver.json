@@ -1,0 +1,15 @@
+{
+  "key": "relic_powder_cleaver",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    63,
+    533,
+    446,
+    227
+  ],
+  "stroke": 3.0
+}

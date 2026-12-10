@@ -180,7 +180,7 @@ namespace Game.Runtime.UI
             {
                 var left = f.Until - Time.time;
                 if (left <= 0) { Hud.V.ReleaseFeed(f.L); feed.Remove(f); continue; }
-                var wp = basePos + new Vector3(0, Coords.U(p.View.Height + 26 + f.Slot * 15), 0);
+                var wp = basePos + new Vector3(0, Coords.U(g.PlayerView.Height - g.PlayerView.BodyOffsetY + 26 + f.Slot * 15), 0);
                 var pp = Root.ScreenToPanel(Camera.main.WorldToScreenPoint(wp));
                 UiRoot.Place(f.L.Rect, new Vector2(pp.x - 150, pp.y - 16));
                 f.L.SetAlpha(Mathf.Clamp01(left / 0.3f));

@@ -39,13 +39,19 @@ namespace Game.Runtime
             if (label) labelAuthored = label.transform.localPosition;
         }
 
-        /// <summary>몸 그림 높이(px)에 맞춰 체력바·이름표를 둔다</summary>
-        public void SetHeight(double heightPx)
+        /// <summary>체력바가 몸 그림 윗변 위로 떨어진 간격 (px)</summary>
+        public const double HpGapPx = 8, LabelGapPx = 22;
+        /// <summary>몸 그림 높이(px, 고정)에 맞춰 체력바·이름표를 둔다. bodyOffsetY = 몸의 세로 이동(px, 아래 +) — u0.16.1 몸을 따라간다</summary>
+        public void SetHeight(double heightPx, double bodyOffsetY = 0)
         {
             Capture();
-            if (hpBar) hpBar.localPosition = hpAuthored + Coords.Screen(0, -heightPx - 8);
-            if (label) label.transform.localPosition = labelAuthored + Coords.Screen(0, -heightPx - 22);
+            if (hpBar) hpBar.localPosition = hpAuthored + Coords.Screen(0, bodyOffsetY - heightPx - HpGapPx);
+            if (label) label.transform.localPosition = labelAuthored + Coords.Screen(0, bodyOffsetY - heightPx - LabelGapPx);
         }
+        /// <summary>체력바 높이 (루트 기준 px, 위로 +) — 테스트·도구용</summary>
+        public double HpBarHeightPx => hpBar ? hpBar.localPosition.y * Coords.PPU : 0;
+        /// <summary>프리팹에서 옮긴 체력바 높이 (px, 위로 +)</summary>
+        public double HpAuthoredPx { get { Capture(); return hpAuthored.y * Coords.PPU; } }
         public void SetHpVisible(bool hp, bool stagger)
         {
             if (hpBg) hpBg.enabled = hp; if (hpFill) hpFill.enabled = hp;

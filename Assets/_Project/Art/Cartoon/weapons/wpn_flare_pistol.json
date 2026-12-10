@@ -1,0 +1,15 @@
+{
+  "key": "wpn_flare_pistol",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_base",
+  "rect": [
+    566,
+    634,
+    400,
+    245
+  ],
+  "stroke": 3.0
+}

@@ -384,13 +384,41 @@ namespace Game.Runtime
             mainHand.enabled = !hide; offHand.enabled = !hide;
             if (ArtLib.IsCartoon)
             {
-                var mh = ArtLib.CartoonHand(HandPose(true, showW, false)); var oh = ArtLib.CartoonHand(HandPose(false, showW, useSup));
+                // u0.16.1 카툰 손: 무기를 들면 늘 주먹(fist)을 쥐는 점 가운데에, 무기 각도로 회전 + 왼쪽 반원이면 y배율 −1 (엄지 위)
+                // 맨손 = open (각도 0, 몸 좌우 방향) · 상호작용·조준 보조 = point. 크기 = 몸통 높이 × CartoonHandScale
+                var mPose = showW ? "fist" : HandPose(true, false, false);
+                var oPose = useSup ? "fist" : HandPose(false, showW, false);
+                var mh = ArtLib.CartoonHand(mPose); var oh = ArtLib.CartoonHand(oPose);
                 mainHand.sprite = mh ?? ArtLib.Code("hand_fist"); offHand.sprite = oh ?? ArtLib.Code("hand_fist");
-                mainHand.flipX = side < 0; offHand.flipX = side < 0;
+                var bodyH = v.Height;
+                if (!showW && idleMode)
+                {
+                    // 맨손 쉬는 자리: 몸통 옆 가장자리 바로 바깥, 몸통 높이 45~55%
+                    var edge = (v.HalfWidth * 0.92 + bodyH * F.CartoonHandScale * 0.35) / S;
+                    var hy = bodyY / S - bodyH * 0.5 / S;
+                    var sw2 = run ? Math.Sin(bodyFrame / (double)Math.Max(1, (int)meta["anims"]["run"]) * Math.PI * 2) * bodyH * 0.05 / S : Math.Sin(t * Math.PI * 2 * (double)R["idle"]["breathHz"]) * bodyH * 0.02 / S;
+                    mx = JsMath.Round(bodyX / S + side * edge); my = JsMath.Round(hy + sw2);
+                    ox = JsMath.Round(bodyX / S - side * edge); oy = JsMath.Round(hy - sw2);
+                }
+                bool flipY = CartoonGrip.LeftHalf(wAng);   // 무기 자신의 각도로 (조준 반전 지연과 무관하게 엄지가 늘 위)
+                void PlaceHand(SpriteRenderer sr, bool grip, double x, double y)
+                {
+                    var k = CartoonGrip.HandScale(bodyH, F.CartoonHandScale, sr.sprite);
+                    sr.transform.localPosition = L(x * S, y * S);
+                    if (grip) { sr.flipX = false; sr.transform.localRotation = ActorView.Rot(wAng); sr.transform.localScale = new Vector3(k, flipY ? -k : k, 1); }
+                    else { sr.flipX = side < 0; sr.transform.localRotation = Quaternion.identity; sr.transform.localScale = new Vector3(k, k, 1); }
+                }
+                PlaceHand(mainHand, showW, mx, my);
+                GripLocal = showW ? L(mx * S, my * S) : (Vector3?)null; SupportLocal = useSup ? L(ox * S, oy * S) : (Vector3?)null;
+                PlaceHand(offHand, useSup, ox, oy);
             }
-            // 주먹 그림 피벗 = 가운데
-            mainHand.transform.localPosition = L(mx * S, my * S); mainHand.transform.localScale = Vector3.one * (float)S;
-            offHand.transform.localPosition = L(ox * S, oy * S); offHand.transform.localScale = Vector3.one * (float)S;
+            else
+            {
+                // 주먹 그림 피벗 = 가운데
+                mainHand.transform.localPosition = L(mx * S, my * S); mainHand.transform.localScale = Vector3.one * (float)S;
+                offHand.transform.localPosition = L(ox * S, oy * S); offHand.transform.localScale = Vector3.one * (float)S;
+                mainHand.transform.localRotation = Quaternion.identity; offHand.transform.localRotation = Quaternion.identity;
+            }
             var showOff = OffId != null && !hide && !TwoHandGrip;
             offImg.enabled = showOff;
             if (showOff)
@@ -403,9 +431,9 @@ namespace Game.Runtime
                 offImg.transform.localScale = new Vector3((float)(side < 0 ? -S : S), (float)S, 1);
                 if (P["offFlash"] > 0.3) { v.TintFill(offImg, true); offTinted = true; } else if (offTinted) { v.TintFill(offImg, false); offTinted = false; }
             }
-            // 그리는 순서 (SortingGroup 안): 앞 = 무기 1 · 보조구 2 · 보조 손 3 · 주 손 4 · 빛 5 / 뒤 = 빛 −5 · 주 손 −4 · 보조 손 −3 · 보조구 −2 · 무기 −1
-            if (front) { weaponImg.sortingOrder = 1; offImg.sortingOrder = 2; offHand.sortingOrder = 3; mainHand.sortingOrder = 4; glowImg.sortingOrder = 5; }
-            else { glowImg.sortingOrder = -5; mainHand.sortingOrder = -4; offHand.sortingOrder = -3; offImg.sortingOrder = -2; weaponImg.sortingOrder = -1; }
+            // 그리는 순서 (SortingGroup 안, u0.16.1): 몸 앞·뒤는 그대로, 그 안에서 무기 → 손 (손이 늘 자기 무기 위) — CartoonGrip.Order
+            var ord = CartoonGrip.Order(front);
+            weaponImg.sortingOrder = ord.weapon; glowImg.sortingOrder = ord.glow; offImg.sortingOrder = ord.offImg; offHand.sortingOrder = ord.offHand; mainHand.sortingOrder = ord.mainHand;
             // 궤적 점
             if (wd != null && wm != null && !hide && trailPoses.Count > 0)
             {
@@ -455,6 +483,9 @@ namespace Game.Runtime
         public Vec TipWorld() { if (lastTipLocal == null || !weaponVisible) return null; var r = Coords.ToScreen(v.Root.transform.position); return new Vec(r.X + lastTipLocal.Value.x, r.Y + lastTipLocal.Value.y); }
         public Vec GripWorld() { if (!mainHand.enabled) return null; var r = Coords.ToScreen(v.Root.transform.position); var h = Coords.ToScreen(mainHand.transform.localPosition); return new Vec(r.X + h.X, r.Y + h.Y); }
         public double Aim => aimDeg;
+        /// <summary>u0.16.1 이번 프레임 쥐는 점·보조 쥐는 점 (루트 로컬, 카툰일 때) — 검사용</summary>
+        public Vector3? GripLocal, SupportLocal;
+        public SpriteRenderer MainHandSr => mainHand; public SpriteRenderer OffHandSr => offHand; public SpriteRenderer WeaponSr => weaponImg;
         public bool Front => front; public bool Mirrored => mirrored; public bool Flip => flip; public string Draw => draw; public double Carry => carryK;
         public string FacingKey => $"{lastBodyAnim}_{draw}_{bodyFrame}";
 

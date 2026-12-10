@@ -183,7 +183,7 @@ namespace Game.Runtime
             Fx.OnRigPlay = (a, ms) => Rig?.Play(a, ms.HasValue ? ms.Value / 1000 : (double?)null);
             Fx.OnRigFire = () => Rig?.Fire();
             Fx.OnRigPlayRc = k => Rig?.PlayRc(k);
-            Hazards = new HazardView(s, worldRoot);
+            Hazards = new HazardView(s, worldRoot) { PlayerHeight = () => PlayerView != null ? PlayerView.Height - PlayerView.BodyOffsetY : 60 };
             Fx.LootAt = (x, y) => { foreach (var g in s.Loot.Items) if (Math.Abs(g.X - x) < 0.05 && Math.Abs(g.Y - y) < 0.05) return true; return false; };
             MakePlayerView();
             var w = s.World;
@@ -268,6 +268,8 @@ namespace Game.Runtime
                 Rig.OnImpact = (name, tip) => { if (tip != null) { var t = Iso.ScreenToTile(tip.X, tip.Y); w.Fx.Dust(t.X, t.Y, 4, 0.6, dust); } };
             }
             else Rig = null;
+            // u0.16.1 고정 높이: s 대기 프레임 기준 (카툰이면 카툰 몸통)
+            PlayerView.RefreshHeight(ArtLib.CartoonBody("s", 0) ?? ArtLib.Chibi("idle_s_0"));
             SyncEquipment();
         }
 

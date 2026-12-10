@@ -1,0 +1,15 @@
+{
+  "key": "wpn_rusty_cleaver",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_base",
+  "rect": [
+    557,
+    201,
+    422,
+    183
+  ],
+  "stroke": 4.0
+}

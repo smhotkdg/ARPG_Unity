@@ -1,0 +1,15 @@
+{
+  "key": "relic_tesla_harpoon",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    62,
+    161,
+    501,
+    200
+  ],
+  "stroke": 3.0
+}

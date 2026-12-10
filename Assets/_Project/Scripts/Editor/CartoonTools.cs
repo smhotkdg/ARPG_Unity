@@ -80,7 +80,7 @@ namespace Game.EditorTools
                 var screenPerOut = (double?)Get("screenPxPerOutPx") ?? 0; // 처리 결과 1px가 1080p 화면에서 몇 px인가
                 foreach (var (name, rect) in asg.found)
                 {
-                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, pivot);
+                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, pivot, 2, (bool?)Get("cleanHalo") ?? true);
                     if (cell.Empty) { rows.Add(new Row { Sheet = file, Category = cat, Key = name, State = "없음", Note = "빈 칸" }); continue; }
                     var img = cell.Image;
                     var stroke = InkStroke.Measure(img);

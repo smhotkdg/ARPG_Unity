@@ -17,6 +17,9 @@ namespace Game.Runtime
         readonly FxPool pool;
         double clock;
 
+        /// <summary>u0.16.1 플레이어 몸 높이(px, 화면 그림 기준 — ActorView.Height). 없으면 Sim 값</summary>
+        public Func<double> PlayerHeight;
+        double PH(Game.Sim.Actor p) => PlayerHeight != null ? PlayerHeight() : p.View.Height;
         public HazardView(GameSession s, Transform parent)
         {
             this.s = s;
@@ -144,7 +147,7 @@ namespace Game.Runtime
             var ch = s.ChannelProgress;
             if (ch != null)
             {
-                var pl = w.Player; var sp = S(pl.X, pl.Y); var cy = sp.Y - pl.View.Height - 18;
+                var pl = w.Player; var sp = S(pl.X, pl.Y); var cy = sp.Y - PH(pl) - 18;
                 gaugeG.StrokeCircle(sp.X, cy, 16, 5, 0x000000, 0.6);
                 gaugeG.StrokeArc(sp.X, cy, 16, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ch.Value, 4, 0x8fd8ff, 1);
             }
@@ -225,7 +228,7 @@ namespace Game.Runtime
                         uint[] cols = { 0x9a8060, 0xffe0a0, 0xffc060, 0xff8a30 }; var col = cols[Math.Min(3, st)];
                         g.FillEllipse(sp.X, sp.Y, 50 + st * 10, 25 + st * 5, col, 0.12 + st * 0.08);
                         var frac = rc.ChargeT / (double)RC["charge"]["maxSec"];
-                        g.StrokeArc(sp.X, sp.Y - p.View.Height - 14, 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac, 3, col, 0.9);
+                        g.StrokeArc(sp.X, sp.Y - PH(p) - 14, 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac, 3, col, 0.9);
                         var rr = RightClick.ChargeStrike(st).Radius;
                         g.StrokePoly(Fan(rr, (double)RC["charge"]["arcDeg"] / 2 * DEG, 16, true), true, 1.5, col, 0.6);
                         break;

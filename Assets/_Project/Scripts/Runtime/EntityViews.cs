@@ -67,6 +67,8 @@ namespace Game.Runtime
             var kind = m.Breakable != null ? "Breakable" : isBoss ? "Boss" : "Monster";
             var parts = pool.Spawn(WorldConfig.I.Prefabs.Monster(m.Def.Id, kind), null, m.Def.Id).GetComponent<ActorParts>();
             var v = new ActorView(parts, sp, scale, hpBar: !isBoss && m.Breakable == null, labelText: elite != null ? $"{elite.Name} {m.Def.Name}" : null, labelColor: "#8fb4ff", tint: tint, flying: m.Def.Behavior == "swarm", bigShadow: m.Def.Id == "cursed_high_priest");
+            // u0.16.1 개체별 고정 높이: 카툰 se 대기 프레임 기준 (프레임이 바뀌어도 체력바가 튀지 않게)
+            if (m.Breakable == null && ArtLib.HasMonsterFrames(m.Def.Id)) v.RefreshHeight(ArtLib.CartoonMonster(m.Def.Id, "se", 0));
             Monsters[m] = v;
             return v;
         }

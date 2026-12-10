@@ -1,0 +1,15 @@
+{
+  "key": "wpn_harpoon",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_base",
+  "rect": [
+    49,
+    681,
+    455,
+    190
+  ],
+  "stroke": 5.0
+}

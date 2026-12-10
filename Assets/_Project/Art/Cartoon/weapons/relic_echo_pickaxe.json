@@ -1,0 +1,15 @@
+{
+  "key": "relic_echo_pickaxe",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    665,
+    108,
+    441,
+    263
+  ],
+  "stroke": 2.0
+}

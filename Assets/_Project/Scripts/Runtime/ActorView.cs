@@ -22,6 +22,8 @@ namespace Game.Runtime
         readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock();
         public readonly double BaseScale;
         public double Height;
+        /// <summary>u0.16.1 몸 그림 반폭 (px, 고정 높이와 같은 기준 프레임) — 맨손 쉬는 자리</summary>
+        public double HalfWidth;
         readonly bool flying;
         readonly float bob = UnityEngine.Random.value * Mathf.PI * 2;
         Color? baseTint, statusTint;
@@ -69,7 +71,8 @@ namespace Game.Runtime
             if (authored != null) sprite = authored;
             Body.sprite = sprite;
             if (FlashMat != null) Body.sharedMaterial = FlashMat;
-            Height = sprite != null ? (sprite.rect.height - sprite.pivot.y) * scale : 60;
+            Height = MeasureHeightPx(sprite, scale);
+            HalfWidth = sprite != null ? sprite.bounds.extents.x * scale * Coords.PPU : 16;
             baseTint = tint;
             parts.ShowHpBar(hpBar);
             if (hpBar)
@@ -83,6 +86,22 @@ namespace Game.Runtime
             RestoreTint();
         }
 
+        /// <summary>u0.16.1 몸 그림 윗변 높이(웹 px, 발 기준) = 보이는 윗변(가장 위 불투명 줄, 스프라이트 로컬 유닛) × 배율 × PPU.
+        /// 텍스처 px(rect)는 쓰지 않는다 — 카툰 그림은 PPU가 도트의 몇 배라 px 값이 몇 배로 커진다</summary>
+        public static double MeasureHeightPx(Sprite sprite, double scale) => sprite != null ? SpriteTop.Units(sprite) * scale * Coords.PPU : 60;
+        /// <summary>u0.16.1 고정 높이 다시 재기 (스타일 전환·그림 교체 때만). reference = 기준 프레임(몬스터 se 대기 · 플레이어 s 대기), 없으면 지금 몸 그림</summary>
+        public void RefreshHeight(Sprite reference = null)
+        {
+            var sp = reference != null ? reference : Body.sprite;
+            if (sp == null) return;
+            Height = MeasureHeightPx(sp, BaseScale);
+            HalfWidth = sp.bounds.extents.x * BaseScale * Coords.PPU;
+            Parts.SetHeight(Height, lastVy);
+        }
+        /// <summary>몸의 세로 이동(px, 아래 +): 돌진·띄우기·튀기·비행 흔들림. 체력바·이름표·방패가 따라간다 (잉크 떨림·찌그러짐은 제외)</summary>
+        public double BodyOffsetY => lastVy;
+        double lastVy;
+
         static void SetW(SpriteRenderer sr, double w) { var s = sr.transform.localScale; s.x = Coords.U(w); sr.transform.localScale = s; }
 
         public void SetPosition(double tx, double ty, double nowMs, double depthBias = 1)
@@ -94,7 +113,11 @@ namespace Game.Runtime
             double jx = 0, jy = 0;
             if (flashLeft > 0 && ArtLib.IsCartoon) { var f = (int)(nowMs / 50) * 7919 + (int)(bob * 1000); jx = (((f * 13) & 0x7fffffff) % 5 - 2) * 0.7; jy = (((f * 29) & 0x7fffffff) % 5 - 2) * 0.5; }
             Body.transform.localPosition = Coords.Screen(lunge.x + RigOffset.x + jx, lunge.y + bobY - Lift - Bob + RigOffset.y + jy);
+            // u0.16.1 체력바·이름표: 고정 높이 + 몸 세로 이동만 (잉크 떨림 jx·jy, 찌그러짐 배율은 따라가지 않는다)
+            var vy = lunge.y + bobY - Lift - Bob;
+            if (vy != lastVy || !heightPlaced) { lastVy = vy; heightPlaced = true; Parts.SetHeight(Height, vy); }
         }
+        bool heightPlaced;
         public Vector3 BodyLocalPx => new Vector3(Body.transform.localPosition.x * Coords.PPU, -Body.transform.localPosition.y * Coords.PPU, 0);
         public void SetFacing(double dx) { if (Math.Abs(dx) > 0.01) Body.flipX = dx < 0; }
         public void SetHp(double ratio)
@@ -239,7 +262,7 @@ namespace Game.Runtime
             }
             double dx = Math.Cos(tileAngle), dy = Math.Sin(tileAngle);
             double sx = (dx - dy) * 16, sy = (dx + dy) * 8; var l = JsMath.Hypot(sx, sy); if (l == 0) l = 1;
-            var by = -Body.transform.localPosition.y * Coords.PPU;
+            var by = lastVy;   // u0.16.1 몸 세로 이동만 (떨림 제외)
             shieldImg.transform.localPosition = Coords.Screen(sx / l * 13, sy / l * 7 - Height * 0.45 + by);
             shieldImg.flipX = sx < 0; shieldImg.color = new Color(1, 1, 1, down ? 0.45f : 1);
             shieldImg.sortingOrder = sy < 0 ? -5 : 5;

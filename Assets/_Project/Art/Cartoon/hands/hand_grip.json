@@ -1,0 +1,15 @@
+{
+  "key": "hand_grip",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/hands",
+  "rect": [
+    178,
+    763,
+    309,
+    335
+  ],
+  "stroke": 4.0
+}

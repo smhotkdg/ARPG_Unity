@@ -1,0 +1,15 @@
+{
+  "key": "wpn_rusty_machete",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_base",
+  "rect": [
+    48,
+    222,
+    455,
+    130
+  ],
+  "stroke": 4.0
+}

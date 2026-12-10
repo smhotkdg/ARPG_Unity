@@ -1,0 +1,15 @@
+{
+  "key": "relic_blood_kukri",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    1219,
+    175,
+    500,
+    127
+  ],
+  "stroke": 3.0
+}

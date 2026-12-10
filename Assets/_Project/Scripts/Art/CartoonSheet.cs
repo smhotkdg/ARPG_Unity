@@ -221,7 +221,7 @@ namespace Game.Art
 
         /// <summary>한 칸 처리: (투명 여백 자르기) → 발 피벗 → 목표 크기로 축소.
         /// fit: "height"(키 = target.h, 폭은 비율, 단 target.w를 넘으면 폭에 맞춤) · "box"(target 상자 안에 비율 유지) · "exact"(자르지 않고 target 크기로 — 타일)</summary>
-        public static CellOut ProcessCell(Img sheet, IRect area, string fit, int tw, int th, string pivot = "foot", int pad = 2)
+        public static CellOut ProcessCell(Img sheet, IRect area, string fit, int tw, int th, string pivot = "foot", int pad = 2, bool cleanHalo = false)
         {
             if (fit == "exact")
             {
@@ -229,10 +229,23 @@ namespace Game.Art
                 var ob = OpaqueBounds(full);
                 return new CellOut { Image = Resize(full, tw, th), PivotX = 0.5, PivotY = 0.5, Src = area, Empty = !ob.HasValue };
             }
+            if (cleanHalo)
+            {
+                // u0.16.1 번짐을 먼저 지우고 여백을 잰다 (번짐까지 그림 크기로 재지 않게)
+                var region = Crop(sheet, area); CleanHalo(region);
+                var cb = OpaqueBounds(region);
+                if (!cb.HasValue) return new CellOut { Empty = true, Src = area };
+                var cr = cb.Value; var clean = Crop(region, new IRect(cr.X - pad, cr.Y - pad, cr.W + pad * 2, cr.H + pad * 2));
+                return Finish(clean, new IRect(area.X + cr.X, area.Y + cr.Y, cr.W, cr.H), fit, tw, th, pivot, pad);
+            }
             var b = OpaqueBounds(sheet, area);
             if (!b.HasValue) return new CellOut { Empty = true, Src = area };
             var r = b.Value;
             var img = Crop(sheet, new IRect(r.X - pad, r.Y - pad, r.W + pad * 2, r.H + pad * 2));
+            return Finish(img, r, fit, tw, th, pivot, pad);
+        }
+        static CellOut Finish(Img img, IRect r, string fit, int tw, int th, string pivot, int pad)
+        {
             double k;
             if (fit == "box") k = Math.Min((double)tw / img.W, (double)th / img.H);
             else { k = (double)th / img.H; if (tw > 0 && img.W * k > tw) k = (double)tw / img.W; }
@@ -242,6 +255,69 @@ namespace Game.Art
             if (pivot == "foot") { var f = Foot(img); px = f.x / img.W; py = Math.Min(1, (f.y - 0.5) / img.H); }
             else if (pivot == "bottom") { px = 0.5; py = 1 - (double)pad / img.H; }
             return new CellOut { Image = outImg, PivotX = px, PivotY = py, Src = r };
+        }
+
+        // ---------------- u0.16.1 번짐(글로우) 지우기 ----------------
+        public const int HaloSolidAlpha = 224;
+        /// <summary>펜 선 픽셀: 알파 ≥ 128이고 어두운 것</summary>
+        public static bool IsLine(Img s, int i) { var p = i * 4; return s.Px[p + 3] >= 128 && s.Px[p] + s.Px[p + 1] + s.Px[p + 2] < 3 * 90; }
+        /// <summary>바깥(테두리·완전 투명 픽셀에서 펜 선과 불투명 면을 건너지 않고 닿는 곳)의 반투명 픽셀 표시.
+        /// edge[i] = 그중 펜 선 바로 옆(8방향) 1px</summary>
+        static bool[] Outside(Img s, out bool[] edge)
+        {
+            int w = s.W, h = s.H, n = w * h; var seen = new bool[n]; edge = new bool[n];
+            var q = new Stack<int>();
+            bool Pass(int i) => s.Px[i * 4 + 3] < HaloSolidAlpha && !IsLine(s, i);
+            for (int i = 0; i < n; i++)
+            {
+                int x = i % w, y = i / w;
+                if ((s.Px[i * 4 + 3] == 0 || x == 0 || y == 0 || x == w - 1 || y == h - 1) && Pass(i)) { seen[i] = true; q.Push(i); }
+            }
+            while (q.Count > 0)
+            {
+                var i = q.Pop(); int x = i % w, y = i / w;
+                for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    int nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                    var j = ny * w + nx;
+                    if (IsLine(s, j)) edge[i] = true;
+                    if (!seen[j] && Pass(j)) { seen[j] = true; q.Push(j); }
+                }
+            }
+            return seen;
+        }
+        /// <summary>검은 외곽선 바깥의 반투명 픽셀(GPT 그림의 흰 번짐)을 지운다: 바깥 = 알파 0, 선 바로 옆 1px만 선 색으로 부드럽게 남긴다. 지운 수를 돌려준다</summary>
+        public static int CleanHalo(Img s)
+        {
+            var outside = Outside(s, out var edge); int removed = 0;
+            int w = s.W, h = s.H;
+            for (int i = 0; i < outside.Length; i++)
+            {
+                if (!outside[i]) continue; var p = i * 4; var a = s.Px[p + 3]; if (a == 0) continue;
+                if (edge[i])
+                {
+                    // 가장 어두운 이웃 선 색으로, 알파는 절반 (안티에일리어스 한 겹)
+                    int x = i % w, y = i / w, best = -1, bl = int.MaxValue;
+                    for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                        var j = ny * w + nx; if (!IsLine(s, j)) continue; var l = s.Px[j * 4] + s.Px[j * 4 + 1] + s.Px[j * 4 + 2]; if (l < bl) { bl = l; best = j; }
+                    }
+                    if (best >= 0) { s.Px[p] = s.Px[best * 4]; s.Px[p + 1] = s.Px[best * 4 + 1]; s.Px[p + 2] = s.Px[best * 4 + 2]; }
+                    s.Px[p + 3] = (byte)(a / 2);
+                    continue;
+                }
+                s.Px[p + 3] = 0; s.Px[p] = s.Px[p + 1] = s.Px[p + 2] = 0; removed++;
+            }
+            return removed;
+        }
+        /// <summary>외곽선 바깥에 남은 반투명 픽셀 수 (선 바로 옆 1px 제외) — 검사용</summary>
+        public static int OuterSemiCount(Img s)
+        {
+            var outside = Outside(s, out var edge); int n = 0;
+            for (int i = 0; i < outside.Length; i++) { if (!outside[i] || edge[i]) continue; var a = s.Px[i * 4 + 3]; if (a > 0 && a < HaloSolidAlpha) n++; }
+            return n;
         }
 
         /// <summary>격자 칸 사각형 (cols × rows, 읽는 순서)</summary>

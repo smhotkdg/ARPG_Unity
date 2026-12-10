@@ -31,6 +31,9 @@ namespace Game.Runtime
         [Tooltip("찌그러짐이 돌아오는 용수철 세기 / 감쇠")] public float CartoonSpring = 180, CartoonDamping = 14;
         [Tooltip("걸음 프레임 시간 (초) — 걸음 A·B를 번갈아")] public float CartoonStepSec = 0.14f;
 
+        [Header("u0.16.1 카툰 손")]
+        [Tooltip("손 크기 = 몸통 높이 × 이 비율 (주먹·편 손 모두)"), Range(0.08f, 0.5f)] public float CartoonHandScale = 0.24f;
+
         [Header("기타")]
         [Tooltip("무기 내려놓기 부드러움 (handAnims rig.carry.smooth가 없을 때)")] public float CarrySmooth = 14;
         [Tooltip("가슴 위치 기본값 (칩 메타에 없을 때, px)")] public Vector2 ChestDefault = new Vector2(24, 27);

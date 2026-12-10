@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-09 · 현재 버전 **u0.16.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.16.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -226,3 +226,5 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.16.0 | 유물 = `unique` 등급 + `relic: true`(표시 "유물", 색 키 `relic`) | 세이브·골든 형식을 바꾸지 않고 드랍 경로만 나눈다 |
 | u0.16.0 | 반응은 들어오는 원소 상태를 더해 먼저 판정 | 기존 독성 폭발이 독+불을 먼저 지워 역병 불꽃이 막혔다 |
 | u0.16.0 | 조합 발견은 `Profile.Combos`, 비어 있으면 저장 안 함 | 웹 세이브와 같은 모양 유지 |
+| u0.16.1 | 머리 위 높이 = 보이는 윗변(월드 단위) 고정값, 몸 세로 이동만 따라감 | 카툰 PPU·투명 여백·프레임 교체로 바가 뜨고 튀었다 |
+| u0.16.1 | 카툰 손 = 무기를 들면 주먹을 쥐는 점에, 무기 각도 회전 + 왼쪽 반원 y배율 −1, 늘 무기 위 | 옆에서 본 손 그림이 무기 방향과 따로 놀았다 |

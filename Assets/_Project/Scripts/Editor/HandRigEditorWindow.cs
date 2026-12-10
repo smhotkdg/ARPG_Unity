@@ -130,6 +130,14 @@ namespace Game.EditorTools
             var cartoon = GUILayout.Toggle(ArtLib.IsCartoon, "카툰 몸통", "Button");
             if (cartoon != ArtLib.IsCartoon) ArtLib.SetStyle(cartoon ? ArtStyleKind.Cartoon : ArtStyleKind.Pixel);
             EditorGUILayout.EndHorizontal();
+            // u0.16.1 카툰 손 크기 (Settings/Feel/HandRigFeel.asset — 플레이 중 바로 반영)
+            var feel = Tune.Rig;
+            if (feel != null)
+            {
+                EditorGUI.BeginChangeCheck();
+                var hs = EditorGUILayout.Slider("카툰 손 크기 (몸통 높이 비율)", feel.CartoonHandScale, 0.08f, 0.5f);
+                if (EditorGUI.EndChangeCheck()) { Undo.RecordObject(feel, "카툰 손 크기"); feel.CartoonHandScale = hs; EditorUtility.SetDirty(feel); }
+            }
             var rect = GUILayoutUtility.GetRect(420, 380);
             Preview(rect);
             Timeline();

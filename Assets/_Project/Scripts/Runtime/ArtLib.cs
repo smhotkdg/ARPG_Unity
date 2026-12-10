@@ -37,7 +37,7 @@ namespace Game.Runtime
         public static event Action StyleChanged;
         public static void SetStyle(ArtStyleKind s) { style = s; ClearAll(); StyleChanged?.Invoke(); }
         /// <summary>모든 그림 캐시를 비운다 (스타일 전환·카툰 그림 다시 처리 뒤)</summary>
-        public static void ClearAll() { code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
+        public static void ClearAll() { SpriteTop.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
 
         public static string ArtDir
         {

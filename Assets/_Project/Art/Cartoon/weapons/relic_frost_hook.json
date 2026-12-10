@@ -1,0 +1,15 @@
+{
+  "key": "relic_frost_hook",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    631,
+    594,
+    498,
+    150
+  ],
+  "stroke": 3.0
+}

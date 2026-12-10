@@ -1,0 +1,15 @@
+{
+  "key": "wpn_dig_pickaxe",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_base",
+  "rect": [
+    1051,
+    115,
+    431,
+    339
+  ],
+  "stroke": 2.0
+}
