@@ -1,0 +1,5450 @@
+{
+  "format": "veteran-motion-v1",
+  "frame_order": "row-major, top-left first",
+  "frame_size": [
+    512,
+    512
+  ],
+  "pixels_per_unit_suggestion": 256,
+  "body_has_arms": false,
+  "directions": [
+    "s",
+    "se",
+    "e",
+    "ne",
+    "n"
+  ],
+  "left_directions": "mirror se/e/ne for sw/w/nw; accessories mirror too",
+  "clips": [
+    {
+      "id": "idle_s",
+      "state": "idle",
+      "direction": "s",
+      "fps": 8,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/idle_s.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_s/00.png",
+          "source_rect": [
+            79,
+            34,
+            255,
+            360
+          ],
+          "placement": [
+            122,
+            88,
+            255,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_s/01.png",
+          "source_rect": [
+            487,
+            33,
+            256,
+            362
+          ],
+          "placement": [
+            108,
+            86,
+            256,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_s/02.png",
+          "source_rect": [
+            886,
+            29,
+            266,
+            366
+          ],
+          "placement": [
+            98,
+            85,
+            264,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_s/03.png",
+          "source_rect": [
+            72,
+            444,
+            264,
+            366
+          ],
+          "placement": [
+            98,
+            85,
+            262,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/idle_s/04.png",
+          "source_rect": [
+            484,
+            442,
+            259,
+            368
+          ],
+          "placement": [
+            106,
+            87,
+            254,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/idle_s/05.png",
+          "source_rect": [
+            893,
+            444,
+            259,
+            366
+          ],
+          "placement": [
+            107,
+            89,
+            254,
+            359
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/idle_s/06.png",
+          "source_rect": [
+            79,
+            867,
+            258,
+            364
+          ],
+          "placement": [
+            115,
+            91,
+            253,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/idle_s/07.png",
+          "source_rect": [
+            488,
+            869,
+            255,
+            362
+          ],
+          "placement": [
+            123,
+            91,
+            251,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/idle_s/08.png",
+          "source_rect": [
+            896,
+            868,
+            258,
+            363
+          ],
+          "placement": [
+            117,
+            90,
+            254,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "idle_se",
+      "state": "idle",
+      "direction": "se",
+      "fps": 8,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/idle_se.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_se/00.png",
+          "source_rect": [
+            69,
+            29,
+            267,
+            363
+          ],
+          "placement": [
+            110,
+            88,
+            265,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_se/01.png",
+          "source_rect": [
+            492,
+            28,
+            259,
+            362
+          ],
+          "placement": [
+            109,
+            86,
+            259,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_se/02.png",
+          "source_rect": [
+            907,
+            26,
+            261,
+            363
+          ],
+          "placement": [
+            104,
+            85,
+            261,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_se/03.png",
+          "source_rect": [
+            81,
+            442,
+            256,
+            367
+          ],
+          "placement": [
+            112,
+            85,
+            253,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/idle_se/04.png",
+          "source_rect": [
+            502,
+            442,
+            250,
+            366
+          ],
+          "placement": [
+            116,
+            87,
+            247,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/idle_se/05.png",
+          "source_rect": [
+            909,
+            442,
+            260,
+            366
+          ],
+          "placement": [
+            110,
+            89,
+            255,
+            359
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/idle_se/06.png",
+          "source_rect": [
+            71,
+            863,
+            265,
+            363
+          ],
+          "placement": [
+            107,
+            91,
+            261,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/idle_se/07.png",
+          "source_rect": [
+            488,
+            864,
+            265,
+            362
+          ],
+          "placement": [
+            112,
+            91,
+            261,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/idle_se/08.png",
+          "source_rect": [
+            904,
+            864,
+            266,
+            362
+          ],
+          "placement": [
+            108,
+            90,
+            263,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "idle_e",
+      "state": "idle",
+      "direction": "e",
+      "fps": 8,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/idle_e.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_e/00.png",
+          "source_rect": [
+            105,
+            17,
+            250,
+            362
+          ],
+          "placement": [
+            124,
+            88,
+            249,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_e/01.png",
+          "source_rect": [
+            497,
+            18,
+            252,
+            361
+          ],
+          "placement": [
+            117,
+            86,
+            253,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_e/02.png",
+          "source_rect": [
+            892,
+            17,
+            249,
+            362
+          ],
+          "placement": [
+            118,
+            85,
+            250,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_e/03.png",
+          "source_rect": [
+            109,
+            431,
+            250,
+            365
+          ],
+          "placement": [
+            120,
+            85,
+            249,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/idle_e/04.png",
+          "source_rect": [
+            502,
+            430,
+            251,
+            365
+          ],
+          "placement": [
+            121,
+            87,
+            248,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/idle_e/05.png",
+          "source_rect": [
+            892,
+            433,
+            253,
+            362
+          ],
+          "placement": [
+            119,
+            89,
+            251,
+            359
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/idle_e/06.png",
+          "source_rect": [
+            106,
+            850,
+            252,
+            360
+          ],
+          "placement": [
+            118,
+            91,
+            250,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/idle_e/07.png",
+          "source_rect": [
+            498,
+            853,
+            252,
+            357
+          ],
+          "placement": [
+            118,
+            91,
+            252,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/idle_e/08.png",
+          "source_rect": [
+            889,
+            853,
+            253,
+            357
+          ],
+          "placement": [
+            117,
+            90,
+            254,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "idle_ne",
+      "state": "idle",
+      "direction": "ne",
+      "fps": 8,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/idle_ne.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_ne/00.png",
+          "source_rect": [
+            105,
+            40,
+            248,
+            342
+          ],
+          "placement": [
+            117,
+            88,
+            261,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_ne/01.png",
+          "source_rect": [
+            495,
+            40,
+            249,
+            342
+          ],
+          "placement": [
+            108,
+            86,
+            264,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_ne/02.png",
+          "source_rect": [
+            877,
+            36,
+            261,
+            346
+          ],
+          "placement": [
+            97,
+            85,
+            274,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_ne/03.png",
+          "source_rect": [
+            95,
+            450,
+            261,
+            350
+          ],
+          "placement": [
+            101,
+            85,
+            271,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/idle_ne/04.png",
+          "source_rect": [
+            491,
+            447,
+            256,
+            353
+          ],
+          "placement": [
+            107,
+            87,
+            262,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/idle_ne/05.png",
+          "source_rect": [
+            882,
+            450,
+            258,
+            350
+          ],
+          "placement": [
+            107,
+            89,
+            265,
+            359
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/idle_ne/06.png",
+          "source_rect": [
+            103,
+            872,
+            252,
+            347
+          ],
+          "placement": [
+            118,
+            91,
+            259,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/idle_ne/07.png",
+          "source_rect": [
+            496,
+            875,
+            252,
+            344
+          ],
+          "placement": [
+            116,
+            91,
+            262,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/idle_ne/08.png",
+          "source_rect": [
+            892,
+            876,
+            249,
+            343
+          ],
+          "placement": [
+            119,
+            90,
+            260,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ]
+    },
+    {
+      "id": "idle_n",
+      "state": "idle",
+      "direction": "n",
+      "fps": 8,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/idle_n.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_n/00.png",
+          "source_rect": [
+            88,
+            29,
+            247,
+            373
+          ],
+          "placement": [
+            136,
+            84,
+            241,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_n/01.png",
+          "source_rect": [
+            506,
+            29,
+            247,
+            373
+          ],
+          "placement": [
+            136,
+            84,
+            241,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_n/02.png",
+          "source_rect": [
+            924,
+            29,
+            247,
+            373
+          ],
+          "placement": [
+            136,
+            84,
+            241,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_n/03.png",
+          "source_rect": [
+            88,
+            448,
+            247,
+            372
+          ],
+          "placement": [
+            136,
+            85,
+            241,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/idle_n/04.png",
+          "source_rect": [
+            506,
+            448,
+            247,
+            372
+          ],
+          "placement": [
+            136,
+            85,
+            241,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/idle_n/05.png",
+          "source_rect": [
+            924,
+            447,
+            247,
+            373
+          ],
+          "placement": [
+            136,
+            84,
+            241,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/idle_n/06.png",
+          "source_rect": [
+            88,
+            866,
+            247,
+            372
+          ],
+          "placement": [
+            136,
+            85,
+            241,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/idle_n/07.png",
+          "source_rect": [
+            506,
+            866,
+            247,
+            372
+          ],
+          "placement": [
+            136,
+            85,
+            241,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/idle_n/08.png",
+          "source_rect": [
+            924,
+            866,
+            247,
+            372
+          ],
+          "placement": [
+            136,
+            85,
+            241,
+            363
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ],
+      "notes": "Locked torso/hip dimensions. Only subtle scarf-tail breeze. No body breathing scale."
+    },
+    {
+      "id": "walk_s",
+      "state": "walk",
+      "direction": "s",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/walk_s.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_s/00.png",
+          "source_rect": [
+            66,
+            28,
+            283,
+            366
+          ],
+          "placement": [
+            97,
+            88,
+            278,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_s/01.png",
+          "source_rect": [
+            470,
+            27,
+            271,
+            364
+          ],
+          "placement": [
+            104,
+            88,
+            268,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_s/02.png",
+          "source_rect": [
+            888,
+            25,
+            266,
+            363
+          ],
+          "placement": [
+            106,
+            88,
+            264,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_s/03.png",
+          "source_rect": [
+            74,
+            442,
+            275,
+            364
+          ],
+          "placement": [
+            101,
+            88,
+            272,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/walk_s/04.png",
+          "source_rect": [
+            470,
+            444,
+            274,
+            362
+          ],
+          "placement": [
+            92,
+            88,
+            272,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/walk_s/05.png",
+          "source_rect": [
+            890,
+            442,
+            269,
+            364
+          ],
+          "placement": [
+            102,
+            88,
+            266,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/walk_s/06.png",
+          "source_rect": [
+            82,
+            859,
+            272,
+            371
+          ],
+          "placement": [
+            102,
+            88,
+            264,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/walk_s/07.png",
+          "source_rect": [
+            472,
+            860,
+            272,
+            363
+          ],
+          "placement": [
+            94,
+            88,
+            270,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/walk_s/08.png",
+          "source_rect": [
+            877,
+            863,
+            282,
+            368
+          ],
+          "placement": [
+            96,
+            88,
+            276,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "walk_se",
+      "state": "walk",
+      "direction": "se",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/walk_se.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_se/00.png",
+          "source_rect": [
+            74,
+            36,
+            288,
+            353
+          ],
+          "placement": [
+            72,
+            88,
+            294,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_se/01.png",
+          "source_rect": [
+            465,
+            33,
+            292,
+            353
+          ],
+          "placement": [
+            72,
+            88,
+            298,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_se/02.png",
+          "source_rect": [
+            857,
+            34,
+            295,
+            357
+          ],
+          "placement": [
+            64,
+            88,
+            297,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_se/03.png",
+          "source_rect": [
+            64,
+            449,
+            306,
+            355
+          ],
+          "placement": [
+            50,
+            88,
+            310,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/walk_se/04.png",
+          "source_rect": [
+            465,
+            450,
+            299,
+            355
+          ],
+          "placement": [
+            64,
+            88,
+            303,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/walk_se/05.png",
+          "source_rect": [
+            861,
+            448,
+            298,
+            357
+          ],
+          "placement": [
+            73,
+            88,
+            301,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/walk_se/06.png",
+          "source_rect": [
+            70,
+            867,
+            298,
+            356
+          ],
+          "placement": [
+            67,
+            88,
+            301,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/walk_se/07.png",
+          "source_rect": [
+            467,
+            869,
+            296,
+            354
+          ],
+          "placement": [
+            61,
+            88,
+            301,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/walk_se/08.png",
+          "source_rect": [
+            862,
+            870,
+            295,
+            353
+          ],
+          "placement": [
+            68,
+            88,
+            301,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "walk_e",
+      "state": "walk",
+      "direction": "e",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/walk_e.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_e/00.png",
+          "source_rect": [
+            71,
+            25,
+            281,
+            358
+          ],
+          "placement": [
+            84,
+            88,
+            283,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_e/01.png",
+          "source_rect": [
+            462,
+            25,
+            280,
+            359
+          ],
+          "placement": [
+            86,
+            88,
+            281,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_e/02.png",
+          "source_rect": [
+            848,
+            25,
+            293,
+            360
+          ],
+          "placement": [
+            76,
+            88,
+            293,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_e/03.png",
+          "source_rect": [
+            56,
+            441,
+            293,
+            359
+          ],
+          "placement": [
+            71,
+            88,
+            294,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/walk_e/04.png",
+          "source_rect": [
+            453,
+            442,
+            296,
+            356
+          ],
+          "placement": [
+            68,
+            88,
+            299,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/walk_e/05.png",
+          "source_rect": [
+            845,
+            443,
+            301,
+            354
+          ],
+          "placement": [
+            61,
+            88,
+            306,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/walk_e/06.png",
+          "source_rect": [
+            56,
+            860,
+            296,
+            362
+          ],
+          "placement": [
+            69,
+            88,
+            294,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/walk_e/07.png",
+          "source_rect": [
+            456,
+            861,
+            292,
+            354
+          ],
+          "placement": [
+            64,
+            88,
+            297,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/walk_e/08.png",
+          "source_rect": [
+            861,
+            861,
+            285,
+            358
+          ],
+          "placement": [
+            83,
+            88,
+            287,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "walk_ne",
+      "state": "walk",
+      "direction": "ne",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/walk_ne.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_ne/00.png",
+          "source_rect": [
+            54,
+            21,
+            301,
+            355
+          ],
+          "placement": [
+            62,
+            88,
+            305,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_ne/01.png",
+          "source_rect": [
+            457,
+            22,
+            294,
+            355
+          ],
+          "placement": [
+            72,
+            88,
+            298,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_ne/02.png",
+          "source_rect": [
+            885,
+            22,
+            284,
+            355
+          ],
+          "placement": [
+            84,
+            88,
+            288,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_ne/03.png",
+          "source_rect": [
+            74,
+            438,
+            285,
+            352
+          ],
+          "placement": [
+            76,
+            88,
+            291,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/walk_ne/04.png",
+          "source_rect": [
+            446,
+            438,
+            306,
+            353
+          ],
+          "placement": [
+            60,
+            88,
+            312,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/walk_ne/05.png",
+          "source_rect": [
+            867,
+            436,
+            302,
+            355
+          ],
+          "placement": [
+            67,
+            88,
+            306,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/walk_ne/06.png",
+          "source_rect": [
+            69,
+            854,
+            290,
+            361
+          ],
+          "placement": [
+            86,
+            88,
+            289,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/walk_ne/07.png",
+          "source_rect": [
+            458,
+            858,
+            297,
+            350
+          ],
+          "placement": [
+            66,
+            88,
+            305,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/walk_ne/08.png",
+          "source_rect": [
+            863,
+            858,
+            311,
+            355
+          ],
+          "placement": [
+            63,
+            88,
+            315,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ]
+    },
+    {
+      "id": "walk_n",
+      "state": "walk",
+      "direction": "n",
+      "fps": 12,
+      "loop": true,
+      "frame_count": 9,
+      "sheet": "player/walk_n.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": null,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_n/00.png",
+          "source_rect": [
+            89,
+            35,
+            247,
+            363
+          ],
+          "placement": [
+            132,
+            88,
+            245,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_n/01.png",
+          "source_rect": [
+            494,
+            27,
+            256,
+            373
+          ],
+          "placement": [
+            130,
+            88,
+            247,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_n/02.png",
+          "source_rect": [
+            897,
+            48,
+            259,
+            353
+          ],
+          "placement": [
+            126,
+            88,
+            264,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_n/03.png",
+          "source_rect": [
+            85,
+            479,
+            257,
+            339
+          ],
+          "placement": [
+            110,
+            88,
+            273,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/walk_n/04.png",
+          "source_rect": [
+            495,
+            482,
+            258,
+            338
+          ],
+          "placement": [
+            113,
+            88,
+            275,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/walk_n/05.png",
+          "source_rect": [
+            898,
+            481,
+            261,
+            338
+          ],
+          "placement": [
+            110,
+            88,
+            278,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/walk_n/06.png",
+          "source_rect": [
+            86,
+            874,
+            257,
+            361
+          ],
+          "placement": [
+            118,
+            88,
+            256,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/walk_n/07.png",
+          "source_rect": [
+            496,
+            877,
+            255,
+            358
+          ],
+          "placement": [
+            129,
+            88,
+            256,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/walk_n/08.png",
+          "source_rect": [
+            901,
+            884,
+            258,
+            352
+          ],
+          "placement": [
+            124,
+            88,
+            264,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ]
+    },
+    {
+      "id": "attack_s",
+      "state": "attack",
+      "direction": "s",
+      "fps": 15,
+      "loop": false,
+      "frame_count": 9,
+      "sheet": "player/attack_s.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/attack_s/00.png",
+          "source_rect": [
+            89,
+            31,
+            255,
+            358
+          ],
+          "placement": [
+            117,
+            88,
+            256,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/attack_s/01.png",
+          "source_rect": [
+            485,
+            29,
+            262,
+            359
+          ],
+          "placement": [
+            113,
+            87,
+            263,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/attack_s/02.png",
+          "source_rect": [
+            885,
+            28,
+            277,
+            359
+          ],
+          "placement": [
+            114,
+            87,
+            279,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/attack_s/03.png",
+          "source_rect": [
+            82,
+            448,
+            289,
+            354
+          ],
+          "placement": [
+            97,
+            92,
+            291,
+            356
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/attack_s/04.png",
+          "source_rect": [
+            462,
+            476,
+            308,
+            325
+          ],
+          "placement": [
+            100,
+            121,
+            310,
+            327
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/attack_s/05.png",
+          "source_rect": [
+            860,
+            471,
+            319,
+            329
+          ],
+          "placement": [
+            95,
+            117,
+            321,
+            331
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/attack_s/06.png",
+          "source_rect": [
+            64,
+            870,
+            293,
+            353
+          ],
+          "placement": [
+            89,
+            93,
+            295,
+            355
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/attack_s/07.png",
+          "source_rect": [
+            471,
+            865,
+            269,
+            358
+          ],
+          "placement": [
+            98,
+            88,
+            271,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/attack_s/08.png",
+          "source_rect": [
+            883,
+            864,
+            263,
+            359
+          ],
+          "placement": [
+            108,
+            87,
+            264,
+            361
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 0,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -25,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 110,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 135,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 110,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 75,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "attack_se",
+      "state": "attack",
+      "direction": "se",
+      "fps": 15,
+      "loop": false,
+      "frame_count": 9,
+      "sheet": "player/attack_se.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/attack_se/00.png",
+          "source_rect": [
+            91,
+            34,
+            266,
+            368
+          ],
+          "placement": [
+            126,
+            88,
+            260,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/attack_se/01.png",
+          "source_rect": [
+            493,
+            36,
+            273,
+            366
+          ],
+          "placement": [
+            128,
+            90,
+            267,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/attack_se/02.png",
+          "source_rect": [
+            898,
+            36,
+            273,
+            365
+          ],
+          "placement": [
+            128,
+            91,
+            267,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/attack_se/03.png",
+          "source_rect": [
+            89,
+            458,
+            284,
+            348
+          ],
+          "placement": [
+            102,
+            108,
+            278,
+            340
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/attack_se/04.png",
+          "source_rect": [
+            449,
+            476,
+            353,
+            328
+          ],
+          "placement": [
+            95,
+            127,
+            345,
+            321
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/attack_se/05.png",
+          "source_rect": [
+            853,
+            476,
+            359,
+            327
+          ],
+          "placement": [
+            92,
+            128,
+            351,
+            320
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/attack_se/06.png",
+          "source_rect": [
+            66,
+            872,
+            307,
+            353
+          ],
+          "placement": [
+            93,
+            103,
+            300,
+            345
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/attack_se/07.png",
+          "source_rect": [
+            471,
+            868,
+            290,
+            358
+          ],
+          "placement": [
+            98,
+            98,
+            284,
+            350
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/attack_se/08.png",
+          "source_rect": [
+            892,
+            867,
+            269,
+            359
+          ],
+          "placement": [
+            130,
+            97,
+            263,
+            351
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 5,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -15,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -40,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 70,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 95,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 70,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 35,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 5,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "attack_e",
+      "state": "attack",
+      "direction": "e",
+      "fps": 15,
+      "loop": false,
+      "frame_count": 9,
+      "sheet": "player/attack_e.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/attack_e/00.png",
+          "source_rect": [
+            94,
+            40,
+            240,
+            347
+          ],
+          "placement": [
+            130,
+            88,
+            249,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/attack_e/01.png",
+          "source_rect": [
+            501,
+            43,
+            247,
+            339
+          ],
+          "placement": [
+            117,
+            96,
+            256,
+            352
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/attack_e/02.png",
+          "source_rect": [
+            913,
+            43,
+            265,
+            339
+          ],
+          "placement": [
+            109,
+            96,
+            275,
+            352
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/attack_e/03.png",
+          "source_rect": [
+            79,
+            457,
+            295,
+            342
+          ],
+          "placement": [
+            88,
+            93,
+            306,
+            355
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/attack_e/04.png",
+          "source_rect": [
+            450,
+            475,
+            356,
+            324
+          ],
+          "placement": [
+            92,
+            112,
+            369,
+            336
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/attack_e/05.png",
+          "source_rect": [
+            861,
+            476,
+            352,
+            323
+          ],
+          "placement": [
+            93,
+            113,
+            365,
+            335
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/attack_e/06.png",
+          "source_rect": [
+            47,
+            880,
+            318,
+            339
+          ],
+          "placement": [
+            83,
+            96,
+            330,
+            352
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/attack_e/07.png",
+          "source_rect": [
+            469,
+            876,
+            277,
+            344
+          ],
+          "placement": [
+            91,
+            91,
+            287,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/attack_e/08.png",
+          "source_rect": [
+            905,
+            874,
+            252,
+            347
+          ],
+          "placement": [
+            125,
+            88,
+            261,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -40,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -90,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 70,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 10,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": false
+        }
+      ]
+    },
+    {
+      "id": "attack_ne",
+      "state": "attack",
+      "direction": "ne",
+      "fps": 15,
+      "loop": false,
+      "frame_count": 9,
+      "sheet": "player/attack_ne.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/attack_ne/00.png",
+          "source_rect": [
+            90,
+            43,
+            257,
+            354
+          ],
+          "placement": [
+            128,
+            88,
+            261,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/attack_ne/01.png",
+          "source_rect": [
+            491,
+            43,
+            280,
+            354
+          ],
+          "placement": [
+            118,
+            88,
+            285,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/attack_ne/02.png",
+          "source_rect": [
+            886,
+            43,
+            292,
+            352
+          ],
+          "placement": [
+            84,
+            90,
+            297,
+            358
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/attack_ne/03.png",
+          "source_rect": [
+            90,
+            461,
+            308,
+            321
+          ],
+          "placement": [
+            78,
+            122,
+            313,
+            326
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/attack_ne/04.png",
+          "source_rect": [
+            448,
+            474,
+            354,
+            318
+          ],
+          "placement": [
+            85,
+            125,
+            360,
+            323
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/attack_ne/05.png",
+          "source_rect": [
+            852,
+            470,
+            353,
+            322
+          ],
+          "placement": [
+            90,
+            121,
+            359,
+            327
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/attack_ne/06.png",
+          "source_rect": [
+            56,
+            867,
+            309,
+            356
+          ],
+          "placement": [
+            87,
+            86,
+            314,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/attack_ne/07.png",
+          "source_rect": [
+            468,
+            865,
+            284,
+            358
+          ],
+          "placement": [
+            80,
+            84,
+            289,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/attack_ne/08.png",
+          "source_rect": [
+            889,
+            867,
+            273,
+            356
+          ],
+          "placement": [
+            104,
+            86,
+            278,
+            362
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -65,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -90,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -115,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": 20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -15,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -45,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ]
+    },
+    {
+      "id": "attack_n",
+      "state": "attack",
+      "direction": "n",
+      "fps": 15,
+      "loop": false,
+      "frame_count": 9,
+      "sheet": "player/attack_n.png",
+      "grid": [
+        3,
+        3
+      ],
+      "frame_size": [
+        512,
+        512
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.125
+      ],
+      "hit_frame_index": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/attack_n/00.png",
+          "source_rect": [
+            89,
+            27,
+            249,
+            374
+          ],
+          "placement": [
+            128,
+            88,
+            240,
+            360
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 1,
+          "file": "frames/attack_n/01.png",
+          "source_rect": [
+            491,
+            22,
+            258,
+            378
+          ],
+          "placement": [
+            126,
+            84,
+            248,
+            364
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 2,
+          "file": "frames/attack_n/02.png",
+          "source_rect": [
+            893,
+            57,
+            262,
+            344
+          ],
+          "placement": [
+            126,
+            117,
+            252,
+            331
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 3,
+          "file": "frames/attack_n/03.png",
+          "source_rect": [
+            85,
+            511,
+            262,
+            291
+          ],
+          "placement": [
+            123,
+            168,
+            252,
+            280
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 4,
+          "file": "frames/attack_n/04.png",
+          "source_rect": [
+            496,
+            534,
+            248,
+            266
+          ],
+          "placement": [
+            131,
+            192,
+            239,
+            256
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 5,
+          "file": "frames/attack_n/05.png",
+          "source_rect": [
+            902,
+            511,
+            252,
+            290
+          ],
+          "placement": [
+            131,
+            169,
+            243,
+            279
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 6,
+          "file": "frames/attack_n/06.png",
+          "source_rect": [
+            89,
+            877,
+            255,
+            360
+          ],
+          "placement": [
+            126,
+            101,
+            245,
+            347
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 7,
+          "file": "frames/attack_n/07.png",
+          "source_rect": [
+            495,
+            866,
+            253,
+            371
+          ],
+          "placement": [
+            129,
+            91,
+            244,
+            357
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        },
+        {
+          "index": 8,
+          "file": "frames/attack_n/08.png",
+          "source_rect": [
+            905,
+            864,
+            250,
+            373
+          ],
+          "placement": [
+            131,
+            89,
+            241,
+            359
+          ],
+          "foot_anchor": [
+            256,
+            448
+          ]
+        }
+      ],
+      "equipment_track": [
+        {
+          "frame": 0,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -85,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 1,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -105,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 2,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -130,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 3,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -155,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 4,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": -20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 5,
+          "hand_position": [
+            306,
+            323
+          ],
+          "weapon_rotation_degrees": 5,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 6,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -20,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 7,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -55,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        },
+        {
+          "frame": 8,
+          "hand_position": [
+            290,
+            323
+          ],
+          "weapon_rotation_degrees": -85,
+          "weapon_size": [
+            150,
+            115
+          ],
+          "hand_size": [
+            43,
+            43
+          ],
+          "behind_body": true
+        }
+      ]
+    }
+  ],
+  "equipment": {
+    "weapon": "equipment/pickaxe.png",
+    "hand": "equipment/grip.png",
+    "grip_point_normalized": [
+      0.12,
+      0.5
+    ],
+    "fist": "equipment/fist.png",
+    "hands_sheet": "player/hands.png",
+    "hands_grid": [
+      2,
+      2
+    ],
+    "hands_rects": {
+      "open": [
+        169,
+        171,
+        381,
+        369
+      ],
+      "fist": [
+        672,
+        138,
+        465,
+        461
+      ],
+      "grip": [
+        169,
+        772,
+        338,
+        327
+      ],
+      "point": [
+        712,
+        787,
+        414,
+        314
+      ]
+    },
+    "fist_preview_size": 66,
+    "fist_impact_size": 88
+  },
+  "scope": "idle, walk, melee body attack; 9 frames x 5 views x 3 states. Equipment motion tracks are a preview/reference setup, not Unity Animator assets.",
+  "revision": "v2: original walk preserved; idle north torso locked; new hands and exaggerated fist"
+}

@@ -23,7 +23,7 @@
     { "file": "player/body_n", "category": "player", "cols": 3, "rows": 1, "names": ["body_n_0", "body_n_1", "body_n_2"] },
     { "file": "player/hands", "category": "hands", "cols": 2, "rows": 2, "names": ["hand_open", "hand_fist", "hand_grip", "hand_point"] },
     { "file": "weapons/weapons_base", "category": "weapons", "cols": 3, "rows": 2, "names": ["wpn_rusty_machete", "wpn_rusty_cleaver", "wpn_dig_pickaxe", "wpn_harpoon", "wpn_flare_pistol", "wpn_six_shooter"] },
-    { "file": "weapons/weapons_relic", "category": "weapons", "cols": 4, "rows": 2, "names": ["relic_tesla_harpoon", "relic_twin_revolver", "relic_echo_pickaxe", "relic_blood_kukri", "relic_powder_cleaver", "relic_frost_hook", "relic_scarab_flare", "relic_chain_sabre"] },
+    { "file": "weapons/weapons_relic", "category": "weapons", "cols": 3, "rows": 2, "sheetSize": [2048, 1024], "names": ["relic_tesla_harpoon", "relic_echo_pickaxe", "relic_blood_kukri", "relic_powder_cleaver", "relic_frost_hook", "relic_chain_sabre"], "_missing": ["relic_twin_revolver", "relic_scarab_flare"] },
     { "file": "monsters/mummy_laborer", "category": "monsters", "cols": 3, "rows": 2, "names": ["mummy_laborer_se_0", "mummy_laborer_se_1", "mummy_laborer_se_2", "mummy_laborer_ne_0", "mummy_laborer_ne_1", "mummy_laborer_ne_2"] },
     { "file": "monsters/sand_jackal", "category": "monsters", "cols": 3, "rows": 2, "names": ["sand_jackal_se_0", "sand_jackal_se_1", "sand_jackal_se_2", "sand_jackal_ne_0", "sand_jackal_ne_1", "sand_jackal_ne_2"] },
     { "file": "monsters/cursed_marksman", "category": "monsters", "cols": 3, "rows": 2, "names": ["cursed_marksman_se_0", "cursed_marksman_se_1", "cursed_marksman_se_2", "cursed_marksman_ne_0", "cursed_marksman_ne_1", "cursed_marksman_ne_2"] },
