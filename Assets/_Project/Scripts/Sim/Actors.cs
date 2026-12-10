@@ -167,6 +167,9 @@ namespace Game.Sim
         public Action<Monster, PlayerProjectile> OnHit;
         public Action<PlayerProjectile> OnEnd;
         public bool Ended;
+        /// <summary>u0.18.0 상호작용 태그: 원소 · 프리즘 반사 수 · 순풍 · 지나간 프리즘</summary>
+        public string Element; public int Reflect; public bool Tailwind;
+        public readonly HashSet<int> Split = new HashSet<int>();
         public readonly int Id = ++seq; [ResetOnPlay] static int seq;
     }
 

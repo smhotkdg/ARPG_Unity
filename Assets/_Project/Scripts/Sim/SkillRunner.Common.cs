@@ -52,10 +52,14 @@ namespace Game.Sim
             string Status() => def.Family == "fire" ? "burn" : def.Family == "poison" ? "poison" : null;
             switch (def.Impl)
             {
+                case "tornado": case "cloud": case "orbit": case "skyStrike": case "swarm": case "wave": case "beam": case "puddle": case "totem": case "mineLine":
+                    CastObject(id, def, q, point, dir, ang, OnHit);   // u0.18.0 스킬 오브젝트 (SkillRunner.Objects.cs)
+                    break;
                 case "cone":
                     {
                         var half = (R(q, "angle") / 2) * DEG;
                         foreach (var m in w.Monsters.ToList()) if (!m.Dead && InCone(m, p.X, p.Y, dir, R(q, "radius"), half)) OnHit(m);
+                        TouchArea(def, p.X + dir.X * R(q, "radius") * 0.5, p.Y + dir.Y * R(q, "radius") * 0.5, R(q, "radius") * 0.5, false);
                         FxCone(def, p.X + dir.X * R(q, "radius") * 0.45, p.Y + dir.Y * R(q, "radius") * 0.45, ang, R(q, "radius"), color, true, 0);
                         w.MoveActor(p, dir.X * 0.15, dir.Y * 0.15);
                         break;
@@ -67,6 +71,7 @@ namespace Game.Sim
                             w.Fx.Ring(p.X, p.Y, R(q, "radius"), color, 360, true); w.Fx.Ring(p.X, p.Y, R(q, "radius") * 1.2, 0xfff0d0, 300);
                             w.Fx.Dust(p.X, p.Y, heavy ? 10 : 4, 1.4); if (heavy) { w.Fx.Crack(p.X, p.Y); w.Fx.Shake(0.006, 120); }
                             foreach (var m in w.MonstersInRadius(p.X, p.Y, R(q, "radius"))) OnHit(m, R(q, "damage") * mul);
+                            TouchArea(def, p.X, p.Y, R(q, "radius"), false);
                         }
                         Go(1);
                         if (after != null) w.Schedule(after["delay"], () => Go(after["damage"] / 100));
@@ -81,6 +86,7 @@ namespace Game.Sim
                             w.Fx.Sparks(at.X, at.Y, 24, color, 14, 1.3); w.Fx.Crack(at.X, at.Y);
                             if (heavy) { w.Fx.Shake(0.007, 140); w.Fx.Dust(at.X, at.Y, 10, 1.6); }
                             foreach (var m in w.MonstersInRadius(at.X, at.Y, R(q, "radius"))) OnHit(m);
+                            TouchArea(def, at.X, at.Y, R(q, "radius"), true);
                         }
                         if (T(q, "delay")) { w.Fx.TelegraphCircle(at.X, at.Y, R(q, "radius"), R(q, "delay") * 1000, color); w.Schedule(R(q, "delay"), Go); }
                         else Go();
@@ -103,6 +109,7 @@ namespace Game.Sim
                             w.Fx.Ring(x, y, R(q, "radius"), color, 340, true); w.Fx.Sparks(x, y, 20, color, 12, 1.3); w.Fx.Shake(0.004, 100);
                             w.Fx.Sfx("skill_explode", 0.8);
                             foreach (var m in w.MonstersInRadius(x, y, R(q, "radius"))) OnHit(m);
+                            TouchArea(def, x, y, R(q, "radius"), true);
                             if (T(q, "field")) w.AddField(new GroundField { Pts = new List<Vec> { new Vec(x, y) }, R = R(q, "radius") * 0.8, DpsMul = 0.5, Until = w.Time + R(q, "field"), Tick = 0.5, Color = color, Status = Status() });
                         }
                         var muzzle = w.GunFired();
@@ -112,8 +119,11 @@ namespace Game.Sim
                             var a = count == 1 ? 0 : -spread / 2 + (spread * i) / (count - 1);
                             var d = Rotate(dir, a);
                             var boomed = false;
-                            w.FirePlayerProjectile(p.Pos, d, O(q, "speed", 16) * 1.25, O(q, "range", 9), (m, pr) => { if (hasR) { boomed = true; Explode(m.X, m.Y); } else OnHit(m, R(q, "damage"), new HitOptions { Ranged = true }); },
+                            var kb = T(q, "knockback") ? R(q, "knockback") : (double?)null;
+                            var shot = w.FirePlayerProjectile(p.Pos, d, O(q, "speed", 16) * 1.25, O(q, "range", 9), (m, pr) => { if (hasR) { boomed = true; Explode(m.X, m.Y); } else OnHit(m, R(q, "damage"), new HitOptions { Ranged = true, Knockback = kb }); },
                                 0.35, hasR ? 0 : (int)JsMath.Round(O(q, "pierce", 0)), "bullet", color, null, 1, pr => { if (hasR && !boomed) Explode(pr.X, pr.Y); }, muzzle);
+                            shot.Element = ElementTag(def);
+                            if (T(q, "gust")) GustTrail(p.Pos, d, O(q, "range", 9), R(q, "gust"));   // u0.18.0 돌풍탄: 지나간 길에 순풍
                         }
                         { var sp = Iso.TileToScreen(dir.X, dir.Y); w.Fx.MuzzleFlash(p.X, p.Y, Math.Atan2(sp.Y, sp.X), muzzle); }
                         break;
@@ -123,6 +133,7 @@ namespace Game.Sim
                         var c = new Vec(p.X, p.Y);
                         w.AddField(new GroundField { Pts = new List<Vec> { c }, R = R(q, "radius"), DpsMul = (R(q, "damage") / 100) * 2, Until = w.Time + R(q, "duration"), Tick = 0.5, Color = color, Status = Status() });
                         w.Fx.Ring(c.X, c.Y, R(q, "radius"), color, 400, true);
+                        TouchArea(def, c.X, c.Y, R(q, "radius"), false);
                         var pull = Mod(id, "pull"); var weak = Mod(id, "weaken");
                         for (double s = 0; s < R(q, "duration"); s += 0.5) w.Schedule(s, () =>
                         {

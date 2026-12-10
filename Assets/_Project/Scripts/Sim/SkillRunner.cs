@@ -28,6 +28,7 @@ namespace Game.Sim
         public SkillRunner(World w, PlayerController ctrl)
         {
             this.w = w; this.ctrl = ctrl;
+            w.Interact.Runner = this;
             w.Blocked += OnBlocked;
             w.ArrowBlocked += OnArrowBlocked;
         }
@@ -49,7 +50,7 @@ namespace Game.Sim
             }
             return p.Charges[id];
         }
-        public double Cooldown(string id) => (GameData.GetSkill(id).Cooldown ?? 0) * (1 - p.Stats.CooldownReduction / 100);
+        public double Cooldown(string id) => (GameData.GetSkill(id).Cooldown ?? 0) * (1 - p.Stats.CooldownReduction / 100) * w.Interact.CooldownMul(id);
         public string CanCast(string id)
         {
             if (Charges(id) <= 0) return "cd";
@@ -145,6 +146,7 @@ namespace Game.Sim
             w.Fx.Sparks(x, y, 20, color, 14, 1.3);
             w.Fx.Shake(0.005, 120);
             foreach (var m in w.MonstersInRadius(x, y, r)) Hit(m, id, pct, new HitOptions { Knockback = 0.6, Hitstop = 40, Color = "#ffb060" });
+            w.Interact.Touch(x, y, r, 0, "explosion", "fire");   // u0.18.0 폭발물·기름에 닿음
         }
 
         // ================= 도형 판정 =================

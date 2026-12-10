@@ -250,3 +250,30 @@
 - 바꾼 뒤: `Tools/Art/Process Cartoon Sources` → `Tools/Art/Item Icon Status`(대체 0이어야 함) → `Tools/Capture/Item Icon Sheets (u0.17.2)`로 눈으로 확인.
 - 한 장만 바꾸려면 `Art/Overrides/<키>.png`도 된다(유물은 `relic_<id>`가 가장 먼저).
 - 등급 테두리 굵기 `CartoonIcons.OUTLINE_PX`, 석판 문양 색 `CartoonIcons.TABLET_INK`.
+
+## 21. 상호작용 규칙 추가하기 (u0.18.0~)
+- `Data/interactions.json` `rules[]`에 한 줄: `id`·`name`(배너·도감 이름)·`a`(오브젝트 태그 하나)·`b`(상대 태그 목록, `|`로 여럿)·`result`·`color`·`element`·`params`·`text`.
+  - 태그: 오브젝트 `tornado cloud orb pillar puddle_oil puddle_water ice swarm wave beam prism void explosive` (+ 표시용 `meteor gust`), 원소 `fire cold lightning poison bleed curse light earth`. 상태 이상 적은 `statusTags`로 태그를 얻는다(불타는 적 = fire, 젖은 적 = puddle_water).
+  - 새 태그를 쓰려면 `Core/InteractData.cs` `OBJECT_TAGS`/`ELEMENT_TAGS`에도 넣는다.
+- 결과 동작은 `Sim/Interact/InteractEngine.Rules.cs` `Apply`의 `case "<id>"`. 조건(이미 변신했나, 흡수 한도)은 `Applicable`. 수치는 `r.P("이름", 기본값)`으로 `params`에서 읽는다(코드 상수 금지).
+- 조합으로 보이게 하려면 `Data/combos.json`에 같은 id + `"requires": { "interactions": ["<id>"] }` (처음 일어나면 배너 + 도감).
+- 시험 장면은 `InteractEngine.Demo.cs`에 `case`를 하나 넣는다 → `InteractionTests`가 규칙마다 자동으로 확인한다.
+- 상한·간격: `limits.caps`(종류별 동시 개수, 넘으면 오래된 것부터 사라짐) · `pairCooldown` · `perFrame` · `touchPerFrame`.
+- **확인**: EditMode `InteractionTests` · 플레이 중 콘솔 `interact <id>` · `Tools/Bot/Interaction Balance`(켬/끔 +40% 이하) → `Tools/Bot/Run Bot Set`.
+
+## 22. 새 스킬 오브젝트 만들기 (u0.18.0~)
+- 스킬 JSON(`Data/skills.json`)의 `impl`을 새 오브젝트 impl(`tornado cloud orbit skyStrike swarm wave beam puddle totem mineLine`) 중 하나로 두면 코드 없이 된다. 수치는 `params`(예: tornado `r`·`speed`·`life`·`pull`·`absorb`·`count`·`follow`).
+- 새 종류가 필요하면:
+  1. `InteractEngine.Objects.cs`에 `Spawn<종류>`(태그를 붙여 `Make` → `Add`)와 `Tick`의 `case`(움직임·피해).
+  2. `SkillRunner.Objects.cs` `CastObject`에서 impl → Spawn 연결.
+  3. 그리기 `Runtime/Fx/SkillObjectView.cs` `Draw`의 `case`(그림 키 `ArtKey`, 크기 `Fit`, 순서 바닥/서 있음).
+  4. 그림 `Scripts/Art/InkFxArt.cs`에 `ifx_<종류>` 코드 그림 + `KEYS`에 추가 → 프리팹은 `World/Prefabs/Fx/Fx_Obj_*`를 복제(재질 `InkTint`)하고 `WorldPrefabs.asset` Fx 칸에 `ifx_<종류>`로 등록.
+  5. 상한이 필요하면 `interactions.json limits.caps`.
+- 정적 필드(순번 등)는 `[ResetOnPlay]` (§19).
+- **확인**: `NewSkillTests`에 동작 테스트 · 콘솔 `lab <스킬>` · `Tools/Perf/Interaction Stress`.
+
+## 23. 이펙트 그림 넣기 (u0.18.0~)
+- 스킬 오브젝트 한 장: `Art/Overrides/ifx_<종류>.png`를 넣으면 바로 쓰인다(두 스타일 공통). **흑백으로** 그린다: 흰색 = 원소 색, 검정 = 펜 선 그대로, 회색 = 원소 색의 어두운 톤(`Game/InkTint`, 어둡기 `_Dark`는 `World/Materials/InkTint.mat`). 피벗은 같은 이름 `.json`(`{"pivotX":0.5,"pivotY":0.9}`)이나 코드 기본값.
+- 원소 색 표: `Data/fx.json` `ink.elements`.
+- 이펙트 시트(`ArtSource/cartoon/fx/<이름>.png`, 4×4): 칸 순서 문서가 들어오면 `layout.json`에 `fx` 분류(`cols`·`rows`·`names`)를 적고 `Tools/Art/Process Cartoon Sources`. 아직 시트가 없어 코드 그림을 쓴다(blocked #17).
+- 프리팹 모양(재질·순서)은 `World/Prefabs/Fx/Fx_Obj_*.prefab`에서 고친다.

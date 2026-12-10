@@ -1,5 +1,5 @@
 {
-  "_comment": "스킬별 강화 카드. kind num: param에 mul(비율) 또는 add(고정)를 중첩(max까지). kind variant: 같은 group 안에서 하나만 — mod는 전투 동작 키, modParams는 그 수치, params는 스킬 수치 덮어쓰기. v0.16.0: 새 스킬 31종 카드. statBonusX 변형은 params(덮어쓰기)로 수치를 바꾼다.",
+  "_comment": "스킬별 강화 카드. kind num: param에 mul(비율) 또는 add(고정)를 중첩(max까지). kind variant: 같은 group 안에서 하나만 — mod는 전투 동작 키, modParams는 그 수치, params는 스킬 수치 덮어쓰기. v0.16.0: 새 스킬 31종 카드. statBonusX 변형은 params(덮어쓰기)로 수치를 바꾼다. u0.18.0: 연계 스킬 19종 카드(피해 + 하나).",
   "cards": [
     {
       "id": "gs_whirl.dmg",
@@ -3971,6 +3971,386 @@
       "param": "modN",
       "max": 2,
       "add": 1
+    },
+    {
+      "id": "tornado.dmg",
+      "skill": "tornado",
+      "kind": "num",
+      "name": "강해진 회오리",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "tornado.duration",
+      "skill": "tornado",
+      "kind": "num",
+      "name": "긴 바람",
+      "text": "지속 +1초",
+      "param": "duration",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "twin_tornado.dmg",
+      "skill": "twin_tornado",
+      "kind": "num",
+      "name": "강해진 쌍둥이 회오리",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "twin_tornado.speed",
+      "skill": "twin_tornado",
+      "kind": "num",
+      "name": "빠른 바람",
+      "text": "전진 속도 +20%",
+      "param": "speed",
+      "max": 2,
+      "mul": 0.2
+    },
+    {
+      "id": "cyclone_spin.dmg",
+      "skill": "cyclone_spin",
+      "kind": "num",
+      "name": "강해진 태풍 돌기",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "cyclone_spin.radius",
+      "skill": "cyclone_spin",
+      "kind": "num",
+      "name": "넓은 태풍",
+      "text": "반경 +15%",
+      "param": "radius",
+      "max": 2,
+      "mul": 0.15
+    },
+    {
+      "id": "gust_shot.dmg",
+      "skill": "gust_shot",
+      "kind": "num",
+      "name": "강해진 돌풍탄",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "gust_shot.gust",
+      "skill": "gust_shot",
+      "kind": "num",
+      "name": "긴 순풍",
+      "text": "순풍 +1초",
+      "param": "gust",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "thunderbolt.dmg",
+      "skill": "thunderbolt",
+      "kind": "num",
+      "name": "강해진 벼락",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "thunderbolt.count",
+      "skill": "thunderbolt",
+      "kind": "num",
+      "name": "한 번 더",
+      "text": "낙뢰 +1",
+      "param": "count",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "thundercloud.dmg",
+      "skill": "thundercloud",
+      "kind": "num",
+      "name": "강해진 뇌운",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "thundercloud.duration",
+      "skill": "thundercloud",
+      "kind": "num",
+      "name": "오래 머무는 구름",
+      "text": "지속 +2초",
+      "param": "duration",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "orbit_orbs.dmg",
+      "skill": "orbit_orbs",
+      "kind": "num",
+      "name": "강해진 번개 구슬 궤도",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "orbit_orbs.count",
+      "skill": "orbit_orbs",
+      "kind": "num",
+      "name": "구슬 하나 더",
+      "text": "구슬 +1",
+      "param": "count",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "fire_pillar.dmg",
+      "skill": "fire_pillar",
+      "kind": "num",
+      "name": "강해진 불기둥",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "fire_pillar.count",
+      "skill": "fire_pillar",
+      "kind": "num",
+      "name": "기둥 하나 더",
+      "text": "불기둥 +1",
+      "param": "count",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "oil_flask.dmg",
+      "skill": "oil_flask",
+      "kind": "num",
+      "name": "강해진 기름병",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "oil_flask.radius",
+      "skill": "oil_flask",
+      "kind": "num",
+      "name": "큰 병",
+      "text": "웅덩이 +20%",
+      "param": "radius",
+      "max": 2,
+      "mul": 0.2
+    },
+    {
+      "id": "meteor_shower.dmg",
+      "skill": "meteor_shower",
+      "kind": "num",
+      "name": "강해진 유성우",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "meteor_shower.count",
+      "skill": "meteor_shower",
+      "kind": "num",
+      "name": "더 많은 유성",
+      "text": "유성 +2",
+      "param": "count",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "frost_comet.dmg",
+      "skill": "frost_comet",
+      "kind": "num",
+      "name": "강해진 서리 혜성",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "frost_comet.ice",
+      "skill": "frost_comet",
+      "kind": "num",
+      "name": "오래 남는 얼음",
+      "text": "얼음 +2초",
+      "param": "ice",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "hailstorm.dmg",
+      "skill": "hailstorm",
+      "kind": "num",
+      "name": "강해진 우박 폭풍",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "hailstorm.count",
+      "skill": "hailstorm",
+      "kind": "num",
+      "name": "굵은 우박",
+      "text": "우박 +4",
+      "param": "count",
+      "max": 2,
+      "add": 4
+    },
+    {
+      "id": "locust_swarm.dmg",
+      "skill": "locust_swarm",
+      "kind": "num",
+      "name": "강해진 메뚜기 떼",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "locust_swarm.duration",
+      "skill": "locust_swarm",
+      "kind": "num",
+      "name": "끈질긴 떼",
+      "text": "지속 +2초",
+      "param": "duration",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "toad_rain.dmg",
+      "skill": "toad_rain",
+      "kind": "num",
+      "name": "강해진 두꺼비 비",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "toad_rain.count",
+      "skill": "toad_rain",
+      "kind": "num",
+      "name": "두꺼비 더",
+      "text": "두꺼비 +2",
+      "param": "count",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "blood_river.dmg",
+      "skill": "blood_river",
+      "kind": "num",
+      "name": "강해진 피의 강",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "blood_river.length",
+      "skill": "blood_river",
+      "kind": "num",
+      "name": "긴 강",
+      "text": "길이 +2타일",
+      "param": "length",
+      "max": 2,
+      "add": 2
+    },
+    {
+      "id": "sun_beam.dmg",
+      "skill": "sun_beam",
+      "kind": "num",
+      "name": "강해진 태양 광선",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "sun_beam.duration",
+      "skill": "sun_beam",
+      "kind": "num",
+      "name": "긴 광선",
+      "text": "지속 +0.5초",
+      "param": "duration",
+      "max": 2,
+      "add": 0.5
+    },
+    {
+      "id": "prism_totem.dmg",
+      "skill": "prism_totem",
+      "kind": "num",
+      "name": "강해진 프리즘",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "prism_totem.duration",
+      "skill": "prism_totem",
+      "kind": "num",
+      "name": "단단한 프리즘",
+      "text": "지속 +3초",
+      "param": "duration",
+      "max": 2,
+      "add": 3
+    },
+    {
+      "id": "void_orb.dmg",
+      "skill": "void_orb",
+      "kind": "num",
+      "name": "강해진 공허 구체",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "void_orb.absorb",
+      "skill": "void_orb",
+      "kind": "num",
+      "name": "깊은 공허",
+      "text": "흡수 +1초",
+      "param": "absorb",
+      "max": 2,
+      "add": 1
+    },
+    {
+      "id": "dynamite_line.dmg",
+      "skill": "dynamite_line",
+      "kind": "num",
+      "name": "강해진 다이너마이트 줄",
+      "text": "피해 +15%",
+      "param": "damage",
+      "max": 3,
+      "mul": 0.15
+    },
+    {
+      "id": "dynamite_line.count",
+      "skill": "dynamite_line",
+      "kind": "num",
+      "name": "긴 줄",
+      "text": "다이너마이트 +2",
+      "param": "count",
+      "max": 2,
+      "add": 2
     }
   ]
 }

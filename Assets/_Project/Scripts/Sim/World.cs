@@ -35,6 +35,8 @@ namespace Game.Sim
         public readonly SimFx Fx = new SimFx();
         /// <summary>u0.16.0 연쇄 엔진 (Sim/Cascade)</summary>
         public readonly CascadeEngine Cascade;
+        /// <summary>u0.18.0 스킬 오브젝트 상호작용 (Sim/Interact)</summary>
+        public readonly InteractEngine Interact;
         public readonly GameMap Map;
         public readonly RunState Run;
         public readonly Settings Settings;
@@ -109,6 +111,9 @@ namespace Game.Sim
         {
             Map = map; Run = run; Settings = settings ?? new Settings();
             Cascade = new CascadeEngine(this);
+            Interact = new InteractEngine(this);
+            MonsterKilled += m => Interact.OnKill(m);
+            SkillCast += id => { if (id == "__dash") Interact.OnDash(); };
             var dc = GameData.GetDepth(run.Depth);
             BiomeIndex = (int)Math.Min(run.Depth, 4) - 1;
             // renderMap의 장식: 방 모서리에만 (rng 소비 + 막힘)

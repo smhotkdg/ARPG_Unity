@@ -899,6 +899,331 @@
       },
       "flavor": "안을 들여다보면 바닥이 없다.",
       "minDepth": 4
+    },
+    {
+      "id": "shu_whirl_harpoon",
+      "name": "슈의 회오리 작살",
+      "base": "harpoon_t4",
+      "relic": true,
+      "art": "relic_shu_whirl_harpoon",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 30
+        },
+        {
+          "stat": "attackSpeedPct",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "special": "whirl_on_hit",
+        "cd": 0.6,
+        "duration": 2,
+        "pct": 20,
+        "radius": 0.8,
+        "text": "찌를 때마다 작은 회오리(2초). 찌른 적의 원소를 흡수한다"
+      },
+      "flavor": "바람의 신이 놓고 간 작살. 손잡이에서 바람 소리가 난다.",
+      "minDepth": 2
+    },
+    {
+      "id": "set_storm_pick",
+      "name": "세트의 폭풍 곡괭이",
+      "base": "great_pick_t4",
+      "relic": true,
+      "art": "relic_set_storm_pick",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 35
+        }
+      ],
+      "mechanics": {
+        "special": "storm_slam",
+        "chance": 30,
+        "strikes": 2,
+        "pct": 60,
+        "cloud": 4,
+        "text": "주력 적중 30%: 낙뢰 2 + 뇌운 4초"
+      },
+      "flavor": "내려칠 때마다 하늘이 대답한다.",
+      "minDepth": 2
+    },
+    {
+      "id": "locust_khopesh",
+      "name": "메뚜기 코페시",
+      "base": "khopesh_t4",
+      "relic": true,
+      "art": "relic_locust_khopesh",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 28
+        },
+        {
+          "stat": "critChance",
+          "value": 4
+        }
+      ],
+      "mechanics": {
+        "special": "locust_on_kill",
+        "count": 3,
+        "max": 12,
+        "pct": 15,
+        "text": "처치 시 메뚜기 3 (최대 12)"
+      },
+      "flavor": "날 등에 벌레 먹은 자국이 줄지어 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "ra_prism_gun",
+      "name": "라의 프리즘 총",
+      "base": "arc_gun_t4",
+      "relic": true,
+      "art": "relic_ra_prism_gun",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "attackSpeedPct",
+          "value": 5
+        }
+      ],
+      "mechanics": {
+        "special": "prism_shot",
+        "rays": 3,
+        "prismRays": 5,
+        "pct": 30,
+        "length": 4,
+        "cd": 0.3,
+        "text": "탄이 짧은 3갈래 광선. 프리즘 근처면 5갈래"
+      },
+      "flavor": "총구에 박힌 수정이 해를 셋으로 쪼갠다.",
+      "minDepth": 2
+    },
+    {
+      "id": "hail_shotgun",
+      "name": "우박 산탄총",
+      "base": "shotgun_t4",
+      "relic": true,
+      "art": "relic_hail_shotgun",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 25
+        },
+        {
+          "stat": "coldDamage",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "special": "hail_shot",
+        "bounce": 1,
+        "pct": 30,
+        "text": "산탄이 우박. 냉기에 걸린 적에 맞으면 얼음 파편이 튄다"
+      },
+      "flavor": "총열이 늘 차갑게 젖어 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "blood_river_trident",
+      "name": "피의 강 삼지창",
+      "base": "trident_t4",
+      "relic": true,
+      "art": "relic_blood_river_trident",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 28
+        },
+        {
+          "stat": "bleedChance",
+          "value": 10
+        }
+      ],
+      "mechanics": {
+        "special": "blood_wave",
+        "chance": 35,
+        "pct": 50,
+        "length": 3,
+        "text": "찌르기 35%: 짧은 피의 물결"
+      },
+      "flavor": "강바닥에서 건진 창. 아직도 붉은 물이 떨어진다.",
+      "minDepth": 2
+    },
+    {
+      "id": "eye_of_storm_helm",
+      "name": "폭풍의 눈 투구",
+      "base": "leaders_pith",
+      "relic": true,
+      "art": "relic_eye_of_storm_helm",
+      "effects": [
+        {
+          "stat": "maxHp",
+          "value": 20
+        }
+      ],
+      "mechanics": {
+        "special": "storm_eye",
+        "absorb": 1,
+        "time": 1,
+        "text": "회오리 흡수 원소 +1, 지속 +1초"
+      },
+      "flavor": "투구 꼭대기가 늘 고요하다.",
+      "minDepth": 2
+    },
+    {
+      "id": "lightning_rod_coat",
+      "name": "피뢰침 외투",
+      "base": "canvas_duster",
+      "relic": true,
+      "art": "relic_lightning_rod_coat",
+      "effects": [
+        {
+          "stat": "armor",
+          "value": 20
+        },
+        {
+          "stat": "allRes",
+          "value": 8
+        }
+      ],
+      "mechanics": {
+        "special": "rod_coat",
+        "chance": 30,
+        "text": "내 낙뢰가 30%로 한 번 더 떨어진다. 모든 저항 +8"
+      },
+      "flavor": "어깨에 녹슨 피뢰침이 꿰매져 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "plague_scroll",
+      "name": "재앙의 두루마리",
+      "base": "idol_necklace",
+      "relic": true,
+      "art": "relic_plague_scroll",
+      "effects": [
+        {
+          "stat": "maxMana",
+          "value": 15
+        }
+      ],
+      "mechanics": {
+        "special": "plague_scroll",
+        "cdr": 20,
+        "twoPct": 20,
+        "text": "재앙 스킬 쿨타임 -20%, 재앙 2종이 동시에 있으면 피해 +20%"
+      },
+      "flavor": "열 줄 가운데 일곱 줄이 이미 지워졌다.",
+      "minDepth": 2
+    },
+    {
+      "id": "thundercloud_boots",
+      "name": "뇌운 장화",
+      "base": "riding_boots",
+      "relic": true,
+      "art": "relic_thundercloud_boots",
+      "effects": [
+        {
+          "stat": "moveSpeedPct",
+          "value": 8
+        }
+      ],
+      "mechanics": {
+        "special": "dash_strikes",
+        "count": 3,
+        "pct": 40,
+        "text": "구르기 경로에 작은 낙뢰 3"
+      },
+      "flavor": "밑창이 늘 그을려 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "oil_belt",
+      "name": "기름 탄띠",
+      "base": "bandolier",
+      "relic": true,
+      "art": "relic_oil_belt",
+      "effects": [
+        {
+          "stat": "potionHealPct",
+          "value": 15
+        }
+      ],
+      "mechanics": {
+        "special": "potion_oil",
+        "radius": 1.8,
+        "time": 6,
+        "text": "구급 상자를 쓰면 주변에 기름 웅덩이"
+      },
+      "flavor": "구급 상자 옆에 기름통을 차는 사람.",
+      "minDepth": 2
+    },
+    {
+      "id": "prism_gloves",
+      "name": "프리즘 장갑",
+      "base": "brass_gloves",
+      "relic": true,
+      "art": "relic_prism_gloves",
+      "effects": [
+        {
+          "stat": "attackSpeedPct",
+          "value": 6
+        }
+      ],
+      "mechanics": {
+        "special": "extra_fork",
+        "n": 1,
+        "text": "투사체·광선 갈래 +1"
+      },
+      "flavor": "손가락 끝마다 유리 조각이 박혀 있다.",
+      "minDepth": 2
+    },
+    {
+      "id": "void_lantern",
+      "name": "공허 랜턴",
+      "base": "storm_lantern",
+      "relic": true,
+      "art": "relic_void_lantern",
+      "effects": [
+        {
+          "stat": "maxMana",
+          "value": 10
+        }
+      ],
+      "mechanics": {
+        "special": "void_lantern",
+        "absorbPct": 50,
+        "pull": 0.3,
+        "text": "공허 흡수 상한 +50%, 랜턴 빛 안의 적을 천천히 당긴다"
+      },
+      "flavor": "불을 켜면 오히려 어두워진다.",
+      "minDepth": 2
+    },
+    {
+      "id": "storm_ring",
+      "name": "폭풍 반지",
+      "base": "brass_ring",
+      "relic": true,
+      "art": "relic_storm_ring",
+      "effects": [
+        {
+          "stat": "damagePct",
+          "value": 8
+        }
+      ],
+      "mechanics": {
+        "special": "storm_ring",
+        "attract": 4,
+        "tornadoPct": 15,
+        "text": "회오리가 근처 낙뢰·구름을 끌어와 합체, 회오리 피해 +15%"
+      },
+      "flavor": "끼면 머리카락이 한쪽으로 쏠린다.",
+      "minDepth": 2
     }
   ],
   "_comment": "유니크 = 실종된 원정대원의 유품. minDepth 이상의 층에서만 드랍. v0.12.0: 유니크마다 스킬 동작을 바꾸는 효과(grantVariant = 그 스킬의 변형 카드 효과를 장비로 부여, __로 시작하면 전용 효과) 최소 1개. u0.16.0: relic=true는 유물(연쇄 무기·반지) — 일반 유니크 드랍에서 빠지고 깊이 2+ 유물 드랍·보스·도박·수집가로 나온다. mechanics = 연쇄 동작(cascade.json·Sim/Cascade), art = 그림 키."

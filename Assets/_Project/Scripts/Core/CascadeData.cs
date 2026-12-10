@@ -17,7 +17,8 @@ namespace Game.Core
         public List<string> Need = new List<string>();
         public double? Pct, Radius, Vuln, VulnTime, Range, Max, Freeze, BurstMul, HealPct, Cooldown;
     }
-    public class ComboReq { public List<string> Tags, Elements, Items, Reactions; public double? MinDepth; }
+    public class ComboReq { public List<string> Tags, Elements, Items, Reactions; public double? MinDepth; /// <summary>u0.18.0 스킬 오브젝트 상호작용 id (interactions.json)</summary>
+        public List<string> Interactions; }
     public class ComboExplode { public double Radius, Pct; }
     public class ComboBonus { public double? DamagePct, HealPct, Mana; public ComboExplode Explode; }
     public class ComboDef
@@ -32,8 +33,10 @@ namespace Game.Core
         public readonly HashSet<string> Tags = new HashSet<string>();
         public readonly HashSet<string> Elements = new HashSet<string>();
         public readonly HashSet<string> Reactions = new HashSet<string>();
+        /// <summary>u0.18.0 일어난 상호작용</summary>
+        public readonly HashSet<string> Interactions = new HashSet<string>();
         public int MaxDepth;
-        public void Clear() { Tags.Clear(); Elements.Clear(); Reactions.Clear(); MaxDepth = 0; }
+        public void Clear() { Tags.Clear(); Elements.Clear(); Reactions.Clear(); Interactions.Clear(); MaxDepth = 0; }
     }
 
     public static class CascadeData
@@ -85,6 +88,7 @@ namespace Game.Core
             if (q.Elements != null) foreach (var e in q.Elements) if (!t.Elements.Contains(e)) return false;
             if (q.Reactions != null) foreach (var r in q.Reactions) if (!t.Reactions.Contains(r)) return false;
             if (q.Items != null) foreach (var i in q.Items) if (items == null || !items.Contains(i)) return false;
+            if (q.Interactions != null) foreach (var i in q.Interactions) if (!t.Interactions.Contains(i)) return false;
             return true;
         }
     }

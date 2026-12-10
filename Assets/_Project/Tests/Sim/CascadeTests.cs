@@ -186,7 +186,7 @@ namespace Game.Sim.Tests
 
         // ---------------------------------------------------------------- 조합
         [Test]
-        public void 조합은_열여섯_가지다() => Assert.That(CascadeData.COMBOS.Count, Is.EqualTo(16));
+        public void 조합은_서른_가지다() => Assert.That(CascadeData.COMBOS.Count, Is.EqualTo(30));   // u0.16.0 16 + u0.18.0 상호작용 14
 
         static IEnumerable<string> ComboIds() => CascadeData.COMBOS.Select(c => c.Id);
 
@@ -213,12 +213,14 @@ namespace Game.Sim.Tests
                     foreach (var need in def.Need) Assert.That(statusOf, Does.Contain(need), $"{id}: 반응 {r} 상태 {need}");
                 }
             if (q.Items != null) foreach (var i in q.Items) Assert.That(GameData.GetUnique(i).Relic, Is.True, $"{id}: 유물 {i}");
+            if (q.Interactions != null) foreach (var i in q.Interactions) Assert.That(InteractData.Get(i) != null || i == "ten_plagues", Is.True, $"{id}: 상호작용 {i}");
             var reach = CascadeData.LIMITS.MaxDepth + GameData.GetSkill("cascade_mastery").Params.Get("depthBonus", 0) + 4;   // 카드 최대
             Assert.That(q.MinDepth ?? 0, Is.LessThanOrEqualTo(reach), $"{id}: 깊이");
             // 조건을 그대로 채운 기록이면 충족, 한 칸이라도 빠지면 불충족
             var t0 = Trace(q);
             Assert.That(CascadeData.Satisfied(c, t0, q.Items ?? new List<string>()), Is.True, $"{id}: 충족");
             if (q.Elements?.Count > 0) { var t1 = Trace(q); t1.Elements.Remove(q.Elements[0]); Assert.That(CascadeData.Satisfied(c, t1, q.Items ?? new List<string>()), Is.False, $"{id}: 원소 빠짐"); }
+            if (q.Interactions?.Count > 0) { var t3 = Trace(q); t3.Interactions.Clear(); Assert.That(CascadeData.Satisfied(c, t3, q.Items ?? new List<string>()), Is.False, $"{id}: 상호작용 빠짐"); }
             if (q.MinDepth is double md && md > 0) { var t2 = Trace(q); t2.MaxDepth = (int)md - 1; Assert.That(CascadeData.Satisfied(c, t2, q.Items ?? new List<string>()), Is.False, $"{id}: 깊이 부족"); }
             Assert.That(c.Hint, Is.Not.Empty); Assert.That(c.Color, Does.StartWith("#"));
         }
@@ -228,6 +230,7 @@ namespace Game.Sim.Tests
             if (q.Elements != null) foreach (var e in q.Elements) t.Elements.Add(e);
             if (q.Tags != null) foreach (var x in q.Tags) t.Tags.Add(x.Split('|')[0]);
             if (q.Reactions != null) foreach (var r in q.Reactions) t.Reactions.Add(r);
+            if (q.Interactions != null) foreach (var r in q.Interactions) t.Interactions.Add(r);
             t.MaxDepth = (int)(q.MinDepth ?? 1);
             return t;
         }
@@ -304,12 +307,13 @@ namespace Game.Sim.Tests
 
         // ---------------------------------------------------------------- 데이터·드랍
         [Test]
-        public void 유물은_무기8_반지8이고_일반_유니크_풀에_없다()
+        public void 유물은_무기14_반지10이고_일반_유니크_풀에_없다()
         {
             var relics = GameData.UNIQUES.Where(u => u.Relic == true).ToList();
-            Assert.That(relics.Count(u => GameData.GetBase(u.Base).Slot == "weapon"), Is.EqualTo(8));
-            // 반지 8종 = 9개 (쌍둥이 반지는 해·달 한 쌍)
-            Assert.That(relics.Count(u => GameData.GetBase(u.Base).Slot == "ring"), Is.EqualTo(9));
+            Assert.That(relics.Count(u => GameData.GetBase(u.Base).Slot == "weapon"), Is.EqualTo(14));   // u0.16.0 8 + u0.18.0 6
+            // 반지 9종 = 10개 (쌍둥이 반지는 해·달 한 쌍, u0.18.0 폭풍 반지)
+            Assert.That(relics.Count(u => GameData.GetBase(u.Base).Slot == "ring"), Is.EqualTo(10));
+            Assert.That(relics.Count, Is.EqualTo(31));   // u0.18.0 장비 7 더
             Assert.That(Items.UniquePool(10).Any(u => u.Relic == true), Is.False);
             foreach (var u in relics) { Assert.That(u.Art, Is.EqualTo("relic_" + u.Id)); Assert.That(u.Mechanics, Is.Not.Null, u.Id); }
             var it = Items.CreateRelic(new Rng(3), 10);

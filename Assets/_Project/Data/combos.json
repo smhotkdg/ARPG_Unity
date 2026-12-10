@@ -1,5 +1,5 @@
 {
-  "_comment": "u0.16.0 조합 16종. 한 연쇄 안에서 requires를 모두 만족하면 한 번 발동하고 도감에 기록된다. requires: tags(체인 변형·skill:<id>·passive:<id>, a|b = 둘 중 하나), elements(원소), items(장착한 유물/유니크 id), reactions(이 연쇄에서 일어난 반응), minDepth(이 깊이 이상). bonus: damagePct(이 연쇄의 남은 피해 +%), explode {radius, pct}(마지막 대상 자리 폭발), healPct(최대 체력 %), mana(기력). banner: 배너 작은 글, hint: 도감에서 아직 모를 때 보이는 힌트, color: 배너 색.",
+  "_comment": "u0.16.0 조합 16종. 한 연쇄 안에서 requires를 모두 만족하면 한 번 발동하고 도감에 기록된다. requires: tags(체인 변형·skill:<id>·passive:<id>, a|b = 둘 중 하나), elements(원소), items(장착한 유물/유니크 id), reactions(이 연쇄에서 일어난 반응), minDepth(이 깊이 이상). bonus: damagePct(이 연쇄의 남은 피해 +%), explode {radius, pct}(마지막 대상 자리 폭발), healPct(최대 체력 %), mana(기력). banner: 배너 작은 글, hint: 도감에서 아직 모를 때 보이는 힌트, color: 배너 색. u0.18.0 requires.interactions = 스킬 오브젝트 상호작용(interactions.json) id — 상호작용이 처음 일어나면 발견.",
   "combos": [
     { "id": "thunder_chain", "name": "천둥 사슬", "requires": { "elements": ["lightning"], "tags": ["chain"], "minDepth": 3 }, "bonus": { "damagePct": 30 }, "banner": "번개가 사슬처럼 이어진다", "hint": "번개를 세 번 이어 보라", "color": "#ffd21a" },
     { "id": "steam_blast", "name": "증기 폭발", "requires": { "elements": ["fire", "water"], "minDepth": 2 }, "bonus": { "explode": { "radius": 2, "pct": 80 } }, "banner": "물과 불이 만나 터진다", "hint": "젖은 것을 불태우면?", "color": "#f0f0f0" },
@@ -16,6 +16,20 @@
     { "id": "twin_storm", "name": "쌍둥이 폭풍", "requires": { "items": ["twin_ring_a", "twin_ring_b"], "minDepth": 3 }, "bonus": { "damagePct": 40, "mana": 10 }, "banner": "두 반지가 같은 노래를 부른다", "hint": "짝을 찾은 반지", "color": "#80ffd0" },
     { "id": "prism_burst", "name": "프리즘 폭발", "requires": { "elements": ["fire", "cold", "lightning"] }, "bonus": { "explode": { "radius": 2.6, "pct": 100 } }, "banner": "세 빛이 하나로 터진다", "hint": "불·얼음·번개를 한 연쇄에", "color": "#ffffff" },
     { "id": "grave_tide", "name": "무덤 물결", "requires": { "elements": ["water"], "tags": ["pull"] }, "bonus": { "damagePct": 30 }, "banner": "물결이 무덤으로 끌고 간다", "hint": "물로 끌어당겨라", "color": "#5aa0d8" },
-    { "id": "overload_cascade", "name": "폭주 연쇄", "requires": { "reactions": ["overload"], "minDepth": 6 }, "bonus": { "damagePct": 50, "explode": { "radius": 3, "pct": 80 } }, "banner": "과부하가 멈추지 않는다", "hint": "과부하를 깊게", "color": "#ffb020" }
+    { "id": "overload_cascade", "name": "폭주 연쇄", "requires": { "reactions": ["overload"], "minDepth": 6 }, "bonus": { "damagePct": 50, "explode": { "radius": 3, "pct": 80 } }, "banner": "과부하가 멈추지 않는다", "hint": "과부하를 깊게", "color": "#ffb020" },
+    { "id": "fire_tornado", "name": "화염 회오리", "requires": { "interactions": ["fire_tornado"] }, "bonus": { "mana": 8 }, "banner": "회오리가 불을 삼켰다", "hint": "회오리에 불을 대어 보라", "color": "#ff8a3a" },
+    { "id": "storm_tornado", "name": "뇌운 회오리", "requires": { "interactions": ["storm_tornado"] }, "bonus": { "mana": 8 }, "banner": "회오리 속에서 번개가 친다", "hint": "회오리에 번개를 대어 보라", "color": "#ffe14a" },
+    { "id": "blizzard", "name": "눈보라", "requires": { "interactions": ["blizzard"] }, "bonus": { "mana": 8 }, "banner": "바람이 얼어붙는다", "hint": "회오리에 냉기를 대어 보라", "color": "#9fd8ff" },
+    { "id": "plague_cyclone", "name": "역병 회오리", "requires": { "interactions": ["plague_cyclone"] }, "bonus": { "mana": 8 }, "banner": "바람이 역병을 싣고 간다", "hint": "회오리에 독이나 메뚜기 떼를", "color": "#a8e040" },
+    { "id": "mega_tornado", "name": "거대 회오리", "requires": { "interactions": ["mega_tornado"] }, "bonus": { "damagePct": 15 }, "banner": "두 바람이 하나가 된다", "hint": "회오리 둘을 맞부딪혀 보라", "color": "#e8f4ff" },
+    { "id": "void_vortex", "name": "공허 소용돌이", "requires": { "interactions": ["void_vortex"] }, "bonus": { "explode": { "radius": 2.5, "pct": 60 } }, "banner": "모든 것이 한 점으로", "hint": "회오리를 공허 구체에 밀어 넣어 보라", "color": "#9a3cff" },
+    { "id": "supercell", "name": "슈퍼셀", "requires": { "interactions": ["supercell"] }, "bonus": { "mana": 10 }, "banner": "구름이 바람에 올라탄다", "hint": "뇌운과 회오리를 겹쳐 보라", "color": "#ffd21a" },
+    { "id": "conduction_field", "name": "전도 장판", "requires": { "interactions": ["conduction_field"] }, "bonus": { "explode": { "radius": 2, "pct": 40 } }, "banner": "물 위의 모든 것이 감전된다", "hint": "물웅덩이나 젖은 적에 번개를", "color": "#6ab0e8" },
+    { "id": "inferno_field", "name": "폭염 장판", "requires": { "interactions": ["inferno_field"] }, "bonus": { "damagePct": 15 }, "banner": "기름이 불바다가 된다", "hint": "기름 웅덩이에 불을", "color": "#ff6a1a" },
+    { "id": "fuse_chain", "name": "연쇄 폭파", "requires": { "interactions": ["fuse_chain"] }, "bonus": { "damagePct": 15 }, "banner": "도화선이 이어진다", "hint": "폭발물 옆에서 불이나 폭발을", "color": "#ff9a2a" },
+    { "id": "prism_split", "name": "프리즘 분광", "requires": { "interactions": ["prism_split"] }, "bonus": { "mana": 10 }, "banner": "빛이 갈라진다", "hint": "프리즘에 광선이나 투사체를", "color": "#fff0a0" },
+    { "id": "blood_whirl", "name": "피의 소용돌이", "requires": { "interactions": ["blood_whirl"] }, "bonus": { "healPct": 5 }, "banner": "피가 바람을 타고 돈다", "hint": "피의 강과 회오리를 겹쳐 보라", "color": "#d8202a" },
+    { "id": "burning_swarm", "name": "불타는 메뚜기", "requires": { "interactions": ["burning_swarm"] }, "bonus": { "mana": 8 }, "banner": "떼가 불씨를 옮긴다", "hint": "메뚜기 떼에 불을", "color": "#ff7a30" },
+    { "id": "ten_plagues", "name": "열 가지 재앙", "requires": { "interactions": ["ten_plagues"] }, "bonus": { "damagePct": 30 }, "banner": "하늘이 어두워진다", "hint": "재앙 스킬 세 가지를 한꺼번에 (재앙의 예언자)", "color": "#5a3a2a" }
   ]
 }

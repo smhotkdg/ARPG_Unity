@@ -34,6 +34,7 @@ namespace Game.Sim
             monsterSnap.Clear();
             UpdateProjectiles(dt);
             UpdatePlayerProjectiles(dt);
+            Interact.Update(dt);
             UpdateFields(dt);
             UpdateDots(dt);
             Separate();

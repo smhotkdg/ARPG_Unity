@@ -213,6 +213,7 @@ namespace Game.Sim
             if (s.PotionHastePct > 0) { p.Buffs.Add(new Buff { Id = "potion_haste", Until = World.Time + 3, Effects = new List<Effect> { new Effect("attackSpeedPct", s.PotionHastePct) } }); World.MarkStatsDirty(); }
             if (s.PotionManaPct > 0) p.Mana = Math.Min(s.MaxMana, p.Mana + s.MaxMana * s.PotionManaPct / 100);
             if (p.EquipCards.Get("__potion_poison", 0) > 0) Procs.Cast("proc_venom", null);
+            World.Interact.OnPotion();   // u0.18.0 기름 탄띠
             Procs.Trigger("potion");
             World.Fx.Sfx("pickup");
         }

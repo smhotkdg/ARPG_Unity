@@ -542,7 +542,9 @@
         "arc_lash",
         "static_lance",
         "echo_slash",
-        "sharp_blades"
+        "sharp_blades",
+        "twin_tornado",
+        "cyclone_spin"
       ],
       "implicit": {
         "text": "치명타 시 근처 적에게 체인 (피해 40%) · 형태 보정 피해 +45%",
@@ -604,7 +606,9 @@
         "arc_lash",
         "static_lance",
         "echo_slash",
-        "sharp_blades"
+        "sharp_blades",
+        "twin_tornado",
+        "cyclone_spin"
       ],
       "implicit": {
         "text": "치명타 시 근처 적에게 체인 (피해 50%) · 형태 보정 피해 +45%",
@@ -666,7 +670,9 @@
         "arc_lash",
         "static_lance",
         "echo_slash",
-        "sharp_blades"
+        "sharp_blades",
+        "twin_tornado",
+        "cyclone_spin"
       ],
       "implicit": {
         "text": "치명타 시 근처 적에게 체인 (피해 60%) · 형태 보정 피해 +45%",
@@ -728,7 +734,9 @@
         "arc_lash",
         "static_lance",
         "echo_slash",
-        "sharp_blades"
+        "sharp_blades",
+        "twin_tornado",
+        "cyclone_spin"
       ],
       "implicit": {
         "text": "치명타 시 근처 적에게 체인 (피해 70%) · 2회 · 형태 보정 피해 +45%",
@@ -1969,7 +1977,10 @@
         "flame_cleave",
         "ember_cascade",
         "ember_ricochet",
-        "ember_expert"
+        "ember_expert",
+        "oil_flask",
+        "fire_pillar",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 10%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
@@ -2030,7 +2041,10 @@
         "flame_cleave",
         "ember_cascade",
         "ember_ricochet",
-        "ember_expert"
+        "ember_expert",
+        "oil_flask",
+        "fire_pillar",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 15%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
@@ -2091,7 +2105,10 @@
         "flame_cleave",
         "ember_cascade",
         "ember_ricochet",
-        "ember_expert"
+        "ember_expert",
+        "oil_flask",
+        "fire_pillar",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 20%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
@@ -2152,7 +2169,10 @@
         "flame_cleave",
         "ember_cascade",
         "ember_ricochet",
-        "ember_expert"
+        "ember_expert",
+        "oil_flask",
+        "fire_pillar",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 25%: 화상 + 불길 번짐 2회 · 형태 보정 피해 +50%",
@@ -2216,7 +2236,10 @@
         "blood_frenzy",
         "berserker",
         "lifesteal",
-        "curse_brand"
+        "curse_brand",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 10%: 쌓인 출혈 30% 즉시 터뜨림 · 형태 보정 피해 -30%",
@@ -2277,7 +2300,10 @@
         "blood_frenzy",
         "berserker",
         "lifesteal",
-        "curse_brand"
+        "curse_brand",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 10%: 쌓인 출혈 40% 즉시 터뜨림 · 형태 보정 피해 -30%",
@@ -2338,7 +2364,10 @@
         "blood_frenzy",
         "berserker",
         "lifesteal",
-        "curse_brand"
+        "curse_brand",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 10%: 쌓인 출혈 50% 즉시 터뜨림 · 형태 보정 피해 -30%",
@@ -2399,7 +2428,10 @@
         "blood_frenzy",
         "berserker",
         "lifesteal",
-        "curse_brand"
+        "curse_brand",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 10%: 쌓인 출혈 60% 즉시 터뜨림 · 처치 시 생명 +3 · 형태 보정 피해 -30%",
@@ -2899,7 +2931,8 @@
       "cardAffinity": [
         "ground_slam",
         "ice_crush",
-        "seismic_charge"
+        "seismic_charge",
+        "thunderbolt"
       ],
       "implicit": {
         "text": "주력 적중 35%: 지진 메아리 1회 (피해 30%) · 형태 보정 피해 +5%",
@@ -2959,7 +2992,8 @@
       "cardAffinity": [
         "ground_slam",
         "ice_crush",
-        "seismic_charge"
+        "seismic_charge",
+        "thunderbolt"
       ],
       "implicit": {
         "text": "주력 적중 35%: 지진 메아리 1회 (피해 40%) · 형태 보정 피해 +5%",
@@ -3019,7 +3053,8 @@
       "cardAffinity": [
         "ground_slam",
         "ice_crush",
-        "seismic_charge"
+        "seismic_charge",
+        "thunderbolt"
       ],
       "implicit": {
         "text": "주력 적중 35%: 지진 메아리 1회 (피해 50%) · 형태 보정 피해 +5%",
@@ -3079,7 +3114,8 @@
       "cardAffinity": [
         "ground_slam",
         "ice_crush",
-        "seismic_charge"
+        "seismic_charge",
+        "thunderbolt"
       ],
       "implicit": {
         "text": "주력 적중 35%: 지진 메아리 1회 (피해 60%) · 형태 보정 피해 +5%",
@@ -3139,7 +3175,9 @@
       "cardAffinity": [
         "sun_strike",
         "sentry_lantern",
-        "mana_tide"
+        "mana_tide",
+        "sun_beam",
+        "prism_totem"
       ],
       "implicit": {
         "text": "빛 피해 +3% · 형태 보정 피해 -5%",
@@ -3192,7 +3230,9 @@
       "cardAffinity": [
         "sun_strike",
         "sentry_lantern",
-        "mana_tide"
+        "mana_tide",
+        "sun_beam",
+        "prism_totem"
       ],
       "implicit": {
         "text": "빛 피해 +6% · 형태 보정 피해 -5%",
@@ -3245,7 +3285,9 @@
       "cardAffinity": [
         "sun_strike",
         "sentry_lantern",
-        "mana_tide"
+        "mana_tide",
+        "sun_beam",
+        "prism_totem"
       ],
       "implicit": {
         "text": "빛 피해 +10% · 형태 보정 피해 -5%",
@@ -3298,7 +3340,9 @@
       "cardAffinity": [
         "sun_strike",
         "sentry_lantern",
-        "mana_tide"
+        "mana_tide",
+        "sun_beam",
+        "prism_totem"
       ],
       "implicit": {
         "text": "빛 피해 +15% · 형태 보정 피해 -5%",
@@ -3353,7 +3397,9 @@
         "tesla_coil",
         "overcharge",
         "static_field",
-        "storm_web"
+        "storm_web",
+        "thundercloud",
+        "orbit_orbs"
       ],
       "implicit": {
         "text": "주력 적중 10%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
@@ -3416,7 +3462,9 @@
         "tesla_coil",
         "overcharge",
         "static_field",
-        "storm_web"
+        "storm_web",
+        "thundercloud",
+        "orbit_orbs"
       ],
       "implicit": {
         "text": "주력 적중 15%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
@@ -3479,7 +3527,9 @@
         "tesla_coil",
         "overcharge",
         "static_field",
-        "storm_web"
+        "storm_web",
+        "thundercloud",
+        "orbit_orbs"
       ],
       "implicit": {
         "text": "주력 적중 20%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
@@ -3542,7 +3592,9 @@
         "tesla_coil",
         "overcharge",
         "static_field",
-        "storm_web"
+        "storm_web",
+        "thundercloud",
+        "orbit_orbs"
       ],
       "implicit": {
         "text": "주력 적중 25%: 감전 + 체인 2회 · 형태 보정 피해 -5%",
@@ -3603,7 +3655,8 @@
       "cardAffinity": [
         "charge",
         "counter",
-        "rush"
+        "rush",
+        "dynamite_line"
       ],
       "implicit": {
         "text": "무력화 +5% · 발굴 운 +10% · 형태 보정 피해 +35%",
@@ -3660,7 +3713,8 @@
       "cardAffinity": [
         "charge",
         "counter",
-        "rush"
+        "rush",
+        "dynamite_line"
       ],
       "implicit": {
         "text": "무력화 +8% · 발굴 운 +10% · 형태 보정 피해 +35%",
@@ -3717,7 +3771,8 @@
       "cardAffinity": [
         "charge",
         "counter",
-        "rush"
+        "rush",
+        "dynamite_line"
       ],
       "implicit": {
         "text": "무력화 +11% · 발굴 운 +10% · 형태 보정 피해 +35%",
@@ -3774,7 +3829,8 @@
       "cardAffinity": [
         "charge",
         "counter",
-        "rush"
+        "rush",
+        "dynamite_line"
       ],
       "implicit": {
         "text": "무력화 +15% · 발굴 운 +10% · 형태 보정 피해 +35%",
@@ -3831,7 +3887,9 @@
       "cardAffinity": [
         "chain_hook",
         "chain_spear",
-        "rush"
+        "rush",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "근접 스킬 피해 +6% · 형태 보정 피해 +30%",
@@ -3884,7 +3942,9 @@
       "cardAffinity": [
         "chain_hook",
         "chain_spear",
-        "rush"
+        "rush",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "근접 스킬 피해 +8% · 형태 보정 피해 +30%",
@@ -3937,7 +3997,9 @@
       "cardAffinity": [
         "chain_hook",
         "chain_spear",
-        "rush"
+        "rush",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "근접 스킬 피해 +10% · 형태 보정 피해 +30%",
@@ -3990,7 +4052,9 @@
       "cardAffinity": [
         "chain_hook",
         "chain_spear",
-        "rush"
+        "rush",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "근접 스킬 피해 +12% · 형태 보정 피해 +30%",
@@ -4043,7 +4107,9 @@
       "cardAffinity": [
         "blood_chain",
         "chain_spear",
-        "grave_pull"
+        "grave_pull",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 20%) · 형태 보정 피해 +20%",
@@ -4104,7 +4170,9 @@
       "cardAffinity": [
         "blood_chain",
         "chain_spear",
-        "grave_pull"
+        "grave_pull",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 25%) · 형태 보정 피해 +20%",
@@ -4165,7 +4233,9 @@
       "cardAffinity": [
         "blood_chain",
         "chain_spear",
-        "grave_pull"
+        "grave_pull",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 30%) · 형태 보정 피해 +20%",
@@ -4226,7 +4296,9 @@
       "cardAffinity": [
         "blood_chain",
         "chain_spear",
-        "grave_pull"
+        "grave_pull",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 35%) · 형태 보정 피해 +20%",
@@ -4287,7 +4359,9 @@
       "cardAffinity": [
         "tidal_wave",
         "rain_bolt",
-        "frost_web"
+        "frost_web",
+        "hailstorm",
+        "frost_comet"
       ],
       "implicit": {
         "text": "주력 적중 30%: 당기기 (1.2타일) · 형태 보정 피해 -25%",
@@ -4348,7 +4422,9 @@
       "cardAffinity": [
         "tidal_wave",
         "rain_bolt",
-        "frost_web"
+        "frost_web",
+        "hailstorm",
+        "frost_comet"
       ],
       "implicit": {
         "text": "주력 적중 30%: 당기기 (1.5타일) · 형태 보정 피해 -25%",
@@ -4409,7 +4485,9 @@
       "cardAffinity": [
         "tidal_wave",
         "rain_bolt",
-        "frost_web"
+        "frost_web",
+        "hailstorm",
+        "frost_comet"
       ],
       "implicit": {
         "text": "주력 적중 30%: 당기기 (1.8타일) · 형태 보정 피해 -25%",
@@ -4470,7 +4548,9 @@
       "cardAffinity": [
         "tidal_wave",
         "rain_bolt",
-        "frost_web"
+        "frost_web",
+        "hailstorm",
+        "frost_comet"
       ],
       "implicit": {
         "text": "주력 적중 30%: 당기기 (2.2타일) · 젖음 · 형태 보정 피해 -25%",
@@ -4532,7 +4612,10 @@
         "venom_split",
         "poison_dart",
         "scarab_familiar",
-        "venom_expert"
+        "venom_expert",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 30%) · 형태 보정 피해 -40%",
@@ -4594,7 +4677,10 @@
         "venom_split",
         "poison_dart",
         "scarab_familiar",
-        "venom_expert"
+        "venom_expert",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 40%) · 형태 보정 피해 -40%",
@@ -4656,7 +4742,10 @@
         "venom_split",
         "poison_dart",
         "scarab_familiar",
-        "venom_expert"
+        "venom_expert",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 50%) · 형태 보정 피해 -40%",
@@ -4718,7 +4807,10 @@
         "venom_split",
         "poison_dart",
         "scarab_familiar",
-        "venom_expert"
+        "venom_expert",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 60%) · 형태 보정 피해 -40%",
@@ -5243,7 +5335,8 @@
       "cardAffinity": [
         "frost_volley",
         "incendiary_round",
-        "disengage"
+        "disengage",
+        "gust_shot"
       ],
       "implicit": {
         "text": "밀쳐내기 +15%",
@@ -5292,7 +5385,8 @@
       "cardAffinity": [
         "frost_volley",
         "incendiary_round",
-        "disengage"
+        "disengage",
+        "gust_shot"
       ],
       "implicit": {
         "text": "밀쳐내기 +20% · 주력 적중 25%: 튕김 1회",
@@ -5353,7 +5447,8 @@
       "cardAffinity": [
         "frost_volley",
         "incendiary_round",
-        "disengage"
+        "disengage",
+        "gust_shot"
       ],
       "implicit": {
         "text": "밀쳐내기 +25% · 주력 적중 25%: 튕김 1회",
@@ -5414,7 +5509,8 @@
       "cardAffinity": [
         "frost_volley",
         "incendiary_round",
-        "disengage"
+        "disengage",
+        "gust_shot"
       ],
       "implicit": {
         "text": "밀쳐내기 +30% · 주력 적중 25%: 튕김 2회",
@@ -5476,7 +5572,8 @@
         "flare_shot",
         "incendiary_round",
         "explosive_arrow",
-        "ember_ricochet"
+        "ember_ricochet",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 20%: 작은 화염 폭발 (반경 0.8) · 형태 보정 피해 -30%",
@@ -5542,7 +5639,8 @@
         "flare_shot",
         "incendiary_round",
         "explosive_arrow",
-        "ember_ricochet"
+        "ember_ricochet",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.0) · 형태 보정 피해 -30%",
@@ -5604,7 +5702,8 @@
         "flare_shot",
         "incendiary_round",
         "explosive_arrow",
-        "ember_ricochet"
+        "ember_ricochet",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.2) · 형태 보정 피해 -30%",
@@ -5666,7 +5765,8 @@
         "flare_shot",
         "incendiary_round",
         "explosive_arrow",
-        "ember_ricochet"
+        "ember_ricochet",
+        "meteor_shower"
       ],
       "implicit": {
         "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.5) · 형태 보정 피해 -30%",
@@ -5728,7 +5828,10 @@
         "spark_bolt",
         "arc_lash",
         "ball_lightning",
-        "storm_call"
+        "storm_call",
+        "orbit_orbs",
+        "thunderbolt",
+        "sun_beam"
       ],
       "implicit": {
         "text": "주력 적중 30%: 감전 체인 1회 · 형태 보정 피해 +5%",
@@ -5790,7 +5893,10 @@
         "spark_bolt",
         "arc_lash",
         "ball_lightning",
-        "storm_call"
+        "storm_call",
+        "orbit_orbs",
+        "thunderbolt",
+        "sun_beam"
       ],
       "implicit": {
         "text": "주력 적중 30%: 감전 체인 1회 · 형태 보정 피해 +5%",
@@ -5852,7 +5958,10 @@
         "spark_bolt",
         "arc_lash",
         "ball_lightning",
-        "storm_call"
+        "storm_call",
+        "orbit_orbs",
+        "thunderbolt",
+        "sun_beam"
       ],
       "implicit": {
         "text": "주력 적중 30%: 감전 체인 2회 · 형태 보정 피해 +5%",
@@ -5914,7 +6023,10 @@
         "spark_bolt",
         "arc_lash",
         "ball_lightning",
-        "storm_call"
+        "storm_call",
+        "orbit_orbs",
+        "thunderbolt",
+        "sun_beam"
       ],
       "implicit": {
         "text": "주력 적중 30%: 감전 체인 3회 · 형태 보정 피해 +5%",

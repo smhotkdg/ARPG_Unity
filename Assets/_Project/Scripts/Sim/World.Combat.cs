@@ -99,7 +99,7 @@ namespace Game.Sim
             if (!killed && cc > 0) m.SlowUntil = Math.Max(m.SlowUntil, Time + 1.2);
             if (cf > 0 && !opts.FromProc && s.FireExplodeChance <= 0 && rng.Chance(cf / 100 * 0.08)) FireExplosion(m.X, m.Y);
             if (!opts.FromProc) PlayerHitMonster?.Invoke(m, killed);
-            if (opts.Main && !opts.FromProc && Cascade.Items.Count > 0) { Cascade.OnItemTrigger("main", m); if (crit) Cascade.OnItemTrigger("crit", m); }   // u0.16.0 유물 무기 · u0.17.0 무기 고정 특성
+            if (opts.Main && !opts.FromProc && Cascade.Items.Count > 0) { Cascade.OnItemTrigger("main", m); if (crit) Cascade.OnItemTrigger("crit", m); Interact.OnMainHit(m); }   // u0.16.0 유물 무기 · u0.17.0 무기 고정 특성 · u0.18.0 새 유물
             if (opts.Procs != false && !killed)
             {
                 if (s.BleedChance > 0 && rng.Chance(s.BleedChance / 100)) ApplyBleed(m, dmg * 0.25, 3);

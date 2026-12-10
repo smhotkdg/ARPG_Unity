@@ -29,6 +29,8 @@ namespace Game.Runtime
         public ActorView PlayerView;
         public HandRigView Rig;
         public HazardView Hazards;
+        /// <summary>u0.18.0 스킬 오브젝트(회오리·구름·웅덩이…) 그리기</summary>
+        public SkillObjectView SkillObjects;
         /// <summary>저체력 정도 0~1 (붉은 비네트 — U3 HUD)</summary>
         public double LowHp;
         public AudioBank Audio;
@@ -187,6 +189,7 @@ namespace Game.Runtime
             Fx.OnPlayerCrit = () => Rig?.FaceEvent("crit");
             Fx.OnRigPlayRc = k => Rig?.PlayRc(k);
             Hazards = new HazardView(s, worldRoot) { PlayerHeight = () => PlayerView != null ? PlayerView.Height - PlayerView.BodyOffsetY : 60 };
+            SkillObjects = new SkillObjectView(s, worldRoot);
             Fx.LootAt = (x, y) => { foreach (var g in s.Loot.Items) if (Math.Abs(g.X - x) < 0.05 && Math.Abs(g.Y - y) < 0.05) return true; return false; };
             MakePlayerView();
             var w = s.World;
@@ -288,7 +291,7 @@ namespace Game.Runtime
             Fx?.Clear();
             Rig?.Destroy(); Rig = null;
             if (worldRoot) Destroy(worldRoot.gameObject);
-            Map = null; Entities = null; PlayerView = null; Hazards = null;
+            Map = null; Entities = null; PlayerView = null; Hazards = null; SkillObjects = null;
             PendingChoices = null;
         }
 
@@ -370,7 +373,7 @@ namespace Game.Runtime
             using (PM_Player.Auto()) SyncPlayer(dtReal);
             using (PM_Entities.Auto()) Entities.Sync(dtReal, Fx);
             using (PM_Fx.Auto()) Fx.Update(dtReal, w.Fx, w);
-            using (PM_Map.Auto()) { Map.Update(); Hazards.Update(dtReal); }
+            using (PM_Map.Auto()) { Map.Update(); Hazards.Update(dtReal); SkillObjects?.Update(dtReal); }
             using (PM_Audio.Auto())
             {
                 // v0.15.0 저체력 심장 박동 (설정에서 끔)

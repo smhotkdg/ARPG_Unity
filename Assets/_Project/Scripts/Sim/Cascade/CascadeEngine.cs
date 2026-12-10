@@ -48,6 +48,8 @@ namespace Game.Sim
     {
         public string Id, On, Element, Special; public double Chance, Pct, AddChain, EchoChance, EchoMul, CascadePct, DepthPenalty;
         public List<ChainMod> Mods; public List<string> Elements, Prism;
+        /// <summary>u0.18.0 원본 mechanics (special 유물의 수치)</summary>
+        public JObject Raw;
         /// <summary>u0.17.0 on = nth: N번째 주력 적중마다 (Count = 지금까지)</summary>
         public int N, Count;
     }
@@ -106,6 +108,7 @@ namespace Game.Sim
             EchoChance = (double?)j["echoChance"] ?? 0, EchoMul = (double?)j["echoMul"] ?? 50, CascadePct = (double?)j["cascadePct"] ?? 0,
             DepthPenalty = (double?)j["depthPenalty"] ?? 0, N = (int?)j["n"] ?? 0,
             Mods = j["mods"]?.ToObject<List<ChainMod>>(Json.Serializer), Elements = j["elements"]?.ToObject<List<string>>(), Prism = j["prism"]?.ToObject<List<string>>(),
+            Raw = j,
         };
         bool Has(string special) { foreach (var m in Items) if (m.Special == special) return true; return false; }
         public bool HasItem(string id) => ItemIds.Contains(id);
@@ -148,10 +151,21 @@ namespace Game.Sim
             var ctx = new CascadeCtx { Id = ++seq, Origin = origin, Element = element };
             var md = L.MaxDepth; var fall = L.DepthDamage;
             if (w.Run.PassiveOn("cascade_mastery")) { var p = w.Run.PassiveParams("cascade_mastery"); md += p.Get("depthBonus", 0); fall = 1 - (1 - fall) * p.Get("falloff", 1); }
+            if (w.Run.PassiveOn("fuse_master")) md += w.Run.PassiveParams("fuse_master").Get("depthBonus", 0);   // u0.18.0 도화선 장인
             foreach (var it in Items) { if (it.Special == "void") { md -= it.DepthPenalty; fall = 1; } ctx.BonusPct += it.CascadePct; }
             ctx.MaxDepth = (int)Math.Max(1, md); ctx.Falloff = fall;
             Stats.Cascades++;
             return ctx;
+        }
+
+        /// <summary>u0.18.0 지금 연쇄 최대 깊이 (상호작용도 같은 예산을 쓴다)</summary>
+        public int MaxDepthNow()
+        {
+            var md = L.MaxDepth;
+            if (w.Run.PassiveOn("cascade_mastery")) md += w.Run.PassiveParams("cascade_mastery").Get("depthBonus", 0);
+            if (w.Run.PassiveOn("fuse_master")) md += w.Run.PassiveParams("fuse_master").Get("depthBonus", 0);
+            foreach (var it in Items) if (it.Special == "void") md -= it.DepthPenalty;
+            return (int)Math.Max(1, md);
         }
 
         List<ChainMod> Resolve(List<ChainMod> mods, string element, double extraN = 0)
@@ -259,6 +273,7 @@ namespace Game.Sim
             frameDamage += dealt;
             if (frameDamage > Stats.FrameDamageMax) Stats.FrameDamageMax = frameDamage;
             w.Fx.CascadeHop(e.FromX, e.FromY, m.X, m.Y, m.View.Height * 0.55, e.Depth, el, e.Kind ?? "chain", e.Order);
+            if (w.Interact.Count > 0 && el != null && el != "physical") w.Interact.Touch(m.X, m.Y, 0.5, e.Depth, el == "water" ? "water" : el);   // u0.18.0 연쇄가 스킬 오브젝트에 닿음
             if (!killed) { Reactions(ctx, m, e.Depth, el, e.Pct); if (!m.Dead) ApplyElement(m, el); }
             Children(ctx, m, e.Depth, el, e.Pct, e.Mods);
             // 메아리 (반지·패시브): 같은 대상을 잠시 뒤 한 번 더 (메아리는 다시 메아리치지 않는다)
@@ -480,6 +495,7 @@ namespace Game.Sim
         public CascadeCtx Demo(ComboDef c, Monster start)
         {
             var q = c.Requires;
+            if (q.Interactions != null) { foreach (var i in q.Interactions) w.Interact.Demo(i, start.X, start.Y); return null; }   // u0.18.0 상호작용 조합
             if (q.Items != null) foreach (var i in q.Items) ItemIds.Add(i);
             var els = new List<string>(q.Elements ?? new List<string>());
             if (q.Reactions != null)
@@ -521,13 +537,31 @@ namespace Game.Sim
             }
         }
 
-        void FireCombo(CascadeCtx ctx, ComboDef c, Monster at)
+        /// <summary>u0.18.0 스킬 오브젝트 상호작용 조합 (requires.interactions). 처음이면 배너와 도감, 그 뒤엔 보너스만 (쉬는 시간 L.ComboCooldown × 4)</summary>
+        public void InteractionCombo(string id, double x, double y)
+        {
+            if (Disabled) return;
+            itrace.Clear(); itrace.Interactions.Add(id);
+            foreach (var c in CascadeData.COMBOS)
+            {
+                if (c.Requires?.Interactions == null || !c.Requires.Interactions.Contains(id)) continue;
+                if (!CascadeData.Satisfied(c, itrace, ItemIds)) continue;
+                if (comboCd.TryGetValue(c.Id, out var until) && until > w.Time) continue;
+                comboCd[c.Id] = w.Time + L.ComboCooldown * 4;
+                var ctx = NewCtx("interact:" + id, null); ctx.Trace.Interactions.Add(id);
+                var at = Nearest(x, y, 3, null);
+                var known = ComboKnown != null && ComboKnown(c.Id);
+                FireCombo(ctx, c, at, known);
+            }
+        }
+        readonly CascadeTrace itrace = new CascadeTrace();
+
+        void FireCombo(CascadeCtx ctx, ComboDef c, Monster at, bool quiet = false)
         {
             var first = ComboKnown == null || !ComboKnown(c.Id);
             Stats.Combos++;
             Stats.ComboCounts[c.Id] = (Stats.ComboCounts.TryGetValue(c.Id, out var n) ? n : 0) + 1;
-            w.Fx.Combo(c.Name, first, c.Color ?? "#ffffff");
-            w.Fx.Sfx("combo_found", 1, 1);
+            if (!quiet) { w.Fx.Combo(c.Name, first, c.Color ?? "#ffffff"); w.Fx.Sfx("combo_found", 1, 1); }
             ComboFound?.Invoke(c.Id);
             var b = c.Bonus; if (b == null) return;
             if (b.DamagePct is double dp) ctx.BonusPct += dp;

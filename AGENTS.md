@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.2** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.18.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -116,6 +116,13 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 형태 차이는 `balance`(고정 특성의 "형태 보정 피해")로 맞춘다. 바탕 DPS는 같은 계열·단계 ±10%(`WeaponFormTests`).
 - 쥐는 점 = 형태 시트의 마젠타 점 → `weaponAnchors.json` `cartoon.grips`(`locked` 유지). 확인: `Tools/Capture/Rig Sheets/Weapons (u0.17.0)`.
 - 밸런스 확인: `Tools/Bot/Weapon Form Balance`(시험장 처치 시간, 단계 사다리, 연쇄 예산) → `Tools/Bot/Run Bot Set`.
+
+## 2-7. 스킬 오브젝트 상호작용 (u0.18.0~)
+
+- 엔진 `Sim/Interact/InteractEngine`(`World.Interact`), 규칙·상한 `Data/interactions.json`, 태그 `Core/InteractData`. 그리기 `Runtime/Fx/SkillObjectView`, 그림 `Art/InkFxArt`(`ifx_*`, Overrides 우선), 셰이더 `Game/InkTint`.
+- 새 규칙 = JSON 한 줄 + `Rules.cs` `case` + `Demo.cs` `case`(테스트가 자동으로 는다). 조합으로 보이려면 combos.json `requires.interactions`.
+- 상호작용 한 번 = 연쇄 깊이 +1, 무작위는 전역 rng만, 상한은 오래된 것부터 밀어낸다. 공유 버퍼를 겹쳐 쓰지 않는다(접촉은 다시 불린다).
+- 확인: `InteractionTests`·`NewSkillTests`·`RelicMechanicsTests` → 콘솔 `lab`·`interact` → `Tools/Bot/Interaction Balance`(+40% 이하) → `Tools/Perf/Interaction Stress` → `Tools/Bot/Run Bot Set`.
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -246,3 +253,8 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.17.0 | 쥐는 점 = 그림의 마젠타 점(분홍빛 포함), 없으면 손잡이 비율 기본값, locked는 유지 | 그림을 바꿔도 다시 처리만 하면 되게 |
 | u0.17.1 | Domain Reload 끔 유지, 정적 상태는 `[ResetOnPlay]`/`[KeepOnPlay]` + 플레이 시작 `PlaySession.ResetAll`, 캐시 조회는 `UnityCache.CacheGet` | 빠른 플레이 진입을 지키면서 사라진 오브젝트를 쥐지 않게. 감사 테스트가 빠진 표시를 잡는다 |
 | u0.17.2 | 카툰 아이템 아이콘 = 시트 그림(격자 배정) · 무기는 무기 그림 자동 회전 · 석판은 석판+문양 합성 · 등급 테두리, 도트는 코드 아이콘 그대로 | 그림 그릴 수를 줄이고(무기 113개 자동) 칸 배정이 덩어리 수에 흔들리지 않게 |
+| u0.18.0 | 스킬 오브젝트 = Sim `SkillObject` + 태그(오브젝트 13 · 원소 8), 규칙은 JSON(`interactions.json`), 결과는 `Rules.cs` | 규칙·수치는 데이터로, 동작은 테스트 가능한 Sim에 |
+| u0.18.0 | 상호작용 = 연쇄 깊이 +1 · 같은 쌍 0.5초 · 프레임 24 · 종류별 상한(오래된 것부터 밀어냄) | 회오리 합체·전도 같은 되먹임이 폭주하지 않게, 연쇄 예산과 같은 틀 |
+| u0.18.0 | 이펙트 그림 = 흑백 한 장 + `Game/InkTint`(흰색→원소 색, 검정 유지), 없으면 `InkFxArt` 코드 그림 | 원소마다 그림을 따로 그리지 않고 시트가 없어도 돌아가게 |
+| u0.18.0 | 상호작용 실험실 = 게임 안 콘솔 `lab <A> <B>` | 월드 갤러리 씬에는 Sim이 없어 실제 규칙을 일으킬 수 없다 |
+| u0.18.0 | 밸런스 비교에서 600초 시간 초과(봇이 길을 못 찾음) 판은 짝째 빼고 보고서에 적는다 | 한 판이 평균을 뒤집어 판정을 흐렸다(+73% → 정상 짝 +27%) |

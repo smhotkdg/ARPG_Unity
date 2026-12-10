@@ -270,7 +270,9 @@
         "arc_lash",
         "static_lance",
         "echo_slash",
-        "sharp_blades"
+        "sharp_blades",
+        "twin_tornado",
+        "cyclone_spin"
       ],
       "implicit": {
         "text": [
@@ -808,7 +810,10 @@
         "flame_cleave",
         "ember_cascade",
         "ember_ricochet",
-        "ember_expert"
+        "ember_expert",
+        "oil_flask",
+        "fire_pillar",
+        "meteor_shower"
       ],
       "implicit": {
         "text": [
@@ -901,7 +906,10 @@
         "blood_frenzy",
         "berserker",
         "lifesteal",
-        "curse_brand"
+        "curse_brand",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": [
@@ -1180,7 +1188,8 @@
       "cardAffinity": [
         "ground_slam",
         "ice_crush",
-        "seismic_charge"
+        "seismic_charge",
+        "thunderbolt"
       ],
       "implicit": {
         "text": [
@@ -1268,7 +1277,9 @@
       "cardAffinity": [
         "sun_strike",
         "sentry_lantern",
-        "mana_tide"
+        "mana_tide",
+        "sun_beam",
+        "prism_totem"
       ],
       "implicit": {
         "text": [
@@ -1339,7 +1350,9 @@
         "tesla_coil",
         "overcharge",
         "static_field",
-        "storm_web"
+        "storm_web",
+        "thundercloud",
+        "orbit_orbs"
       ],
       "implicit": {
         "text": [
@@ -1431,7 +1444,8 @@
       "cardAffinity": [
         "charge",
         "counter",
-        "rush"
+        "rush",
+        "dynamite_line"
       ],
       "implicit": {
         "text": [
@@ -1516,7 +1530,9 @@
       "cardAffinity": [
         "chain_hook",
         "chain_spear",
-        "rush"
+        "rush",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": [
@@ -1585,7 +1601,9 @@
       "cardAffinity": [
         "blood_chain",
         "chain_spear",
-        "grave_pull"
+        "grave_pull",
+        "tornado",
+        "gust_shot"
       ],
       "implicit": {
         "text": [
@@ -1677,7 +1695,9 @@
       "cardAffinity": [
         "tidal_wave",
         "rain_bolt",
-        "frost_web"
+        "frost_web",
+        "hailstorm",
+        "frost_comet"
       ],
       "implicit": {
         "text": [
@@ -1770,7 +1790,10 @@
         "venom_split",
         "poison_dart",
         "scarab_familiar",
-        "venom_expert"
+        "venom_expert",
+        "locust_swarm",
+        "toad_rain",
+        "blood_river"
       ],
       "implicit": {
         "text": [
@@ -2033,7 +2056,8 @@
       "cardAffinity": [
         "frost_volley",
         "incendiary_round",
-        "disengage"
+        "disengage",
+        "gust_shot"
       ],
       "implicit": {
         "text": [
@@ -2140,7 +2164,8 @@
         "flare_shot",
         "incendiary_round",
         "explosive_arrow",
-        "ember_ricochet"
+        "ember_ricochet",
+        "meteor_shower"
       ],
       "implicit": {
         "text": [
@@ -2233,7 +2258,10 @@
         "spark_bolt",
         "arc_lash",
         "ball_lightning",
-        "storm_call"
+        "storm_call",
+        "orbit_orbs",
+        "thunderbolt",
+        "sun_beam"
       ],
       "implicit": {
         "text": [

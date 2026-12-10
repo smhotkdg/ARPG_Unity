@@ -15,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.17.0";
+        public const string VERSION = "u0.18.0";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -168,6 +168,27 @@ namespace Game.EditorTools
             foreach (var id in new[] { "kukri_t4", "great_cleaver_t3", "great_pick_t4", "trident_t4", "shotgun_t4", "arc_gun_t2" })
             { l.Add(Console("weapon " + id, 1.0)); l.Add(NoTutorials()); l.Add(Shot("play_" + id)); }
             l.Add(Console("codex weapons", 0.8)); l.Add(GameShot("codex_weapons"));
+            Start(l);
+        }
+        /// <summary>u0.18.0 상호작용 19 · 새 스킬 19 · 유물 14: 원정에서 콘솔(interact·lab·relic·relicfx)로 일으켜 월드를 찍는다</summary>
+        [MenuItem("Tools/Capture/Interactions (u0.18.0)")]
+        public static void Interactions()
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            var l = new List<Step>
+            {
+                new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(), Console("time 1"),
+                new Step { Wait = 0.1, Do = () => Game.Runtime.DebugHud.Panel?.SetOpen(false) },
+            };
+            void Mobs() { l.Add(Console("objclear")); l.Add(Console("despawn", 0.2)); l.Add(Console("spawn sand_jackal 5")); l.Add(Console("spawn mummy_laborer 4", 1.2)); l.Add(Console("monsterhp 100")); l.Add(NoTutorials()); }
+            foreach (var r in Game.Core.InteractData.RULES)
+            { Mobs(); l.Add(Console("interact " + r.Id, 0.45)); l.Add(Shot("interact_" + r.Id)); }
+            foreach (var id in new[] { "tornado", "twin_tornado", "cyclone_spin", "gust_shot", "thunderbolt", "thundercloud", "orbit_orbs", "fire_pillar", "oil_flask", "meteor_shower", "frost_comet", "hailstorm", "locust_swarm", "toad_rain", "blood_river", "sun_beam", "prism_totem", "void_orb", "dynamite_line" })
+            { Mobs(); l.Add(Console("lab " + id, 0.7)); l.Add(Shot("skill_" + id)); }
+            foreach (var id in new[] { "shu_whirl_harpoon", "set_storm_pick", "locust_khopesh", "ra_prism_gun", "hail_shotgun", "blood_river_trident", "eye_of_storm_helm", "lightning_rod_coat", "plague_scroll", "thundercloud_boots", "oil_belt", "prism_gloves", "void_lantern", "storm_ring" })
+            { Mobs(); l.Add(Console("relic " + id, 0.6)); l.Add(Console("relicfx", 0.5)); l.Add(Shot("relic_" + id)); }
+            l.Add(Console("objclear")); l.Add(Console("codex combos", 0.8)); l.Add(GameShot("codex_combos"));
             Start(l);
         }
         /// <summary>게임 뷰 그대로(화면 UI 포함)</summary>

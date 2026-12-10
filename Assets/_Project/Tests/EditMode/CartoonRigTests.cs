@@ -139,7 +139,7 @@ namespace Game.Core.Tests
         }
 
         [Test]
-        public void 무기_100종과_유물_8종_모두_쥔다()
+        public void 무기_100종과_유물_무기_모두_쥔다()
         {
             ArtLib.SetStyle(ArtStyleKind.Cartoon);
             var rig = MakeRig(out _);
@@ -158,7 +158,7 @@ namespace Game.Core.Tests
                 rig.SetEquipment(b.Id, b.WeaponType, null, u.Id);
                 CheckAllAngles(rig, u.Id); r++;
             }
-            Assert.AreEqual(8, r, "유물 무기 8종");
+            Assert.AreEqual(14, r, "유물 무기 14종 (u0.16.0 8 + u0.18.0 6)");
         }
 
         [Test]

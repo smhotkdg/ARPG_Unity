@@ -60,6 +60,20 @@ namespace Game.Runtime
             Add("despawn", "", "몬스터를 드랍 없이 모두 치운다 (캡처용)", a => Sess(s => { int n = 0; foreach (var m in s.World.Monsters) if (!m.Dead && m.Breakable == null && !m.IsBoss) { m.Dead = true; m.View.Destroyed = true; n++; } s.World.Monsters.RemoveAll(m => m.Dead); return $"{n}마리 치움"; }));
             Add("codex", "[탭]", "도감 열기 (runewords·resonance·runes·reactions·combos·weapons)", a => { var g = runner(); if (g?.Ui?.Codex == null) return "UI 없음"; g.Ui.Codex.ShowTab(a.Length > 0 ? a[0] : "combos"); return "도감"; }, i => i == 0 ? new[] { "combos", "reactions", "runewords", "resonance", "runes", "weapons" } : null);
             Add("cascadestats", "", "u0.16.0 이번 맵 연쇄 통계", a => Sess(s => { var t = s.World.Cascade.Stats; return $"연쇄 {t.Cascades} · 타격 {t.Events} · 최대 깊이 {t.MaxDepth} · 깊이 한도 {t.DepthCapped} · 자식 한도 {t.ChildCapped} · 간격 {t.CooldownSkips} · 피해 상한 {t.DamageCapped} · 넘침 {t.QueueOverflow} · 조합 {t.Combos}"; }));
+            Add("lab", "<스킬A> [스킬B]", "u0.18.0 상호작용 실험실: 앞쪽 4칸에 두 스킬을 겹쳐 쓴다 (마나·쿨타임 무시, 근처 몬스터 있으면 대상)", Lab,
+                i => i <= 1 ? GameData.SKILLS.Where(k => k.Kind == "active").Select(k => k.Id) : null);
+            Add("interact", "<규칙id|all>", "u0.18.0 상호작용 규칙을 실제 오브젝트로 일으킨다 (앞쪽 3칸)", Interact,
+                i => i == 0 ? InteractData.RULES.Select(r => r.Id).Concat(new[] { "all", "ten_plagues" }) : null);
+            Add("objclear", "", "u0.18.0 스킬 오브젝트를 모두 치운다 (캡처용)", a => Sess(s => { var n = s.World.Interact.Objects.Count; foreach (var o in s.World.Interact.Objects) o.Dead = true; return $"{n}개 치움"; }));
+            Add("relicfx", "", "u0.18.0 장착한 유물 훅을 한 번씩 (주력 타격·구르기·구급 상자·처치)", a => Sess(s =>
+            {
+                var w = s.World; Monster near = null; double best = 1e9;
+                foreach (var m in w.Monsters) if (!m.Dead && m.Breakable == null) { var d = JsMath.Hypot(m.X - w.Player.X, m.Y - w.Player.Y); if (d < best) { best = d; near = m; } }
+                if (near != null) { w.Interact.OnMainHit(near); w.Interact.OnKill(near); }
+                w.Interact.OnDash(); w.Interact.OnPotion();
+                return $"유물 훅 · 오브젝트 {w.Interact.Objects.Count}";
+            }));
+            Add("interactstats", "", "u0.18.0 이번 맵 상호작용 통계", a => Sess(s => { var t = s.World.Interact.Stats; return $"오브젝트 {s.World.Interact.Objects.Count}(최대 {t.MaxObjects}) · 상호작용 {t.Fired} · 같은 쌍 간격 {t.PairSkips} · 깊이 한도 {t.DepthCapped} · 프레임 한도 {t.FrameCapped} · 상한 밀어냄 {t.Evicted} · 낙뢰 {t.Strikes}\n" + string.Join(" ", t.Rules.Select(kv => kv.Key + "×" + kv.Value)); }));
             Add("clear", "", "기록 지우기", a => { Log.Clear(); return null; });
         }
 
@@ -149,6 +163,30 @@ namespace Game.Runtime
             Departure.EquipWeapon(s.Run, b.Id, mains != null && mains.Count > 0 ? mains.OrderByDescending(kv => kv.Value).First().Key : null);
             s.OnEquipmentChanged();
             return $"{b.Name} ({WeaponForms.Describe(b) ?? b.WeaponType})";
+        });
+        /// <summary>플레이어가 보는 쪽 n칸 앞</summary>
+        static Vec Ahead(GameSession s, double n) { var p = s.World.Player; var d = s.Ctrl.AimDir(); return new Vec(p.X + d.X * n, p.Y + d.Y * n); }
+        string Lab(string[] a) => Sess(s =>
+        {
+            if (a.Length == 0) return "lab <스킬A> [스킬B]";
+            var at = Ahead(s, 4); var r = s.Ctrl.Runner; var w = s.World;
+            Monster near = null; double best = 6;
+            foreach (var m in w.Monsters) if (!m.Dead && m.Breakable == null) { var d = JsMath.Hypot(m.X - at.X, m.Y - at.Y); if (d < best) { best = d; near = m; } }
+            var used = new List<string>();
+            foreach (var id in a.Take(2))
+            {
+                if (GameData.SKILLS.All(k => k.Id != id)) return "모르는 스킬: " + id;
+                r.CastActive(id, near, near != null ? near.Pos : at); used.Add(id);
+            }
+            return $"{string.Join(" + ", used)} → ({at.X:0.#},{at.Y:0.#}) · 오브젝트 {w.Interact.Objects.Count}";
+        });
+        string Interact(string[] a) => Sess(s =>
+        {
+            if (a.Length == 0) return "interact <규칙id|all>";
+            var at = Ahead(s, 3); var ids = a[0] == "all" ? InteractData.RULES.Select(x => x.Id).ToList() : new List<string> { a[0] };
+            int k = 0;
+            foreach (var id in ids) { var o = at; if (ids.Count > 1) o = new Vec(at.X + (k % 5) * 3 - 6, at.Y + (k / 5) * 3 - 4); s.World.Interact.Demo(id, o.X, o.Y); k++; }
+            return $"{ids.Count}개 · 일어난 것 {s.World.Interact.Stats.Fired}";
         });
         string Relic(string[] a) => Sess(s =>
         {

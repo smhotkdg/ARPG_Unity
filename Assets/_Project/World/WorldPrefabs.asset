@@ -103,3 +103,31 @@ MonoBehaviour:
     Prefab: {fileID: 1399934318650692951, guid: 5113816912cc00f44861fe9f29956bf3, type: 3}
   - Id: streak
     Prefab: {fileID: 1375923212627814760, guid: 6dcb09aa3fdb3684e911cc659d1d7c5e, type: 3}
+  - Id: ifx_tornado
+    Prefab: {fileID: 1862521109190205, guid: 15db32d22fbdbe84a9d4426a6a5d5930, type: 3}
+  - Id: ifx_cloud
+    Prefab: {fileID: 5362279756911541794, guid: d3b381d15e8a50842943a267219a8d2d, type: 3}
+  - Id: ifx_orb
+    Prefab: {fileID: 4760093720483137712, guid: 336e42b7a2502d448bdb7b18242cf7bf, type: 3}
+  - Id: ifx_puddle
+    Prefab: {fileID: 5294035691819102616, guid: 94e4dec105585fc49a7145eba6be5567, type: 3}
+  - Id: ifx_locust
+    Prefab: {fileID: 7940325924907441597, guid: a7a453a176e766d43bc5428e1498e662, type: 3}
+  - Id: ifx_wave
+    Prefab: {fileID: 796733254858218108, guid: 0b6df0c2b58abfd4e8b540652ab2f500, type: 3}
+  - Id: ifx_beam
+    Prefab: {fileID: 3218945501442798889, guid: d9248ea2fa60536499181d0987b119fd, type: 3}
+  - Id: ifx_prism
+    Prefab: {fileID: 307481021513344259, guid: 86eb75353b02bb844b3d2f7544b0e936, type: 3}
+  - Id: ifx_void
+    Prefab: {fileID: 7951525940791869997, guid: fe1172f65801d6449b613ed0104a2865, type: 3}
+  - Id: ifx_dynamite
+    Prefab: {fileID: 8560934342995175582, guid: 07a80cb39b2c8cf46a79fa98eea0e560, type: 3}
+  - Id: ifx_gust
+    Prefab: {fileID: 3278936520097592406, guid: f54ea91965f1c0241842b15080f4bfb6, type: 3}
+  - Id: ifx_pillar
+    Prefab: {fileID: 2350121621545947227, guid: c74ec11ec25dee3498ab09a71f5a5dfc, type: 3}
+  - Id: ifx_ice
+    Prefab: {fileID: 7330002921968663944, guid: 7dfb5dbad08be6e42b868eb5d8ed5a6a, type: 3}
+  - Id: ifx_meteor
+    Prefab: {fileID: 4051071193621231816, guid: fcfe8ab4bc4bf37499c4db3cd0e4947f, type: 3}

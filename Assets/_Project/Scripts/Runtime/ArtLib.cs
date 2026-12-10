@@ -96,6 +96,7 @@ namespace Game.Runtime
         public static Sprite Code(string key)
         {
             if (UnityCache.CacheGet(code, key, out var s)) return s;
+            if (key.StartsWith("ifx_")) { s = InkFxSprite(key); code[key] = s; return s; }
             var d = Textures.Get(key);
             if (!IsCartoon)
             {
@@ -141,6 +142,17 @@ namespace Game.Runtime
                 outImg = Inkify(key, CartoonSheet.Smooth4x(src), false);
             }
             return Make(key, outImg, px, py, Coords.PPU * 4);
+        }
+        /// <summary>u0.18.0 스킬 오브젝트 그림 (두 스타일 공통 — 흑백이라 InkTint가 원소 색으로 물들인다). Overrides가 있으면 그것</summary>
+        static Sprite InkFxSprite(string key)
+        {
+            var g = InkFxArt.Get(key, StableHash(key));
+            if (File.Exists(OverridePath(key)))
+            {
+                var img = ReadImg(OverridePath(key));
+                return Make(key, img, g?.px ?? 0.5, g?.py ?? 0.5, Coords.PPU * 4);
+            }
+            return g == null ? null : Make(key, g.Value.img, g.Value.px, g.Value.py, Coords.PPU * 4);
         }
         /// <summary>u0.15.0 잉크 이펙트 전용 코드 그림 (도트 그림이 없는 키): 바닥 얼룩·적 경고 빗금 원판·사슬 고리</summary>
         static Sprite InkCode(string key)
