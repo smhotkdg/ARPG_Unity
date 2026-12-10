@@ -1,0 +1,30 @@
+{
+  "key": "body_s_idle_1",
+  "pivot": [
+    0.5792,
+    0.9973
+  ],
+  "src": "frames/idle_s/01.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      160.4,
+      387.9
+    ],
+    "chest": 214.3,
+    "sideL": 48.0,
+    "sideR": 269.0,
+    "face": [
+      82.5,
+      122.6,
+      162.0,
+      63.8
+    ],
+    "scarfTip": [
+      10.0,
+      297.0
+    ],
+    "red": 10990
+  }
+}

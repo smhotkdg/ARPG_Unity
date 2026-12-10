@@ -1,0 +1,15 @@
+{
+  "key": "face_determined",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    418,
+    0,
+    418,
+    418
+  ],
+  "stroke": 13.0
+}

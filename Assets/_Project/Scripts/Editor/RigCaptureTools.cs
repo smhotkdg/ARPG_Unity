@@ -13,7 +13,7 @@ namespace Game.EditorTools
 {
     public static class RigCaptureTools
     {
-        public static string Version = "u0.16.1";
+        public static string Version = "u0.16.2";
         static readonly Vector3 ORIGIN = new Vector3(5000, 5000, 0);
         public static readonly string[] WEAPONS = { "rusty_machete", "rusty_cleaver", "dig_pickaxe", "harpoon", "six_shooter" };
         static readonly string[] MONS = { "mummy_laborer", "sand_jackal", "cursed_marksman", "scarab_swarm", "shield_mummy", "blast_scarab", "tomb_robber", "cursed_high_priest" };
@@ -79,6 +79,97 @@ namespace Game.EditorTools
                         v.SetLabel(null);
                     }
                 s.Save(path, 1600, 440);
+            }
+        }
+
+        // ---------------- u0.16.2 몸통 프레임·표정·머플러 ----------------
+        static readonly (string dir, double x, double y)[] DIR5 = { ("s", 0, 1), ("se", 1, 1), ("e", 1, 0), ("ne", 1, -1), ("n", 0, -1) };
+        /// <summary>맨손 플레이어 한 명 (카툰). 바라보기를 먼저 맞춘다</summary>
+        static (ActorView v, HandRigView rig, RigState st) Rigged(Stage s, Vector3 at, double fx, double fy)
+        {
+            var go = s.Add(WorldConfig.I.Prefabs.Spawn("Player", null, "~cap"));
+            var v = new ActorView(go.GetComponent<ActorParts>(), ArtLib.Chibi("idle_se_0"), 1.5);
+            Refresh(v, ArtLib.CartoonBody("s", 0) ?? ArtLib.Chibi("idle_s_0"));
+            v.SetPosition(0, 0, 0); go.transform.position = at;
+            var fxo = s.Add(new GameObject("~fx"));
+            var rig = new HandRigView(v, go.GetComponent<HandRigParts>(), fxo.transform);
+            rig.SetEquipment(null, null, null);
+            var st = new RigState { Face = new Vec(fx, fy), Aim = new Vec(fx, fy), Aiming = false };
+            for (int k = 0; k < 8; k++) rig.Update(0.25, st);
+            return (v, rig, st);
+        }
+        static void Show(ActorView v, HandRigView rig, Vector3 at) { v.Root.transform.position = at; v.Tick(0, rig.BodySx, rig.BodySy, rig.BodyAngle); v.SetLabel(null); }
+
+        [MenuItem("Tools/Capture/Rig Sheets/Body Frames (u0.16.2)")]
+        public static void BodyAll()
+        {
+            WithStyle(ArtStyleKind.Cartoon, () =>
+            {
+                var dir = Path.Combine("docs", "screenshots", Version, "body");
+                foreach (var state in new[] { "walk", "idle", "attack" }) BodyStrip(state, Path.Combine(dir, $"{state}_5dir.png"));
+                FaceSheet(Path.Combine(dir, "faces_9.png"));
+                ScarfSheet(Path.Combine(dir, "scarf.png"));
+            });
+        }
+        /// <summary>5방향(행) × 상태의 모든 프레임(열) — 프레임 키를 직접 세운다(걷기 = 거리 걸음마다 한 칸)</summary>
+        public static void BodyStrip(string state, string path)
+        {
+            var set = CartoonBody.Current; if (set == null) { Debug.LogWarning("[Capture] 카툰 몸통 세트 없음"); return; }
+            int n = 0; foreach (var d in DIR5) n = Math.Max(n, set.Count(d.dir, set.Has(state) ? state : "default"));
+            const float cell = 1.15f;
+            using (var s = new Stage(cell * 2.7f, cell * (n - 1) / 2f, -cell * 2f))
+            {
+                for (int r = 0; r < DIR5.Length; r++)
+                    for (int i = 0; i < n; i++)
+                    {
+                        var at = ORIGIN + new Vector3(i * cell, -r * cell - cell * 0.35f, 0);
+                        var (v, rig, st) = Rigged(s, at, DIR5[r].x, DIR5[r].y);
+                        if (state == "walk") { st.Moving = true; st.MoveX = Tune.Rig.CartoonStridePx; for (int k = 0; k <= i; k++) rig.Update(0.016, st); }
+                        else if (state == "attack") { st.AttackAnim = "slash"; st.AttackTotal = 0.4; st.AttackImpact = 0.18; st.AttackProgress = (i + 0.5) / n; rig.Update(0.016, st); }
+                        else { for (int k = 0; k < i; k++) rig.Update(1.0 / Math.Max(1, Tune.Rig.CartoonIdleFps > 0 ? Tune.Rig.CartoonIdleFps : 8), st); }
+                        Show(v, rig, at);
+                    }
+                s.Save(path, 1800, 1000);
+            }
+        }
+        /// <summary>표정 9개 (s·se·e 3행)</summary>
+        public static void FaceSheet(string path)
+        {
+            var names = new[] { "neutral", "determined", "happy", "hurt", "dizzy", "scared", "excited", "smug", "knocked_out" };
+            const float cell = 1.15f;
+            using (var s = new Stage(cell * 1.65f, cell * 4f, -cell * 1f))
+            {
+                for (int r = 0; r < 3; r++)
+                    for (int i = 0; i < names.Length; i++)
+                    {
+                        var at = ORIGIN + new Vector3(i * cell, -r * cell - cell * 0.35f, 0);
+                        var (v, rig, st) = Rigged(s, at, DIR5[r].x, DIR5[r].y);
+                        if (rig.Overlay != null) rig.Overlay.Rules = new FaceRules { Default = names[i] };
+                        rig.Update(0.001, st); Show(v, rig, at);
+                    }
+                s.Save(path, 1800, 640);
+            }
+        }
+        /// <summary>머플러: 대기 · 오른쪽 걷기 · 왼쪽 걷기 · 위로 걷기 · 구르기(휘날림) × s·e</summary>
+        public static void ScarfSheet(string path)
+        {
+            const float cell = 1.3f;
+            var cases = new (string name, double mx, double my, bool roll)[] { ("idle", 0, 0, false), ("walk_e", 2.2, 0, false), ("walk_w", -2.2, 0, false), ("walk_n", 0, -2.2, false), ("dash_e", 6, 0, true) };
+            using (var s = new Stage(cell * 1.4f, cell * 2f, -cell * 0.5f))
+            {
+                for (int r = 0; r < 2; r++)
+                    for (int i = 0; i < cases.Length; i++)
+                    {
+                        var at = ORIGIN + new Vector3(i * cell, -r * cell - cell * 0.35f, 0);
+                        var c = cases[i];
+                        double fx = c.mx != 0 || c.my != 0 ? c.mx : (r == 0 ? 0 : 1), fy = c.mx != 0 || c.my != 0 ? c.my : (r == 0 ? 1 : 0);
+                        if (r == 1 && c.mx == 0 && c.my == 0) { fx = 1; fy = 0; }
+                        var (v, rig, st) = Rigged(s, at, fx, fy);
+                        st.Moving = c.mx != 0 || c.my != 0; st.MoveX = c.mx; st.MoveY = c.my;
+                        for (int k = 0; k < 40; k++) rig.Update(0.016, st);
+                        Show(v, rig, at);
+                    }
+                s.Save(path, 1400, 720);
             }
         }
 

@@ -197,3 +197,21 @@
   3. 도감은 `codex combos`.
 
 **값 고치기**: 연쇄 한도·상태 시간·반응 수치는 `Data/cascade.json`입니다 (`limits`·`statuses`·`reactions`). 고친 뒤 `Tools/Bot/Cascade Balance`로 처치 속도를 확인합니다 (켬/끔 +40% 이하).
+
+
+## 14. 카툰 몸통 프레임·기준점 고치기 (u0.16.2~)
+
+- **그림 넣기**: `ArtSource/cartoon/frames/<state>_<dir>/NN.png` + `animations.json`(1순위) 또는 `player/<idle|walk|attack>_<dir>.png` 시트, 또는 `player/body_<dir>.png`(0 = 대기, 1… = 걷기). 칸 수는 자동입니다(`"frames": "auto"`).
+- `Tools/Art/Process Cartoon Sources` → `Art/Cartoon/player/body_*.png` + `.json`(피벗·기준점) + `body_index.json`.
+- **크기**: `HandRigFeel.CartoonBodyHeight`(유닛, 0 = 자동). 한 벌은 늘 같은 배율이라 프레임마다 크기가 튀지 않습니다.
+- **걷기 빠르기**: `CartoonStridePx`(몇 px 움직일 때 한 칸). 발소리 프레임은 `layout.json bodyClips.stepFrames.walk`.
+- **기준점이 어긋날 때**: Hand Rig Editor → "카툰 몸 기준점"에서 지금 방향 대기 0번 키의 얼굴 상자·머플러 끝·가슴을 고칩니다 → `Data/Overrides/bodyAnchors.json`. 다른 키도 같은 형식(`"body_s_walk_3": { "face": [x, y, w, h] }`, 결과 그림 px)으로 손으로 넣을 수 있습니다.
+- **확인**: EditMode `BodyFrameTests` · `Tools/Capture/Rig Sheets/Body Frames (u0.16.2)`.
+
+## 15. 표정 규칙 바꾸기 (u0.16.2~)
+
+- 파일: `Data/playerFaces.json`. 줄마다 `when`(dead · stunned · hit · levelUp · crit · pickup · lowHp · attack) · `face`(그림 `face_<이름>`) · `priority`(큰 것이 이김) · `sec`(이벤트 유지 초) · `hpBelow`(lowHp 기준).
+- 표정 그림: `ArtSource/cartoon/player/faces.png`(3×3, `layout.json`의 이름 순서). 그림이 없으면 표정 기능은 꺼집니다.
+- 옆(e) 얼굴 폭 `HandRigFeel.FaceSideSquash`, 끄기 `FacesEnabled`.
+- 새 이벤트를 넣으려면 `GameRunner`에서 `Rig.FaceEvent("<이름>")`를 부르고 json에 같은 `when` 줄을 더합니다.
+- **확인**: EditMode `FaceRuleTests`(규칙의 표정 그림이 모두 있는지도 봅니다) · `Tools/Capture/Rig Sheets/Body Frames (u0.16.2)`의 `faces_9.png`.

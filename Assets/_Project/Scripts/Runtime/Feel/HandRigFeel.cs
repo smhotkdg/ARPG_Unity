@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
+    public enum ScarfMode { Auto, On, Off }
+
     [CreateAssetMenu(menuName = "Game/Hand Rig Feel", fileName = "HandRigFeel")]
     public class HandRigFeel : ScriptableObject
     {
@@ -33,6 +35,26 @@ namespace Game.Runtime
 
         [Header("u0.16.1 카툰 손")]
         [Tooltip("손 크기 = 몸통 높이 × 이 비율 (주먹·편 손 모두)"), Range(0.08f, 0.5f)] public float CartoonHandScale = 0.24f;
+
+        [Header("u0.16.2 카툰 몸통 프레임")]
+        [Tooltip("몸통 월드 키(유닛, 기준 = s 대기 0번 프레임). 0 = 자동(도트 칩 키 × 새 그림 세로/가로 비율 반영). 충돌 크기(Sim)는 그대로")] public float CartoonBodyHeight = 0;
+        [Tooltip("걷기: 이만큼(px) 움직일 때마다 다음 프레임 — 프레임이 많아도 느려 보이지 않게")] public float CartoonStridePx = 7;
+        [Tooltip("대기 프레임 순환 속도 (fps, 대기 칸이 2개 이상일 때). 0 = 클립 fps")] public float CartoonIdleFps = 0;
+        [Tooltip("멈출 때 양발이 붙은 프레임을 거쳐 대기로 돌아가는 시간 (초)")] public float CartoonSettleSec = 0.08f;
+        [Tooltip("공격할 때 몸통 공격 프레임(attack 클립)을 쓴다")] public bool CartoonAttackFrames = true;
+
+        [Header("u0.16.2 표정")]
+        [Tooltip("표정 그림(face_*)이 있으면 몸통 얼굴을 덮어쓴다")] public bool FacesEnabled = true;
+        [Tooltip("옆(e) 방향 표정 가로 배율")] public float FaceSideSquash = 0.62f;
+
+        [Header("u0.16.2 빨간 머플러 꼬리 (월드 색 규칙의 유일한 예외)")]
+        [Tooltip("Auto = 몸통 그림에 빨간 픽셀이 있을 때만")] public ScarfMode Scarf = ScarfMode.Auto;
+        [Tooltip("꼬리 마디 수 (2~3)"), Range(2, 4)] public int ScarfSegments = 3;
+        [Tooltip("마디 길이 (px)")] public float ScarfSegmentPx = 3.5f;
+        [Tooltip("굵기 (px, 시작 → 끝)")] public float ScarfWidthPx = 5f, ScarfTipWidthPx = 2.5f;
+        [Tooltip("이동 반대로 늘어지는 정도 · 대시·넉백 휘날림 배율")] public float ScarfDrag = 0.8f, ScarfDashGust = 2.4f;
+        [Tooltip("용수철 세기 / 감쇠")] public float ScarfSpring = 60, ScarfDamping = 9;
+        public Color ScarfColor = new Color(0.86f, 0.13f, 0.14f);
 
         [Header("기타")]
         [Tooltip("무기 내려놓기 부드러움 (handAnims rig.carry.smooth가 없을 때)")] public float CarrySmooth = 14;

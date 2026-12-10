@@ -26,6 +26,8 @@ namespace Game.Runtime
         public Action<string, double, double, string, double> OnSfx;
         public Action<string, double?> OnRigPlay;
         public Action OnRigFire;
+        /// <summary>u0.16.2 내가 낸 치명타 숫자 (표정)</summary>
+        public Action OnPlayerCrit;
         public Action<string> OnRigPlayRc;
         public CameraRig Cam;
         public Settings Settings;
@@ -321,6 +323,7 @@ namespace Game.Runtime
         {
             if (Settings?.DamageNumbers == "off") return;
             var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
+            if (crit && !e.Flag2) OnPlayerCrit?.Invoke();
             var F = Feel;
             var color = e.Css != null ? Coords.Css(e.Css) : e.Flag2 ? F.HurtColor : crit ? F.CritColor : F.NumberColor;
             // u0.15.0 잉크: 손글씨 글꼴, 보통 = 검정 · 치명타 = 빨강(크게) · 원소 = 원소 색

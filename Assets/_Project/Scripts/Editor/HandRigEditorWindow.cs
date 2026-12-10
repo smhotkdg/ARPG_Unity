@@ -138,6 +138,7 @@ namespace Game.EditorTools
                 var hs = EditorGUILayout.Slider("카툰 손 크기 (몸통 높이 비율)", feel.CartoonHandScale, 0.08f, 0.5f);
                 if (EditorGUI.EndChangeCheck()) { Undo.RecordObject(feel, "카툰 손 크기"); feel.CartoonHandScale = hs; EditorUtility.SetDirty(feel); }
             }
+            BodyAnchorsGui();
             var rect = GUILayoutUtility.GetRect(420, 380);
             Preview(rect);
             Timeline();
@@ -150,6 +151,40 @@ namespace Game.EditorTools
             SaveBar();
             EditorGUILayout.EndVertical();
             EditorGUILayout.EndHorizontal();
+        }
+
+        // ---------------- u0.16.2 몸 기준점 (카툰 몸통 세트) ----------------
+        bool anchorsOpen;
+        static string BodyOverridePath => Path.Combine(Application.dataPath, "_Project", "Data", "Overrides", "bodyAnchors.json");
+        /// <summary>지금 방향 대기 0번 키의 얼굴·머플러 끝·가슴을 고친다 (결과 그림 px). 저장 = Data/Overrides/bodyAnchors.json (그 키만)</summary>
+        void BodyAnchorsGui()
+        {
+            var set = CartoonBody.Current; if (set == null) return;
+            anchorsOpen = EditorGUILayout.Foldout(anchorsOpen, "카툰 몸 기준점 (얼굴·머플러·가슴)", true);
+            if (!anchorsOpen) return;
+            var key = CartoonBody.RestKey(DRAWS[drawIdx]);
+            var src = Path.Combine(ArtLib.CartoonDir, "player", key + ".json");
+            if (!File.Exists(src)) { EditorGUILayout.HelpBox(key + ".json 없음", MessageType.Info); return; }
+            var raw = (JObject)JObject.Parse(File.ReadAllText(src))["anchors"];
+            var all = File.Exists(BodyOverridePath) ? JObject.Parse(File.ReadAllText(BodyOverridePath)) : new JObject();
+            var ov = all[key] as JObject; var cur = (JObject)raw.DeepClone(); if (ov != null) cur.Merge(ov);
+            EditorGUILayout.LabelField(key + (ov != null ? " (덮어씀)" : " (자동 측정값)"), EditorStyles.miniLabel);
+            EditorGUI.BeginChangeCheck();
+            var f = cur["face"] as JArray; var face = f != null ? new Rect((float)f[0], (float)f[1], (float)f[2], (float)f[3]) : new Rect();
+            face = EditorGUILayout.RectField("얼굴 상자 (x y w h)", face);
+            var t = cur["scarfTip"] as JArray; var tip = t != null ? new Vector2((float)t[0], (float)t[1]) : Vector2.zero;
+            tip = EditorGUILayout.Vector2Field("머플러 끝", tip);
+            var chest = EditorGUILayout.FloatField("가슴 높이 (y)", (float)(double)cur["chest"]);
+            if (EditorGUI.EndChangeCheck())
+            {
+                var o = new JObject();
+                if (face.width > 0) o["face"] = new JArray(face.x, face.y, face.width, face.height);
+                if (t != null || tip != Vector2.zero) o["scarfTip"] = new JArray(tip.x, tip.y);
+                o["chest"] = chest;
+                all[key] = o; Directory.CreateDirectory(Path.GetDirectoryName(BodyOverridePath));
+                File.WriteAllText(BodyOverridePath, all.ToString()); CartoonBody.ReloadOverrides(); Repaint();
+            }
+            if (ov != null && GUILayout.Button("이 키 되돌리기 (자동 측정값)")) { all.Remove(key); File.WriteAllText(BodyOverridePath, all.ToString()); CartoonBody.ReloadOverrides(); }
         }
 
         string Label(string k) { var l = (string)work[Section == "rest" ? "rest" : Section]?[k]?["label"]; return l != null ? $"{k} — {l}" : k; }
@@ -180,6 +215,16 @@ namespace Game.EditorTools
                 GUI.DrawTextureWithTexCoords(new Rect(left, top, size.x, size.y), tex, uv);
             }
             var chest = origin + new Vector2((float)((cx - fx) * (flip ? -1 : 1)), (float)(cy - fy)) * SCALE;
+            // u0.16.2 카툰 몸통 세트: 가슴 = 기준점, 기준점 표시 (얼굴 상자 분홍 · 머플러 끝 빨강 · 가슴 파랑)
+            var ban = CartoonBody.Current != null ? CartoonBody.Anchor(CartoonBody.RestKey(draw)) : null;
+            if (ban != null)
+            {
+                Vector2 Ap(double x, double y) => origin + new Vector2((float)(x * (flip ? -1 : 1)), (float)y) * SCALE;
+                chest = Ap(0, ban.ChestY);
+                Handles.color = new Color(0.3f, 0.5f, 1f); Handles.DrawLine(Ap(ban.SideL, ban.ChestY), Ap(ban.SideR, ban.ChestY));
+                if (ban.Face is Rect fr) { Handles.color = Color.magenta; var a0 = Ap(fr.xMin, fr.yMin); var a1 = Ap(fr.xMax, fr.yMax); Handles.DrawSolidRectangleWithOutline(Rect.MinMaxRect(Math.Min(a0.x, a1.x), a0.y, Math.Max(a0.x, a1.x), a1.y), Color.clear, Color.magenta); }
+                if (ban.ScarfTip is Vector2 st) { var q = Ap(st.x, st.y); EditorGUI.DrawRect(new Rect(q.x - 3, q.y - 3, 6, 6), Color.red); }
+            }
             var P = PreviewPose();
             if (Section == "idle") { var k = Math.Round(Math.Sin(t * Math.PI * 2 * (double)work["rig"]["idle"]["breathHz"]) * (double)work["rig"]["idle"]["handPx"]); P["mz"] -= k; P["oz"] -= k; }
             Vector2 Px(Vec v) => chest + new Vector2((float)v.X, (float)v.Y) * SCALE;

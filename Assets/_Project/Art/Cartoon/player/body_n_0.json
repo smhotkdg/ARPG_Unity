@@ -2,14 +2,24 @@
   "key": "body_n_0",
   "pivot": [
     0.2928,
-    0.9931
+    0.9945
   ],
   "src": "player/body_n",
-  "rect": [
-    133,
-    89,
-    243,
-    358
-  ],
-  "stroke": 9.0
+  "set": "default",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      77.6,
+      384.9
+    ],
+    "chest": 212.6,
+    "sideL": 25.0,
+    "sideR": 250.0,
+    "face": null,
+    "scarfTip": [
+      243.0,
+      185.0
+    ],
+    "red": 13451
+  }
 }

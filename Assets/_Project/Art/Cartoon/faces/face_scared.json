@@ -1,0 +1,15 @@
+{
+  "key": "face_scared",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    836,
+    418,
+    418,
+    418
+  ],
+  "stroke": 5.0
+}

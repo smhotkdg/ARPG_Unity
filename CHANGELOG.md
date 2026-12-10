@@ -5,6 +5,28 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.16.2] — 2026-12-10 — 몸통 프레임 자동 · 몸 기준점 · 표정 · 빨간 머플러
+
+### 요청 배경
+- 새 캐릭터 그림(방향마다 대기·걷기·공격 9칸, 표정 9개, 빨간 머플러)이 들어와 3칸 고정 코드로는 쓸 수 없음. 화면만 바꾸는 버전.
+
+### 바뀐 것
+- 처리 도구: `frames: auto`(덩어리 수 = 프레임 수), `animations.json` 클립 1순위, 한 벌 같은 배율·같은 발 기준선(`Art/BodyFrames`, `Editor/BodyClips`), 몸 기준점(top·foot·chest·side·face·scarfTip)을 키마다 기록, 목록 `player/body_index.json`, 표정 시트 `grid: true`.
+- 게임: `CartoonBody`(세트 PPU·기준점) · `CartoonBodyAnim`(거리 기반 걷기·멈춤 프레임·대기 순환·공격 클립) · `CartoonOverlay`(표정 + 가리개, 머플러 꼬리) · `FaceRules` + `Data/playerFaces.json`.
+- 손 가슴 위치·HandAnims 환산·그림자 폭·체력바 높이가 기준점을 쓴다(도트는 그대로).
+- 플레이어 프리팹에 `Face`·`FaceMask`·`Scarf`. 그리는 순서 앞쪽 무기·손 +2.
+- Hand Rig Editor "카툰 몸 기준점"(→ `Data/Overrides/bodyAnchors.json`). `Tools/Capture/Rig Sheets/Body Frames (u0.16.2)`.
+
+### 구현 메모
+- 새 그림은 "프레임이 길어진" 경우(키 비율은 도트와 같음) → 자동 몸 키 = 도트 칩 키.
+- 얼굴 측정은 눈·입 띠(키 15~52%)만 보고, 너무 크면 버린 뒤 같은 방향 대기 얼굴을 빌린다(배 아이콘·나침반을 얼굴로 잡던 문제).
+- `HeightUnits` ↔ `Anchor` 서로 부르던 무한 재귀 → 자동 키는 기준점 원본 값(비율)으로 계산.
+
+### 검증
+- EditMode 2,838 · PlayMode 8 + 2 건너뜀 · UI Validate 0 · 봇 기준과 같음(15판). 보고서 `docs/reports/u0.16.2.md`.
+
+---
+
 ## [u0.16.1] — 2026-12-10 — 카툰 손 쥐기 · 체력바 높이 · 그림 번짐 제거
 
 ### 요청 배경

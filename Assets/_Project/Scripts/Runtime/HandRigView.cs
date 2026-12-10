@@ -21,6 +21,8 @@ namespace Game.Runtime
         public Vec Face, Aim;
         public bool? Aiming;
         public string RcKind; public double RcStage;
+        /// <summary>u0.16.2 이번 프레임 이동(화면 px) · 기절 · 체력 비율 (카툰 몸통 걷기·머플러·표정)</summary>
+        public double MoveX, MoveY, HpFrac = 1; public bool Stunned;
     }
 
     public class HandRigView
@@ -52,6 +54,14 @@ namespace Game.Runtime
 
         static HandRigFeel F => Tune.Rig;
         readonly TrailParts trailParts;
+        readonly CartoonBodyAnim cBody = new CartoonBodyAnim();
+        readonly CartoonOverlay overlay;
+        /// <summary>u0.16.2 지금 카툰 몸통 프레임 키 (세트가 없으면 null)</summary>
+        public string CartoonKey { get; private set; }
+        public CartoonOverlay Overlay => overlay;
+        /// <summary>표정 이벤트 (hit·levelUp·crit·pickup)</summary>
+        public void FaceEvent(string ev) => overlay?.Rules.Trigger(ev, clock);
+        string shadowKey;
         readonly Transform fxParent;
 
         /// <summary>플레이어 프리팹의 손 리그(HandRigParts)에 붙인다. 궤적은 fxParent 아래 Fx_WeaponTrail 프리팹</summary>
@@ -70,6 +80,10 @@ namespace Game.Runtime
             trailParts = WorldConfig.I.Prefabs.Spawn("Fx_WeaponTrail", fxParent, "trail").GetComponent<TrailParts>();
             trailA = trailParts.Outer; trailB = trailParts.Core; trailA.positionCount = 0; trailB.positionCount = 0;
             cur = HandAnims.RestPose("none", null);
+            overlay = new CartoonOverlay(v, parts.Face, parts.FaceMask, parts.Scarf);
+            if (parts.Face) v.Extras.Add(parts.Face);
+            if (parts.FaceMask) v.Extras.Add(parts.FaceMask);
+            cBody.OnStep = () => OnStep?.Invoke();
         }
 
         // ---------------- 장비 ----------------
@@ -250,7 +264,7 @@ namespace Game.Runtime
             bodyT += dt;
             var n = (int)meta["anims"][anim]; var fps = anim == "run" ? (double)R["run"]["fps"] : (double)R["idle"]["fps"];
             bodyFrame = (int)Math.Floor(bodyT * fps) % n;
-            if (anim == "run" && bodyFrame != lastStep && R["run"]["stepFrames"].Any(x => (int)x == bodyFrame)) OnStep?.Invoke();
+            if (anim == "run" && bodyFrame != lastStep && R["run"]["stepFrames"].Any(x => (int)x == bodyFrame) && CartoonBody.Current == null) OnStep?.Invoke();
             lastStep = anim == "run" ? bodyFrame : -1;
         }
 
@@ -269,12 +283,30 @@ namespace Game.Runtime
             if (keyAnim != lastBodyAnim || keyDraw != draw || keyFrame != bodyFrame)   // u0.13.0 바뀔 때만 키 글자를 만든다
             { keyAnim = lastBodyAnim; keyDraw = draw; keyFrame = bodyFrame; keySprite = ArtLib.Chibi($"{lastBodyAnim}_{draw}_{bodyFrame}"); }
             var sp = keySprite;
-            if (ArtLib.IsCartoon)
+            var cset = ArtLib.IsCartoon ? CartoonBody.Current : null;
+            CartoonBody.Anchors can = null; CartoonKey = null;
+            if (cset != null)
             {
-                // 카툰 몸통: 대기 0 · 걸음 A 1 · 걸음 B 2 (그림이 없으면 칩 몸체를 부드럽게 키운 것)
+                // u0.16.2 카툰 몸통 한 벌: 프레임 수 자동, 걷기 = 거리, 공격 = attack 클립, 기준점 = 프레임마다
+                var impact = s.AttackImpact.HasValue ? s.AttackImpact.Value / Math.Max(1e-6, s.AttackTotal) : 0.45;
+                var key = cBody.Pick(cset, draw, dt, s.Moving && !s.Rolling, Math.Sqrt(s.MoveX * s.MoveX + s.MoveY * s.MoveY), s.AttackAnim != null, s.AttackProgress, impact, s.Dead);
+                var cs = CartoonBody.Sprite(key);
+                if (cs == null) { key = CartoonBody.RestKey(draw); cs = CartoonBody.Sprite(key); }
+                if (cs != null) { sp = cs; CartoonKey = key; can = CartoonBody.Anchor(key); }
+            }
+            else if (ArtLib.IsCartoon)
+            {
+                // 옛 카툰 몸통 (body_index.json 없음): 대기 0 · 걸음 A 1 · 걸음 B 2 (그림이 없으면 칩 몸체를 부드럽게 키운 것)
                 var cf = lastBodyAnim == "run" ? 1 + (int)(cStepT / Math.Max(0.02, F.CartoonStepSec)) % 2 : 0;
                 var cb = ArtLib.CartoonBody(draw, cf); if (cb != null) sp = cb;
             }
+            if (can != null && CartoonKey != shadowKey)
+            {
+                // 그림자 폭 = 몸 가슴 폭 ÷ 도트 칩 폭
+                shadowKey = CartoonKey; var dotW = (double?)meta["width"]?[draw] ?? 23;
+                v.ShadowWidth(Math.Max(0.85, Math.Min(1.25, (can.SideR - can.SideL) / dotW)));
+            }
+            else if (can == null && shadowKey != null) { shadowKey = null; v.ShadowWidth(1); }
             if (sp != null) b.sprite = sp;
             b.flipX = flip;
             var foot = meta["foot"]; double footX = (double)foot[0], footY = (double)foot[1];
@@ -298,12 +330,20 @@ namespace Game.Runtime
             // 몸 위치(px): ActorView 돌진·띄우기 + 리그 밀림 (이번 프레임 값)
             var bodyPx = v.BodyLocalPx;
             double bodyX = bodyPx.x - prevOff.x + v.RigOffset.x, bodyY = bodyPx.y - prevOff.y + v.RigOffset.y;
-            var cx = JsMath.Round(bodyX / S) + (chX - footX) * (flip ? -1 : 1);
-            var cy = JsMath.Round(bodyY / S) + JsMath.Round((chY - footY) * sq);
+            // 가슴: 도트 = 칩 메타 chest, 카툰 세트 = 몸 기준점 chest (meta.chest는 도트 스타일에서만)
+            double chOffX = chX - footX, chOffY = chY - footY;
+            if (can != null) { chOffX = 0; chOffY = can.ChestY; }
+            var cx = JsMath.Round(bodyX / S) + chOffX * (flip ? -1 : 1);
+            var cy = JsMath.Round(bodyY / S) + JsMath.Round(chOffY * sq);
             var hide = P["hide"] > 0.5 || dropped || DebugBodyOnly;
             var t = clock;
             var mainP = HandAnims.HandPos(aimDeg, P["ma"], P["mr"], P["mz"], mirrored);
             var offP = HandAnims.HandPos(aimDeg, P["oa"], P["or"], P["oz"], mirrored);
+            if (can != null)
+            {
+                // HandAnims 키프레임은 도트 px → 도트/카툰 몸 키 비율로 환산
+                var dr = CartoonBody.DotRatio; mainP = new Vec(mainP.X * dr, mainP.Y * dr); offP = new Vec(offP.X * dr, offP.Y * dr);
+            }
             var idleMode = Mode == "idle" || Mode == "run";
             if (idleMode && !run) { var k = JsMath.Round(Math.Sin(t * Math.PI * 2 * (double)R["idle"]["breathHz"]) * (double)R["idle"]["handPx"]); mainP = new Vec(mainP.X, mainP.Y + k); offP = new Vec(offP.X, offP.Y + k); }
             if (idleMode && run)
@@ -449,6 +489,9 @@ namespace Game.Runtime
                 }
             }
             DrawTrail();
+            // u0.16.2 표정·머플러 (카툰 세트가 없으면 꺼진다)
+            overlay?.Update(dt, CartoonKey, draw, flip, new FaceRules.State { Dead = s.Dead, Stunned = s.Stunned, Attacking = s.AttackAnim != null, HpFrac = s.HpFrac }, clock,
+                can == null || DebugBodyOnly, new Vector2((float)s.MoveX, (float)s.MoveY), s.Rolling || Math.Sqrt(s.MoveX * s.MoveX + s.MoveY * s.MoveY) > 4);
         }
 
         static JObject TRAIL = (JObject)Db.Raw("fx")["weaponTrail"];

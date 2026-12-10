@@ -1,0 +1,30 @@
+{
+  "key": "body_se_walk_2",
+  "pivot": [
+    0.6467,
+    0.9972
+  ],
+  "src": "frames/walk_se/02.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      207.6,
+      385.9
+    ],
+    "chest": 213.2,
+    "sideL": 2.0,
+    "sideR": 309.0,
+    "face": [
+      146.7,
+      117.4,
+      147.6,
+      66.1
+    ],
+    "scarfTip": [
+      12.0,
+      207.0
+    ],
+    "red": 10872
+  }
+}

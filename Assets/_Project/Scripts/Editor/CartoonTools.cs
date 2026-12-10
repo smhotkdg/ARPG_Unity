@@ -47,6 +47,9 @@ namespace Game.EditorTools
             if (!File.Exists(layoutPath)) { Directory.CreateDirectory(srcDir); File.WriteAllText(layoutPath, DefaultLayout()); }
             var layout = JObject.Parse(File.ReadAllText(layoutPath));
             var cats = layout["categories"] as JObject ?? new JObject();
+            // u0.16.2 몸통 클립 (animations.json + frames/): 한 벌 같은 배율·같은 발 기준선
+            var clipKeys = BodyClips.Process(srcDir, outDir, layout, cats, rows);
+            var bodySets = new Dictionary<string, BodyClips.SetInfo>();
             foreach (var sh in (JArray)layout["sheets"])
             {
                 var file = (string)sh["file"]; var cat = (string)sh["category"] ?? file.Split('/')[0];
@@ -62,6 +65,8 @@ namespace Game.EditorTools
                 }
                 var sheet = Load(path);
                 if ((bool?)sh["skip"] == true) { rows.Add(new Row { Sheet = file, Category = cat, Key = "(참고용)", State = "있음", Note = $"{sheet.W}×{sheet.H} 자르지 않음" }); continue; }
+                if ((bool?)sh["skipIfClips"] == true && clipKeys.Count > 0) { rows.Add(new Row { Sheet = file, Category = cat, Key = "(클립으로 처리)", State = "있음", Note = "animations.json 프레임을 썼다" }); continue; }
+                if ((string)sh["frames"] == "auto") { BodyClips.AutoSheet(sheet, file, cat, sh, c, outDir, rows, bodySets); continue; }
                 string sizeNote = null;
                 if (Get("sheetSize") is JArray ss)
                 {
@@ -72,6 +77,13 @@ namespace Game.EditorTools
                 if (!CartoonSheet.HasTransparency(sheet)) CartoonSheet.KeyOutBackground(sheet, (int?)Get("bgTolerance") ?? 28);
                 int cols = (int?)sh["cols"] ?? 1, rws = (int?)sh["rows"] ?? 1;
                 var asg = CartoonSheet.Assign(sheet, cols, rws, names, (int?)Get("gap") ?? 6);
+                if ((bool?)Get("grid") == true)
+                {
+                    // u0.16.2 칸 그대로 (표정처럼 한 칸에 떨어진 덩어리가 여럿): 칸 사각형 전체를 같은 배율로
+                    var gf = new List<(string, IRect)>(); int cw0 = sheet.W / cols, ch0 = sheet.H / rws;
+                    for (int i = 0; i < names.Count && i < cols * rws; i++) if (names[i] != null) gf.Add((names[i], new IRect(i % cols * cw0, i / cols * ch0, cw0, ch0)));
+                    asg = (gf, new List<string>(), "칸 그대로(grid)");
+                }
                 var fit = (string)Get("fit") ?? "height"; var target = Get("target") as JArray;
                 int tw = target != null ? (int)target[0] : 256, th = target != null ? (int)target[1] : 256;
                 var pivot = (string)Get("pivot") ?? "foot";
@@ -107,6 +119,7 @@ namespace Game.EditorTools
                 }
                 foreach (var m in asg.missing) rows.Add(new Row { Sheet = file, Category = cat, Key = m, State = "없음(빠짐)", Note = $"칸 {cols}×{rws}, 덩어리 {asg.found.Count}개 → 기존 그림 확대로 대체" });
             }
+            BodyClips.WriteIndex(outDir, layout, bodySets);
             WriteStatus(rows, STATUS);
             if (assets)
             {
@@ -118,7 +131,7 @@ namespace Game.EditorTools
             return rows;
         }
 
-        static Img Load(string path)
+        public static Img Load(string path)
         {
             var t = new Texture2D(2, 2, TextureFormat.RGBA32, false); t.LoadImage(File.ReadAllBytes(path));
             var c = t.GetPixels32(); var b = new byte[c.Length * 4];
@@ -200,13 +213,15 @@ namespace Game.EditorTools
         /// <summary>처음 만드는 layout.json (사용자가 고친다). 1차 시험분: 플레이어·손·무기·몬스터 2·모래 무덤 타일·소품</summary>
         public static string DefaultLayout()
         {
-            var bodies = string.Join(",\n", new[] { "s", "se", "e", "ne", "n" }.Select(d => $"    {{ \"file\": \"player/body_{d}\", \"category\": \"player\", \"cols\": 3, \"rows\": 1, \"names\": [\"body_{d}_0\", \"body_{d}_1\", \"body_{d}_2\"] }}"));
+            // u0.16.2 몸통 = 프레임 수 자동 (불투명 덩어리 수)
+            var bodies = string.Join(",\n", new[] { "s", "se", "e", "ne", "n" }.Select(d => $"    {{ \"file\": \"player/body_{d}\", \"category\": \"player\", \"frames\": \"auto\", \"set\": \"default\", \"dir\": \"{d}\", \"state\": \"default\", \"prefix\": \"body_{d}_\" }}"));
             string Mon(string id) => $"    {{ \"file\": \"monsters/{id}\", \"category\": \"monsters\", \"cols\": 3, \"rows\": 2, \"names\": [\"{id}_se_0\", \"{id}_se_1\", \"{id}_se_2\", \"{id}_ne_0\", \"{id}_ne_1\", \"{id}_ne_2\"] }}";
             var mons = string.Join(",\n", new[] { "mummy_laborer", "sand_jackal", "cursed_marksman", "scarab_swarm", "shield_mummy", "blast_scarab", "tomb_robber", "cursed_high_priest" }.Select(Mon));
             return @"{
   ""_comment"": ""u0.14.0 카툰(흑백 잉크 낙서풍) 시트 칸 나누기 규칙. Tools/Art/Process Cartoon Sources가 읽는다. 파일 = ArtSource/cartoon/<file>.png. names = 읽는 순서(왼쪽→오른쪽, 위→아래) 칸 이름 = 그림 키. 칸 수가 다르면 불투명 덩어리 수로 자동 감지하고 빠진 키를 docs/art/cartoon-status.md에 적는다. 바탕이 불투명(흰 종이)이면 테두리 색으로 지운다(bgTolerance)."",
   ""_fit"": ""fit: height(키를 target[1]로, 폭이 target[0]을 넘으면 폭에 맞춤) · box(target 상자 안) · exact(자르지 않고 target 크기 — 타일·종이). pivot: foot(아래 불투명 줄 가운데) · center · bottom"",
   ""_line"": ""선 굵기: 결과 그림의 외곽선 굵기를 재서(stroke) screenPxPerOutPx(결과 1px가 1920×1080에서 몇 px인가)를 곱한 값이 lineTargetPx의 80%보다 가늘면 선을 굵게 한다. 크기(월드 단위)는 게임이 같은 키의 도트 그림 크기에 맞춘다 — 더 크게/작게는 scale."",
+  ""bodyClips"": { ""source"": ""animations.json"", ""category"": ""player"", ""targetHeight"": 384, ""scaleFrom"": ""idle_s"", ""key"": ""body_{dir}_{state}_{i}"" },
   ""categories"": {
     ""player"":   { ""fit"": ""height"", ""target"": [320, 384], ""pivot"": ""foot"", ""sheetSize"": [1536, 1024], ""lineTargetPx"": 2.5, ""screenPxPerOutPx"": 0.3125 },
     ""hands"":    { ""fit"": ""box"", ""target"": [96, 96], ""pivot"": ""center"", ""sheetSize"": [1024, 1024], ""lineTargetPx"": 2.5, ""screenPxPerOutPx"": 0.3 },
@@ -217,12 +232,14 @@ namespace Game.EditorTools
     ""paper"":    { ""fit"": ""exact"", ""target"": [512, 512], ""pivot"": ""center"" },
     ""decor"":    { ""fit"": ""box"", ""target"": [192, 128], ""pivot"": ""center"", ""lineTargetPx"": 2.5, ""screenPxPerOutPx"": 0.5 },
     ""fx"":       { ""fit"": ""box"", ""target"": [128, 128], ""pivot"": ""center"" },
+    ""faces"":    { ""fit"": ""exact"", ""target"": [192, 192], ""pivot"": ""center"", ""grid"": true },
     ""style"":    { }
   },
   ""sheets"": [
     { ""file"": ""style/style_sheet"", ""category"": ""style"", ""skip"": true },
 " + bodies + @",
     { ""file"": ""player/hands"", ""category"": ""hands"", ""cols"": 2, ""rows"": 2, ""names"": [""hand_open"", ""hand_fist"", ""hand_grip"", ""hand_point""] },
+    { ""file"": ""player/faces"", ""category"": ""faces"", ""cols"": 3, ""rows"": 3, ""names"": [""face_neutral"", ""face_determined"", ""face_happy"", ""face_hurt"", ""face_dizzy"", ""face_scared"", ""face_excited"", ""face_smug"", ""face_knocked_out""] },
     { ""file"": ""weapons/weapons_base"", ""category"": ""weapons"", ""cols"": 3, ""rows"": 2, ""names"": [""wpn_rusty_machete"", ""wpn_rusty_cleaver"", ""wpn_dig_pickaxe"", ""wpn_harpoon"", ""wpn_flare_pistol"", ""wpn_six_shooter""] },
     { ""file"": ""weapons/weapons_relic"", ""category"": ""weapons"", ""cols"": 4, ""rows"": 2, ""names"": [""relic_tesla_harpoon"", ""relic_twin_revolver"", ""relic_echo_pickaxe"", ""relic_blood_kukri"", ""relic_powder_cleaver"", ""relic_frost_hook"", ""relic_scarab_flare"", ""relic_chain_sabre""] },
 " + mons + @",

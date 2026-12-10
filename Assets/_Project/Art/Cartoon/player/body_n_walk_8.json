@@ -1,0 +1,25 @@
+{
+  "key": "body_n_walk_8",
+  "pivot": [
+    0.5,
+    1.0
+  ],
+  "src": "frames/walk_n/08.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      142.5,
+      386.0
+    ],
+    "chest": 213.2,
+    "sideL": 23.0,
+    "sideR": 265.0,
+    "face": null,
+    "scarfTip": [
+      259.0,
+      184.0
+    ],
+    "red": 13948
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "key": "body_e_attack_2",
+  "pivot": [
+    0.536,
+    0.9972
+  ],
+  "src": "frames/attack_e/02.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      159.2,
+      377.9
+    ],
+    "chest": 208.8,
+    "sideL": 60.0,
+    "sideR": 269.0,
+    "face": [
+      164.4,
+      86.8,
+      67.2,
+      61.5
+    ],
+    "scarfTip": [
+      18.0,
+      305.0
+    ],
+    "red": 11642
+  }
+}

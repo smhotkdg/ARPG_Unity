@@ -11,6 +11,10 @@ namespace Game.Runtime
         [SerializeField] SpriteRenderer offHand;
         [SerializeField] SpriteRenderer mainHand;
         [SerializeField] SpriteRenderer glow;
+        [Header("u0.16.2 카툰 덧그림 (몸 자식)")]
+        [SerializeField, Optional] SpriteRenderer face;
+        [SerializeField, Optional] SpriteRenderer faceMask;
+        [SerializeField, Optional] LineRenderer scarf;
 
         public SpriteRenderer Weapon => weapon;
         /// <summary>보조구 그림 (방패·랜턴)</summary>
@@ -19,5 +23,8 @@ namespace Game.Runtime
         public SpriteRenderer OffHand => offHand;
         public SpriteRenderer MainHand => mainHand;
         public SpriteRenderer Glow => glow;
+        public SpriteRenderer Face => face;
+        public SpriteRenderer FaceMask => faceMask;
+        public LineRenderer Scarf => scarf;
     }
 }

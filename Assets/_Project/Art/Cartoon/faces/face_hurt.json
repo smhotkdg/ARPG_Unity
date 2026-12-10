@@ -1,0 +1,15 @@
+{
+  "key": "face_hurt",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    0,
+    418,
+    418,
+    418
+  ],
+  "stroke": 10.0
+}

@@ -2,13 +2,14 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.16.1 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.16.1-u0.17.0-final.md 진행 중
+## 지금 버전: u0.16.2 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.16.1-u0.17.0-final.md 진행 중
 
 ### u0.16.1~u0.17.0 진행
 - [x] u0.16.1 손 쥐기·체력바 높이·번짐 (보고서 docs/reports/u0.16.1.md)
-- [ ] u0.16.2 몸통 프레임 자동·기준점·표정·머플러
+- [x] u0.16.2 몸통 프레임 자동·기준점·표정·머플러 (보고서 docs/reports/u0.16.2.md)
 - [ ] u0.17.0 무기 100종
 - 새 그림: player/idle_·walk_·attack_<dir>.png (3×3, 9칸), body_<dir>.png도 3×3, faces.png(3×3), frames/<clip>/NN.png(512² 이미 자른 것, 발 (256,448)), animations.json(클립·fps·hit 프레임), equipment/(fist·grip·open·point·pickaxe).
+- u0.16.2: 카툰 몸통 = body_index.json 세트(clips 1순위), 기준점 = 키 .json anchors (덮어쓰기 Data/Overrides/bodyAnchors.json), 표정 = playerFaces.json. 사용자 미커밋 weapons_relic.png(13:38)는 커밋에서 뺌.
 - 확인 그림: Tools/Capture/Rig Sheets/* (플레이 없이), 전후 비교는 런타임 파일을 잠시 되돌려 같은 도구로 찍음.
 
 ## 이전: u0.16.0 완료 (2026-12-09) — 지시서 u0.14.0~u0.16.0 끝 (claude-code-prompt-unity-u0.14.0-u0.16.0.md)

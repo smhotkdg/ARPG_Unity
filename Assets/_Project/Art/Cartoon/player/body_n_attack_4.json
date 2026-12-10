@@ -1,0 +1,25 @@
+{
+  "key": "body_n_attack_4",
+  "pivot": [
+    0.5226,
+    0.9961
+  ],
+  "src": "frames/attack_n/04.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      135.9,
+      274.9
+    ],
+    "chest": 152.1,
+    "sideL": 27.0,
+    "sideR": 234.0,
+    "face": null,
+    "scarfTip": [
+      35.0,
+      135.0
+    ],
+    "red": 8152
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "key": "body_ne_walk_0",
+  "pivot": [
+    0.6364,
+    0.9972
+  ],
+  "src": "frames/walk_ne/00.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      209.4,
+      385.9
+    ],
+    "chest": 213.2,
+    "sideL": 94.0,
+    "sideR": 318.0,
+    "face": null,
+    "scarfTip": [
+      16.0,
+      269.0
+    ],
+    "red": 12386
+  }
+}

@@ -2,14 +2,24 @@
   "key": "body_ne_0",
   "pivot": [
     0.467,
-    0.9931
+    0.9945
   ],
   "src": "player/body_ne",
-  "rect": [
-    62,
-    89,
-    304,
-    358
-  ],
-  "stroke": 8.0
+  "set": "default",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      154.1,
+      385.9
+    ],
+    "chest": 213.1,
+    "sideL": 94.0,
+    "sideR": 319.0,
+    "face": null,
+    "scarfTip": [
+      309.0,
+      178.0
+    ],
+    "red": 12428
+  }
 }

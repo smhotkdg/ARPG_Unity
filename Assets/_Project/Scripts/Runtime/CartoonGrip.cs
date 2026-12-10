@@ -20,10 +20,11 @@ namespace Game.Runtime
             return new Vector2((float)(lx * Math.Cos(a) - ly * Math.Sin(a)), (float)(lx * Math.Sin(a) + ly * Math.Cos(a)));
         }
 
-        /// <summary>그리는 순서 (SortingGroup 안). 앞: 무기 1 · 빛 2 · 보조구 3 · 보조 손 4 · 주 손 5 / 뒤: 무기 −5 · 보조구 −4 · 빛 −3 · 보조 손 −2 · 주 손 −1.
-        /// 손은 앞·뒤 모두 자기 무기 위</summary>
+        /// <summary>그리는 순서 (SortingGroup 안, 몸 = 0). 앞: 무기 3 · 빛 4 · 보조구 5 · 보조 손 6 · 주 손 7 / 뒤: 무기 −5 · 보조구 −4 · 빛 −3 · 보조 손 −2 · 주 손 −1.
+        /// 손은 앞·뒤 모두 자기 무기 위. u0.16.2 몸 바로 위 1·2 = 얼굴 가리개·표정, 머플러 꼬리 −6</summary>
         public static (int weapon, int glow, int offImg, int offHand, int mainHand) Order(bool front)
-            => front ? (1, 2, 3, 4, 5) : (-5, -3, -4, -2, -1);
+            => front ? (3, 4, 5, 6, 7) : (-5, -3, -4, -2, -1);
+        public const int FaceMaskOrder = 1, FaceOrder = 2, ScarfOrder = -6;
 
         /// <summary>손 그림 배율: 몸통 높이(px) × 비율 ÷ 손 그림 높이(px)</summary>
         public static float HandScale(double bodyHeightPx, double ratio, Sprite hand)

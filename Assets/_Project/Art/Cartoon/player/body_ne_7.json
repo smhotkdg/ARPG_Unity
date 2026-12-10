@@ -1,0 +1,25 @@
+{
+  "key": "body_ne_7",
+  "pivot": [
+    0.4428,
+    0.9945
+  ],
+  "src": "player/body_ne",
+  "set": "default",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      146.1,
+      386.9
+    ],
+    "chest": 213.7,
+    "sideL": 86.0,
+    "sideR": 316.0,
+    "face": null,
+    "scarfTip": [
+      307.0,
+      172.0
+    ],
+    "red": 13201
+  }
+}

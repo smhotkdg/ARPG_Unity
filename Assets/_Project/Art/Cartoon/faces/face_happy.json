@@ -1,0 +1,15 @@
+{
+  "key": "face_happy",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    836,
+    0,
+    418,
+    418
+  ],
+  "stroke": 10.0
+}

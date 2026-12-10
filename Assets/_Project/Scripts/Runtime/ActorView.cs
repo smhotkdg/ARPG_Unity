@@ -21,6 +21,9 @@ namespace Game.Runtime
         public readonly List<SpriteRenderer> Extras = new List<SpriteRenderer>();
         readonly MaterialPropertyBlock mpb = new MaterialPropertyBlock();
         public readonly double BaseScale;
+        float shadowBase = 1;
+        /// <summary>u0.16.2 그림자 가로 배율 (카툰 몸 폭 ÷ 도트 몸 폭, 1 = 기본)</summary>
+        public void ShadowWidth(double k) { if (shadow) shadow.transform.localScale = new Vector3((float)(shadowBase * Math.Max(0.5, Math.Min(2.5, k))), shadowBase, 1); }
         public double Height;
         /// <summary>u0.16.1 몸 그림 반폭 (px, 고정 높이와 같은 기준 프레임) — 맨손 쉬는 자리</summary>
         public double HalfWidth;
@@ -66,6 +69,7 @@ namespace Game.Runtime
             shadow = parts.Shadow;
             if (shadow.sprite == null) shadow.sprite = ArtLib.Code("shadow");
             shadow.transform.localScale = Vector3.one * (float)(scale * (bigShadow ? 2 : 1));
+            shadowBase = (float)(scale * (bigShadow ? 2 : 1));
             Body = parts.Body;
             var authored = parts.AuthoredBody;
             if (authored != null) sprite = authored;

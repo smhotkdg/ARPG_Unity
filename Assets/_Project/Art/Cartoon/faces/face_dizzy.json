@@ -1,0 +1,15 @@
+{
+  "key": "face_dizzy",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    418,
+    418,
+    418,
+    418
+  ],
+  "stroke": 6.0
+}

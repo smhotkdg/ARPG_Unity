@@ -1,0 +1,15 @@
+{
+  "key": "face_smug",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "player/faces",
+  "rect": [
+    418,
+    836,
+    418,
+    418
+  ],
+  "stroke": 9.0
+}

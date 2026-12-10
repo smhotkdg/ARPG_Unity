@@ -1,0 +1,25 @@
+{
+  "key": "body_ne_attack_5",
+  "pivot": [
+    0.4641,
+    0.997
+  ],
+  "src": "frames/attack_ne/05.png",
+  "set": "clips",
+  "anchors": {
+    "top": 2.0,
+    "foot": [
+      179.6,
+      350.9
+    ],
+    "chest": 193.9,
+    "sideL": 3.0,
+    "sideR": 336.0,
+    "face": null,
+    "scarfTip": [
+      13.0,
+      192.0
+    ],
+    "red": 11966
+  }
+}

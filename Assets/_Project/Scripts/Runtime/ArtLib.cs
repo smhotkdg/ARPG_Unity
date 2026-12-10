@@ -37,7 +37,7 @@ namespace Game.Runtime
         public static event Action StyleChanged;
         public static void SetStyle(ArtStyleKind s) { style = s; ClearAll(); StyleChanged?.Invoke(); }
         /// <summary>모든 그림 캐시를 비운다 (스타일 전환·카툰 그림 다시 처리 뒤)</summary>
-        public static void ClearAll() { SpriteTop.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
+        public static void ClearAll() { SpriteTop.Clear(); Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
 
         public static string ArtDir
         {
@@ -229,7 +229,7 @@ namespace Game.Runtime
             sp.name = key; return sp;
         }
         /// <summary>그림 캐시를 비운다 (Overrides PNG를 바꾼 뒤 — 다음에 만드는 것부터)</summary>
-        public static void ClearCache() { code.Clear(); cartoon.Clear(); cartoonIndex = null; overrideTex.Clear(); }
+        public static void ClearCache() { Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); cartoon.Clear(); cartoonIndex = null; overrideTex.Clear(); }
 
         // ---------------- 카툰 그림 (Art/Cartoon/<분류>/<키>.png + .json) ----------------
         static string CartoonPath(string key)
@@ -268,10 +268,33 @@ namespace Game.Runtime
             s.name = key; cartoon[key] = s; return s;
         }
 
-        /// <summary>플레이어 몸통 카툰 프레임 (player/body_&lt;dir&gt;_&lt;0 대기|1 걸음A|2 걸음B&gt;). 없으면 null → 칩 몸체(부드럽게 확대)</summary>
+        /// <summary>u0.16.2 PPU를 정해 만든 카툰 그림 (몸통 한 벌: 같은 PPU). 캐시 키에 PPU를 넣는다</summary>
+        public static Sprite CartoonSpritePpu(string key, double ppu)
+        {
+            var ck = key + "@" + Math.Round(ppu, 3);
+            if (cartoon.TryGetValue(ck, out var s)) return s;
+            var path = CartoonPath(key);
+            if (path == null) { cartoon[ck] = null; return null; }
+            var t = Png(path); t.name = "cartoon_" + key;
+            double px = 0.5, py = 1;
+            var jp = Path.ChangeExtension(path, ".json");
+            if (File.Exists(jp)) { try { var j = JObject.Parse(File.ReadAllText(jp)); if (j["pivot"] is JArray pv) { px = (double)pv[0]; py = (double)pv[1]; } } catch (Exception e) { Debug.LogWarning($"[Art] {jp}: {e.Message}"); } }
+            s = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2((float)px, 1 - (float)py), (float)ppu, 0, SpriteMeshType.FullRect);
+            s.name = key; cartoon[ck] = s; return s;
+        }
+
+        /// <summary>플레이어 몸통 카툰 프레임. u0.16.2: 몸통 세트(body_index.json)가 있으면 frame 0 = 대기 0번, 그 밖 = 걷기 순환. 없으면 옛 body_&lt;dir&gt;_&lt;0|1|2&gt; → null(칩 몸체)</summary>
         public static Sprite CartoonBody(string dir, int frame)
         {
             if (!IsCartoon) return null;
+            var set = Game.Runtime.CartoonBody.Current;
+            if (set != null)
+            {
+                if (frame == 0) return Game.Runtime.CartoonBody.Sprite(Game.Runtime.CartoonBody.RestKey(dir));
+                var wn = set.Has("walk") ? set.Count(dir, "walk") : set.Count(dir, "default");
+                var cyc = Game.Art.BodyFrames.WalkCycle(wn, set.Has("walk"));
+                if (cyc.Length > 0) return Game.Runtime.CartoonBody.Sprite(set.Key(dir, set.Has("walk") ? "walk" : "default", cyc[(frame - 1) % cyc.Length]));
+            }
             LoadChibi();
             var h = (double?)ChibiMeta?["height"]?[dir] ?? 40;
             return CartoonSprite($"body_{dir}_{frame}", h / Coords.PPU);

@@ -1,0 +1,74 @@
+{
+  "_comment": "u0.16.2 Tools/Art/Process Cartoon Sources가 만든다. 게임(ArtLib.Body)은 clips → default 순서로 쓴다.",
+  "sets": {
+    "clips": {
+      "key": "body_{dir}_{state}_{i}",
+      "refKey": "body_s_idle_0",
+      "refVisiblePx": 384.0,
+      "scale": 1.06964,
+      "states": {
+        "idle": {
+          "fps": 8,
+          "loop": true,
+          "hit": null,
+          "frames": {
+            "s": 9,
+            "se": 9,
+            "e": 9,
+            "ne": 9,
+            "n": 9
+          }
+        },
+        "walk": {
+          "fps": 12,
+          "loop": true,
+          "hit": null,
+          "stepFrames": [
+            1,
+            5
+          ],
+          "frames": {
+            "s": 9,
+            "se": 9,
+            "e": 9,
+            "ne": 9,
+            "n": 9
+          }
+        },
+        "attack": {
+          "fps": 15,
+          "loop": false,
+          "hit": 4,
+          "frames": {
+            "s": 9,
+            "se": 9,
+            "e": 9,
+            "ne": 9,
+            "n": 9
+          }
+        }
+      },
+      "scarf": true,
+      "face": true
+    },
+    "default": {
+      "key": "body_{dir}_{i}",
+      "refKey": "body_s_0",
+      "refVisiblePx": 384.0,
+      "scale": 1.07263,
+      "states": {
+        "default": {
+          "frames": {
+            "s": 9,
+            "se": 9,
+            "e": 9,
+            "ne": 9,
+            "n": 9
+          }
+        }
+      },
+      "scarf": true,
+      "face": true
+    }
+  }
+}

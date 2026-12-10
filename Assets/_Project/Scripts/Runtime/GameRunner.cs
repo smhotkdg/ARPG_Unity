@@ -144,7 +144,9 @@ namespace Game.Runtime
             s.Persist = Persist;
             s.NextMap += () => nextMap = true;
             s.Finished += r => { LastResult = r; Persist(); Ui?.ShowResult(r); };
-            s.LevelUpRequested += (lvl, ch) => { PendingLevel = lvl; PendingChoices = ch; Ui?.ShowLevelUp(lvl, ch); };
+            s.Picked += _ => Rig?.FaceEvent("pickup");
+            s.World.PlayerDamaged += _ => Rig?.FaceEvent("hit");
+            s.LevelUpRequested += (lvl, ch) => { Rig?.FaceEvent("levelUp"); PendingLevel = lvl; PendingChoices = ch; Ui?.ShowLevelUp(lvl, ch); };
             s.Banner += (t, sub, ms, c) => { Status = $"{t} {sub}"; Ui?.Notify.Banner(t, sub, ms, c); };
             s.Toast += (t, ms) => { Status = t; Ui?.Notify.Toast(t, ms); };
             s.EquipmentChanged += SyncEquipment;
@@ -182,6 +184,7 @@ namespace Game.Runtime
             Audio.StartAmbient(JsFmt.Num(Math.Min(4, Run.Depth)), Profile.Settings);
             Fx.OnRigPlay = (a, ms) => Rig?.Play(a, ms.HasValue ? ms.Value / 1000 : (double?)null);
             Fx.OnRigFire = () => Rig?.Fire();
+            Fx.OnPlayerCrit = () => Rig?.FaceEvent("crit");
             Fx.OnRigPlayRc = k => Rig?.PlayRc(k);
             Hazards = new HazardView(s, worldRoot) { PlayerHeight = () => PlayerView != null ? PlayerView.Height - PlayerView.BodyOffsetY : 60 };
             Fx.LootAt = (x, y) => { foreach (var g in s.Loot.Items) if (Math.Abs(g.X - x) < 0.05 && Math.Abs(g.Y - y) < 0.05) return true; return false; };
@@ -415,6 +418,8 @@ namespace Game.Runtime
                 st.RollProgress = p.Motion != null ? Math.Min(1, p.Motion.T / Math.Max(1e-6, p.Motion.Dur)) : (double?)null;
                 st.Moving = rigMoving > 0 && p.Motion == null;
                 st.Face = rigFace; st.Aim = aim ?? rigFace;
+                var msv = Iso.TileToScreen(mx, my); st.MoveX = msv.X; st.MoveY = msv.Y;   // u0.16.2 걷기 거리·머플러
+                st.Stunned = p.StunUntil > w.Time; st.HpFrac = p.MaxHp > 0 ? p.Hp / p.MaxHp : 1;
                 LastRig = st;
                 Rig.Update(Math.Min(0.1, dt), st);
             }

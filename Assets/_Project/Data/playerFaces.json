@@ -1,0 +1,14 @@
+{
+  "_comment": "u0.16.2 플레이어 표정 규칙 (카툰). face = Art/Cartoon/faces/face_<face>.png. 위에서부터 조건이 맞는 첫 줄이 이긴다(priority가 큰 것 먼저). when: dead · stunned · hit · levelUp · crit · pickup · lowHp(hpBelow 0~1) · attack. sec = 이벤트 뒤 유지 시간(초). 표정 그림이 없으면 기능이 꺼진다.",
+  "default": "neutral",
+  "rules": [
+    { "when": "dead", "face": "knocked_out", "priority": 100 },
+    { "when": "stunned", "face": "dizzy", "priority": 90 },
+    { "when": "hit", "face": "hurt", "sec": 0.3, "priority": 80 },
+    { "when": "levelUp", "face": "excited", "sec": 1.0, "priority": 70 },
+    { "when": "crit", "face": "smug", "sec": 0.4, "priority": 60 },
+    { "when": "pickup", "face": "happy", "sec": 0.6, "priority": 50 },
+    { "when": "lowHp", "face": "scared", "hpBelow": 0.25, "priority": 40 },
+    { "when": "attack", "face": "determined", "priority": 30 }
+  ]
+}
