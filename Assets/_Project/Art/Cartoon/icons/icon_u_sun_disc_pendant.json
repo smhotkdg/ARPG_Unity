@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_sun_disc_pendant",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_b",
+  "rect": [
+    18,
+    15,
+    409,
+    399
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "misc_ankh_key",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/misc",
+  "rect": [
+    853,
+    843,
+    349,
+    396
+  ],
+  "stroke": 6.0
+}

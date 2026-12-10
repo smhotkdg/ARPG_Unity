@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_twin_elder_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_b",
+  "rect": [
+    912,
+    508,
+    391,
+    331
+  ],
+  "stroke": 7.0
+}

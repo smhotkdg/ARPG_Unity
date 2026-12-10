@@ -1,0 +1,15 @@
+{
+  "key": "icon_leather_gloves",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/gloves",
+  "rect": [
+    70,
+    44,
+    488,
+    560
+  ],
+  "stroke": 5.0
+}

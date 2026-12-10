@@ -1,0 +1,15 @@
+{
+  "key": "icon_brass_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings",
+  "rect": [
+    559,
+    62,
+    416,
+    404
+  ],
+  "stroke": 6.0
+}

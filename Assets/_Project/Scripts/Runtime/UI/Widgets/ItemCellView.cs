@@ -31,7 +31,7 @@ namespace Game.Runtime.UI
         public void Set(ItemCellData d)
         {
             Rect.sizeDelta = new Vector2(d.W * d.Cell * UiRoot.K, d.H * d.Cell * UiRoot.K);
-            if (Has(icon, "icon")) { icon.texture = d.Icon; icon.enabled = d.Icon != null; }
+            if (Has(icon, "icon")) { icon.texture = d.Icon; icon.enabled = d.Icon != null; aspect = d.H > 0 ? d.W / (float)d.H : 1; FitAspect(); }
             if (frame) { var c = d.Rarity; frame.Set(new Color(c.r, c.g, c.b, fillAlpha), d.RwGlow ? new Color(0.83f, 0.69f, 0.22f) : new Color(c.r, c.g, c.b, frameAlpha), frame.Border, frame.Radius); }
             var k = d.Cell / ItemArt.CELL;
             if (glyphTemplate)
@@ -67,6 +67,18 @@ namespace Game.Runtime.UI
             if (socketLayer) socketLayer.alpha = hoverSockets ? 0 : 1;
             if (state) state.Set("Normal");
         }
+        float aspect = 1;
+        /// <summary>u0.17.2 칸 비율(W:H)과 상자 비율이 다르면(예: 툴팁의 네모 자리) 그림을 늘이지 않고 가운데 맞춤 (uvRect, 텍스처는 Clamp·가장자리 투명)</summary>
+        void FitAspect()
+        {
+            if (!icon) return;
+            var r = icon.rectTransform.rect; if (r.width <= 0 || r.height <= 0) return;
+            var box = r.width / r.height;
+            if (Mathf.Abs(box - aspect) < 0.01f) { icon.uvRect = new Rect(0, 0, 1, 1); return; }
+            if (box > aspect) { var w = box / aspect; icon.uvRect = new Rect((1 - w) / 2, 0, w, 1); }
+            else { var h = aspect / box; icon.uvRect = new Rect(0, (1 - h) / 2, 1, h); }
+        }
+        protected void OnRectTransformDimensionsChange() => FitAspect();
         public void SetState(string s) { if (state) state.Set(s); }
         public void SetHover(bool on) { if (socketLayer && hoverSockets) socketLayer.alpha = on ? 1 : 0; }
         /// <summary>석판 미리보기: 다음 홈에 번호</summary>

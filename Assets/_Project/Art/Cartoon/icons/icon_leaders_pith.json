@@ -1,0 +1,15 @@
+{
+  "key": "icon_leaders_pith",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/helm",
+  "rect": [
+    45,
+    673,
+    555,
+    509
+  ],
+  "stroke": 5.0
+}

@@ -246,6 +246,8 @@ namespace Game.Runtime
             return cartoonIndex.TryGetValue(key, out var p) ? p : null;
         }
         public static bool HasCartoon(string key) => CartoonPath(key) != null;
+        /// <summary>u0.17.2 카툰 그림 픽셀 (아이콘 합성용, 없으면 null)</summary>
+        public static Img CartoonImage(string key) { var p = CartoonPath(key); return p == null ? null : ReadImg(p); }
         /// <summary>카툰 그림 하나. fitUnits = 맞출 높이(유닛, 도트 그림 높이) — 없으면 PPU 256 그대로. json: pivot·scale·ppu</summary>
         public static Sprite CartoonSprite(string key, double? fitUnits = null, string fitAxis = "h")
         {

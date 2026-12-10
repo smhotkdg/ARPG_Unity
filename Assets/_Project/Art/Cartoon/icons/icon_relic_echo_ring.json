@@ -1,0 +1,15 @@
+{
+  "key": "icon_relic_echo_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings_relic",
+  "rect": [
+    474,
+    52,
+    379,
+    351
+  ],
+  "stroke": 7.0
+}

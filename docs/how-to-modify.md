@@ -243,3 +243,10 @@
 - 캐시를 읽을 때는 `UnityCache.CacheGet(dict, key, out v)`를 쓴다. 사라진 오브젝트면 `false`를 돌려주고 지우므로 다시 만들면 된다.
 - 진행 카운터(id 순번 등)는 `[ResetOnPlay(1)]`처럼 처음 값을 적는다. `new Rng()`처럼 새로 만들어야 하면 `[ResetOnPlay] static void ResetOnPlay() { ... }`(인자 없는 static void).
 - **확인**: EditMode `StaticStateAuditTests`(표시가 빠지면 실패, 값 필드는 검사하지 않으니 카운터는 직접 표시) · PlayMode `ReplayTests` · 플레이 중 `Tools/Debug/Replay Check`.
+
+## 20. 아이템 아이콘 그림 바꾸기·추가하기 (u0.17.2~)
+- 원본 시트: `ArtSource/cartoon/icons/*.png`. 칸 규칙은 `layout.json`의 `icons/...` 항목(`cols`·`rows`·`names`). **이름 순서 = 칸 순서**(왼쪽→오른쪽, 위→아래). 빈 칸은 이름을 빼면 된다(마지막 칸만).
+- 키: 바탕 `icon_<바탕 id>` · 유니크 `icon_u_<유니크 id>` · 유물 반지 `icon_relic_<유물 id>` · 석판 `tablet_lesser|middle|greater` + `glyph_<룬 id>` · 소모품 `icon_cons_<cid>`(석관 `icon_cons_chest1~3`). 무기는 그리지 않아도 된다(무기 그림 자동).
+- 바꾼 뒤: `Tools/Art/Process Cartoon Sources` → `Tools/Art/Item Icon Status`(대체 0이어야 함) → `Tools/Capture/Item Icon Sheets (u0.17.2)`로 눈으로 확인.
+- 한 장만 바꾸려면 `Art/Overrides/<키>.png`도 된다(유물은 `relic_<id>`가 가장 먼저).
+- 등급 테두리 굵기 `CartoonIcons.OUTLINE_PX`, 석판 문양 색 `CartoonIcons.TABLET_INK`.

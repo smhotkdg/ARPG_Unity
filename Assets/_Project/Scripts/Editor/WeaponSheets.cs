@@ -127,7 +127,7 @@ namespace Game.EditorTools
             var sb = new StringBuilder("{\n");
             var props = merged.Properties().ToList();
             for (int i = 0; i < props.Count; i++)
-                sb.Append("      ").Append(JsonConvert.ToString(props[i].Name)).Append(": ").Append(props[i].Value.ToString(Formatting.None).Replace(",", ", ").Replace(":", ": ")).Append(i < props.Count - 1 ? ",\n" : "\n");
+                sb.Append("      ").Append(JsonConvert.ToString(props[i].Name)).Append(": ").Append(props[i].Value.Type == JTokenType.String ? props[i].Value.ToString(Formatting.None) : props[i].Value.ToString(Formatting.None).Replace(",", ", ").Replace(":", ": ")).Append(i < props.Count - 1 ? ",\n" : "\n");
             sb.Append("    }");
             var next = text.Substring(0, open) + sb + text.Substring(close + 1);
             JObject.Parse(next);   // 깨지면 여기서 멈춘다

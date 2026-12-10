@@ -1,0 +1,15 @@
+{
+  "key": "icon_miners_cap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/helm",
+  "rect": [
+    45,
+    116,
+    526,
+    401
+  ],
+  "stroke": 6.0
+}

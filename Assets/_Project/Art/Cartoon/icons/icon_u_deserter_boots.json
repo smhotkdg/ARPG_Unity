@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_deserter_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_b",
+  "rect": [
+    462,
+    454,
+    376,
+    418
+  ],
+  "stroke": 6.0
+}

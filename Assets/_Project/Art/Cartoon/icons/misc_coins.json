@@ -1,0 +1,15 @@
+{
+  "key": "misc_coins",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/misc",
+  "rect": [
+    419,
+    927,
+    400,
+    285
+  ],
+  "stroke": 4.0
+}

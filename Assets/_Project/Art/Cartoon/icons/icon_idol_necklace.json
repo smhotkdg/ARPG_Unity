@@ -1,0 +1,15 @@
+{
+  "key": "icon_idol_necklace",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/amulets",
+  "rect": [
+    569,
+    533,
+    401,
+    467
+  ],
+  "stroke": 5.0
+}

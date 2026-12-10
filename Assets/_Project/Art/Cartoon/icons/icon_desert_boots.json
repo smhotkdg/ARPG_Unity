@@ -1,0 +1,15 @@
+{
+  "key": "icon_desert_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/boots",
+  "rect": [
+    41,
+    125,
+    445,
+    352
+  ],
+  "stroke": 5.0
+}

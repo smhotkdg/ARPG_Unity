@@ -1,0 +1,15 @@
+{
+  "key": "icon_rope_belt",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/belts",
+  "rect": [
+    37,
+    118,
+    810,
+    325
+  ],
+  "stroke": 3.0
+}

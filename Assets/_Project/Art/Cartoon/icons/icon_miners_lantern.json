@@ -1,0 +1,15 @@
+{
+  "key": "icon_miners_lantern",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/offhand",
+  "rect": [
+    130,
+    522,
+    297,
+    484
+  ],
+  "stroke": 5.0
+}

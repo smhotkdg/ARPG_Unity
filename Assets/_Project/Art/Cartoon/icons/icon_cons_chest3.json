@@ -1,0 +1,15 @@
+{
+  "key": "icon_cons_chest3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/misc",
+  "rect": [
+    424,
+    472,
+    403,
+    330
+  ],
+  "stroke": 5.0
+}

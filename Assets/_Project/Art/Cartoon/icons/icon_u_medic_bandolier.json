@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_medic_bandolier",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_a",
+  "rect": [
+    15,
+    458,
+    417,
+    419
+  ],
+  "stroke": 5.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "icon_relic_ouroboros_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings_relic",
+  "rect": [
+    1356,
+    44,
+    376,
+    363
+  ],
+  "stroke": 7.0
+}

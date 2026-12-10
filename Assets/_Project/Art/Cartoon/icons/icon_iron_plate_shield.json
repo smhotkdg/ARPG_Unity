@@ -1,0 +1,15 @@
+{
+  "key": "icon_iron_plate_shield",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/offhand",
+  "rect": [
+    598,
+    22,
+    339,
+    466
+  ],
+  "stroke": 5.0
+}

@@ -4,12 +4,12 @@
     0.5,
     0.5
   ],
-  "src": "player/hands",
+  "src": "equipment/open",
   "rect": [
-    170,
-    209,
-    357,
-    353
+    1,
+    0,
+    379,
+    368
   ],
-  "stroke": 4.0
+  "stroke": 3.0
 }

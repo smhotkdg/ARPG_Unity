@@ -1,0 +1,15 @@
+{
+  "key": "icon_oil_lantern",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/offhand",
+  "rect": [
+    562,
+    527,
+    398,
+    493
+  ],
+  "stroke": 5.0
+}

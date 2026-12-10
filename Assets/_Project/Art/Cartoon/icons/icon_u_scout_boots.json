@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_scout_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_a",
+  "rect": [
+    1345,
+    13,
+    384,
+    418
+  ],
+  "stroke": 5.0
+}

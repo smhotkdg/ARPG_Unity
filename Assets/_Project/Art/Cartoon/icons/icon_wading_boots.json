@@ -1,0 +1,15 @@
+{
+  "key": "icon_wading_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/boots",
+  "rect": [
+    82,
+    539,
+    389,
+    460
+  ],
+  "stroke": 4.0
+}

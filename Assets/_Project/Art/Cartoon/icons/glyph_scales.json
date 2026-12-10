@@ -1,0 +1,15 @@
+{
+  "key": "glyph_scales",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/glyphs",
+  "rect": [
+    26,
+    284,
+    230,
+    214
+  ],
+  "stroke": 12.0
+}

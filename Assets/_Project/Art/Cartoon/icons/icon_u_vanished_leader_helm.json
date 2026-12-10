@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_vanished_leader_helm",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_a",
+  "rect": [
+    12,
+    30,
+    420,
+    399
+  ],
+  "stroke": 6.0
+}

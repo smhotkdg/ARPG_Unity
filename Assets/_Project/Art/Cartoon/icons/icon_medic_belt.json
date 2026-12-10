@@ -1,0 +1,15 @@
+{
+  "key": "icon_medic_belt",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/belts",
+  "rect": [
+    904,
+    550,
+    843,
+    273
+  ],
+  "stroke": 3.0
+}

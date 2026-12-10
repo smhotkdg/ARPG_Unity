@@ -1,0 +1,15 @@
+{
+  "key": "glyph_bull",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/glyphs",
+  "rect": [
+    288,
+    32,
+    220,
+    202
+  ],
+  "stroke": 13.0
+}

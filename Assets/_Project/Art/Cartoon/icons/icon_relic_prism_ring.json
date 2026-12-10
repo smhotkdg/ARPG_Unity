@@ -1,0 +1,15 @@
+{
+  "key": "icon_relic_prism_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings_relic",
+  "rect": [
+    917,
+    25,
+    371,
+    393
+  ],
+  "stroke": 7.0
+}

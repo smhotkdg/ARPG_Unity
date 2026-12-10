@@ -1,0 +1,15 @@
+{
+  "key": "tablet_middle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/tablets",
+  "rect": [
+    773,
+    27,
+    614,
+    658
+  ],
+  "stroke": 6.0
+}

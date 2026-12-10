@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.2** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -100,6 +100,7 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 카툰 그림 크기는 같은 키의 도트 그림 크기에 맞춘다(월드 단위 불변). 원본 시트는 `ArtSource/cartoon/`(Assets 밖), 칸 규칙 `layout.json`.
 - 스타일 전환 `GameRunner.SetArtStyle` = 화면만 다시 만든다(Sim 그대로). 새 화면 코드는 `ArtLib.IsCartoon`으로 갈래를 나눈다.
 - 잉크 이펙트(u0.15.0~): 값은 `fx.json ink`(`InkRules`), 연출은 `FxView.Ink`(`InkFx`). 가산 블렌드는 심연·폭주 단계만. 적 경고는 항상 내 이펙트 위. 이펙트 설정은 `Settings.Extra`(`FxPrefs`).
+- 아이템 아이콘(u0.17.2~): `Runtime/UI/Presenters/CartoonIcons`(찾는 순서·합성), 키 규칙은 `layout.json` 분류 `icons`. 상태 표 `Tools/Art/Item Icon Status` → `docs/art/icon-status.md`.
 
 ## 2-5. 연쇄 (u0.16.0~)
 
@@ -244,3 +245,4 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.17.0 | 고정 특성 = 연쇄 엔진 항목(새 트리거 nth·crit·block), 엔진이 바쁘면 양보 | 연쇄 예산(대기열·프레임 피해 상한)을 넘지 않게 |
 | u0.17.0 | 쥐는 점 = 그림의 마젠타 점(분홍빛 포함), 없으면 손잡이 비율 기본값, locked는 유지 | 그림을 바꿔도 다시 처리만 하면 되게 |
 | u0.17.1 | Domain Reload 끔 유지, 정적 상태는 `[ResetOnPlay]`/`[KeepOnPlay]` + 플레이 시작 `PlaySession.ResetAll`, 캐시 조회는 `UnityCache.CacheGet` | 빠른 플레이 진입을 지키면서 사라진 오브젝트를 쥐지 않게. 감사 테스트가 빠진 표시를 잡는다 |
+| u0.17.2 | 카툰 아이템 아이콘 = 시트 그림(격자 배정) · 무기는 무기 그림 자동 회전 · 석판은 석판+문양 합성 · 등급 테두리, 도트는 코드 아이콘 그대로 | 그림 그릴 수를 줄이고(무기 113개 자동) 칸 배정이 덩어리 수에 흔들리지 않게 |

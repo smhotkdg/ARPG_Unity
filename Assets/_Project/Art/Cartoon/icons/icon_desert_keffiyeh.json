@@ -1,0 +1,15 @@
+{
+  "key": "icon_desert_keffiyeh",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/helm",
+  "rect": [
+    673,
+    675,
+    516,
+    525
+  ],
+  "stroke": 5.0
+}

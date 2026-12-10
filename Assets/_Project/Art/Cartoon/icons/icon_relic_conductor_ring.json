@@ -1,0 +1,15 @@
+{
+  "key": "icon_relic_conductor_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings_relic",
+  "rect": [
+    35,
+    12,
+    380,
+    400
+  ],
+  "stroke": 6.0
+}

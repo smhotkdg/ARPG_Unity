@@ -1,0 +1,15 @@
+{
+  "key": "icon_bone_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings",
+  "rect": [
+    1060,
+    25,
+    426,
+    457
+  ],
+  "stroke": 5.0
+}

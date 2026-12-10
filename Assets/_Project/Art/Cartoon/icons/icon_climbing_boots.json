@@ -1,0 +1,15 @@
+{
+  "key": "icon_climbing_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/boots",
+  "rect": [
+    552,
+    561,
+    439,
+    432
+  ],
+  "stroke": 5.0
+}

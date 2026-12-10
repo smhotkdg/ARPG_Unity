@@ -1,0 +1,15 @@
+{
+  "key": "relic_twin_revolver",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    418,
+    101,
+    418,
+    264
+  ],
+  "stroke": 2.0
+}

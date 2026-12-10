@@ -1,0 +1,15 @@
+{
+  "key": "glyph_scorpion",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/glyphs",
+  "rect": [
+    540,
+    29,
+    198,
+    218
+  ],
+  "stroke": 15.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "icon_signet_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings",
+  "rect": [
+    52,
+    41,
+    417,
+    439
+  ],
+  "stroke": 5.0
+}

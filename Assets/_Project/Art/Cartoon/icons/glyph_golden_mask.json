@@ -1,0 +1,15 @@
+{
+  "key": "glyph_golden_mask",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/glyphs",
+  "rect": [
+    782,
+    775,
+    224,
+    230
+  ],
+  "stroke": 12.0
+}

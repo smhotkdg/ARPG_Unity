@@ -58,6 +58,12 @@ namespace Game.EditorTools
                 JToken Get(string k) => sh[k] ?? c[k];
                 var names = (sh["names"] as JArray)?.Select(x => (string)x).ToList() ?? new List<string>();
                 var path = Path.Combine(srcDir, file + (file.EndsWith(".png") ? "" : ".png"));
+                if ((bool?)sh["disabled"] == true)
+                {
+                    // u0.17.2 꺼 둔 항목 (예: equipment/pickaxe): 처리하지 않고 표에 "미사용"
+                    foreach (var n in names) rows.Add(new Row { Sheet = file, Category = cat, Key = n, State = "미사용", Note = File.Exists(path) ? "그림 있음 · layout.json에서 disabled를 지우면 쓰인다" : "그림 없음" });
+                    continue;
+                }
                 Img joined = null;
                 if (!File.Exists(path) && File.Exists(Path.Combine(srcDir, file + "_a.png")))
                 {
@@ -86,6 +92,13 @@ namespace Game.EditorTools
                 var asg = CartoonSheet.Assign(sheet, cols, rws, names, (int?)Get("gap") ?? 6);
                 if ((bool?)Get("grid") == true)
                 {
+                    if (cat == "icons")
+                    {
+                        // u0.17.2 덩어리 감지는 확인용: 시트 전체 덩어리 수와 빈 칸(불투명 픽셀 없는 칸)을 적는다. 칸 배정은 격자
+                        int empty = 0; int gw = sheet.W / cols, gh = sheet.H / rws;
+                        for (int i = 0; i < cols * rws; i++) if (!CartoonSheet.OpaqueBounds(sheet, new IRect(i % cols * gw, i / cols * gh, gw, gh)).HasValue) empty++;
+                        rows.Add(new Row { Sheet = file, Category = cat, Key = "(확인)", State = "확인", Note = $"{sheet.W}×{sheet.H} · 격자 {cols}×{rws} · 덩어리 {CartoonSheet.Blobs(sheet, (int?)Get("gap") ?? 6).Count} · 빈 칸 {empty} · 이름 {names.Count}" });
+                    }
                     // u0.16.2 칸 그대로 (표정처럼 한 칸에 떨어진 덩어리가 여럿): 칸 사각형 전체를 같은 배율로
                     var gf = new List<(string, IRect)>(); int cw0 = sheet.W / cols, ch0 = sheet.H / rws;
                     for (int i = 0; i < names.Count && i < cols * rws; i++) if (names[i] != null) gf.Add((names[i], new IRect(i % cols * cw0, i / cols * ch0, cw0, ch0)));

@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_priest_eye_charm",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_a",
+  "rect": [
+    1343,
+    468,
+    408,
+    401
+  ],
+  "stroke": 5.0
+}

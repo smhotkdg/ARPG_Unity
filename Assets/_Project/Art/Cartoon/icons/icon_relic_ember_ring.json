@@ -1,0 +1,15 @@
+{
+  "key": "icon_relic_ember_ring",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings_relic",
+  "rect": [
+    36,
+    458,
+    363,
+    407
+  ],
+  "stroke": 6.0
+}

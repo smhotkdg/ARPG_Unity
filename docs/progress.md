@@ -2,13 +2,14 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.17.1 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.17.1-u0.18.0.md 진행 중
+## 지금 버전: u0.17.2 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.17.1-u0.18.0.md 진행 중
 
 ### u0.17.1~u0.18.0 진행
 - [x] u0.17.1 다시 플레이 버그 (보고서 docs/reports/u0.17.1.md). 원인 = Domain Reload 끔 + 캐시가 사라진 스프라이트 반환.
-- [ ] u0.17.2 아이템창 아이콘·새 손 그림
+- [x] u0.17.2 아이템창 아이콘·새 손 그림 (보고서 docs/reports/u0.17.2.md, 상태 docs/art/icon-status.md)
 - [ ] u0.18.0 바람 계열·상호작용 19·스킬 19+지속 4·유물 14·조합 14·잉크 이펙트
 - 규칙: 새 정적 캐시는 [ResetOnPlay]/[KeepOnPlay] (StaticStateAuditTests). ArtSource 원본은 이제 커밋한다.
+- 아이콘 시트 미리보기를 이어 붙일 때 시트끼리 옆에 붙이면 칸을 잘못 읽는다(u0.17.2에서 유니크 a·b를 헷갈림) — 시트마다 따로 본다.
 - 플레이 후 TMP 동적 글꼴 3개가 바뀌면 커밋 전에 git checkout으로 되돌린다.
 
 ## 이전: u0.17.0 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.16.1-u0.17.0-final.md 끝

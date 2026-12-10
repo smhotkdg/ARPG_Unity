@@ -1,0 +1,15 @@
+{
+  "key": "icon_oilskin_coat",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/armor",
+  "rect": [
+    516,
+    801,
+    502,
+    690
+  ],
+  "stroke": 3.0
+}

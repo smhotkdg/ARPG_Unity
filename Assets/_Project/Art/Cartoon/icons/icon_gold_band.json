@@ -1,0 +1,15 @@
+{
+  "key": "icon_gold_band",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/rings",
+  "rect": [
+    551,
+    585,
+    432,
+    387
+  ],
+  "stroke": 5.0
+}

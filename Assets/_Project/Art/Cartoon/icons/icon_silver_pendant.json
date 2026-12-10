@@ -1,0 +1,15 @@
+{
+  "key": "icon_silver_pendant",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/amulets",
+  "rect": [
+    65,
+    28,
+    395,
+    467
+  ],
+  "stroke": 5.0
+}

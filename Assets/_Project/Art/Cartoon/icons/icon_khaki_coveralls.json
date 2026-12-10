@@ -1,0 +1,15 @@
+{
+  "key": "icon_khaki_coveralls",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/armor",
+  "rect": [
+    30,
+    73,
+    465,
+    668
+  ],
+  "stroke": 4.0
+}

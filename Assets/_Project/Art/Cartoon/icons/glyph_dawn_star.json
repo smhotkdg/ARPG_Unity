@@ -1,0 +1,15 @@
+{
+  "key": "glyph_dawn_star",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/glyphs",
+  "rect": [
+    1041,
+    782,
+    223,
+    223
+  ],
+  "stroke": 12.0
+}

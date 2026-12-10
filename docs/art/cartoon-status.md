@@ -1,9 +1,9 @@
 # 카툰(잉크 낙서풍) 그림 상태
 
-> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-10 16:31). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
+> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-10 17:18). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
 > 없음 = 게임이 기존 그림을 부드럽게 4배로 키우고 잉크 필터(흑·백·회색 + 펜 외곽선 + 빗금)를 건 것으로 대신 쓴다.
 
-| 합계 | 있음 315 | 없음 88 | 크기가 이상함 6 |
+| 합계 | 있음 422 | 없음 88 | 크기가 이상함 0 |
 |---|---|---|---|
 
 | 분류 | 키 | 상태 | 시트 | 메모 |
@@ -193,6 +193,10 @@
 | hands | `hand_fist` | 있음 | `player/hands` | 89×96 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
 | hands | `hand_grip` | 있음 | `player/hands` | 88×96 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
 | hands | `hand_point` | 있음 | `player/hands` | 96×84 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_fist` | 있음 | `equipment/fist` | 96×95 · 칸 그대로(grid) · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_grip` | 있음 | `equipment/grip` | 96×93 · 칸 그대로(grid) · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_open` | 있음 | `equipment/open` | 96×93 · 칸 그대로(grid) · 선 3px → 굵게 +6 (화면 0.9→2.7px) |
+| hands | `hand_point` | 있음 | `equipment/point` | 96×73 · 칸 그대로(grid) · 선 3px → 굵게 +6 (화면 0.9→2.7px) |
 | player | `(클립으로 처리)` | 있음 | `player/idle_s` | animations.json 프레임을 썼다 |
 | player | `(클립으로 처리)` | 있음 | `player/idle_se` | animations.json 프레임을 썼다 |
 | player | `(클립으로 처리)` | 있음 | `player/idle_e` | animations.json 프레임을 썼다 |
@@ -223,12 +227,14 @@
 | weapons | `wpn_harpoon` | 있음 | `weapons/weapons_base` | 256×108 · 격자(빈 칸 있음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
 | weapons | `wpn_flare_pistol` | 있음 | `weapons/weapons_base` | 182×112 · 격자(빈 칸 있음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
 | weapons | `wpn_six_shooter` | 없음(빠짐) | `weapons/weapons_base` | 칸 3×2, 덩어리 5개 → 기존 그림 확대로 대체 |
-| weapons | `relic_tesla_harpoon` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 81×112 · 읽는 순서(격자 안 맞음) · 선 12px (화면 4.5px) |
-| weapons | `relic_echo_pickaxe` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 76×112 · 읽는 순서(격자 안 맞음) · 선 8px (화면 3px) |
-| weapons | `relic_blood_kukri` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 136×112 · 읽는 순서(격자 안 맞음) · 선 2px → 굵게 +6 (화면 0.8→3px) |
-| weapons | `relic_powder_cleaver` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 134×112 · 읽는 순서(격자 안 맞음) · 선 2px → 굵게 +6 (화면 0.8→3px) |
-| weapons | `relic_frost_hook` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 223×112 · 읽는 순서(격자 안 맞음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
-| weapons | `relic_chain_sabre` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 177×112 · 읽는 순서(격자 안 맞음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| weapons | `relic_tesla_harpoon` | 있음 | `weapons/weapons_relic` | 184×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_twin_revolver` | 있음 | `weapons/weapons_relic` | 176×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_echo_pickaxe` | 있음 | `weapons/weapons_relic` | 131×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_blood_kukri` | 있음 | `weapons/weapons_relic` | 177×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_powder_cleaver` | 있음 | `weapons/weapons_relic` | 158×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_frost_hook` | 있음 | `weapons/weapons_relic` | 161×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_scarab_flare` | 있음 | `weapons/weapons_relic` | 125×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_chain_sabre` | 있음 | `weapons/weapons_relic` | 165×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
 | monsters | `mummy_laborer_se_0` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
 | monsters | `mummy_laborer_se_1` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
 | monsters | `mummy_laborer_se_2` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
@@ -416,4 +422,114 @@
 | weapons | `wpn_arc_gun_t2` | 있음 | `weapons/arc_gun` | 194×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
 | weapons | `wpn_arc_gun_t3` | 있음 | `weapons/arc_gun` | 196×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
 | weapons | `wpn_arc_gun_t4` | 있음 | `weapons/arc_gun` | 210×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
-| weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 100개 기록 · 잠금 0개 그대로 |
+| icons | `(확인)` | 확인 | `icons/helm` | 1254×1254 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `icon_miners_cap` | 있음 | `icons/helm` | 256×196 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_pith_helmet` | 있음 | `icons/helm` | 256×202 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_leaders_pith` | 있음 | `icons/helm` | 256×235 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_desert_keffiyeh` | 있음 | `icons/helm` | 252×256 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/armor` | 1024×1536 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `icon_khaki_coveralls` | 있음 | `icons/armor` | 179×256 · 칸 그대로(grid) · 선 4px |
+| icons | `icon_leather_vest` | 있음 | `icons/armor` | 152×256 · 칸 그대로(grid) · 선 4px |
+| icons | `icon_canvas_duster` | 있음 | `icons/armor` | 174×256 · 칸 그대로(grid) · 선 3px |
+| icons | `icon_oilskin_coat` | 있음 | `icons/armor` | 187×256 · 칸 그대로(grid) · 선 3px |
+| icons | `(확인)` | 확인 | `icons/offhand` | 1536×1024 · 격자 3×2 · 덩어리 10 · 빈 칸 1 · 이름 5 |
+| icons | `icon_leather_shield` | 있음 | `icons/offhand` | 248×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_iron_plate_shield` | 있음 | `icons/offhand` | 187×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_storm_lantern` | 있음 | `icons/offhand` | 220×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_miners_lantern` | 있음 | `icons/offhand` | 158×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_oil_lantern` | 있음 | `icons/offhand` | 207×256 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/gloves` | 1254×1254 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `icon_leather_gloves` | 있음 | `icons/gloves` | 223×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_work_gloves` | 있음 | `icons/gloves` | 225×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_brass_gloves` | 있음 | `icons/gloves` | 234×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_climbing_gloves` | 있음 | `icons/gloves` | 256×245 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/boots` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `icon_desert_boots` | 있음 | `icons/boots` | 256×203 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_hobnail_boots` | 있음 | `icons/boots` | 256×254 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_riding_boots` | 있음 | `icons/boots` | 248×256 · 칸 그대로(grid) · 선 4px |
+| icons | `icon_wading_boots` | 있음 | `icons/boots` | 217×256 · 칸 그대로(grid) · 선 4px |
+| icons | `icon_climbing_boots` | 있음 | `icons/boots` | 256×252 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/belts` | 1774×887 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `icon_rope_belt` | 있음 | `icons/belts` | 256×103 · 칸 그대로(grid) · 선 3px |
+| icons | `icon_leather_belt` | 있음 | `icons/belts` | 256×103 · 칸 그대로(grid) · 선 4px |
+| icons | `icon_bandolier` | 있음 | `icons/belts` | 256×120 · 칸 그대로(grid) · 선 3px |
+| icons | `icon_medic_belt` | 있음 | `icons/belts` | 256×84 · 칸 그대로(grid) · 선 3px |
+| icons | `(확인)` | 확인 | `icons/amulets` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `icon_silver_pendant` | 있음 | `icons/amulets` | 217×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_charm_necklace` | 있음 | `icons/amulets` | 256×249 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_scarab_amulet` | 있음 | `icons/amulets` | 254×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_compass_locket` | 있음 | `icons/amulets` | 248×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_idol_necklace` | 있음 | `icons/amulets` | 220×256 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/rings` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `icon_signet_ring` | 있음 | `icons/rings` | 243×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_brass_ring` | 있음 | `icons/rings` | 256×249 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_bone_ring` | 있음 | `icons/rings` | 239×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_turquoise_ring` | 있음 | `icons/rings` | 230×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_gold_band` | 있음 | `icons/rings` | 256×230 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/uniques_a` | 1774×887 · 격자 4×2 · 덩어리 8 · 빈 칸 0 · 이름 8 |
+| icons | `icon_u_vanished_leader_helm` | 있음 | `icons/uniques_a` | 256×243 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_burnt_surveyor_coat` | 있음 | `icons/uniques_a` | 243×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_abyss_witness_gloves` | 있음 | `icons/uniques_a` | 256×225 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_scout_boots` | 있음 | `icons/uniques_a` | 235×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_medic_bandolier` | 있음 | `icons/uniques_a` | 255×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_surveyor_signet` | 있음 | `icons/uniques_a` | 243×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_robber_wedding_ring` | 있음 | `icons/uniques_a` | 256×253 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_priest_eye_charm` | 있음 | `icons/uniques_a` | 256×252 · 칸 그대로(grid) · 선 5px |
+| icons | `(확인)` | 확인 | `icons/uniques_b` | 1774×887 · 격자 4×2 · 덩어리 9 · 빈 칸 1 · 이름 7 |
+| icons | `icon_u_sun_disc_pendant` | 있음 | `icons/uniques_b` | 256×250 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_signal_cap` | 있음 | `icons/uniques_b` | 256×191 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_drowned_diver_suit` | 있음 | `icons/uniques_b` | 218×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_demolition_gloves` | 있음 | `icons/uniques_b` | 256×250 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_lighthouse_lantern` | 있음 | `icons/uniques_b` | 242×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_u_deserter_boots` | 있음 | `icons/uniques_b` | 231×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_u_twin_elder_ring` | 있음 | `icons/uniques_b` | 256×217 · 칸 그대로(grid) · 선 7px |
+| icons | `(확인)` | 확인 | `icons/rings_relic` | 1774×887 · 격자 4×2 · 덩어리 14 · 빈 칸 0 · 이름 8 |
+| icons | `icon_relic_conductor_ring` | 있음 | `icons/rings_relic` | 243×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_relic_echo_ring` | 있음 | `icons/rings_relic` | 256×237 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_relic_prism_ring` | 있음 | `icons/rings_relic` | 242×256 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_relic_ouroboros_ring` | 있음 | `icons/rings_relic` | 256×247 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_relic_ember_ring` | 있음 | `icons/rings_relic` | 229×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_relic_twin_ring` | 있음 | `icons/rings_relic` | 229×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_relic_lightning_rod_ring` | 있음 | `icons/rings_relic` | 215×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_relic_void_ring` | 있음 | `icons/rings_relic` | 249×256 · 칸 그대로(grid) · 선 8px |
+| icons | `(확인)` | 확인 | `icons/tablets` | 2172×724 · 격자 3×1 · 덩어리 3 · 빈 칸 0 · 이름 3 |
+| icons | `tablet_lesser` | 있음 | `icons/tablets` | 236×256 · 칸 그대로(grid) · 선 7px |
+| icons | `tablet_middle` | 있음 | `icons/tablets` | 239×256 · 칸 그대로(grid) · 선 6px |
+| icons | `tablet_greater` | 있음 | `icons/tablets` | 236×256 · 칸 그대로(grid) · 선 6px |
+| icons | `(확인)` | 확인 | `icons/glyphs` | 1536×1024 · 격자 6×4 · 덩어리 30 · 빈 칸 0 · 이름 24 |
+| icons | `glyph_scarab` | 있음 | `icons/glyphs` | 237×256 · 칸 그대로(grid) · 선 16px |
+| icons | `glyph_bull` | 있음 | `icons/glyphs` | 256×235 · 칸 그대로(grid) · 선 13px |
+| icons | `glyph_scorpion` | 있음 | `icons/glyphs` | 233×256 · 칸 그대로(grid) · 선 15px |
+| icons | `glyph_eye` | 있음 | `icons/glyphs` | 256×189 · 칸 그대로(grid) · 선 30px |
+| icons | `glyph_falcon` | 있음 | `icons/glyphs` | 256×247 · 칸 그대로(grid) · 선 15px |
+| icons | `glyph_flame` | 있음 | `icons/glyphs` | 192×256 · 칸 그대로(grid) · 선 14px |
+| icons | `glyph_scales` | 있음 | `icons/glyphs` | 256×238 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_ankh` | 있음 | `icons/glyphs` | 247×256 · 칸 그대로(grid) · 선 16px |
+| icons | `glyph_storm` | 있음 | `icons/glyphs` | 256×244 · 칸 그대로(grid) · 선 16px |
+| icons | `glyph_jackal` | 있음 | `icons/glyphs` | 256×242 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_moon` | 있음 | `icons/glyphs` | 244×256 · 칸 그대로(grid) · 선 18px |
+| icons | `glyph_sheaf` | 있음 | `icons/glyphs` | 226×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_pillar` | 있음 | `icons/glyphs` | 181×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_fate_thread` | 있음 | `icons/glyphs` | 256×101 · 칸 그대로(grid) · 선 14px |
+| icons | `glyph_wing` | 있음 | `icons/glyphs` | 256×138 · 칸 그대로(grid) · 선 13px |
+| icons | `glyph_sun_disc` | 있음 | `icons/glyphs` | 256×252 · 칸 그대로(grid) · 선 14px |
+| icons | `glyph_kings_spear` | 있음 | `icons/glyphs` | 176×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_life_tree` | 있음 | `icons/glyphs` | 251×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_feathered_serpent` | 있음 | `icons/glyphs` | 256×252 · 칸 그대로(grid) · 선 14px |
+| icons | `glyph_kings_face` | 있음 | `icons/glyphs` | 248×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_wave` | 있음 | `icons/glyphs` | 256×139 · 칸 그대로(grid) · 선 21px |
+| icons | `glyph_golden_mask` | 있음 | `icons/glyphs` | 249×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_dawn_star` | 있음 | `icons/glyphs` | 256×256 · 칸 그대로(grid) · 선 12px |
+| icons | `glyph_abyss_gate` | 있음 | `icons/glyphs` | 256×249 · 칸 그대로(grid) · 선 12px |
+| icons | `(확인)` | 확인 | `icons/misc` | 1254×1254 · 격자 3×3 · 덩어리 9 · 빈 칸 0 · 이름 9 |
+| icons | `icon_cons_identify_scroll` | 있음 | `icons/misc` | 232×256 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_cons_relic` | 있음 | `icons/misc` | 179×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_cons_chest1` | 있음 | `icons/misc` | 256×189 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_cons_chest2` | 있음 | `icons/misc` | 256×196 · 칸 그대로(grid) · 선 5px |
+| icons | `icon_cons_chest3` | 있음 | `icons/misc` | 256×210 · 칸 그대로(grid) · 선 5px |
+| icons | `misc_medkit` | 있음 | `icons/misc` | 256×220 · 칸 그대로(grid) · 선 6px |
+| icons | `misc_eye_stone` | 있음 | `icons/misc` | 245×256 · 칸 그대로(grid) · 선 6px |
+| icons | `misc_coins` | 있음 | `icons/misc` | 256×183 · 칸 그대로(grid) · 선 4px |
+| icons | `misc_ankh_key` | 있음 | `icons/misc` | 226×256 · 칸 그대로(grid) · 선 6px |
+| weapons | `wpn_dig_pickaxe` | 미사용 | `equipment/pickaxe` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 108개 기록 · 잠금 0개 그대로 |

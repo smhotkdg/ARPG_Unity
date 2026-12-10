@@ -1,0 +1,15 @@
+{
+  "key": "icon_cons_identify_scroll",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/misc",
+  "rect": [
+    41,
+    35,
+    345,
+    381
+  ],
+  "stroke": 5.0
+}

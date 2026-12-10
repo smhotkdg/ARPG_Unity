@@ -1,0 +1,15 @@
+{
+  "key": "icon_compass_locket",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/amulets",
+  "rect": [
+    35,
+    542,
+    434,
+    448
+  ],
+  "stroke": 5.0
+}

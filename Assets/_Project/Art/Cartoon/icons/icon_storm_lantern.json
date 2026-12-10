@@ -1,0 +1,15 @@
+{
+  "key": "icon_storm_lantern",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/offhand",
+  "rect": [
+    1062,
+    6,
+    424,
+    494
+  ],
+  "stroke": 5.0
+}

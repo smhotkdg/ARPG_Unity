@@ -1,0 +1,15 @@
+{
+  "key": "relic_scarab_flare",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic",
+  "rect": [
+    41,
+    867,
+    362,
+    325
+  ],
+  "stroke": 2.0
+}

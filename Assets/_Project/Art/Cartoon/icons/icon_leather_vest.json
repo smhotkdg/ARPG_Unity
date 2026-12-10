@@ -1,0 +1,15 @@
+{
+  "key": "icon_leather_vest",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/armor",
+  "rect": [
+    579,
+    94,
+    379,
+    643
+  ],
+  "stroke": 4.0
+}

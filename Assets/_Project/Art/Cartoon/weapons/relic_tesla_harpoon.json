@@ -6,10 +6,10 @@
   ],
   "src": "weapons/weapons_relic",
   "rect": [
-    233,
-    146,
-    40,
-    57
+    10,
+    117,
+    408,
+    247
   ],
-  "stroke": 12.0
+  "stroke": 3.0
 }

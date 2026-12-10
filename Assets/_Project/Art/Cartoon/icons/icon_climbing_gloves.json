@@ -1,0 +1,15 @@
+{
+  "key": "icon_climbing_gloves",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/gloves",
+  "rect": [
+    657,
+    702,
+    541,
+    517
+  ],
+  "stroke": 5.0
+}

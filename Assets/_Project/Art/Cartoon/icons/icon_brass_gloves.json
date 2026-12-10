@@ -1,0 +1,15 @@
+{
+  "key": "icon_brass_gloves",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/gloves",
+  "rect": [
+    41,
+    661,
+    523,
+    573
+  ],
+  "stroke": 5.0
+}

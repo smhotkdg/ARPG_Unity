@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_signal_cap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_b",
+  "rect": [
+    460,
+    72,
+    411,
+    305
+  ],
+  "stroke": 6.0
+}

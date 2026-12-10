@@ -1,0 +1,15 @@
+{
+  "key": "icon_scarab_amulet",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/amulets",
+  "rect": [
+    1045,
+    34,
+    466,
+    470
+  ],
+  "stroke": 5.0
+}

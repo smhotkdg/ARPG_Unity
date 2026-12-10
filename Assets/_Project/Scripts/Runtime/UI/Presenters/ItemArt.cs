@@ -29,6 +29,8 @@ namespace Game.Runtime.UI
         {
             // u0.16.0 유물: Art/Overrides/relic_<id>.png 가 있으면 그것 (없으면 바탕 아이템 그림)
             if (item is EquipItem eq && Items.IsRelic(eq)) { var ov = ArtLib.OverrideTexture(GameData.GetUnique(eq.UniqueId).Art); if (ov != null) return ov; }
+            // u0.17.2 카툰 아이콘 (사용자 시트 · 무기 자동 · 석판 합성 · 등급 테두리). 없으면 코드 아이콘
+            var ct = CartoonIcons.Texture(item); if (ct != null) return ct;
             var art = Icons.Of(item);
             if (UnityCache.CacheGet(tex, art.Key, out var t) && t != null) return t;
             t = new Texture2D(art.Canvas.W, art.Canvas.H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "icon_" + art.Key };
@@ -52,10 +54,12 @@ namespace Game.Runtime.UI
         /// <summary>바닥 아이템용 (1px = 웹 1px)</summary>
         public static Sprite Sprite(Item item)
         {
-            var key = Icons.IconKey(item);
-            if (UnityCache.CacheGet(sprites, key, out var sp) && sp != null) return sp;
             var t = Texture(item);
-            sp = UnityEngine.Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), (float)Coords.PPU);
+            var key = t.name + "|" + t.width + "x" + t.height + "|" + Items.ItemColorKey(item);
+            if (UnityCache.CacheGet(sprites, key, out var sp) && sp != null) return sp;
+            // 1px = 웹 1px: 칸 수 × CELL 폭에 맞춘다 (카툰 아이콘은 해상도가 크다)
+            var (w, _) = Items.ItemSize(item);
+            sp = UnityEngine.Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), (float)Coords.PPU * t.width / (float)(w * CELL));
             sprites[key] = sp; return sp;
         }
         static readonly Dictionary<string, string> TIER_BORDER = new Dictionary<string, string> { ["lesser"] = "#d8b070", ["middle"] = "#40c8c0", ["greater"] = "#b080ff" };
@@ -65,8 +69,10 @@ namespace Game.Runtime.UI
         {
             var (w, h) = Items.ItemSize(item);
             var art = Icons.Of(item);
-            var d = new ItemCellData { Icon = Texture(item), W = w, H = h, Cell = px, Rarity = UiColors.RarityColor(Items.ItemColorKey(item)), Locked = item.Locked == true };
-            foreach (var t in art.Texts)
+            var icon = Texture(item);
+            var d = new ItemCellData { Icon = icon, W = w, H = h, Cell = px, Rarity = UiColors.RarityColor(Items.ItemColorKey(item)), Locked = item.Locked == true };
+            var codeArt = icon == null || icon.name == "icon_" + art.Key;   // 카툰 아이콘이면 코드 아이콘의 글자(룬 문양 등)는 얹지 않는다
+            if (codeArt) foreach (var t in art.Texts)
             {
                 var size = (float)t.Size;
                 // 웹: 기준선 middle이면 글자 가운데, 아니면 아래 기준 (칸 단위 px, 위 0) → 글자 상자 중심

@@ -1,0 +1,15 @@
+{
+  "key": "icon_hobnail_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/boots",
+  "rect": [
+    567,
+    71,
+    414,
+    410
+  ],
+  "stroke": 5.0
+}

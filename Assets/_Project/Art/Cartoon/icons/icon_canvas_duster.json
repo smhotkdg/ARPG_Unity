@@ -1,0 +1,15 @@
+{
+  "key": "icon_canvas_duster",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/armor",
+  "rect": [
+    14,
+    795,
+    484,
+    714
+  ],
+  "stroke": 3.0
+}

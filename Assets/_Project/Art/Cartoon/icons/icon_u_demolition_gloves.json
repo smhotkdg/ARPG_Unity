@@ -1,0 +1,15 @@
+{
+  "key": "icon_u_demolition_gloves",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_b",
+  "rect": [
+    1347,
+    20,
+    411,
+    402
+  ],
+  "stroke": 6.0
+}

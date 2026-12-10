@@ -1,0 +1,15 @@
+{
+  "key": "icon_charm_necklace",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/amulets",
+  "rect": [
+    538,
+    35,
+    457,
+    445
+  ],
+  "stroke": 5.0
+}
