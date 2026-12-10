@@ -1,6 +1,7 @@
 // 포인터 이벤트 중계: 누름(버튼 번호·화면 좌표·Shift/Ctrl)·클릭·올림·벗어남·움직임을 C# 이벤트로. 클릭을 받는 요소에만 붙인다.
 // (휠은 UiWheel 따로 — 여기서 받으면 부모 ScrollRect가 스크롤을 못 받는다)
 using System;
+using Game.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -18,7 +19,7 @@ namespace Game.Runtime.UI
         public event Action Exit;
         [Tooltip("올리면 보여 줄 글자 (코드가 정하면 덮어씀)")] public string Tip;
         /// <summary>올린 요소의 Tip을 보여 줄 곳 (GameUi가 연결)</summary>
-        public static Action<string, Vector2> ShowTip; public static Action HideTip; public static Action<Vector2> MoveTip;
+        [ResetOnPlay] public static Action<string, Vector2> ShowTip; [ResetOnPlay] public static Action HideTip; [ResetOnPlay] public static Action<Vector2> MoveTip;   // TooltipPresenter가 다시 넣는다
         bool tipShown;
 
         static UiPress P(PointerEventData e)

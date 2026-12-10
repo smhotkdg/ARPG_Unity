@@ -1,5 +1,6 @@
 // web ui/cursors.ts: 상황별 커서 — 기본(화살표) / 몬스터 위(검) / 아이템 위(손) / 상호작용 대상 위(문). 같은 SVG 경로를 Ctx2D로 그린다
 using System.Collections.Generic;
+using Game.Core;
 using Game.Art;
 using UnityEngine;
 
@@ -26,12 +27,12 @@ namespace Game.Runtime
                 new Shape { D = "M3 29 L29 29", Stroke = "#9fd0ff", Width = 2 },
             }, new Vector2(16, 16)),
         };
-        static readonly Dictionary<string, Texture2D> cache = new Dictionary<string, Texture2D>();
-        static string current;
+        [ResetOnPlay] static readonly Dictionary<string, Texture2D> cache = new Dictionary<string, Texture2D>();
+        [ResetOnPlay] static string current;   // 플레이 시작에 커서를 다시 입히게
 
         public static Texture2D Texture(string kind)
         {
-            if (cache.TryGetValue(kind, out var t) && t != null) return t;
+            if (UnityCache.CacheGet(cache, kind, out var t) && t != null) return t;
             var c = new Game.Art.Canvas(32, 32); var x = new Ctx2D(c);
             foreach (var s in DEFS[kind].shapes)
             {

@@ -30,7 +30,7 @@ namespace Game.Runtime.UI
             UiStack.Instance.Push(new UiEntry { Id = ID, Close = Close });
             Render(true);
         }
-        static PausePresenter current;
+        [ResetOnPlay] static PausePresenter current;
         static void OnCloseClicked() => current?.Close();
         Settings S => g.Profile.Settings;
         void Sfx(string n) => g.Audio?.Play(n, 1, 1, S);

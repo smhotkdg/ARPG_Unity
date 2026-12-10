@@ -1,6 +1,7 @@
 // 모든 View의 바탕: 필수 참조 검사(비면 경고 한 번 + 그 기능만 끔), [Optional] 표시, 에디터 우클릭 메뉴 Auto Bind · Preview Sample.
 // View 규칙: [SerializeField] 참조 + Set 함수 + 이벤트만. 계산·Sim 접근·Find·new GameObject·AddComponent 금지 (Instantiate는 템플릿 풀로만).
 using System;
+using Game.Core;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -44,7 +45,7 @@ namespace Game.Runtime.UI
         /// <summary>샘플 에셋(UI/Samples)으로 채우기. 덮어쓰지 않은 View는 PreviewSample()의 기본 값</summary>
         public virtual void ApplySample(UiSample s) => PreviewSample();
         /// <summary>에디터가 넣는다: 프리팹 편집 중 샘플을 넣기 전에 상태를 저장해 두고, 프리팹 저장 때 되돌린다</summary>
-        public static Action<ViewBase, UiSample> EditorPreview;
+        [KeepOnPlay("에디터 미리보기 훅 — 에디터 코드가 로드 때 한 번 넣는다")] public static Action<ViewBase, UiSample> EditorPreview;
 
 #if UNITY_EDITOR
         [ContextMenu("Auto Bind")]

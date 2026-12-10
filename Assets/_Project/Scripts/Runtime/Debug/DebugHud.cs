@@ -8,7 +8,7 @@ namespace Game.Runtime
 {
     public class DebugHud : MonoBehaviour
     {
-        public static DebugPresenter Panel { get; private set; }
+        [field: Game.Core.ResetOnPlay] public static DebugPresenter Panel { get; private set; }
         /// <summary>콘솔에 글자를 치는 중 (이번 프레임에 닫은 것 포함) — 게임 단축키를 건너뛴다</summary>
         public static bool Typing => Panel != null && Panel.Typing;
 

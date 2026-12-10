@@ -12,7 +12,7 @@ namespace Game.Runtime
 {
     public class GameRunner : MonoBehaviour
     {
-        public static GameRunner Instance;
+        [ResetOnPlay] public static GameRunner Instance;
         /// <summary>u0.13.0 PlayMode 테스트: 실제 세이브 폴더 대신 메모리에 저장</summary>
         public static bool MemorySaves;
         public CameraRig CameraRig;

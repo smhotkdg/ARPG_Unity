@@ -1,6 +1,7 @@
 // web src/ui/UiStack.ts — 열린 패널을 연 순서대로 기록하고, ESC는 가장 위의 패널 하나만 닫는다.
 // 닫을 수 없는 선택창(레벨업·탈출 선택·사망)은 여기에 넣지 않는다. 엔진 비의존 (UI Toolkit 쪽은 OnOrder로 정렬 순서를 받는다).
 using System;
+using Game.Core;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,6 +17,7 @@ namespace Game.Sim
     public class UiStack
     {
         public static UiStack Instance = new UiStack();
+        [ResetOnPlay] static void ResetOnPlay() => Instance = new UiStack();
         List<UiEntry> items = new List<UiEntry>();
         /// <summary>같은 id가 이미 있으면 맨 위로 옮긴다</summary>
         public void Push(UiEntry e)

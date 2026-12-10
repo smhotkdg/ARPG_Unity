@@ -35,7 +35,7 @@ namespace Game.Core
 
     public static class Items
     {
-        [KeepOnReload] static int uidCounter = 1;
+        [KeepOnReload, ResetOnPlay(1)] static int uidCounter = 1;
         public static int NextUid() => uidCounter++;
         /// <summary>테스트용: uid 카운터 되돌리기</summary>
         public static void ResetUid(int next = 1) => uidCounter = next;

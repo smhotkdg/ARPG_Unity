@@ -20,7 +20,7 @@ namespace Game.Core
     {
         public static int Count { get; private set; }
         /// <summary>다시 읽은 뒤 (뷰·도구가 자기 캐시를 비운다)</summary>
-        public static event Action Reloaded;
+        [field: ResetOnPlay] public static event Action Reloaded;
 
         const BindingFlags SF = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
 

@@ -25,7 +25,7 @@ namespace Game.Sim
         public readonly List<Pit> Pits = new List<Pit>();
         public readonly List<TrapDef> Defs;
         readonly World w; readonly double mul;
-        [KeepOnReload] static int keySeq = 800000;
+        [KeepOnReload, ResetOnPlay(800000)] static int keySeq = 800000;
 
         public TrapSystem(World w, double depth)
         {

@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -82,6 +82,7 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 손맛 값은 `Tune.Feel/Audio/Rig`에서 읽는다. Sim 규칙 값(데미지·확률)은 JSON에. `World.HitstopScale`은 Runtime이 넣고 봇은 1.
 - 데이터 다시 읽기(`DataReload`, F5·Tools/Data/Reload)는 정적 초기화를 다시 돌린다. **다시 읽는 형식의 참조 정적 필드는 readonly 금지**(Mono JIT 상수 접기 → 옛 개체 참조 → 에디터 멈춤). 진행 중 상태는 `[KeepOnReload]`. 테스트가 확인한다.
 - 확인: `Tools/World/Gallery Scene`(모든 프리팹 + 공격·피격·사망 버튼) · `Tools/Bot/Run Bot Set`(기준과 같아야 함).
+- **플레이 정적 상태 (u0.17.1~)**: Domain Reload가 꺼져 있다. Unity 오브젝트·이벤트·진행 카운터를 담는 정적 필드는 `[ResetOnPlay]`(되돌림) 또는 `[KeepOnPlay("이유")]`. 캐시 조회는 `UnityCache.CacheGet`. `StaticStateAuditTests`가 확인한다.
 
 ## 2-3. 도구 (u0.13.0~)
 
@@ -242,3 +243,4 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.17.0 | 형태 밸런스 = 시험장 처치 시간 + 고정 특성의 보이는 "형태 보정", 바탕 DPS는 계열·단계 규칙 그대로 | 실제 판은 사망 잡음이 커서 비교할 수 없었고, 숨은 수치 조정은 단계 규칙을 깬다 |
 | u0.17.0 | 고정 특성 = 연쇄 엔진 항목(새 트리거 nth·crit·block), 엔진이 바쁘면 양보 | 연쇄 예산(대기열·프레임 피해 상한)을 넘지 않게 |
 | u0.17.0 | 쥐는 점 = 그림의 마젠타 점(분홍빛 포함), 없으면 손잡이 비율 기본값, locked는 유지 | 그림을 바꿔도 다시 처리만 하면 되게 |
+| u0.17.1 | Domain Reload 끔 유지, 정적 상태는 `[ResetOnPlay]`/`[KeepOnPlay]` + 플레이 시작 `PlaySession.ResetAll`, 캐시 조회는 `UnityCache.CacheGet` | 빠른 플레이 진입을 지키면서 사라진 오브젝트를 쥐지 않게. 감사 테스트가 빠진 표시를 잡는다 |

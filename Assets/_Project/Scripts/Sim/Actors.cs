@@ -28,7 +28,7 @@ namespace Game.Sim
 
     public class Actor
     {
-        static int nextId = 1;
+        [ResetOnPlay(1)] static int nextId = 1;
         public static void ResetIds() { nextId = 1; }
         public readonly int Id = nextId++;
         public double X, Y;
@@ -155,7 +155,7 @@ namespace Game.Sim
     {
         public double X, Y, Vx, Vy, Ttl, Damage;
         public Monster From;
-        public readonly int Id = ++seq; static int seq;
+        public readonly int Id = ++seq; [ResetOnPlay] static int seq;
     }
 
     public class PlayerProjectile
@@ -167,11 +167,11 @@ namespace Game.Sim
         public Action<Monster, PlayerProjectile> OnHit;
         public Action<PlayerProjectile> OnEnd;
         public bool Ended;
-        public readonly int Id = ++seq; static int seq;
+        public readonly int Id = ++seq; [ResetOnPlay] static int seq;
     }
 
     /// <summary>바닥 장판</summary>
-    public class GroundField { public List<Vec> Pts; public double R, DpsMul, Until, Tick; public uint Color; public string Status; public readonly int Id = ++seq; static int seq; }
-    public class Trap { public double X, Y, R, Until; public Action<Monster> OnTrigger; public readonly int Id = ++seq; static int seq; }
-    public class Banner { public double X, Y, R, Until; public List<Effect> Effects; public bool Slow; public readonly int Id = ++seq; static int seq; }
+    public class GroundField { public List<Vec> Pts; public double R, DpsMul, Until, Tick; public uint Color; public string Status; public readonly int Id = ++seq; [ResetOnPlay] static int seq; }
+    public class Trap { public double X, Y, R, Until; public Action<Monster> OnTrigger; public readonly int Id = ++seq; [ResetOnPlay] static int seq; }
+    public class Banner { public double X, Y, R, Until; public List<Effect> Effects; public bool Slow; public readonly int Id = ++seq; [ResetOnPlay] static int seq; }
 }

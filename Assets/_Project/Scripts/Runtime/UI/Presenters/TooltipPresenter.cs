@@ -7,7 +7,7 @@ namespace Game.Runtime.UI
     public class TooltipPresenter
     {
         public const string ID = "tooltip";
-        public static TooltipPresenter Instance { get; private set; }
+        [field: Game.Core.ResetOnPlay] public static TooltipPresenter Instance { get; private set; }
         readonly UiRoot root; TooltipView v; bool shown;
 
         public TooltipPresenter(UiRoot root)

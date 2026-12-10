@@ -21,8 +21,8 @@ namespace Game.Sim
             Setup = setup; OnStats = onStats;
             try { return Run(weapon, depth, seed, limit); } finally { Setup = null; OnStats = null; }
         }
-        [KeepOnReload] static Action<RunState> Setup;
-        [KeepOnReload] static Action<CascadeStats> OnStats;
+        [KeepOnReload, ResetOnPlay] static Action<RunState> Setup;
+        [KeepOnReload, ResetOnPlay] static Action<CascadeStats> OnStats;
 
         public static string Run(string weapon, double depth, double seed, double limit = 600)
         {

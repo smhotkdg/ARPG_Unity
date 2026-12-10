@@ -3,6 +3,7 @@
 //   크기: 기준 키(s 대기 0번)의 보이는 키가 HandRigFeel.CartoonBodyHeight 유닛이 되게, 세트 안 모든 키에 같은 PPU (프레임마다 원래 키 그대로).
 //   기준점(anchors, 결과 그림 px): top·foot·chest·sideL·sideR·face·scarfTip → 리그 px(도트 px 단위, 발 기준, BaseScale 곱하기 전)로 바꿔 쓴다.
 using System;
+using Game.Core;
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json.Linq;
@@ -27,6 +28,8 @@ namespace Game.Runtime
         static Set set; static bool loaded;
         static readonly Dictionary<string, Anchors> anchors = new Dictionary<string, Anchors>();
         public static void Clear() { set = null; loaded = false; anchors.Clear(); heightCache = null; }
+        /// <summary>u0.17.1 플레이 시작: 몸통 세트·기준점 덮어쓰기를 다시 읽는다</summary>
+        [ResetOnPlay] static void ResetOnPlay() { Clear(); overrides = null; ovrLoaded = false; }
 
         /// <summary>지금 몸통 세트 (카툰이 아니거나 처리 결과가 없으면 null)</summary>
         public static Set Current

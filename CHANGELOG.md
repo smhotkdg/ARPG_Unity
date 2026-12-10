@@ -5,6 +5,28 @@ Unity 전환 저장소의 버전별 변경 내역입니다. 버전은 `u0.x.y`(U
 
 ---
 
+## [u0.17.1] — 2026-12-10 — 다시 플레이 시 맵·캐릭터 사라짐 수정
+
+### 요청 배경
+- 두 번째 플레이부터 맵이 안 보이고 옛 캐릭터(도트 칩)가 나왔다. Domain Reload를 끈 설정(Enter Play Mode Options)은 그대로 두고 고친다.
+
+### 바뀐 것
+- `Core/PlayState.cs` `[ResetOnPlay]`·`[KeepOnPlay("이유")]`, `Runtime/PlaySession.cs` 플레이 시작(SubsystemRegistration)에 표시된 정적 필드·메서드를 되돌린다(필드 63 · 메서드 7).
+- `UnityCache.CacheGet`: 캐시에 든 Unity 오브젝트가 사라졌으면 지우고 다시 만든다. ArtLib·ItemArt·CursorArt·HazardView·CartoonOverlay 조회에 적용.
+- 진행 상태(id 카운터·전역 rng·MathRandom·UiStack·연쇄 스위치·NextSeed)·싱글턴·정적 이벤트·CartoonBody·ArtLib.style도 되돌린다.
+- 검사 `StaticStateAuditTests`, PlayMode `ReplayTests`, 확인 도구 `Tools/Debug/Replay Check`.
+
+### 구현 메모
+- 원인: 플레이를 멈추면 실행 중 텍스처·스프라이트가 사라지는데 ArtLib·CartoonOverlay 캐시가 `TryGetValue`만 보고 그대로 돌려줬다(렌더러 905개 중 753개 빈 그림, 몸통은 대체 경로의 칩).
+- 되돌림(ResetOnPlay)과 안전장치(CacheGet)를 둘 다 둔다. ReplayTests가 각각 따로 확인한다.
+- 감사는 Game.* 클래스 안쪽 필드까지 본다(예: `CartoonWeaponArt`). 자동 속성 뒷필드도 본다 → `MenusPresenter.Instance` 등 3개를 더 찾았다.
+
+### 검증
+- EditMode 2,859 / 2,859 · PlayMode 8 / 8 · UI Validate 0 · Data Check 문제 없음 · 봇 u0.17.0 기준과 같음.
+- 끝내기 → 멈춤 → 플레이 3번, 원정 중 멈춤 → 플레이: 사라진 그림 0, 몸통 카툰. 보고서 `docs/reports/u0.17.1.md`.
+
+---
+
 ## [u0.17.0] — 2026-12-10 — 무기 100종 (5계열 × 5형태 × 4단계)
 
 ### 요청 배경

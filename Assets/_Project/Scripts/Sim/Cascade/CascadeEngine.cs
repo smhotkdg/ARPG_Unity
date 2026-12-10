@@ -73,13 +73,13 @@ namespace Game.Sim
 
         public CascadeEngine(World world) { w = world; }
         /// <summary>밸런스 비교용: 끄면 연쇄를 시작하지 않는다 (봇 '끔' 기준)</summary>
-        [KeepOnReload] public static bool Disabled;
+        [KeepOnReload, ResetOnPlay] public static bool Disabled;
         public int Pending => queue.Count;
         static CascadeLimits L => CascadeData.LIMITS;
 
         // ---------------------------------------------------------------- 장비
         /// <summary>u0.17.0 밸런스 비교용: 무기 고정 특성 끄기</summary>
-        public static bool NoImplicits;
+        [ResetOnPlay] public static bool NoImplicits;
         public void RefreshItems()
         {
             Items.Clear(); ItemIds.Clear();

@@ -6,6 +6,7 @@
 //   Cartoon인데 카툰 그림이 없으면 기존 그림을 4배로 부드럽게 키우고(EPX×2) 월드 그림은 잉크 필터(흑·백·회색 + 펜 외곽선 + 빗금)를 건다.
 //   카툰 그림 크기는 같은 키의 도트 그림 크기에 맞춘다(월드 단위 그대로). 다르게 하려면 옆 .json에 "scale".
 using System;
+using Game.Core;
 using System.Collections.Generic;
 using System.IO;
 using Game.Art;
@@ -18,25 +19,27 @@ namespace Game.Runtime
 
     public static class ArtLib
     {
-        static Dictionary<string, Sprite> code = new Dictionary<string, Sprite>();
-        static Dictionary<string, Sprite> chibi = new Dictionary<string, Sprite>();
-        static Dictionary<string, Sprite[]> w32 = new Dictionary<string, Sprite[]>();
-        static Dictionary<string, Sprite> flat = new Dictionary<string, Sprite>();
-        static Dictionary<string, Sprite> cartoon = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static Dictionary<string, Sprite> code = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static Dictionary<string, Sprite> chibi = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static Dictionary<string, Sprite[]> w32 = new Dictionary<string, Sprite[]>();
+        [ResetOnPlay] static Dictionary<string, Sprite> flat = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static Dictionary<string, Sprite> cartoon = new Dictionary<string, Sprite>();
         static Dictionary<string, string> cartoonIndex;
         public static JObject ChibiMeta, Weapons32, Anchors;
 
         // ---------------- 스타일 ----------------
-        [Game.Core.KeepOnReload] static ArtStyleKind? style;
+        [Game.Core.KeepOnReload, ResetOnPlay] static ArtStyleKind? style;   // 플레이 시작 = WorldConfig 기본값
         /// <summary>지금 그림 스타일 (처음엔 WorldConfig.ArtStyle)</summary>
         public static ArtStyleKind Style { get { if (style == null) style = WorldConfig.I.ArtStyle; return style.Value; } }
         public static bool IsCartoon => Style == ArtStyleKind.Cartoon;
         /// <summary>업스케일 배율: 카툰 4 (PPU 256), 도트 1 (PPU 64)</summary>
         public static int Up => IsCartoon ? 4 : 1;
         public static float PPU => Coords.PPU * Up;
-        public static event Action StyleChanged;
+        [field: ResetOnPlay] public static event Action StyleChanged;   // 구독자는 Start에서 다시 구독, OnDestroy에서 푼다
         public static void SetStyle(ArtStyleKind s) { style = s; ClearAll(); StyleChanged?.Invoke(); }
         /// <summary>모든 그림 캐시를 비운다 (스타일 전환·카툰 그림 다시 처리 뒤)</summary>
+        /// <summary>u0.17.1 플레이 시작: 나머지(색인·메타)도 비운다 (필드는 PlaySession이 먼저 비움)</summary>
+        [ResetOnPlay] static void ResetOnPlay() { ClearAll(); overrideTex.Clear(); }
         public static void ClearAll() { SpriteTop.Clear(); Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
 
         public static string ArtDir
@@ -92,7 +95,7 @@ namespace Game.Runtime
         /// Cartoon에서 3)·4)는 부드럽게 4배 + (월드 그림이면) 잉크 필터</summary>
         public static Sprite Code(string key)
         {
-            if (code.TryGetValue(key, out var s)) return s;
+            if (UnityCache.CacheGet(code, key, out var s)) return s;
             var d = Textures.Get(key);
             if (!IsCartoon)
             {
@@ -190,12 +193,12 @@ namespace Game.Runtime
         public static string PlaceholderDir => Path.Combine(ArtDir, "Placeholders");
         public static string CartoonDir => Path.Combine(ArtDir, "Cartoon");
         static string OverridePath(string key) => Path.Combine(OverrideDir, key + ".png");
-        static Dictionary<string, Texture2D> overrideTex = new Dictionary<string, Texture2D>();
+        [ResetOnPlay] static Dictionary<string, Texture2D> overrideTex = new Dictionary<string, Texture2D>();
         /// <summary>u0.16.0 Art/Overrides/&lt;키&gt;.png 텍스처 (없으면 null) — 유물 아이콘 relic_&lt;id&gt; 등</summary>
         public static Texture2D OverrideTexture(string key)
         {
             if (string.IsNullOrEmpty(key)) return null;
-            if (overrideTex.TryGetValue(key, out var t)) return t;
+            if (UnityCache.CacheGet(overrideTex, key, out var t)) return t;
             var p = OverridePath(key);
             t = File.Exists(p) ? Png(p) : null;
             overrideTex[key] = t; return t;
@@ -246,7 +249,7 @@ namespace Game.Runtime
         /// <summary>카툰 그림 하나. fitUnits = 맞출 높이(유닛, 도트 그림 높이) — 없으면 PPU 256 그대로. json: pivot·scale·ppu</summary>
         public static Sprite CartoonSprite(string key, double? fitUnits = null, string fitAxis = "h")
         {
-            if (cartoon.TryGetValue(key, out var s)) return s;
+            if (UnityCache.CacheGet(cartoon, key, out var s)) return s;
             var path = CartoonPath(key);
             if (path == null) { cartoon[key] = null; return null; }
             var t = Png(path); t.name = "cartoon_" + key;
@@ -272,7 +275,7 @@ namespace Game.Runtime
         public static Sprite CartoonSpritePpu(string key, double ppu)
         {
             var ck = key + "@" + Math.Round(ppu, 3);
-            if (cartoon.TryGetValue(ck, out var s)) return s;
+            if (UnityCache.CacheGet(cartoon, ck, out var s)) return s;
             var path = CartoonPath(key);
             if (path == null) { cartoon[ck] = null; return null; }
             var t = Png(path); t.name = "cartoon_" + key;
@@ -322,7 +325,7 @@ namespace Game.Runtime
         }
 
         // ---------------- 종이·장식 (Cartoon 바닥) ----------------
-        static Texture2D paperTex; static int paperFor = -1;
+        [ResetOnPlay] static Texture2D paperTex; [ResetOnPlay(-1)] static int paperFor = -1;
         /// <summary>이음새 없는 종이 질감 (반복 텍스처, 바이옴별 색조). ArtSource/cartoon/tiles/paper_b&lt;n&gt;.png 가 처리돼 있으면 그것</summary>
         public static Texture2D Paper(int biome)
         {
@@ -337,7 +340,7 @@ namespace Game.Runtime
         public static Sprite InkDecor(string kind, int n)
         {
             var key = $"ink_{kind}_{n}";
-            if (code.TryGetValue(key, out var s)) return s;
+            if (UnityCache.CacheGet(code, key, out var s)) return s;
             s = CartoonSprite(key);
             if (s == null)
             {
@@ -350,7 +353,7 @@ namespace Game.Runtime
 
         // ---------------- 칩 몸체 ----------------
         /// <summary>u0.13.0 플레이를 멈추면 실행 중 만든 텍스처가 지워진다 → 에디터 창(Hand Rig Editor)이 다시 읽게</summary>
-        static bool ChibiGone() { foreach (var sp in chibi.Values) return sp == null || sp.texture == null; return chibi.Count == 0; }
+        static bool ChibiGone() { foreach (var sp in chibi.Values) return !UnityCache.Alive(sp); return chibi.Count == 0; }
         /// <summary>시트 PNG 읽기: 카툰이면 부드럽게 4배 + 잉크</summary>
         static Texture2D SheetTex(string path, bool ink)
         {
@@ -388,13 +391,13 @@ namespace Game.Runtime
             }
             Anchors = (JObject)Game.Core.Db.Raw("weaponAnchors");
         }
-        public static Sprite Chibi(string key) { LoadChibi(); return chibi.TryGetValue(key, out var s) ? s : null; }
-        public static Sprite[] Weapon32(string id) { LoadChibi(); return id != null && w32.TryGetValue(id, out var s) ? s : null; }
+        public static Sprite Chibi(string key) { LoadChibi(); return UnityCache.CacheGet(chibi, key, out var s) ? s : null; }
+        public static Sprite[] Weapon32(string id) { LoadChibi(); return id != null && UnityCache.CacheGet(w32, id, out var s) ? s : null; }
         /// <summary>무기 평면 그림·보조구 (weapons/&lt;id&gt;.png). 피벗 = 왼쪽 위</summary>
         public static Sprite Flat(string id)
         {
             if (id == null) return null;
-            if (flat.TryGetValue(id, out var s)) return s;
+            if (UnityCache.CacheGet(flat, id, out var s)) return s;
             var path = Path.Combine(ArtDir, "weapons", id + ".png");
             if (!File.Exists(path)) { flat[id] = null; return null; }
             var t = SheetTex(path, true); t.name = id;
@@ -404,7 +407,7 @@ namespace Game.Runtime
 
         // ---------------- 카툰 무기 (한 장 + 회전) ----------------
         public class CartoonWeaponArt { public Sprite Sprite; public Color Tint = Color.white; public Vector2 Grip, Tip; public Vector2? Support; public string Key; }
-        static Dictionary<string, CartoonWeaponArt> cwpn = new Dictionary<string, CartoonWeaponArt>();
+        [ResetOnPlay] static Dictionary<string, CartoonWeaponArt> cwpn = new Dictionary<string, CartoonWeaponArt>();
         /// <summary>카툰 무기 그림: relic_&lt;유물id&gt; → wpn_&lt;바탕id&gt; → 같은 무기 종류의 기본 그림 + 틴트(weaponAnchors.json cartoon).
         /// 그림은 손잡이가 왼쪽, 끝이 오른쪽(수평)이라고 본다. 쥐는 점·끝은 그림 비율(0~1) — 종류별 기본값, 그림별로 고칠 수 있다.
         /// 길이는 같은 무기의 도트 회전본 길이(lengthPx)에 맞춘다. 없으면 null → 도트 회전본(부드럽게 확대)</summary>
@@ -412,7 +415,7 @@ namespace Game.Runtime
         {
             if (!IsCartoon) return null;
             var ck = $"{uniqueId}|{baseId}|{weaponType}";
-            if (cwpn.TryGetValue(ck, out var a) && (a == null || a.Sprite != null)) return a;
+            if (cwpn.TryGetValue(ck, out var a) && (a == null || UnityCache.Alive(a.Sprite))) return a;
             var C = Anchors?["cartoon"] as JObject ?? (Game.Core.Db.Raw("weaponAnchors")["cartoon"] as JObject);
             string key = null; Color tint = Color.white;
             if (uniqueId != null && HasCartoon("relic_" + uniqueId)) key = "relic_" + uniqueId;

@@ -97,7 +97,7 @@ namespace Game.Runtime
                 }
         }
         public int PaperCount;
-        static Sprite grainSp; static Texture2D grainFor;
+        [ResetOnPlay] static Sprite grainSp; [ResetOnPlay] static Texture2D grainFor;
         static Sprite GrainSprite(Texture2D paper)
         {
             if (grainSp != null && grainFor == paper) return grainSp;

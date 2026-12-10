@@ -1,3 +1,4 @@
+using Game.Core;
 // 월드 글자 (피해 숫자·라벨·전리품 이름): TextMeshPro(월드) + 검은 그림자 1벌. 글꼴은 UiRoot가 넣는 TMP 글꼴(없으면 TMP 기본).
 // 크기는 웹 px 기준: 1줄 높이 ≈ px/64 유닛 (TMP 월드 글자는 fontSize 10 ≈ 1유닛).
 using TMPro;
@@ -7,7 +8,7 @@ namespace Game.Runtime
 {
     public static class WorldText
     {
-        static TMP_FontAsset font;
+        [ResetOnPlay] static TMP_FontAsset font;
         public static TMP_FontAsset Font { get { if (font == null) font = TMP_Settings.defaultFontAsset; return font; } set { font = value; } }
         /// <summary>줄 높이 보정</summary>
         public static float Scale = 1f;

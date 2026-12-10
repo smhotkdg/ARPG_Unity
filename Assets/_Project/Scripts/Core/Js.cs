@@ -182,7 +182,7 @@ namespace Game.Core
     /// <summary>Date.now() 대체 (테스트에서 고정)</summary>
     public static class JsClock
     {
-        public static Func<double> Now = () => (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
+        [KeepOnPlay("시계 함수 — 테스트만 바꾼다")] public static Func<double> Now = () => (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
     }
 
     /// <summary>JS 배열 편의 함수</summary>

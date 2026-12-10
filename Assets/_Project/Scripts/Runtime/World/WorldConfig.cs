@@ -1,3 +1,4 @@
+using Game.Core;
 // u0.12.0 월드 설정 묶음: Resources/WorldConfig.asset 하나가 등록표·튜닝 에셋·타일 세트·재질을 가리킨다.
 // 실제 에셋은 World/WorldPrefabs.asset · Settings/Feel/*.asset · Art/Tiles/TileSet.asset 에 있다 (여기서는 연결만).
 // 어떤 칸이 비어 있으면 그 기능은 코드 기본값(= u0.11.0 동작)으로 돈다.
@@ -20,7 +21,7 @@ namespace Game.Runtime
         [Tooltip("u0.15.0 잉크 피해 숫자 손글씨 글꼴 (Gaegu SDF, OFL). 비면 기본 글꼴")] public TMPro.TMP_FontAsset InkFont;
         [Tooltip("1×1 흰 점 (피벗 왼쪽 가운데) — 체력바·라벨 바탕·탄피")] public Sprite WhitePixel;
 
-        static WorldConfig current;
+        [ResetOnPlay] static WorldConfig current;   // 다음 I에서 다시 읽는다
         /// <summary>Resources/WorldConfig (없으면 빈 설정 = 코드 기본값)</summary>
         public static WorldConfig I
         {

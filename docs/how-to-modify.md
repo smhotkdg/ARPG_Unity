@@ -234,3 +234,12 @@
 - 손으로 고칠 때: 그 줄에 `"locked": true`를 넣고 값을 고친다(다시 처리해도 그대로). 또는 원본 시트의 마젠타 점 위치를 옮기고 다시 처리한다.
 - 마젠타 = R ≥ 200 · G ≤ 60 · B ≥ 120(#FF00FF와 그림 생성기의 분홍빛 마젠타). 처리하면서 점과 둘레 검은 고리를 지운다(외곽선 위면 검정, 아니면 둘레 흰색).
 - **확인**: `WeaponAnchorTests`(모든 무기 grip, 두 손 support, 결과 그림 마젠타 0) · `HandGripTests` · `Tools/Capture/Rig Sheets/Weapons (u0.17.0)`.
+
+## 19. 정적 캐시·카운터를 만들 때 — `[ResetOnPlay]` 규칙 (u0.17.1~)
+- 이 프로젝트는 Domain Reload를 끈다(플레이 진입이 빠르다). 그래서 `static` 필드는 **지난 플레이 값을 그대로 쥔다**. 플레이를 멈추면 실행 중 만든 텍스처·스프라이트는 사라진다.
+- Unity 오브젝트(텍스처·스프라이트·재질·싱글턴 MonoBehaviour), 그것을 담는 사전·목록, 이벤트·대리자를 담는 정적 필드:
+  - 캐시·싱글턴이면 `[ResetOnPlay]` (사전·목록은 비우고, 나머지는 기본값). 이벤트는 `[field: ResetOnPlay] public static event ...`.
+  - 일부러 남기면 `[KeepOnPlay("이유")]` (예: 에셋 참조, 에디터 훅).
+- 캐시를 읽을 때는 `UnityCache.CacheGet(dict, key, out v)`를 쓴다. 사라진 오브젝트면 `false`를 돌려주고 지우므로 다시 만들면 된다.
+- 진행 카운터(id 순번 등)는 `[ResetOnPlay(1)]`처럼 처음 값을 적는다. `new Rng()`처럼 새로 만들어야 하면 `[ResetOnPlay] static void ResetOnPlay() { ... }`(인자 없는 static void).
+- **확인**: EditMode `StaticStateAuditTests`(표시가 빠지면 실패, 값 필드는 검사하지 않으니 카운터는 직접 표시) · PlayMode `ReplayTests` · 플레이 중 `Tools/Debug/Replay Check`.

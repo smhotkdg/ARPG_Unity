@@ -19,13 +19,15 @@ namespace Game.Runtime.UI
         static Dictionary<string, Tut> Data => data ??= ((JObject)Db.Raw("tutorials")["tutorials"]).Properties()
             .ToDictionary(p => p.Name, p => new Tut { Title = (string)p.Value["title"], Steps = ((JArray)p.Value["steps"]).Select(s => new Step { Target = (string)s["target"], Text = (string)s["text"] }).ToList() });
 
-        public static UiRoot Root; public static Profile Profile; public static Action Persist; public static Action<string> Sfx = _ => { };
+        [ResetOnPlay] public static UiRoot Root; [ResetOnPlay] public static Profile Profile; [ResetOnPlay] public static Action Persist; [ResetOnPlay] public static Action<string> Sfx = _ => { };
         /// <summary>판 중 일시정지 훅</summary>
-        public static Action OnOpen, OnClose;
+        [ResetOnPlay] public static Action OnOpen; [ResetOnPlay] public static Action OnClose;
         /// <summary>자동화용: true면 처음 보기 튜토리얼을 띄우지 않는다 (web ?notut)</summary>
         public static bool Disabled;
         static string activeId; static Tut active; static int step; static bool dontShow = true, wired;
-        static TutorialView v;
+        [ResetOnPlay] static TutorialView v;
+        /// <summary>u0.17.1 플레이 시작: 진행 중 튜토리얼·대기열을 비운다 (GameUi가 Root·Profile·훅을 다시 넣는다)</summary>
+        [ResetOnPlay] static void ResetOnPlay() { Sfx = _ => { }; activeId = null; active = null; step = 0; dontShow = true; wired = false; queue.Clear(); queueAt = 0; Disabled = false; }
         static readonly List<(string id, bool force)> queue = new List<(string, bool)>();
         static float queueAt;
         public static bool Active => activeId != null;

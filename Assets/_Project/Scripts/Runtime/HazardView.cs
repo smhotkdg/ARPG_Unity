@@ -249,10 +249,10 @@ namespace Game.Runtime
         }
 
         // 흙더미 · 판 구덩이 (web ensureDigTextures — 캔버스 2D 그리기를 Raster로)
-        static readonly Dictionary<string, Sprite> digSprites = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static readonly Dictionary<string, Sprite> digSprites = new Dictionary<string, Sprite>();
         static Sprite DigSprite(string key)
         {
-            if (digSprites.TryGetValue(key, out var sp) && sp) return sp;
+            if (UnityCache.CacheGet(digSprites, key, out var sp) && sp) return sp;
             var c = new Game.Art.Canvas(44, 24);
             if (key == "dig_mound")
             {

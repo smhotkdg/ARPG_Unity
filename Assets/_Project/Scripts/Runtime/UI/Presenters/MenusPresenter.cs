@@ -12,7 +12,7 @@ namespace Game.Runtime.UI
     public class MenusPresenter
     {
         public const string MENU = "context-menu", CONFIRM = "confirm";
-        public static MenusPresenter Instance { get; private set; }
+        [field: Game.Core.ResetOnPlay] public static MenusPresenter Instance { get; private set; }
         readonly UiRoot root; ContextMenuView menu; int openedFrame = -1;
         public MenusPresenter(UiRoot root) { this.root = root; Instance = this; }
         public bool MenuOpen => root.IsShown(MENU);

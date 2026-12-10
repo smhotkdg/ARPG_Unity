@@ -45,7 +45,7 @@ namespace Game.Runtime
 
         class Tw { public double T, Dur, Delay; public bool Yoyo; public Func<double, double> Ease; public Action<double> Set; public Action Done; }
 
-        static Material flashMat;
+        [ResetOnPlay] static Material flashMat;
         /// <summary>흰색 번쩍임 재질 (WorldConfig.FlashMaterial, 없으면 셰이더로 만든다)</summary>
         public static Material FlashMat
         {
@@ -56,7 +56,7 @@ namespace Game.Runtime
                 return flashMat;
             }
         }
-        static Sprite white;
+        [ResetOnPlay] static Sprite white;
         /// <summary>1×1 흰 점 (피벗 왼쪽 가운데) — WorldConfig.WhitePixel</summary>
         public static Sprite White { get { if (white == null) white = WorldConfig.I.WhitePixel; if (white == null) { var t = new Texture2D(1, 1) { filterMode = FilterMode.Point }; t.SetPixel(0, 0, Color.white); t.Apply(); white = Sprite.Create(t, new Rect(0, 0, 1, 1), new Vector2(0, 0.5f), 1); } return white; } }
 

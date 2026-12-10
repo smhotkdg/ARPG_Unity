@@ -22,7 +22,7 @@ namespace Game.Sim
         public class DigOpts { public bool Assist, Pickaxe; public double LuckPct, MagicFind, GoldFind, Depth = 1; }
         public class DigLog { public int Started, Rounds, Hits, Interrupted, Revealed, Noise; public List<(double successes, string outcome)> Finished = new List<(double, string)>(); }
 
-        static int siteId = 1;
+        [ResetOnPlay(1)] static int siteId = 1;
         public readonly List<Site> Sites = new List<Site>();
         DigRun run;
         public readonly DigLog Log = new DigLog();

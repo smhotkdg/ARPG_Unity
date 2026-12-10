@@ -32,7 +32,7 @@ namespace Game.Sim
         public const double INTERACT_R = 1.6;
         public const double CHANNEL_TIME = 3;
         /// <summary>다음 맵 시드 (테스트·봇)</summary>
-        public static double? NextSeed;
+        [ResetOnPlay] public static double? NextSeed;
 
         static Rng rng => GlobalRng.Instance;
         public readonly RunState Run;
@@ -51,7 +51,7 @@ namespace Game.Sim
         public readonly DigSystem Dig;
         public readonly RightClickSystem Rc;
         public readonly MinimapModel Minimap;
-        public static bool TrapsDisabled, BreakablesDisabled;
+        [ResetOnPlay] public static bool TrapsDisabled; [ResetOnPlay] public static bool BreakablesDisabled;
         (Vec a, Vec b)? portalSpots;
         public double? ChannelStart;
         public int PendingLevelUps;

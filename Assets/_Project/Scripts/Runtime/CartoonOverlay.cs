@@ -3,6 +3,7 @@
 //   표정: s·se 그대로, e는 가로 FaceSideSquash, ne·n 숨김. 얼굴 기준점이 없는 프레임도 숨김. 표정 그림이 없으면 꺼진다.
 //   머플러: scarfTip에서 2~3마디 LineRenderer(월드 좌표), 이동 반대로 늘어지고 대시·넉백에 크게 휘날린다 (용수철).
 using System;
+using Game.Core;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,7 +26,7 @@ namespace Game.Runtime
         }
         static string DataDir => System.IO.Path.Combine(Application.dataPath, "_Project", "Data");
 
-        static Sprite maskSprite;
+        [ResetOnPlay] static Sprite maskSprite;
         /// <summary>흰 타원 (가장자리 부드럽게) — 원래 얼굴 가리개</summary>
         static Sprite MaskSprite
         {
@@ -46,12 +47,12 @@ namespace Game.Runtime
         }
 
         // 표정 그림: PPU 64 (1 그림 px = 1 리그 px). 내용(불투명) 상자는 face_neutral 기준 — 표정마다 같은 칸이라 같은 자리
-        static readonly Dictionary<string, Sprite> faces = new Dictionary<string, Sprite>();
+        [ResetOnPlay] static readonly Dictionary<string, Sprite> faces = new Dictionary<string, Sprite>();
         static Rect? content; static bool contentDone;
-        public static void Clear() { faces.Clear(); content = null; contentDone = false; }
+        [ResetOnPlay] public static void Clear() { faces.Clear(); content = null; contentDone = false; }
         static Sprite FaceSprite(string name)
         {
-            if (faces.TryGetValue(name, out var s)) return s;
+            if (UnityCache.CacheGet(faces, name, out var s)) return s;
             s = ArtLib.IsCartoon ? ArtLib.CartoonSpritePpu("face_" + name, Coords.PPU) : null;
             faces[name] = s; return s;
         }

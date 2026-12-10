@@ -1,6 +1,7 @@
 // 튜토리얼이 밝힐 대상 표시. Key = tutorials.json의 target 선택자 그대로 (예: ".minimap", ".overlay.levelup .choice-row").
 // 문서(DocView) 안 블록은 Presenter가 Blk.Target으로 넣고, DocView가 템플릿의 이 컴포넌트에 옮긴다.
 using System.Collections.Generic;
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime.UI
@@ -9,7 +10,7 @@ namespace Game.Runtime.UI
     public class TutorialTarget : MonoBehaviour
     {
         [Tooltip("tutorials.json target 선택자 (비우면 대상 아님)")] public string Key;
-        static readonly List<TutorialTarget> live = new List<TutorialTarget>();
+        [ResetOnPlay] static readonly List<TutorialTarget> live = new List<TutorialTarget>();
         void OnEnable() => live.Add(this);
         void OnDisable() => live.Remove(this);
         public static string Normalize(string sel) => (sel ?? "").Replace("\"", "").Replace("'", "").Trim();

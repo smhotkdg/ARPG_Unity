@@ -50,7 +50,7 @@ namespace Game.Core
     public static class Db
     {
         /// <summary>데이터 파일 이름(확장자 없음) → JSON 문자열</summary>
-        [KeepOnReload] public static Func<string, string> Reader = DefaultReader;
+        [KeepOnReload, KeepOnPlay("데이터 읽기 함수 — 플레이와 무관")] public static Func<string, string> Reader = DefaultReader;
         static Dictionary<string, JObject> cache = new Dictionary<string, JObject>();
 
         [KeepOnReload] public static string DataDir;

@@ -29,6 +29,8 @@ namespace Game.Sim
         static Rng rng => GlobalRng.Instance;
         /// <summary>web Math.random 대신 (연출·재경로 타이머). 전역 rng 순서에 영향을 주지 않는다</summary>
         [KeepOnReload] public static Rng MathRandom = new Rng(12345);
+        /// <summary>u0.17.1 플레이 시작 = 처음 값 (Domain Reload와 같게)</summary>
+        [ResetOnPlay] static void ResetOnPlay() { MathRandom = new Rng(12345); HitstopScale = 1; }
 
         public readonly SimFx Fx = new SimFx();
         /// <summary>u0.16.0 연쇄 엔진 (Sim/Cascade)</summary>
@@ -83,7 +85,7 @@ namespace Game.Sim
         /// <summary>손 분리형 리그(기본) — 초승달 베기 대신 무기 궤적</summary>
         public bool HandArt => (Settings.PlayerArt ?? "hand") == "hand";
         /// <summary>보이는 소품: 포탑·소환수 (Runtime이 그림)</summary>
-        public class Prop { public string Kind; public double X, Y; public uint Color; public bool Alive = true; public readonly int Id = ++seq; static int seq; }
+        public class Prop { public string Kind; public double X, Y; public uint Color; public bool Alive = true; public readonly int Id = ++seq; [ResetOnPlay] static int seq; }
         public readonly List<Prop> Props = new List<Prop>();
 
         // ---- 이벤트 (web emit) ----

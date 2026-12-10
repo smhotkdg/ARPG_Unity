@@ -1,6 +1,7 @@
 // UI 뿌리 (UiRoot 프리팹): 층마다 캔버스(HUD·패널·모달·툴팁·알림·튜토리얼) + EventSystem. 화면은 UiScreens 목록에서 처음 열 때 Instantiate하고 재사용.
 // 좌표: 캔버스 기준 1920×1080(Scale With Screen Size, Match 0.5). 코드가 다루는 "패널 좌표"는 웹과 같은 1280×720 단위(왼쪽 위 0) — 캔버스 단위 = 패널 × K.
 using System.Collections.Generic;
+using Game.Core;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace Game.Runtime.UI
     {
         /// <summary>캔버스 단위 / 웹 px (1920/1280)</summary>
         public const float K = 1.5f;
-        public static UiRoot Instance { get; private set; }
+        [field: ResetOnPlay] public static UiRoot Instance { get; private set; }
 
         [SerializeField] UiScreens screens;
         [SerializeField, Optional] UiColors colors;

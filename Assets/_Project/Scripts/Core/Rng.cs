@@ -70,5 +70,7 @@ namespace Game.Core
     public static class GlobalRng
     {
         public static Rng Instance = new Rng();
+        /// <summary>u0.17.1 플레이 시작 = 새 전역 rng (Domain Reload와 같게)</summary>
+        [ResetOnPlay] static void ResetOnPlay() => Instance = new Rng();
     }
 }

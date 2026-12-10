@@ -24,7 +24,7 @@ namespace Game.Sim
     public class LootModel
     {
         public const double LAND_TIME = 0.38;
-        static int gid = 1;
+        [ResetOnPlay(1)] static int gid = 1;
         public readonly List<GroundItem> Items = new List<GroundItem>();
         readonly World w;
         /// <summary>자동 줍기 처리기 (GameSession.TryPickup)</summary>

@@ -1,6 +1,7 @@
 // u0.16.1 스프라이트의 보이는 윗변: 칸 위쪽 투명 여백을 빼고 가장 위 불투명(알파 > 16) 줄. 스프라이트마다 한 번만 재고 기억한다.
 //   읽을 수 없는 텍스처(실행 중 만든 것)는 RenderTexture로 한 번 복사해 읽는다. 체력바·이름표 높이(ActorView.RefreshHeight)용 — 매 프레임 쓰지 않는다.
 using System.Collections.Generic;
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
@@ -8,7 +9,7 @@ namespace Game.Runtime
     public static class SpriteTop
     {
         const byte Cut = 16;
-        static readonly Dictionary<Sprite, float> cache = new Dictionary<Sprite, float>();
+        [ResetOnPlay] static readonly Dictionary<Sprite, float> cache = new Dictionary<Sprite, float>();
 
         /// <summary>피벗 기준 보이는 윗변 (스프라이트 로컬 유닛, 위로 +). 그림을 못 읽으면 bounds.max.y</summary>
         public static float Units(Sprite s)
