@@ -1,0 +1,15 @@
+{
+  "key": "wpn_trident_t2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/trident",
+  "rect": [
+    58,
+    469,
+    914,
+    243
+  ],
+  "stroke": 3.0
+}

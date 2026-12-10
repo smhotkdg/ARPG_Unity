@@ -161,9 +161,9 @@ namespace Game.Core
             }
             if (Has("socketBase"))
             {
-                var b = rng.Pick(GameData.BASES);
+                var b = WeaponForms.PickBase(rng, 99, true);   // u0.17.0 단계 가중치 (단계가 없으면 예전처럼 균등)
                 var it = Items.CreateItem(b.Id, "normal"); it.Quality = "superior"; it.Sockets = Items.MaxSocketsFor(it);
-                if (!string.IsNullOrEmpty(b.WeaponType)) it.MainSkill = rng.Weighted(GameData.WEAPON_TYPES[b.WeaponType].Mains);
+                if (!string.IsNullOrEmpty(b.WeaponType)) it.MainSkill = rng.Weighted(WeaponForms.MainsOf(b));
                 if (p.Stash.Add(it)) r.Items.Add(it); else { p.Gold += Items.ItemValue(it); r.Gold += Items.ItemValue(it); }
             }
             return r;

@@ -1,0 +1,15 @@
+{
+  "key": "wpn_jungle_machete_t3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/jungle_machete",
+  "rect": [
+    58,
+    828,
+    908,
+    211
+  ],
+  "stroke": 2.0
+}

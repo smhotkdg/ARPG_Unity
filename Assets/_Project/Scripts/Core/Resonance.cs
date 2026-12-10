@@ -65,9 +65,9 @@ namespace Game.Core
             var lvl = p.Facilities.Get("stash", 0);
             var facRows = JsList.At(rowsArr.Select(x => (double)x).ToList(), lvl, double.NaN);
             if (double.IsNaN(facRows)) facRows = 0;
-            var rows = GameData.ECONOMY.Stash.Rows + p.StashUpgrades * (double)Blacksmith["stashExpand"]["rowsPerPurchase"] + b.StashRows + facRows;
+            var rows = GameData.ECONOMY.Stash.Rows + p.StashUpgrades * (double)Blacksmith["stashExpand"]["rowsPerPurchase"] + b.StashRows + facRows + WeaponCodex.StashRows(p);
             p.Stash.Resize(p.Stash.Cols, (int)rows);
-            p.Title = b.Title;
+            p.Title = b.Title ?? WeaponCodex.Title(p);   // u0.17.0 무기 도감 칭호는 해독 도감 칭호가 없을 때
             return prevCount == null ? new List<MilestoneDef>() : MILESTONES.Where(m => m.Count > prevCount && m.Count <= CodexCount(p)).ToList();
         }
 

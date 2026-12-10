@@ -1,6 +1,8 @@
 // u0.12.0 월드 프리팹 미리보기 (Scenes/World_Gallery.unity): 등록표(WorldPrefabs.asset)의 모든 프리팹을 한 줄로 늘어놓고
-// 버튼으로 공격·피격·사망 연출을 바로 본다. FeelSettings·HandRigFeel 값을 플레이 중 고치면 다음 버튼부터 반영된다.
+// 버튼으로 공격·피격·사망 연출을 바로 본다. u0.17.0 무기 넘겨보기: 무기 100종을 ◀ ▶로 바꿔 들고 공격.
+// FeelSettings·HandRigFeel 값을 플레이 중 고치면 다음 버튼부터 반영된다.
 using System.Collections.Generic;
+using System.Linq;
 using Game.Core;
 using UnityEngine;
 
@@ -13,6 +15,9 @@ namespace Game.Runtime
         readonly List<(string id, GameObject go)> items = new List<(string, GameObject)>();
         readonly List<(ActorView v, double tx, double ty)> actors = new List<(ActorView, double, double)>();
         FxPool pool;
+        // u0.17.0 무기 넘겨보기
+        ActorView wpnActor; HandRigView wpnRig; readonly RigState wpnState = new RigState { Aim = new Vec(1, 0.3), Face = new Vec(1, 0.3), Aiming = true };
+        int wpnAt; double wpnAttackT = -1; System.Collections.Generic.List<string> wpnList;
 
         void Start() { Build(); ArtLib.StyleChanged += Rebuild; }
         void OnDestroy() { ArtLib.StyleChanged -= Rebuild; }
@@ -20,7 +25,7 @@ namespace Game.Runtime
         public void Rebuild()
         {
             for (int c = transform.childCount - 1; c >= 0; c--) DestroyImmediate(transform.GetChild(c).gameObject);
-            items.Clear(); actors.Clear(); pool = null; Build();
+            items.Clear(); actors.Clear(); pool = null; wpnActor = null; wpnRig = null; Build();
         }
         void Build()
         {
@@ -52,6 +57,30 @@ namespace Game.Runtime
             }
             foreach (var e in reg.Monsters) Place("M:" + e.Id, e.Prefab);
             foreach (var e in reg.Fx) Place("Fx:" + e.Id, e.Prefab);
+            BuildWeaponStand(reg);
+        }
+
+        /// <summary>u0.17.0 무기 넘겨보기: 줄 위쪽에 플레이어 하나 + 손 리그</summary>
+        void BuildWeaponStand(WorldPrefabs reg)
+        {
+            wpnList = GameData.BASES.Where(b => b.Form != null).OrderBy(b => b.WeaponType).ThenBy(b => b.Form).ThenBy(b => b.Tier ?? 1).Select(b => b.Id).ToList();
+            var prefab = reg.Kinds.FirstOrDefault(k => k.Id == "Player").Prefab;
+            if (prefab == null || wpnList.Count == 0) return;
+            var go = Instantiate(prefab, transform); go.name = "WeaponStand";
+            var parts = go.GetComponent<ActorParts>(); var hp = go.GetComponent<HandRigParts>();
+            if (parts == null || hp == null) { Destroy(go); return; }
+            ArtLib.LoadChibi();
+            wpnActor = new ActorView(parts, ArtLib.Chibi("idle_se_0") ?? ArtLib.Code("warrior"), 1.5);
+            wpnRig = new HandRigView(wpnActor, hp, transform);
+            items.Add(("WeaponStand", go));
+            SetWeapon(wpnAt);
+        }
+        void SetWeapon(int i)
+        {
+            if (wpnRig == null || wpnList.Count == 0) return;
+            wpnAt = (i % wpnList.Count + wpnList.Count) % wpnList.Count;
+            var b = GameData.GetBase(wpnList[wpnAt]);
+            wpnRig.SetEquipment(b.Id, b.WeaponType, null);
         }
 
         /// <summary>그림이 비어 있는 프리팹에 기본 코드 그림을 넣어 보이게 한다 (게임에서는 데이터가 정한다)</summary>
@@ -87,6 +116,12 @@ namespace Game.Runtime
         {
             var now = Time.time * 1000.0;
             foreach (var (a, tx, ty) in actors) { a.SetPosition(tx, ty, now); a.Tick(Time.deltaTime); }
+            if (wpnRig != null)
+            {
+                if (wpnAttackT >= 0) { wpnAttackT += Time.deltaTime; wpnState.AttackAnim = wpnRig.AttackAnim; wpnState.AttackTotal = 0.4; wpnState.AttackImpact = 0.18; wpnState.AttackProgress = wpnAttackT; if (wpnAttackT > 0.4) { wpnAttackT = -1; wpnState.AttackAnim = null; wpnState.AttackProgress = 0; } }
+                wpnRig.Update(Time.deltaTime, wpnState);
+                wpnActor.SetPosition(-6, -6, now); wpnActor.Tick(Time.deltaTime, wpnRig.BodySx, wpnRig.BodySy, wpnRig.BodyAngle);
+            }
         }
 
         void Number(Vector3 at, bool crit)
@@ -105,7 +140,7 @@ namespace Game.Runtime
 
         void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(8, 8, 360, 200), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(8, 8, 420, 260), GUI.skin.box);
             GUILayout.Label($"월드 프리팹 {items.Count}개 · Feel: {(WorldConfig.I.Feel ? WorldConfig.I.Feel.name : "기본값")}");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("공격")) foreach (var x in actors) x.v.AttackLunge(1, 0);
@@ -116,6 +151,16 @@ namespace Game.Runtime
             GUILayout.EndHorizontal();
             if (GUILayout.Button("다시 만들기")) { foreach (var (_, go) in items) Destroy(go); items.Clear(); actors.Clear(); Start(); }
             GUILayout.Label("FeelSettings 값을 고치면 다음 버튼부터 반영");
+            if (wpnRig != null)
+            {
+                var b = GameData.GetBase(wpnList[wpnAt]);
+                GUILayout.Label($"무기 {wpnAt + 1}/{wpnList.Count}: {b.Name} · {WeaponForms.Describe(b)}");
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("◀")) SetWeapon(wpnAt - 1);
+                if (GUILayout.Button("무기 공격")) wpnAttackT = 0;
+                if (GUILayout.Button("▶")) SetWeapon(wpnAt + 1);
+                GUILayout.EndHorizontal();
+            }
             GUILayout.EndArea();
         }
     }

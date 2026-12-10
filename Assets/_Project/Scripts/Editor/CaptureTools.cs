@@ -15,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.16.2";
+        public const string VERSION = "u0.17.0";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -152,6 +152,26 @@ namespace Game.EditorTools
             if (!EditorApplication.isPlaying) return;
             Start(new[] { NoTutorials(), Console("killall", 0.4), Console("spawn sand_jackal 8"), Console("spawn mummy_laborer 8", 1.5), NoTutorials(), Console("combodemo thunder_chain", 0.05) });
         }
+
+        /// <summary>u0.17.0 무기 형태: 원정에서 무기를 바꿔 들며 월드를 찍고, 도감 › 무기 탭은 게임 뷰(화면 UI 포함)로</summary>
+        [MenuItem("Tools/Capture/Weapons Play (u0.17.0)")]
+        public static void WeaponsPlay()
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            var l = new List<Step>
+            {
+                new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(),
+                new Step { Wait = 0.1, Do = () => Game.Runtime.DebugHud.Panel?.SetOpen(false) },
+                Console("despawn", 0.3), Console("spawn mummy_laborer 4"), Console("spawn sand_jackal 3", 1.5), Console("monsterhp 50"), NoTutorials(),
+            };
+            foreach (var id in new[] { "kukri_t4", "great_cleaver_t3", "great_pick_t4", "trident_t4", "shotgun_t4", "arc_gun_t2" })
+            { l.Add(Console("weapon " + id, 1.0)); l.Add(NoTutorials()); l.Add(Shot("play_" + id)); }
+            l.Add(Console("codex weapons", 0.8)); l.Add(GameShot("codex_weapons"));
+            Start(l);
+        }
+        /// <summary>게임 뷰 그대로(화면 UI 포함)</summary>
+        static Step GameShot(string name) => new Step { Wait = 1.0, Do = () => { Directory.CreateDirectory(Dir); ScreenCapture.CaptureScreenshot(Path.Combine(Dir, name + ".png")); Debug.Log("[Capture] " + name); } };
 
         [MenuItem("Tools/Capture/Gallery Compare")]
         public static void Gallery()

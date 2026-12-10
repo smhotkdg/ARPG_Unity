@@ -36,7 +36,7 @@ namespace Game.Sim
         public DigPlan DigPlan;
         public double DigsDone, DigsTried;
 
-        public BuildState BuildState() => new BuildState { Skills = Skills, Slots = Slots, Cards = Cards, MainSkill = Weapons.MainSkillOf(Equipment), Tag = Weapons.WeaponTag(Equipment) };
+        public BuildState BuildState() => new BuildState { Skills = Skills, Slots = Slots, Cards = Cards, MainSkill = Weapons.MainSkillOf(Equipment), Tag = Weapons.WeaponTag(Equipment), Affinity = Equipment.Get("weapon") is EquipItem wpn ? GameData.GetBase(wpn.BaseId).CardAffinity : null };
         public RunHaul RunHaul() => new RunHaul { Equipment = Equipment, Bag = Inventory, Safe = SafePouch, Gold = Gold, Crystals = Crystals };
 
         public bool EquipFromInventory(EquipItem item)

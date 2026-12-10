@@ -1,0 +1,15 @@
+{
+  "key": "wpn_wood_cleaver_t2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/wood_cleaver",
+  "rect": [
+    65,
+    475,
+    897,
+    239
+  ],
+  "stroke": 2.0
+}

@@ -182,8 +182,11 @@ namespace Game.Core
         public static WeaponFrameInfo WeaponFrame(double angleDeg, bool flipped, int dirs = 32) =>
             flipped ? new WeaponFrameInfo { Frame = RotFrame(180 - angleDeg, dirs), FlipX = true } : new WeaponFrameInfo { Frame = RotFrame(angleDeg, dirs), FlipX = false };
         /// <summary>v0.19.1 내려 든 무기의 화면 각도. 0이면 null(조준 각도 그대로)</summary>
-        public static double? CarryAngle(string cls, bool mirrored)
+        public static double? CarryAngle(string cls, bool mirrored, string form = null)
         {
+            // u0.17.0 무기 형태별 각도가 먼저 (음수 = 위로 든다)
+            var fd = form != null ? HAND["rig"]["carry"]?["forms"]?[form] : null;
+            if (fd != null && fd.Type != JTokenType.Null && fd.Type != JTokenType.Object) { var f = (double)fd; return mirrored ? 180 - f : f; }
             var dd = HAND["rig"]["carry"]?["downDeg"]?[cls];
             var d = dd != null && dd.Type != JTokenType.Null ? (double)dd : 0;
             if (d == 0 || double.IsNaN(d)) return null;

@@ -1,0 +1,15 @@
+{
+  "key": "wpn_guard_blade_t4",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/guard_blade",
+  "rect": [
+    63,
+    1152,
+    905,
+    351
+  ],
+  "stroke": 2.0
+}

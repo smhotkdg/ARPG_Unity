@@ -1,0 +1,15 @@
+{
+  "key": "wpn_revolver_t1",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/revolver",
+  "rect": [
+    241,
+    52,
+    492,
+    282
+  ],
+  "stroke": 3.0
+}

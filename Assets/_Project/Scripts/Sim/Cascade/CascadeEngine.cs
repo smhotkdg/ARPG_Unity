@@ -38,7 +38,7 @@ namespace Game.Sim
 
     public class CascadeStats
     {
-        public double Cascades, Events, Dropped, DepthCapped, ChildCapped, CooldownSkips, DamageCapped, QueueOverflow, Combos, MaxDepth, MaxQueue, FrameDamageMax;
+        public double Cascades, Events, Dropped, DepthCapped, ChildCapped, CooldownSkips, DamageCapped, QueueOverflow, Combos, MaxDepth, MaxQueue, FrameDamageMax, ImplicitYield;
         public readonly Dictionary<string, double> Reactions = new Dictionary<string, double>();
         public readonly Dictionary<string, double> ComboCounts = new Dictionary<string, double>();
     }
@@ -48,6 +48,8 @@ namespace Game.Sim
     {
         public string Id, On, Element, Special; public double Chance, Pct, AddChain, EchoChance, EchoMul, CascadePct, DepthPenalty;
         public List<ChainMod> Mods; public List<string> Elements, Prism;
+        /// <summary>u0.17.0 on = nth: N번째 주력 적중마다 (Count = 지금까지)</summary>
+        public int N, Count;
     }
 
     public class CascadeEngine
@@ -76,6 +78,8 @@ namespace Game.Sim
         static CascadeLimits L => CascadeData.LIMITS;
 
         // ---------------------------------------------------------------- 장비
+        /// <summary>u0.17.0 밸런스 비교용: 무기 고정 특성 끄기</summary>
+        public static bool NoImplicits;
         public void RefreshItems()
         {
             Items.Clear(); ItemIds.Clear();
@@ -85,37 +89,48 @@ namespace Game.Sim
                 UniqueDef u; try { u = GameData.GetUnique(it.UniqueId); } catch (ArgumentException) { continue; }
                 ItemIds.Add(u.Id);
                 if (u.Mechanics == null) continue;
-                var j = u.Mechanics;
-                Items.Add(new ItemMechanic
-                {
-                    Id = u.Id, On = (string)j["on"], Element = (string)j["element"], Special = (string)j["special"],
-                    Chance = (double?)j["chance"] ?? 100, Pct = (double?)j["pct"] ?? 50, AddChain = (double?)j["addChain"] ?? 0,
-                    EchoChance = (double?)j["echoChance"] ?? 0, EchoMul = (double?)j["echoMul"] ?? 50, CascadePct = (double?)j["cascadePct"] ?? 0,
-                    DepthPenalty = (double?)j["depthPenalty"] ?? 0,
-                    Mods = j["mods"]?.ToObject<List<ChainMod>>(Json.Serializer), Elements = j["elements"]?.ToObject<List<string>>(), Prism = j["prism"]?.ToObject<List<string>>(),
-                });
+                Items.Add(Parse(u.Id, u.Mechanics));
+            }
+            // u0.17.0 무기 고정 특성 (바탕 implicit.mechanic)
+            var wpn = w.Run.Equipment.Get("weapon");
+            if (wpn != null && !NoImplicits)
+            {
+                BaseItemDef b = null; try { b = GameData.GetBase(wpn.BaseId); } catch (ArgumentException) { }
+                if (b?.Implicit?.Mechanic != null) Items.Add(Parse("implicit:" + b.Id, b.Implicit.Mechanic));
             }
         }
+        public static ItemMechanic Parse(string id, JObject j) => new ItemMechanic
+        {
+            Id = id, On = (string)j["on"], Element = (string)j["element"], Special = (string)j["special"],
+            Chance = (double?)j["chance"] ?? 100, Pct = (double?)j["pct"] ?? 50, AddChain = (double?)j["addChain"] ?? 0,
+            EchoChance = (double?)j["echoChance"] ?? 0, EchoMul = (double?)j["echoMul"] ?? 50, CascadePct = (double?)j["cascadePct"] ?? 0,
+            DepthPenalty = (double?)j["depthPenalty"] ?? 0, N = (int?)j["n"] ?? 0,
+            Mods = j["mods"]?.ToObject<List<ChainMod>>(Json.Serializer), Elements = j["elements"]?.ToObject<List<string>>(), Prism = j["prism"]?.ToObject<List<string>>(),
+        };
         bool Has(string special) { foreach (var m in Items) if (m.Special == special) return true; return false; }
         public bool HasItem(string id) => ItemIds.Contains(id);
 
-        /// <summary>장비 발동: on = main(주력 적중) · kill(처치) · struck(피격)</summary>
+        /// <summary>장비 발동: on = main(주력 적중) · kill(처치) · struck(피격) · u0.17.0 crit(주력 치명타) · block(막기) · nth(주력 적중 N번째마다)</summary>
         public void OnItemTrigger(string on, Monster m)
         {
             if (Disabled) return;
             for (int i = 0; i < Items.Count; i++)
             {
                 var it = Items[i];
-                if (it.On != on || it.Mods == null) continue;
+                if (it.Mods == null) continue;
+                if (it.On == "nth" && on == "main") { it.Count++; if (it.Count % Math.Max(1, it.N) != 0) continue; }
+                else if (it.On != on) continue;
                 if (!rng.Chance(it.Chance / 100)) continue;
+                if (it.Id.StartsWith("implicit:") && Busy) { Stats.ImplicitYield++; continue; }   // u0.17.0 무기 고정 특성은 예산이 빠듯하면 양보
                 var target = m;
-                if (on == "struck") target = Nearest(w.Player.X, w.Player.Y, 6, null);
+                var kind = on == "block" ? "struck" : on;   // 막기는 피격과 같은 자리에서
+                if (kind == "struck") target = Nearest(w.Player.X, w.Player.Y, 6, null);
                 if (target == null) continue;
-                if (on == "kill" || on == "struck")
+                if (kind == "kill" || kind == "struck")
                 {
                     // 처치·피격: 그 자리(또는 가까운 적)에 첫 타격을 이 엔진이 직접 넣는다
                     var ctx = NewCtx(it.Id, it.Element);
-                    Push(new CascadeEvent { Ctx = ctx, Target = on == "kill" ? Nearest(m.X, m.Y, 4, m) ?? m : target, FromX = on == "kill" ? m.X : w.Player.X, FromY = on == "kill" ? m.Y : w.Player.Y, At = w.Time, Pct = it.Pct, Depth = 1, Element = it.Element, Kind = it.Mods[0].Mod, Mods = Resolve(it.Mods, it.Element) });
+                    Push(new CascadeEvent { Ctx = ctx, Target = kind == "kill" ? Nearest(m.X, m.Y, 4, m) ?? m : target, FromX = kind == "kill" ? m.X : w.Player.X, FromY = kind == "kill" ? m.Y : w.Player.Y, At = w.Time, Pct = it.Pct, Depth = 1, Element = it.Element, Kind = it.Mods[0].Mod, Mods = Resolve(it.Mods, it.Element) });
                 }
                 else Start(target, it.Id, it.Element, it.Mods, it.Pct, 0);
             }
@@ -181,6 +196,8 @@ namespace Game.Sim
             if (ctx.Origin != null) ctx.Trace.Tags.Add("skill:" + ctx.Origin);
         }
 
+        /// <summary>u0.17.0 예산이 빠듯함: 대기열 절반 이상 또는 이번 프레임 피해가 상한 절반 이상</summary>
+        public bool Busy => queue.Count >= L.QueueMax / 2 || (frameTime == w.Time && frameDamage >= 0.5 * L.FrameDamageCapMul * Math.Max(1, w.Player.Stats.MaxDamage));
         void Push(CascadeEvent e)
         {
             if (queue.Count >= L.QueueMax) { queue.RemoveAt(0); Stats.QueueOverflow++; Stats.Dropped++; }

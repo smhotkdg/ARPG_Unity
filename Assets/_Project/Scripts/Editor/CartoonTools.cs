@@ -50,6 +50,7 @@ namespace Game.EditorTools
             // u0.16.2 몸통 클립 (animations.json + frames/): 한 벌 같은 배율·같은 발 기준선
             var clipKeys = BodyClips.Process(srcDir, outDir, layout, cats, rows);
             var bodySets = new Dictionary<string, BodyClips.SetInfo>();
+            var grips = new JObject();   // u0.17.0 마젠타 쥐는 점 → weaponAnchors.json cartoon.grips
             foreach (var sh in (JArray)layout["sheets"])
             {
                 var file = (string)sh["file"]; var cat = (string)sh["category"] ?? file.Split('/')[0];
@@ -57,13 +58,19 @@ namespace Game.EditorTools
                 JToken Get(string k) => sh[k] ?? c[k];
                 var names = (sh["names"] as JArray)?.Select(x => (string)x).ToList() ?? new List<string>();
                 var path = Path.Combine(srcDir, file + (file.EndsWith(".png") ? "" : ".png"));
-                if (!File.Exists(path))
+                Img joined = null;
+                if (!File.Exists(path) && File.Exists(Path.Combine(srcDir, file + "_a.png")))
+                {
+                    // u0.17.0 _a·_b로 나뉜 시트는 세로로 이어 읽는다
+                    joined = WeaponSheets.Join(Load(Path.Combine(srcDir, file + "_a.png")), File.Exists(Path.Combine(srcDir, file + "_b.png")) ? Load(Path.Combine(srcDir, file + "_b.png")) : null);
+                }
+                if (!File.Exists(path) && joined == null)
                 {
                     if (names.Count == 0) rows.Add(new Row { Sheet = file, Category = cat, Key = "(시트)", State = "없음", Note = (bool?)sh["skip"] == true ? "참고용" : "" });
                     foreach (var n in names) rows.Add(new Row { Sheet = file, Category = cat, Key = n, State = "없음", Note = "시트 없음 → 기존 그림 확대" });
                     continue;
                 }
-                var sheet = Load(path);
+                var sheet = joined ?? Load(path);
                 if ((bool?)sh["skip"] == true) { rows.Add(new Row { Sheet = file, Category = cat, Key = "(참고용)", State = "있음", Note = $"{sheet.W}×{sheet.H} 자르지 않음" }); continue; }
                 if ((bool?)sh["skipIfClips"] == true && clipKeys.Count > 0) { rows.Add(new Row { Sheet = file, Category = cat, Key = "(클립으로 처리)", State = "있음", Note = "animations.json 프레임을 썼다" }); continue; }
                 if ((string)sh["frames"] == "auto") { BodyClips.AutoSheet(sheet, file, cat, sh, c, outDir, rows, bodySets); continue; }
@@ -86,12 +93,15 @@ namespace Game.EditorTools
                 }
                 var fit = (string)Get("fit") ?? "height"; var target = Get("target") as JArray;
                 int tw = target != null ? (int)target[0] : 256, th = target != null ? (int)target[1] : 256;
+                var magenta = (bool?)Get("magenta") == true;
+                if (sh["cartoonLength"] != null) { var ls = (double)sh["cartoonLength"] / ((double?)Get("refLength") ?? 1.2); tw = (int)Math.Round(tw * ls); th = (int)Math.Round(th * Math.Max(1, ls)); }   // u0.17.0 길이에 맞춘 해상도
                 var pivot = (string)Get("pivot") ?? "foot";
                 var dir = Path.Combine(outDir, cat); Directory.CreateDirectory(dir);
                 var lineTarget = (double?)Get("lineTargetPx") ?? 0;       // 1920×1080에서 보일 외곽선 굵기(px), 0 = 재기만
                 var screenPerOut = (double?)Get("screenPxPerOutPx") ?? 0; // 처리 결과 1px가 1080p 화면에서 몇 px인가
                 foreach (var (name, rect) in asg.found)
                 {
+                    var dots = magenta ? WeaponGrip.FindAndErase(sheet, new IRect(rect.X - 8, rect.Y - 8, rect.W + 16, rect.H + 16)) : null;
                     var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, pivot, 2, (bool?)Get("cleanHalo") ?? true);
                     if (cell.Empty) { rows.Add(new Row { Sheet = file, Category = cat, Key = name, State = "없음", Note = "빈 칸" }); continue; }
                     var img = cell.Image;
@@ -104,12 +114,13 @@ namespace Game.EditorTools
                         if (onScreen < lineTarget * 0.8)
                         {
                             var add = (int)Math.Ceiling((lineTarget - onScreen) / screenPerOut / 2);
-                            img = InkStroke.Thicken(img, add);
+                            img = magenta ? InkStroke.ThickenOuter(img, add) : InkStroke.Thicken(img, add);
                             note.Append($" → 굵게 +{add * 2} (화면 {onScreen:0.#}→{(stroke + add * 2) * screenPerOut:0.#}px)");
                         }
                         else note.Append($" (화면 {onScreen:0.#}px)");
                     }
                     File.WriteAllBytes(Path.Combine(dir, name + ".png"), Png.Encode(img.W, img.H, img.Px));
+                    if (magenta) { var gj = WeaponSheets.Anchors(name, img, cell, dots, 2); grips[name] = gj; note.Append($" · 쥐는 점 {(string)gj["auto"]}"); }
                     var j = new JObject { ["key"] = name, ["pivot"] = new JArray(Math.Round(cell.PivotX, 4), Math.Round(cell.PivotY, 4)), ["src"] = file, ["rect"] = new JArray(cell.Src.X, cell.Src.Y, cell.Src.W, cell.Src.H), ["stroke"] = Math.Round(stroke, 2) };
                     if (Get("scale") != null) j["scale"] = Get("scale");
                     if (Get("ppu") != null) j["ppu"] = Get("ppu");
@@ -117,10 +128,16 @@ namespace Game.EditorTools
                     var tooSmall = fit != "exact" && Math.Max(img.W / (double)tw, img.H / (double)th) < 0.25;
                     rows.Add(new Row { Sheet = file, Category = cat, Key = name, State = sizeNote != null || tooSmall ? "크기가 이상함" : "있음", Note = (sizeNote != null ? sizeNote + " · " : "") + (tooSmall ? "너무 작음 · " : "") + note });
                 }
-                foreach (var m in asg.missing) rows.Add(new Row { Sheet = file, Category = cat, Key = m, State = "없음(빠짐)", Note = $"칸 {cols}×{rws}, 덩어리 {asg.found.Count}개 → 기존 그림 확대로 대체" });
+                foreach (var m in asg.missing)
+                {
+                    // u0.17.0 무기 형태 시트: 같은 형태의 가까운 단계 그림 + 단계 장식
+                    if (magenta && WeaponSheets.FillFromNearest(dir, m, names, grips, out var how)) { rows.Add(new Row { Sheet = file, Category = cat, Key = m, State = "대체", Note = how }); continue; }
+                    rows.Add(new Row { Sheet = file, Category = cat, Key = m, State = "없음(빠짐)", Note = $"칸 {cols}×{rws}, 덩어리 {asg.found.Count}개 → 기존 그림 확대로 대체" });
+                }
             }
             BodyClips.WriteIndex(outDir, layout, bodySets);
-            WriteStatus(rows, STATUS);
+            if (grips.Count > 0) WeaponSheets.WriteGrips(grips, rows);
+            if (assets) WriteStatus(rows, STATUS);   // 테스트(가짜 원본)가 진짜 상태 표를 덮지 않게
             if (assets)
             {
                 AssetDatabase.Refresh();
@@ -275,6 +292,37 @@ namespace Game.EditorTools
             }
             if (runs.Count == 0) return 0;
             runs.Sort(); return runs[runs.Count / 2];
+        }
+        /// <summary>u0.17.0 바깥 외곽선만 r픽셀 굵게, 안쪽 무늬(단계 장식·글자)는 1픽셀까지만 — 세밀한 무늬가 뭉개지지 않게</summary>
+        public static Img ThickenOuter(Img s, int r)
+        {
+            int w = s.W, h = s.H; var dist = new int[w * h]; var q = new Queue<int>();
+            for (int i = 0; i < w * h; i++) { dist[i] = int.MaxValue; if (s.Px[i * 4 + 3] < 128) { dist[i] = 0; q.Enqueue(i); } }
+            for (int x = 0; x < w; x++) foreach (var y in new[] { 0, h - 1 }) { var i = y * w + x; if (dist[i] > 0) { dist[i] = 1; q.Enqueue(i); } }
+            while (q.Count > 0)
+            {
+                var c = q.Dequeue(); if (dist[c] > r + 2) continue; int cx = c % w, cy = c / w;
+                for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
+                {
+                    int nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                    var n = ny * w + nx; if (dist[n] <= dist[c] + 1) continue; dist[n] = dist[c] + 1; q.Enqueue(n);
+                }
+            }
+            var o = s.Copy();
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var i = (y * w + x) * 4;
+                    if (!(s.Px[i + 3] > 128 && (s.Px[i] + s.Px[i + 1] + s.Px[i + 2]) < 3 * 90)) continue;
+                    for (int dy = -r; dy <= r; dy++) for (int dx = -r; dx <= r; dx++)
+                    {
+                        int nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                        var n = ny * w + nx; if (s.Px[n * 4 + 3] <= 128) continue;
+                        if (dist[n] > r + 1 && (Math.Abs(dx) > 1 || Math.Abs(dy) > 1)) continue;
+                        var j = n * 4; o.Px[j] = s.Px[i]; o.Px[j + 1] = s.Px[i + 1]; o.Px[j + 2] = s.Px[i + 2];
+                    }
+                }
+            return o;
         }
         /// <summary>펜 선을 r픽셀 굵게 (어두운 픽셀 팽창, 불투명한 곳 안에서만)</summary>
         public static Img Thicken(Img s, int r)

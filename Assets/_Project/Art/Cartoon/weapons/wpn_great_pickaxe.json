@@ -1,0 +1,15 @@
+{
+  "key": "wpn_great_pickaxe",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/great_pick",
+  "rect": [
+    178,
+    404,
+    676,
+    344
+  ],
+  "stroke": 3.0
+}

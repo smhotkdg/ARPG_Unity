@@ -1,0 +1,15 @@
+{
+  "key": "wpn_kukri",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/kukri",
+  "rect": [
+    143,
+    439,
+    706,
+    249
+  ],
+  "stroke": 3.0
+}

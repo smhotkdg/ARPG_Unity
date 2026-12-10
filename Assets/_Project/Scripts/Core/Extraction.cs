@@ -26,8 +26,9 @@ namespace Game.Core
         public static int GrantBasicKit(Profile p)
         {
             int n = 0;
-            foreach (var baseId in GameData.ECONOMY.BasicKit)
+            foreach (var kitId in GameData.ECONOMY.BasicKit)
             {
+                var baseId = GameData.GetBase(kitId).Slot == "weapon" ? WeaponCodex.StartWeapon(p) ?? kitId : kitId;   // u0.17.0 무기 도감 75
                 var slot = Slots.EquipSlotFor(GameData.GetBase(baseId).Slot, p.Loadout);
                 if (p.Loadout.Get(slot) != null) continue;
                 var it = Items.CreateItem(baseId, "normal");

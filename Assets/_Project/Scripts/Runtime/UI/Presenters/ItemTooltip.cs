@@ -93,7 +93,8 @@ namespace Game.Runtime.UI
             var rarityName = it.Runeword != null ? "고대 주문" : Items.IsRelic(it) ? Items.RARITY_NAMES.Get("relic") : Items.RARITY_NAMES.Get(it.Rarity);
             var q = GameData.GetQuality(it.Quality);
             var wt = b.WeaponType != null ? GameData.WEAPON_TYPES.Get(b.WeaponType) : null;
-            Add("tt-sub", $"{b.Name} · {(wt != null ? wt.Name + (wt.TwoHanded ? " (양손)" : "") : Slots.SLOT_NAMES.Get(b.Slot))} · {rarityName}");
+            Add("tt-sub", $"{b.Name} · {(wt != null ? wt.Name + (b.Form != null ? $" · {WeaponForms.FormName(b.Form)} T{b.Tier}" : "") + (Weapons.IsTwoHanded(it) ? " (양손)" : "") : Slots.SLOT_NAMES.Get(b.Slot))} · {rarityName}");
+            if (b.Implicit?.Text != null) Add("tt-mod unique", $"고정 특성: {b.Implicit.Text}");   // u0.17.0
             var owned = ctx.Owned(opts.Equipment);
             if (it.MainSkill != null)
             {
@@ -187,6 +188,17 @@ namespace Game.Runtime.UI
                     var after = StatCalc.ComputeStats(new StatInput { Level = level, Equipment = next });
                     var diff = StatCalc.DiffStats(before, after);
                     Add("tt-cmp-title", cur != null ? $"장착 중인 '{cur.Name}' 대비" : "장착 시 (빈 슬롯)");
+                    // u0.17.0 무기 형태 비교: 형태·단계·손 수·고정 특성이 어떻게 바뀌는지
+                    if (b.Slot == "weapon" && cur != null)
+                    {
+                        var cb = GameData.GetBase(cur.BaseId);
+                        if (cb.Form != null || b.Form != null)
+                        {
+                            Add("tt-cmp", $"형태: {WeaponForms.Describe(cb) ?? cb.Name} → <b>{WeaponForms.Describe(b) ?? b.Name}</b>");
+                            if (cb.Tier != b.Tier && cb.Tier.HasValue && b.Tier.HasValue) Add("tt-cmp " + (b.Tier > cb.Tier ? "up" : "down"), $"<color={(b.Tier > cb.Tier ? "#7fe07f" : "#ff7070")}>단계 T{cb.Tier} → T{b.Tier}</color>");
+                            if (cb.Implicit?.Text != b.Implicit?.Text) Add("tt-cmp", $"고정 특성: <color=#9a917e>{cb.Implicit?.Text ?? "없음"}</color> → {b.Implicit?.Text ?? "없음"}");
+                        }
+                    }
                     if (diff.Count == 0) Add("tt-cmp", "변화 없음");
                     foreach (var d in diff)
                     {

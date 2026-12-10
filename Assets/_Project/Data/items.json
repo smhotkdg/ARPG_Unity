@@ -23,7 +23,45 @@
           "stat": "attackSpeed",
           "value": 1.5
         }
-      ]
+      ],
+      "form": "jungle_machete",
+      "tier": 1,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 비스듬히 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 40,
+        "rend": 25,
+        "ember_slash": 20,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "echo_slash",
+        "battle_cry",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3번째 타격마다 주변으로 퍼지는 베기 (피해 20%) · 형태 보정 피해 +10%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 10.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.6
+            }
+          ],
+          "n": 3
+        }
+      }
     },
     {
       "id": "field_machete",
@@ -47,7 +85,486 @@
           "stat": "attackSpeed",
           "value": 1.4
         }
-      ]
+      ],
+      "form": "jungle_machete",
+      "tier": 2,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 비스듬히 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 40,
+        "rend": 25,
+        "ember_slash": 20,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "echo_slash",
+        "battle_cry",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3번째 타격마다 주변으로 퍼지는 베기 (피해 30%) · 형태 보정 피해 +10%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 10.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.8
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "jungle_machete_t3",
+      "name": "정예 마체테",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.4
+        }
+      ],
+      "form": "jungle_machete",
+      "tier": 3,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 비스듬히 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 40,
+        "rend": 25,
+        "ember_slash": 20,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "echo_slash",
+        "battle_cry",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3번째 타격마다 주변으로 퍼지는 베기 (피해 40%) · 형태 보정 피해 +10%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 10.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 2.0
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "jungle_machete_t4",
+      "name": "왕가의 마체테",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 26.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.4
+        }
+      ],
+      "form": "jungle_machete",
+      "tier": 4,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 비스듬히 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 40,
+        "rend": 25,
+        "ember_slash": 20,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "echo_slash",
+        "battle_cry",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3번째 타격마다 주변으로 퍼지는 베기 (피해 50%) · 메아리 1회 · 형태 보정 피해 +10%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 10.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 2.2
+            },
+            {
+              "mod": "echo"
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "kukri_t1",
+      "name": "낡은 쿠크리",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.33
+        }
+      ],
+      "form": "kukri",
+      "tier": 1,
+      "cartoonLength": 1.0,
+      "hold": "몸 앞 낮게",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 45,
+        "bash": 25,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "blood_frenzy",
+        "execute",
+        "blood_expert"
+      ],
+      "implicit": {
+        "text": "처치 시 20%: 출혈 번짐 (반경 2타일) · 형태 보정 피해 -55%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -55.0
+          }
+        ],
+        "mechanic": {
+          "on": "kill",
+          "chance": 20,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kukri",
+      "name": "쿠크리",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7
+        },
+        {
+          "stat": "maxDamage",
+          "value": 13
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.45
+        }
+      ],
+      "form": "kukri",
+      "tier": 2,
+      "cartoonLength": 1.0,
+      "hold": "몸 앞 낮게",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 45,
+        "bash": 25,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "blood_frenzy",
+        "execute",
+        "blood_expert"
+      ],
+      "implicit": {
+        "text": "처치 시 20%: 출혈 번짐 (반경 2.5타일) · 형태 보정 피해 -55%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -55.0
+          }
+        ],
+        "mechanic": {
+          "on": "kill",
+          "chance": 20,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 2.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kukri_t3",
+      "name": "구르카 쿠크리",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 20.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.33
+        }
+      ],
+      "form": "kukri",
+      "tier": 3,
+      "cartoonLength": 1.0,
+      "hold": "몸 앞 낮게",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 45,
+        "bash": 25,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "blood_frenzy",
+        "execute",
+        "blood_expert"
+      ],
+      "implicit": {
+        "text": "처치 시 20%: 출혈 번짐 (반경 3타일) · 형태 보정 피해 -55%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -55.0
+          }
+        ],
+        "mechanic": {
+          "on": "kill",
+          "chance": 20,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kukri_t4",
+      "name": "피의 제단 쿠크리",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 27.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.33
+        }
+      ],
+      "form": "kukri",
+      "tier": 4,
+      "cartoonLength": 1.0,
+      "hold": "몸 앞 낮게",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 45,
+        "bash": 25,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "blood_frenzy",
+        "execute",
+        "blood_expert"
+      ],
+      "implicit": {
+        "text": "처치 시 20%: 출혈 번짐 (반경 3.5타일) · 연쇄 +1 · 형태 보정 피해 -55%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -55.0
+          }
+        ],
+        "mechanic": {
+          "on": "kill",
+          "chance": 20,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 3.5
+            },
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sabre_t1",
+      "name": "낡은 기병도",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "sabre",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 4.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.61
+        }
+      ],
+      "form": "sabre",
+      "tier": 1,
+      "cartoonLength": 1.5,
+      "hold": "칼끝을 아래로 늘어뜨림",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 35,
+        "rend": 30,
+        "ember_slash": 25,
+        "shield_bash": 10
+      },
+      "cardAffinity": [
+        "arc_lash",
+        "static_lance",
+        "echo_slash",
+        "sharp_blades"
+      ],
+      "implicit": {
+        "text": "치명타 시 근처 적에게 체인 (피해 40%) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ],
+        "mechanic": {
+          "on": "crit",
+          "chance": 100,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "officers_sabre",
@@ -71,7 +588,669 @@
           "stat": "attackSpeed",
           "value": 1.35
         }
-      ]
+      ],
+      "form": "sabre",
+      "tier": 2,
+      "cartoonLength": 1.5,
+      "hold": "칼끝을 아래로 늘어뜨림",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 35,
+        "rend": 30,
+        "ember_slash": 25,
+        "shield_bash": 10
+      },
+      "cardAffinity": [
+        "arc_lash",
+        "static_lance",
+        "echo_slash",
+        "sharp_blades"
+      ],
+      "implicit": {
+        "text": "치명타 시 근처 적에게 체인 (피해 50%) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ],
+        "mechanic": {
+          "on": "crit",
+          "chance": 100,
+          "element": "physical",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sabre_t3",
+      "name": "근위대 군도",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "sabre",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 17.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.61
+        }
+      ],
+      "form": "sabre",
+      "tier": 3,
+      "cartoonLength": 1.5,
+      "hold": "칼끝을 아래로 늘어뜨림",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 35,
+        "rend": 30,
+        "ember_slash": 25,
+        "shield_bash": 10
+      },
+      "cardAffinity": [
+        "arc_lash",
+        "static_lance",
+        "echo_slash",
+        "sharp_blades"
+      ],
+      "implicit": {
+        "text": "치명타 시 근처 적에게 체인 (피해 60%) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ],
+        "mechanic": {
+          "on": "crit",
+          "chance": 100,
+          "element": "physical",
+          "pct": 60,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sabre_t4",
+      "name": "파라오 근위 군도",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "sabre",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 23.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.61
+        }
+      ],
+      "form": "sabre",
+      "tier": 4,
+      "cartoonLength": 1.5,
+      "hold": "칼끝을 아래로 늘어뜨림",
+      "hands": 1,
+      "mainsOverride": {
+        "bash": 35,
+        "rend": 30,
+        "ember_slash": 25,
+        "shield_bash": 10
+      },
+      "cardAffinity": [
+        "arc_lash",
+        "static_lance",
+        "echo_slash",
+        "sharp_blades"
+      ],
+      "implicit": {
+        "text": "치명타 시 근처 적에게 체인 (피해 70%) · 2회 · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ],
+        "mechanic": {
+          "on": "crit",
+          "chance": 100,
+          "element": "physical",
+          "pct": 70,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "saw_blade_t1",
+      "name": "톱날 정글도",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 4.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.68
+        }
+      ],
+      "form": "saw_blade",
+      "tier": 1,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 수평",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 40,
+        "bash": 30,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "venom_slash",
+        "venom_split",
+        "cascade_mastery"
+      ],
+      "implicit": {
+        "text": "5타마다 연쇄 1회 더 (피해 25%) · 형태 보정 피해 -50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -50.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "bleed",
+          "pct": 25,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ],
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "saw_blade_t2",
+      "name": "벌채 톱칼",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 6.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.68
+        }
+      ],
+      "form": "saw_blade",
+      "tier": 2,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 수평",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 40,
+        "bash": 30,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "venom_slash",
+        "venom_split",
+        "cascade_mastery"
+      ],
+      "implicit": {
+        "text": "5타마다 연쇄 1회 더 (피해 30%) · 형태 보정 피해 -50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -50.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ],
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "saw_blade_t3",
+      "name": "이중 톱날",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 16.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.68
+        }
+      ],
+      "form": "saw_blade",
+      "tier": 3,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 수평",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 40,
+        "bash": 30,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "venom_slash",
+        "venom_split",
+        "cascade_mastery"
+      ],
+      "implicit": {
+        "text": "5타마다 연쇄 1회 더 (피해 35%) · 형태 보정 피해 -50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -50.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "bleed",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ],
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "saw_blade_t4",
+      "name": "악어 이빨 칼",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 22.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.68
+        }
+      ],
+      "form": "saw_blade",
+      "tier": 4,
+      "cartoonLength": 1.2,
+      "hold": "몸 앞 수평",
+      "hands": 1,
+      "mainsOverride": {
+        "rend": 40,
+        "bash": 30,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "venom_slash",
+        "venom_split",
+        "cascade_mastery"
+      ],
+      "implicit": {
+        "text": "2타마다 연쇄 1회 더 (피해 40%) · 형태 보정 피해 -50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -50.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "bleed",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ],
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "guard_blade_t1",
+      "name": "손보호 단도",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.26
+        }
+      ],
+      "form": "guard_blade",
+      "tier": 1,
+      "cartoonLength": 0.9,
+      "hold": "주먹 쥐듯 몸 가까이",
+      "hands": 1,
+      "mainsOverride": {
+        "shield_bash": 45,
+        "bash": 35,
+        "rend": 10,
+        "ember_slash": 10
+      },
+      "cardAffinity": [
+        "counter",
+        "iron_will",
+        "iron_skin",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "막기 성공 시 주변 적에게 튕김 1회 (피해 40%) · 형태 보정 피해 +100%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 100.0
+          }
+        ],
+        "mechanic": {
+          "on": "block",
+          "chance": 100,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard_blade_t2",
+      "name": "너클 마체테",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.26
+        }
+      ],
+      "form": "guard_blade",
+      "tier": 2,
+      "cartoonLength": 0.9,
+      "hold": "주먹 쥐듯 몸 가까이",
+      "hands": 1,
+      "mainsOverride": {
+        "shield_bash": 45,
+        "bash": 35,
+        "rend": 10,
+        "ember_slash": 10
+      },
+      "cardAffinity": [
+        "counter",
+        "iron_will",
+        "iron_skin",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "막기 성공 시 주변 적에게 튕김 1회 (피해 50%) · 형태 보정 피해 +100%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 100.0
+          }
+        ],
+        "mechanic": {
+          "on": "block",
+          "chance": 100,
+          "element": "physical",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard_blade_t3",
+      "name": "철갑 손칼",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.26
+        }
+      ],
+      "form": "guard_blade",
+      "tier": 3,
+      "cartoonLength": 0.9,
+      "hold": "주먹 쥐듯 몸 가까이",
+      "hands": 1,
+      "mainsOverride": {
+        "shield_bash": 45,
+        "bash": 35,
+        "rend": 10,
+        "ember_slash": 10
+      },
+      "cardAffinity": [
+        "counter",
+        "iron_will",
+        "iron_skin",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "막기 성공 시 주변 적에게 튕김 2회 (피해 60%) · 형태 보정 피해 +100%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 100.0
+          }
+        ],
+        "mechanic": {
+          "on": "block",
+          "chance": 100,
+          "element": "physical",
+          "pct": 60,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard_blade_t4",
+      "name": "스핑크스 발톱",
+      "slot": "weapon",
+      "weaponType": "machete",
+      "icon": "machete",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 29.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.26
+        }
+      ],
+      "form": "guard_blade",
+      "tier": 4,
+      "cartoonLength": 0.9,
+      "hold": "주먹 쥐듯 몸 가까이",
+      "hands": 1,
+      "mainsOverride": {
+        "shield_bash": 45,
+        "bash": 35,
+        "rend": 10,
+        "ember_slash": 10
+      },
+      "cardAffinity": [
+        "counter",
+        "iron_will",
+        "iron_skin",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "막기 성공 시 주변 적에게 튕김 2회 (피해 70%) · 기절 · 형태 보정 피해 +100%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 20
+          },
+          {
+            "stat": "damagePct",
+            "value": 100.0
+          }
+        ],
+        "mechanic": {
+          "on": "block",
+          "chance": 100,
+          "element": "physical",
+          "pct": 70,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 2
+            }
+          ]
+        }
+      }
     },
     {
       "id": "rusty_cleaver",
@@ -95,7 +1274,248 @@
           "stat": "attackSpeed",
           "value": 1.1
         }
-      ]
+      ],
+      "form": "wood_cleaver",
+      "tier": 1,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 얹음",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 40,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 15
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "fissure",
+        "tremor"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +8% (여럿을 베면 더 강하게) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 8
+          },
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wood_cleaver_t2",
+      "name": "벌목꾼의 벌목도",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.11
+        }
+      ],
+      "form": "wood_cleaver",
+      "tier": 2,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 얹음",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 40,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 15
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "fissure",
+        "tremor"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +10% (여럿을 베면 더 강하게) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wood_cleaver_t3",
+      "name": "정예 벌목도",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 29.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.11
+        }
+      ],
+      "form": "wood_cleaver",
+      "tier": 3,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 얹음",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 40,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 15
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "fissure",
+        "tremor"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +12% (여럿을 베면 더 강하게) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 12
+          },
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wood_cleaver_t4",
+      "name": "신전 벌목도",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 39.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.11
+        }
+      ],
+      "form": "wood_cleaver",
+      "tier": 4,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 얹음",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 40,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 15
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "fissure",
+        "tremor"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +16% (여럿을 베면 더 강하게) · 형태 보정 피해 +45%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 16
+          },
+          {
+            "stat": "damagePct",
+            "value": 45.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "great_cleaver_t1",
+      "name": "녹슨 문짝칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.83
+        }
+      ],
+      "form": "great_cleaver",
+      "tier": 1,
+      "cartoonLength": 1.8,
+      "hold": "어깨에 무겁게 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "gs_whirl": 40,
+        "cleave": 35,
+        "sweep": 15,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "powder_keg",
+        "chain_reaction"
+      ],
+      "implicit": {
+        "text": "무력화 +15% · 형태 보정 피해 -20%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 15
+          },
+          {
+            "stat": "damagePct",
+            "value": -20.0
+          }
+        ]
+      }
     },
     {
       "id": "great_cleaver",
@@ -119,7 +1539,892 @@
           "stat": "attackSpeed",
           "value": 1
         }
-      ]
+      ],
+      "form": "great_cleaver",
+      "tier": 2,
+      "cartoonLength": 1.8,
+      "hold": "어깨에 무겁게 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "gs_whirl": 40,
+        "cleave": 35,
+        "sweep": 15,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "powder_keg",
+        "chain_reaction"
+      ],
+      "implicit": {
+        "text": "무력화 +20% · 형태 보정 피해 -20%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 20
+          },
+          {
+            "stat": "damagePct",
+            "value": -20.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "great_cleaver_t3",
+      "name": "성벽 가르개",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 37.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.83
+        }
+      ],
+      "form": "great_cleaver",
+      "tier": 3,
+      "cartoonLength": 1.8,
+      "hold": "어깨에 무겁게 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "gs_whirl": 40,
+        "cleave": 35,
+        "sweep": 15,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "powder_keg",
+        "chain_reaction"
+      ],
+      "implicit": {
+        "text": "무력화 +25% · 형태 보정 피해 -20%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 25
+          },
+          {
+            "stat": "damagePct",
+            "value": -20.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "great_cleaver_t4",
+      "name": "오벨리스크 칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 25.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 50.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.83
+        }
+      ],
+      "form": "great_cleaver",
+      "tier": 4,
+      "cartoonLength": 1.8,
+      "hold": "어깨에 무겁게 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "gs_whirl": 40,
+        "cleave": 35,
+        "sweep": 15,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "powder_keg",
+        "chain_reaction"
+      ],
+      "implicit": {
+        "text": "무력화 +30% · 처치 시 시체 폭발 · 형태 보정 피해 -20%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 30
+          },
+          {
+            "stat": "damagePct",
+            "value": -20.0
+          }
+        ],
+        "mechanic": {
+          "on": "kill",
+          "chance": 100,
+          "element": "fire",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "detonate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "brush_hook_t1",
+      "name": "덤불칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.17
+        }
+      ],
+      "form": "brush_hook",
+      "tier": 1,
+      "cartoonLength": 1.4,
+      "hold": "몸 옆에 늘어뜨림",
+      "hands": 2,
+      "mainsOverride": {
+        "sweep": 40,
+        "cleave": 30,
+        "gs_whirl": 20,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "grave_pull",
+        "chain_hook",
+        "sand_whirl"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 주변 적을 당김 (1.0타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "expedition_cleaver",
+      "name": "탐험대 벌채도",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 12
+        },
+        {
+          "stat": "maxDamage",
+          "value": 22
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.95
+        }
+      ],
+      "form": "brush_hook",
+      "tier": 2,
+      "cartoonLength": 1.4,
+      "hold": "몸 옆에 늘어뜨림",
+      "hands": 2,
+      "mainsOverride": {
+        "sweep": 40,
+        "cleave": 30,
+        "gs_whirl": 20,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "grave_pull",
+        "chain_hook",
+        "sand_whirl"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 주변 적을 당김 (1.3타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.04
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "brush_hook_t3",
+      "name": "갈고리 벌채도",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 27.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.17
+        }
+      ],
+      "form": "brush_hook",
+      "tier": 3,
+      "cartoonLength": 1.4,
+      "hold": "몸 옆에 늘어뜨림",
+      "hands": 2,
+      "mainsOverride": {
+        "sweep": 40,
+        "cleave": 30,
+        "gs_whirl": 20,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "grave_pull",
+        "chain_hook",
+        "sand_whirl"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 주변 적을 당김 (1.6타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.2800000000000002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "brush_hook_t4",
+      "name": "덩굴신의 낫칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 37.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.17
+        }
+      ],
+      "form": "brush_hook",
+      "tier": 4,
+      "cartoonLength": 1.4,
+      "hold": "몸 옆에 늘어뜨림",
+      "hands": 2,
+      "mainsOverride": {
+        "sweep": 40,
+        "cleave": 30,
+        "gs_whirl": 20,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "grave_pull",
+        "chain_hook",
+        "sand_whirl"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 주변 적을 당김 (2.0타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stoker_blade_t1",
+      "name": "그을린 삽칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.06
+        }
+      ],
+      "form": "stoker_blade",
+      "tier": 1,
+      "cartoonLength": 1.4,
+      "hold": "삽처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 35,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 20
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "ember_cascade",
+        "ember_ricochet",
+        "ember_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 50.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stoker_blade_t2",
+      "name": "화부의 삽칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.06
+        }
+      ],
+      "form": "stoker_blade",
+      "tier": 2,
+      "cartoonLength": 1.4,
+      "hold": "삽처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 35,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 20
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "ember_cascade",
+        "ember_ricochet",
+        "ember_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 50.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stoker_blade_t3",
+      "name": "기관실 삽칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 29.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.06
+        }
+      ],
+      "form": "stoker_blade",
+      "tier": 3,
+      "cartoonLength": 1.4,
+      "hold": "삽처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 35,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 20
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "ember_cascade",
+        "ember_ricochet",
+        "ember_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 화상 + 불길 번짐 · 형태 보정 피해 +50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 50.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stoker_blade_t4",
+      "name": "라의 화로칼",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 39.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.06
+        }
+      ],
+      "form": "stoker_blade",
+      "tier": 4,
+      "cartoonLength": 1.4,
+      "hold": "삽처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "cleave": 35,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 20
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "ember_cascade",
+        "ember_ricochet",
+        "ember_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 25%: 화상 + 불길 번짐 2회 · 형태 보정 피해 +50%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 50.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 25,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "spread"
+            },
+            {
+              "mod": "spread"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "khopesh_t1",
+      "name": "낡은 케페시",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.22
+        }
+      ],
+      "form": "khopesh",
+      "tier": 1,
+      "cartoonLength": 1.1,
+      "hold": "한 손, 갈고리를 앞으로",
+      "hands": 1,
+      "mainsOverride": {
+        "blood_reap": 45,
+        "sweep": 25,
+        "cleave": 20,
+        "gs_whirl": 10
+      },
+      "cardAffinity": [
+        "blood_frenzy",
+        "berserker",
+        "lifesteal",
+        "curse_brand"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 쌓인 출혈 30% 즉시 터뜨림 · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "bleed",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "detonate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "khopesh_t2",
+      "name": "케페시",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.22
+        }
+      ],
+      "form": "khopesh",
+      "tier": 2,
+      "cartoonLength": 1.1,
+      "hold": "한 손, 갈고리를 앞으로",
+      "hands": 1,
+      "mainsOverride": {
+        "blood_reap": 45,
+        "sweep": 25,
+        "cleave": 20,
+        "gs_whirl": 10
+      },
+      "cardAffinity": [
+        "blood_frenzy",
+        "berserker",
+        "lifesteal",
+        "curse_brand"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 쌓인 출혈 40% 즉시 터뜨림 · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "bleed",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "detonate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "khopesh_t3",
+      "name": "근위대 케페시",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 27.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.22
+        }
+      ],
+      "form": "khopesh",
+      "tier": 3,
+      "cartoonLength": 1.1,
+      "hold": "한 손, 갈고리를 앞으로",
+      "hands": 1,
+      "mainsOverride": {
+        "blood_reap": 45,
+        "sweep": 25,
+        "cleave": 20,
+        "gs_whirl": 10
+      },
+      "cardAffinity": [
+        "blood_frenzy",
+        "berserker",
+        "lifesteal",
+        "curse_brand"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 쌓인 출혈 50% 즉시 터뜨림 · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "bleed",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "detonate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "khopesh_t4",
+      "name": "세트의 케페시",
+      "slot": "weapon",
+      "weaponType": "cleaver",
+      "icon": "cleaver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 36.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.22
+        }
+      ],
+      "form": "khopesh",
+      "tier": 4,
+      "cartoonLength": 1.1,
+      "hold": "한 손, 갈고리를 앞으로",
+      "hands": 1,
+      "mainsOverride": {
+        "blood_reap": 45,
+        "sweep": 25,
+        "cleave": 20,
+        "gs_whirl": 10
+      },
+      "cardAffinity": [
+        "blood_frenzy",
+        "berserker",
+        "lifesteal",
+        "curse_brand"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 쌓인 출혈 60% 즉시 터뜨림 · 처치 시 생명 +3 · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "lifeOnKill",
+            "value": 3
+          },
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "bleed",
+          "pct": 60,
+          "mods": [
+            {
+              "mod": "detonate"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "hand_pick",
@@ -143,7 +2448,260 @@
           "stat": "attackSpeed",
           "value": 1.1
         }
-      ]
+      ],
+      "form": "hand_pick",
+      "tier": 1,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 머리를 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "smash": 45,
+        "quake_line": 25,
+        "shockwave": 20,
+        "quake_slam": 10
+      },
+      "cardAffinity": [
+        "tremor",
+        "echo_mind",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3타마다 작은 충격파 (반경 1.2)",
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "earth",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.2
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "hand_pick_t2",
+      "name": "강철 손곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 17.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.3
+        }
+      ],
+      "form": "hand_pick",
+      "tier": 2,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 머리를 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "smash": 45,
+        "quake_line": 25,
+        "shockwave": 20,
+        "quake_slam": 10
+      },
+      "cardAffinity": [
+        "tremor",
+        "echo_mind",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3타마다 작은 충격파 (반경 1.4)",
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "earth",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.4
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "hand_pick_t3",
+      "name": "발굴 대장 손곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 24.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.3
+        }
+      ],
+      "form": "hand_pick",
+      "tier": 3,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 머리를 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "smash": 45,
+        "quake_line": 25,
+        "shockwave": 20,
+        "quake_slam": 10
+      },
+      "cardAffinity": [
+        "tremor",
+        "echo_mind",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3타마다 작은 충격파 (반경 1.6)",
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "earth",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.6
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "hand_pick_t4",
+      "name": "석공의 망치곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 16.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 32.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.3
+        }
+      ],
+      "form": "hand_pick",
+      "tier": 4,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 머리를 위로",
+      "hands": 1,
+      "mainsOverride": {
+        "smash": 45,
+        "quake_line": 25,
+        "shockwave": 20,
+        "quake_slam": 10
+      },
+      "cardAffinity": [
+        "tremor",
+        "echo_mind",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": "3타마다 작은 충격파 (반경 1.8)",
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "earth",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "spread",
+              "radius": 1.8
+            }
+          ],
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "expedition_pick_t1",
+      "name": "낡은 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "expedition_pick",
+      "tier": 1,
+      "cartoonLength": 1.2,
+      "hold": "어깨 뒤로 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 35,
+        "quake_line": 25,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "sand_whirl",
+        "iron_skin"
+      ],
+      "implicit": {
+        "text": "발굴 운 +20% · 차지 속도 +10%",
+        "stats": [
+          {
+            "stat": "digLuckPct",
+            "value": 20
+          },
+          {
+            "stat": "chargeSpeedPct",
+            "value": 10
+          }
+        ]
+      }
     },
     {
       "id": "dig_pickaxe",
@@ -167,7 +2725,202 @@
           "stat": "attackSpeed",
           "value": 1
         }
-      ]
+      ],
+      "form": "expedition_pick",
+      "tier": 2,
+      "cartoonLength": 1.2,
+      "hold": "어깨 뒤로 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 35,
+        "quake_line": 25,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "sand_whirl",
+        "iron_skin"
+      ],
+      "implicit": {
+        "text": "발굴 운 +30% · 차지 속도 +15%",
+        "stats": [
+          {
+            "stat": "digLuckPct",
+            "value": 30
+          },
+          {
+            "stat": "chargeSpeedPct",
+            "value": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "expedition_pick_t3",
+      "name": "정예 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 30.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "expedition_pick",
+      "tier": 3,
+      "cartoonLength": 1.2,
+      "hold": "어깨 뒤로 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 35,
+        "quake_line": 25,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "sand_whirl",
+        "iron_skin"
+      ],
+      "implicit": {
+        "text": "발굴 운 +40% · 차지 속도 +20%",
+        "stats": [
+          {
+            "stat": "digLuckPct",
+            "value": 40
+          },
+          {
+            "stat": "chargeSpeedPct",
+            "value": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "expedition_pick_t4",
+      "name": "왕묘 발굴 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 20.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 41.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "expedition_pick",
+      "tier": 4,
+      "cartoonLength": 1.2,
+      "hold": "어깨 뒤로 걸침",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 35,
+        "quake_line": 25,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "sand_whirl",
+        "iron_skin"
+      ],
+      "implicit": {
+        "text": "발굴 운 +50% · 차지 속도 +25%",
+        "stats": [
+          {
+            "stat": "digLuckPct",
+            "value": 50
+          },
+          {
+            "stat": "chargeSpeedPct",
+            "value": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "great_pick_t1",
+      "name": "바위 깨는 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 20.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.75
+        }
+      ],
+      "form": "great_pick",
+      "tier": 1,
+      "cartoonLength": 1.8,
+      "hold": "머리를 등 뒤로 크게",
+      "hands": 2,
+      "mainsOverride": {
+        "quake_slam": 40,
+        "shockwave": 30,
+        "smash": 20,
+        "quake_line": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "ice_crush",
+        "seismic_charge"
+      ],
+      "implicit": {
+        "text": "주력 적중 35%: 지진 메아리 1회 (피해 30%) · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 35,
+          "element": "earth",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "echo"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "great_pickaxe",
@@ -191,7 +2944,627 @@
           "stat": "attackSpeed",
           "value": 0.9
         }
-      ]
+      ],
+      "form": "great_pick",
+      "tier": 2,
+      "cartoonLength": 1.8,
+      "hold": "머리를 등 뒤로 크게",
+      "hands": 2,
+      "mainsOverride": {
+        "quake_slam": 40,
+        "shockwave": 30,
+        "smash": 20,
+        "quake_line": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "ice_crush",
+        "seismic_charge"
+      ],
+      "implicit": {
+        "text": "주력 적중 35%: 지진 메아리 1회 (피해 40%) · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 35,
+          "element": "earth",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "echo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "great_pick_t3",
+      "name": "암반 파쇄기",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 20.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 40.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.75
+        }
+      ],
+      "form": "great_pick",
+      "tier": 3,
+      "cartoonLength": 1.8,
+      "hold": "머리를 등 뒤로 크게",
+      "hands": 2,
+      "mainsOverride": {
+        "quake_slam": 40,
+        "shockwave": 30,
+        "smash": 20,
+        "quake_line": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "ice_crush",
+        "seismic_charge"
+      ],
+      "implicit": {
+        "text": "주력 적중 35%: 지진 메아리 1회 (피해 50%) · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 35,
+          "element": "earth",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "echo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "great_pick_t4",
+      "name": "피라미드 쐐기",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 26.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 54.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.75
+        }
+      ],
+      "form": "great_pick",
+      "tier": 4,
+      "cartoonLength": 1.8,
+      "hold": "머리를 등 뒤로 크게",
+      "hands": 2,
+      "mainsOverride": {
+        "quake_slam": 40,
+        "shockwave": 30,
+        "smash": 20,
+        "quake_line": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "ice_crush",
+        "seismic_charge"
+      ],
+      "implicit": {
+        "text": "주력 적중 35%: 지진 메아리 1회 (피해 60%) · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 35,
+          "element": "earth",
+          "pct": 60,
+          "mods": [
+            {
+              "mod": "echo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mining_pick_t1",
+      "name": "갱도 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "mining_pick",
+      "tier": 1,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 걸치고 랜턴이 흔들림",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "shockwave": 30,
+        "quake_line": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "sun_strike",
+        "sentry_lantern",
+        "mana_tide"
+      ],
+      "implicit": {
+        "text": "빛 피해 +3% · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "lightDamagePct",
+            "value": 3
+          },
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mining_pick",
+      "name": "광산용 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 0.95
+        }
+      ],
+      "form": "mining_pick",
+      "tier": 2,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 걸치고 랜턴이 흔들림",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "shockwave": 30,
+        "quake_line": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "sun_strike",
+        "sentry_lantern",
+        "mana_tide"
+      ],
+      "implicit": {
+        "text": "빛 피해 +6% · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "lightDamagePct",
+            "value": 6
+          },
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mining_pick_t3",
+      "name": "탄광 감독 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 30.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "mining_pick",
+      "tier": 3,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 걸치고 랜턴이 흔들림",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "shockwave": 30,
+        "quake_line": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "sun_strike",
+        "sentry_lantern",
+        "mana_tide"
+      ],
+      "implicit": {
+        "text": "빛 피해 +10% · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "lightDamagePct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mining_pick_t4",
+      "name": "지하왕국 곡괭이",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 20.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 41.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "mining_pick",
+      "tier": 4,
+      "cartoonLength": 1.3,
+      "hold": "어깨에 걸치고 랜턴이 흔들림",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "shockwave": 30,
+        "quake_line": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "sun_strike",
+        "sentry_lantern",
+        "mana_tide"
+      ],
+      "implicit": {
+        "text": "빛 피해 +15% · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "lightDamagePct",
+            "value": 15
+          },
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rock_drill_t1",
+      "name": "수동 착암 정",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.05
+        }
+      ],
+      "form": "rock_drill",
+      "tier": 1,
+      "cartoonLength": 1.4,
+      "hold": "두 손으로 앞에 수평",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "quake_line": 30,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "tesla_coil",
+        "overcharge",
+        "static_field",
+        "storm_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 10%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 10,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rock_drill_t2",
+      "name": "증기 착암기",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.05
+        }
+      ],
+      "form": "rock_drill",
+      "tier": 2,
+      "cartoonLength": 1.4,
+      "hold": "두 손으로 앞에 수평",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "quake_line": 30,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "tesla_coil",
+        "overcharge",
+        "static_field",
+        "storm_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rock_drill_t3",
+      "name": "전동 착암기",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 29.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.05
+        }
+      ],
+      "form": "rock_drill",
+      "tier": 3,
+      "cartoonLength": 1.4,
+      "hold": "두 손으로 앞에 수평",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "quake_line": 30,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "tesla_coil",
+        "overcharge",
+        "static_field",
+        "storm_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 감전 + 체인 1회 · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rock_drill_t4",
+      "name": "테슬라 착암기",
+      "slot": "weapon",
+      "weaponType": "pickaxe",
+      "icon": "pickaxe",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 39.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.05
+        }
+      ],
+      "form": "rock_drill",
+      "tier": 4,
+      "cartoonLength": 1.4,
+      "hold": "두 손으로 앞에 수평",
+      "hands": 2,
+      "mainsOverride": {
+        "smash": 30,
+        "quake_line": 30,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "tesla_coil",
+        "overcharge",
+        "static_field",
+        "storm_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 25%: 감전 + 체인 2회 · 형태 보정 피해 -5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 25,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 2
+            }
+          ]
+        }
+      }
     },
     {
       "id": "crowbar",
@@ -215,7 +3588,264 @@
           "stat": "attackSpeed",
           "value": 1.3
         }
-      ]
+      ],
+      "form": "crowbar",
+      "tier": 1,
+      "cartoonLength": 1.3,
+      "hold": "한 손으로 질질 끔, 끝이 바닥 가까이",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 45,
+        "pierce": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "charge",
+        "counter",
+        "rush"
+      ],
+      "implicit": {
+        "text": "무력화 +5% · 발굴 운 +10% · 형태 보정 피해 +35%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 5
+          },
+          {
+            "stat": "digLuckPct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowbar_t2",
+      "name": "강철 지렛대",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "crowbar",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "crowbar",
+      "tier": 2,
+      "cartoonLength": 1.3,
+      "hold": "한 손으로 질질 끔, 끝이 바닥 가까이",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 45,
+        "pierce": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "charge",
+        "counter",
+        "rush"
+      ],
+      "implicit": {
+        "text": "무력화 +8% · 발굴 운 +10% · 형태 보정 피해 +35%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 8
+          },
+          {
+            "stat": "digLuckPct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowbar_t3",
+      "name": "금고털이 지렛대",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "crowbar",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 25.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "crowbar",
+      "tier": 3,
+      "cartoonLength": 1.3,
+      "hold": "한 손으로 질질 끔, 끝이 바닥 가까이",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 45,
+        "pierce": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "charge",
+        "counter",
+        "rush"
+      ],
+      "implicit": {
+        "text": "무력화 +11% · 발굴 운 +10% · 형태 보정 피해 +35%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 11
+          },
+          {
+            "stat": "digLuckPct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowbar_t4",
+      "name": "석관 여는 지렛대",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "crowbar",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 17.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 34.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "crowbar",
+      "tier": 4,
+      "cartoonLength": 1.3,
+      "hold": "한 손으로 질질 끔, 끝이 바닥 가까이",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 45,
+        "pierce": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "charge",
+        "counter",
+        "rush"
+      ],
+      "implicit": {
+        "text": "무력화 +15% · 발굴 운 +10% · 형태 보정 피해 +35%",
+        "stats": [
+          {
+            "stat": "staggerPct",
+            "value": 15
+          },
+          {
+            "stat": "digLuckPct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "harpoon_t1",
+      "name": "낡은 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 6.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.24
+        }
+      ],
+      "form": "harpoon",
+      "tier": 1,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로, 두 손 벌림",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 40,
+        "triple_thrust": 30,
+        "spear_sweep": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "chain_hook",
+        "chain_spear",
+        "rush"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +6% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 6
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
     },
     {
       "id": "harpoon",
@@ -239,7 +3869,203 @@
           "stat": "attackSpeed",
           "value": 1.2
         }
-      ]
+      ],
+      "form": "harpoon",
+      "tier": 2,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로, 두 손 벌림",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 40,
+        "triple_thrust": 30,
+        "spear_sweep": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "chain_hook",
+        "chain_spear",
+        "rush"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +8% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 8
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "harpoon_t3",
+      "name": "정예 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 23.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.24
+        }
+      ],
+      "form": "harpoon",
+      "tier": 3,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로, 두 손 벌림",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 40,
+        "triple_thrust": 30,
+        "spear_sweep": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "chain_hook",
+        "chain_spear",
+        "rush"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +10% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "harpoon_t4",
+      "name": "나일 사냥 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 31.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.24
+        }
+      ],
+      "form": "harpoon",
+      "tier": 4,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로, 두 손 벌림",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 40,
+        "triple_thrust": 30,
+        "spear_sweep": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "chain_hook",
+        "chain_spear",
+        "rush"
+      ],
+      "implicit": {
+        "text": "근접 스킬 피해 +12% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 12
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "whaling_harpoon_t1",
+      "name": "녹슨 포경 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "whaling_harpoon",
+      "tier": 1,
+      "cartoonLength": 1.8,
+      "hold": "어깨 위로 들고 던질 듯",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 45,
+        "spear_sweep": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "chain_spear",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 20%) · 형태 보정 피해 +20%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 20.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "tether",
+              "n": 2
+            }
+          ]
+        }
+      }
     },
     {
       "id": "whaling_harpoon",
@@ -263,7 +4089,721 @@
           "stat": "attackSpeed",
           "value": 1.05
         }
-      ]
+      ],
+      "form": "whaling_harpoon",
+      "tier": 2,
+      "cartoonLength": 1.8,
+      "hold": "어깨 위로 들고 던질 듯",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 45,
+        "spear_sweep": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "chain_spear",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 25%) · 형태 보정 피해 +20%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 20.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 25,
+          "mods": [
+            {
+              "mod": "tether",
+              "n": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "whaling_harpoon_t3",
+      "name": "포경선장의 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 28.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "whaling_harpoon",
+      "tier": 3,
+      "cartoonLength": 1.8,
+      "hold": "어깨 위로 들고 던질 듯",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 45,
+        "spear_sweep": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "chain_spear",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 30%) · 형태 보정 피해 +20%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 20.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "tether",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "whaling_harpoon_t4",
+      "name": "리바이어던 작살",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 4,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 38.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.0
+        }
+      ],
+      "form": "whaling_harpoon",
+      "tier": 4,
+      "cartoonLength": 1.8,
+      "hold": "어깨 위로 들고 던질 듯",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce": 45,
+        "spear_sweep": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "chain_spear",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 35%) · 형태 보정 피해 +20%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 20.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 35,
+          "mods": [
+            {
+              "mod": "tether",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "boat_hook_t1",
+      "name": "낡은 갈고리 장대",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "boat_hook",
+      "tier": 1,
+      "cartoonLength": 1.6,
+      "hold": "장대를 비스듬히 세움",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 35,
+        "pierce": 30,
+        "triple_thrust": 25,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "tidal_wave",
+        "rain_bolt",
+        "frost_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 당기기 (1.2타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 0.96
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "boat_hook",
+      "name": "갈고리 장대",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9
+        },
+        {
+          "stat": "maxDamage",
+          "value": 17
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.15
+        }
+      ],
+      "form": "boat_hook",
+      "tier": 2,
+      "cartoonLength": 1.6,
+      "hold": "장대를 비스듬히 세움",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 35,
+        "pierce": 30,
+        "triple_thrust": 25,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "tidal_wave",
+        "rain_bolt",
+        "frost_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 당기기 (1.5타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.2000000000000002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "boat_hook_t3",
+      "name": "항만 갈고리",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "boat_hook",
+      "tier": 3,
+      "cartoonLength": 1.6,
+      "hold": "장대를 비스듬히 세움",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 35,
+        "pierce": 30,
+        "triple_thrust": 25,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "tidal_wave",
+        "rain_bolt",
+        "frost_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 당기기 (1.8타일) · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.4400000000000002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "boat_hook_t4",
+      "name": "나일 뱃사공 갈고리",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 29.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "boat_hook",
+      "tier": 4,
+      "cartoonLength": 1.6,
+      "hold": "장대를 비스듬히 세움",
+      "hands": 2,
+      "mainsOverride": {
+        "spear_sweep": 35,
+        "pierce": 30,
+        "triple_thrust": 25,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "tidal_wave",
+        "rain_bolt",
+        "frost_web"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 당기기 (2.2타일) · 젖음 · 형태 보정 피해 -25%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -25.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "water",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "pull",
+              "force": 1.7600000000000002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trident_t1",
+      "name": "어부의 삼지창",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "trident",
+      "tier": 1,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "venom_spear": 45,
+        "triple_thrust": 30,
+        "pierce": 15,
+        "spear_sweep": 10
+      },
+      "cardAffinity": [
+        "venom_split",
+        "poison_dart",
+        "scarab_familiar",
+        "venom_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 30%) · 형태 보정 피해 -40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -40.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "poison",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "split",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trident_t2",
+      "name": "늪지 삼지창",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 16.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "trident",
+      "tier": 2,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "venom_spear": 45,
+        "triple_thrust": 30,
+        "pierce": 15,
+        "spear_sweep": 10
+      },
+      "cardAffinity": [
+        "venom_split",
+        "poison_dart",
+        "scarab_familiar",
+        "venom_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 40%) · 형태 보정 피해 -40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -40.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "poison",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "split",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trident_t3",
+      "name": "독사냥 삼지창",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 11.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 22.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "trident",
+      "tier": 3,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "venom_spear": 45,
+        "triple_thrust": 30,
+        "pierce": 15,
+        "spear_sweep": 10
+      },
+      "cardAffinity": [
+        "venom_split",
+        "poison_dart",
+        "scarab_familiar",
+        "venom_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 50%) · 형태 보정 피해 -40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -40.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "poison",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "split",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trident_t4",
+      "name": "소베크의 삼지창",
+      "slot": "weapon",
+      "weaponType": "harpoon",
+      "icon": "harpoon",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 30.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.31
+        }
+      ],
+      "form": "trident",
+      "tier": 4,
+      "cartoonLength": 1.5,
+      "hold": "창처럼 앞으로",
+      "hands": 2,
+      "mainsOverride": {
+        "venom_spear": 45,
+        "triple_thrust": 30,
+        "pierce": 15,
+        "spear_sweep": 10
+      },
+      "cardAffinity": [
+        "venom_split",
+        "poison_dart",
+        "scarab_familiar",
+        "venom_expert"
+      ],
+      "implicit": {
+        "text": "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 60%) · 형태 보정 피해 -40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -40.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 15,
+          "element": "poison",
+          "pct": 60,
+          "mods": [
+            {
+              "mod": "split",
+              "n": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "revolver_t1",
+      "name": "낡은 리볼버",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 3.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.76
+        }
+      ],
+      "form": "revolver",
+      "tier": 1,
+      "cartoonLength": 0.9,
+      "hold": "한 손으로 앞을 겨눔",
+      "hands": 1,
+      "mainsOverride": {
+        "rapid_shot": 50,
+        "pierce_arrow": 20,
+        "spread_shot": 15,
+        "frost_shot": 15
+      },
+      "cardAffinity": [
+        "trigger_habit",
+        "roll_reload",
+        "ricochet_shot"
+      ],
+      "implicit": {
+        "text": "6발째마다 같은 적에게 한 발 더 (피해 20%) · 형태 보정 피해 +40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 40.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 20,
+          "mods": [
+            {
+              "mod": "echo",
+              "mul": 100,
+              "delay": 0.12
+            }
+          ],
+          "n": 6
+        }
+      }
     },
     {
       "id": "six_shooter",
@@ -287,7 +4827,225 @@
           "stat": "attackSpeed",
           "value": 1.5
         }
-      ]
+      ],
+      "form": "revolver",
+      "tier": 2,
+      "cartoonLength": 0.9,
+      "hold": "한 손으로 앞을 겨눔",
+      "hands": 1,
+      "mainsOverride": {
+        "rapid_shot": 50,
+        "pierce_arrow": 20,
+        "spread_shot": 15,
+        "frost_shot": 15
+      },
+      "cardAffinity": [
+        "trigger_habit",
+        "roll_reload",
+        "ricochet_shot"
+      ],
+      "implicit": {
+        "text": "6발째마다 같은 적에게 한 발 더 (피해 30%) · 형태 보정 피해 +40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 40.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "echo",
+              "mul": 100,
+              "delay": 0.12
+            }
+          ],
+          "n": 6
+        }
+      }
+    },
+    {
+      "id": "revolver_t3",
+      "name": "보안관 리볼버",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 6.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 13.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.76
+        }
+      ],
+      "form": "revolver",
+      "tier": 3,
+      "cartoonLength": 0.9,
+      "hold": "한 손으로 앞을 겨눔",
+      "hands": 1,
+      "mainsOverride": {
+        "rapid_shot": 50,
+        "pierce_arrow": 20,
+        "spread_shot": 15,
+        "frost_shot": 15
+      },
+      "cardAffinity": [
+        "trigger_habit",
+        "roll_reload",
+        "ricochet_shot"
+      ],
+      "implicit": {
+        "text": "6발째마다 같은 적에게 한 발 더 (피해 40%) · 형태 보정 피해 +40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 40.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "echo",
+              "mul": 100,
+              "delay": 0.12
+            }
+          ],
+          "n": 6
+        }
+      }
+    },
+    {
+      "id": "revolver_t4",
+      "name": "황금 탄창 리볼버",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.76
+        }
+      ],
+      "form": "revolver",
+      "tier": 4,
+      "cartoonLength": 0.9,
+      "hold": "한 손으로 앞을 겨눔",
+      "hands": 1,
+      "mainsOverride": {
+        "rapid_shot": 50,
+        "pierce_arrow": 20,
+        "spread_shot": 15,
+        "frost_shot": 15
+      },
+      "cardAffinity": [
+        "trigger_habit",
+        "roll_reload",
+        "ricochet_shot"
+      ],
+      "implicit": {
+        "text": "6발째마다 같은 적에게 한 발 더 (피해 50%) · 형태 보정 피해 +40%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 40.0
+          }
+        ],
+        "mechanic": {
+          "on": "nth",
+          "chance": 100,
+          "element": "physical",
+          "pct": 50,
+          "mods": [
+            {
+              "mod": "echo",
+              "mul": 100,
+              "delay": 0.12
+            }
+          ],
+          "n": 6
+        }
+      }
+    },
+    {
+      "id": "rifle_t1",
+      "name": "낡은 사냥총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "rifle",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "rifle",
+      "tier": 1,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 앞손은 총열 아래",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce_arrow": 45,
+        "rapid_shot": 25,
+        "frost_shot": 15,
+        "spread_shot": 15
+      },
+      "cardAffinity": [
+        "mark",
+        "marksman",
+        "static_lance"
+      ],
+      "implicit": {
+        "text": "원거리 스킬 피해 +10% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "rangedSkillDamagePct",
+            "value": 10
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
     },
     {
       "id": "lever_rifle",
@@ -311,7 +5069,191 @@
           "stat": "attackSpeed",
           "value": 1.35
         }
-      ]
+      ],
+      "form": "rifle",
+      "tier": 2,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 앞손은 총열 아래",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce_arrow": 45,
+        "rapid_shot": 25,
+        "frost_shot": 15,
+        "spread_shot": 15
+      },
+      "cardAffinity": [
+        "mark",
+        "marksman",
+        "static_lance"
+      ],
+      "implicit": {
+        "text": "원거리 스킬 피해 +15% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "rangedSkillDamagePct",
+            "value": 15
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rifle_t3",
+      "name": "사냥꾼 소총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "rifle",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 18.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "rifle",
+      "tier": 3,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 앞손은 총열 아래",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce_arrow": 45,
+        "rapid_shot": 25,
+        "frost_shot": 15,
+        "spread_shot": 15
+      },
+      "cardAffinity": [
+        "mark",
+        "marksman",
+        "static_lance"
+      ],
+      "implicit": {
+        "text": "원거리 스킬 피해 +20% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "rangedSkillDamagePct",
+            "value": 20
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rifle_t4",
+      "name": "사막의 저격총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "rifle",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 25.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.18
+        }
+      ],
+      "form": "rifle",
+      "tier": 4,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 앞손은 총열 아래",
+      "hands": 2,
+      "mainsOverride": {
+        "pierce_arrow": 45,
+        "rapid_shot": 25,
+        "frost_shot": 15,
+        "spread_shot": 15
+      },
+      "cardAffinity": [
+        "mark",
+        "marksman",
+        "static_lance"
+      ],
+      "implicit": {
+        "text": "원거리 스킬 피해 +25% · 형태 보정 피해 +30%",
+        "stats": [
+          {
+            "stat": "rangedSkillDamagePct",
+            "value": 25
+          },
+          {
+            "stat": "damagePct",
+            "value": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "shotgun_t1",
+      "name": "톱질한 엽총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "shotgun",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 4.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.25
+        }
+      ],
+      "form": "shotgun",
+      "tier": 1,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 허리 높이",
+      "hands": 2,
+      "mainsOverride": {
+        "spread_shot": 50,
+        "rapid_shot": 20,
+        "frost_shot": 15,
+        "pierce_arrow": 15
+      },
+      "cardAffinity": [
+        "frost_volley",
+        "incendiary_round",
+        "disengage"
+      ],
+      "implicit": {
+        "text": "밀쳐내기 +15%",
+        "stats": [
+          {
+            "stat": "kickPushPct",
+            "value": 15
+          }
+        ]
+      }
     },
     {
       "id": "double_shotgun",
@@ -335,7 +5277,666 @@
           "stat": "attackSpeed",
           "value": 1.2
         }
-      ]
+      ],
+      "form": "shotgun",
+      "tier": 2,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 허리 높이",
+      "hands": 2,
+      "mainsOverride": {
+        "spread_shot": 50,
+        "rapid_shot": 20,
+        "frost_shot": 15,
+        "pierce_arrow": 15
+      },
+      "cardAffinity": [
+        "frost_volley",
+        "incendiary_round",
+        "disengage"
+      ],
+      "implicit": {
+        "text": "밀쳐내기 +20% · 주력 적중 25%: 튕김 1회",
+        "stats": [
+          {
+            "stat": "kickPushPct",
+            "value": 20
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 25,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shotgun_t3",
+      "name": "코끼리 엽총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "shotgun",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 17.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.25
+        }
+      ],
+      "form": "shotgun",
+      "tier": 3,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 허리 높이",
+      "hands": 2,
+      "mainsOverride": {
+        "spread_shot": 50,
+        "rapid_shot": 20,
+        "frost_shot": 15,
+        "pierce_arrow": 15
+      },
+      "cardAffinity": [
+        "frost_volley",
+        "incendiary_round",
+        "disengage"
+      ],
+      "implicit": {
+        "text": "밀쳐내기 +25% · 주력 적중 25%: 튕김 1회",
+        "stats": [
+          {
+            "stat": "kickPushPct",
+            "value": 25
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 25,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shotgun_t4",
+      "name": "나팔 총구 엽총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "shotgun",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 12.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 24.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.25
+        }
+      ],
+      "form": "shotgun",
+      "tier": 4,
+      "cartoonLength": 1.5,
+      "hold": "두 손, 허리 높이",
+      "hands": 2,
+      "mainsOverride": {
+        "spread_shot": 50,
+        "rapid_shot": 20,
+        "frost_shot": 15,
+        "pierce_arrow": 15
+      },
+      "cardAffinity": [
+        "frost_volley",
+        "incendiary_round",
+        "disengage"
+      ],
+      "implicit": {
+        "text": "밀쳐내기 +30% · 주력 적중 25%: 튕김 2회",
+        "stats": [
+          {
+            "stat": "kickPushPct",
+            "value": 30
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 25,
+          "element": "physical",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "bounce",
+              "n": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "flare_gun_t1",
+      "name": "낡은 신호총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 1,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 4.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.4
+        }
+      ],
+      "form": "flare_gun",
+      "tier": 1,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 하늘 쪽으로 살짝",
+      "hands": 1,
+      "mainsOverride": {
+        "spread_shot": 30,
+        "pierce_arrow": 25,
+        "rapid_shot": 25,
+        "frost_shot": 20
+      },
+      "cardAffinity": [
+        "flare_shot",
+        "incendiary_round",
+        "explosive_arrow",
+        "ember_ricochet"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 작은 화염 폭발 (반경 0.8) · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "detonate",
+              "radius": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "flare_pistol",
+      "name": "신호탄 권총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5
+        },
+        {
+          "stat": "maxDamage",
+          "value": 11
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.45
+        },
+        {
+          "stat": "fireDamage",
+          "value": 3
+        }
+      ],
+      "form": "flare_gun",
+      "tier": 2,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 하늘 쪽으로 살짝",
+      "hands": 1,
+      "mainsOverride": {
+        "spread_shot": 30,
+        "pierce_arrow": 25,
+        "rapid_shot": 25,
+        "frost_shot": 20
+      },
+      "cardAffinity": [
+        "flare_shot",
+        "incendiary_round",
+        "explosive_arrow",
+        "ember_ricochet"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.0) · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "detonate",
+              "radius": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "flare_gun_t3",
+      "name": "해군 신호총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 8.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 15.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.4
+        }
+      ],
+      "form": "flare_gun",
+      "tier": 3,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 하늘 쪽으로 살짝",
+      "hands": 1,
+      "mainsOverride": {
+        "spread_shot": 30,
+        "pierce_arrow": 25,
+        "rapid_shot": 25,
+        "frost_shot": 20
+      },
+      "cardAffinity": [
+        "flare_shot",
+        "incendiary_round",
+        "explosive_arrow",
+        "ember_ricochet"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.2) · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "detonate",
+              "radius": 1.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "flare_gun_t4",
+      "name": "라의 신호총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 1,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 21.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.4
+        }
+      ],
+      "form": "flare_gun",
+      "tier": 4,
+      "cartoonLength": 0.9,
+      "hold": "한 손, 하늘 쪽으로 살짝",
+      "hands": 1,
+      "mainsOverride": {
+        "spread_shot": 30,
+        "pierce_arrow": 25,
+        "rapid_shot": 25,
+        "frost_shot": 20
+      },
+      "cardAffinity": [
+        "flare_shot",
+        "incendiary_round",
+        "explosive_arrow",
+        "ember_ricochet"
+      ],
+      "implicit": {
+        "text": "주력 적중 20%: 작은 화염 폭발 (반경 1.5) · 형태 보정 피해 -30%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": -30.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 20,
+          "element": "fire",
+          "pct": 30,
+          "mods": [
+            {
+              "mod": "detonate",
+              "radius": 1.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arc_gun_t1",
+      "name": "전기 실험 권총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 2,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 4.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.54
+        }
+      ],
+      "form": "arc_gun",
+      "tier": 1,
+      "cartoonLength": 1.2,
+      "hold": "두 손, 코일이 빛남",
+      "hands": 2,
+      "mainsOverride": {
+        "rapid_shot": 30,
+        "pierce_arrow": 30,
+        "frost_shot": 20,
+        "spread_shot": 20
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "arc_lash",
+        "ball_lightning",
+        "storm_call"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 감전 체인 1회 · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arc_gun_t2",
+      "name": "방전총",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 3,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 5.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 10.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.54
+        }
+      ],
+      "form": "arc_gun",
+      "tier": 2,
+      "cartoonLength": 1.2,
+      "hold": "두 손, 코일이 빛남",
+      "hands": 2,
+      "mainsOverride": {
+        "rapid_shot": 30,
+        "pierce_arrow": 30,
+        "frost_shot": 20,
+        "spread_shot": 20
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "arc_lash",
+        "ball_lightning",
+        "storm_call"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 감전 체인 1회 · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arc_gun_t3",
+      "name": "아크 방사기",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 4,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 7.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 14.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.54
+        }
+      ],
+      "form": "arc_gun",
+      "tier": 3,
+      "cartoonLength": 1.2,
+      "hold": "두 손, 코일이 빛남",
+      "hands": 2,
+      "mainsOverride": {
+        "rapid_shot": 30,
+        "pierce_arrow": 30,
+        "frost_shot": 20,
+        "spread_shot": 20
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "arc_lash",
+        "ball_lightning",
+        "storm_call"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 감전 체인 2회 · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arc_gun_t4",
+      "name": "번개신의 방사기",
+      "slot": "weapon",
+      "weaponType": "firearm",
+      "icon": "revolver",
+      "w": 2,
+      "h": 3,
+      "maxSockets": 5,
+      "stats": [
+        {
+          "stat": "minDamage",
+          "value": 9.0
+        },
+        {
+          "stat": "maxDamage",
+          "value": 19.0
+        },
+        {
+          "stat": "attackSpeed",
+          "value": 1.54
+        }
+      ],
+      "form": "arc_gun",
+      "tier": 4,
+      "cartoonLength": 1.2,
+      "hold": "두 손, 코일이 빛남",
+      "hands": 2,
+      "mainsOverride": {
+        "rapid_shot": 30,
+        "pierce_arrow": 30,
+        "frost_shot": 20,
+        "spread_shot": 20
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "arc_lash",
+        "ball_lightning",
+        "storm_call"
+      ],
+      "implicit": {
+        "text": "주력 적중 30%: 감전 체인 3회 · 형태 보정 피해 +5%",
+        "stats": [
+          {
+            "stat": "damagePct",
+            "value": 5.0
+          }
+        ],
+        "mechanic": {
+          "on": "main",
+          "chance": 30,
+          "element": "lightning",
+          "pct": 40,
+          "mods": [
+            {
+              "mod": "chain",
+              "n": 3
+            }
+          ]
+        }
+      }
     },
     {
       "id": "miners_cap",
@@ -545,130 +6146,6 @@
         {
           "stat": "attackSpeedPct",
           "value": -3
-        }
-      ]
-    },
-    {
-      "id": "kukri",
-      "name": "쿠크리",
-      "slot": "weapon",
-      "weaponType": "machete",
-      "icon": "machete",
-      "w": 1,
-      "h": 3,
-      "maxSockets": 3,
-      "stats": [
-        {
-          "stat": "minDamage",
-          "value": 7
-        },
-        {
-          "stat": "maxDamage",
-          "value": 13
-        },
-        {
-          "stat": "attackSpeed",
-          "value": 1.45
-        }
-      ]
-    },
-    {
-      "id": "expedition_cleaver",
-      "name": "탐험대 벌채도",
-      "slot": "weapon",
-      "weaponType": "cleaver",
-      "icon": "cleaver",
-      "w": 2,
-      "h": 3,
-      "maxSockets": 5,
-      "stats": [
-        {
-          "stat": "minDamage",
-          "value": 12
-        },
-        {
-          "stat": "maxDamage",
-          "value": 22
-        },
-        {
-          "stat": "attackSpeed",
-          "value": 0.95
-        }
-      ]
-    },
-    {
-      "id": "mining_pick",
-      "name": "광산용 곡괭이",
-      "slot": "weapon",
-      "weaponType": "pickaxe",
-      "icon": "pickaxe",
-      "w": 2,
-      "h": 3,
-      "maxSockets": 4,
-      "stats": [
-        {
-          "stat": "minDamage",
-          "value": 11
-        },
-        {
-          "stat": "maxDamage",
-          "value": 21
-        },
-        {
-          "stat": "attackSpeed",
-          "value": 0.95
-        }
-      ]
-    },
-    {
-      "id": "boat_hook",
-      "name": "갈고리 장대",
-      "slot": "weapon",
-      "weaponType": "harpoon",
-      "icon": "harpoon",
-      "w": 2,
-      "h": 3,
-      "maxSockets": 4,
-      "stats": [
-        {
-          "stat": "minDamage",
-          "value": 9
-        },
-        {
-          "stat": "maxDamage",
-          "value": 17
-        },
-        {
-          "stat": "attackSpeed",
-          "value": 1.15
-        }
-      ]
-    },
-    {
-      "id": "flare_pistol",
-      "name": "신호탄 권총",
-      "slot": "weapon",
-      "weaponType": "firearm",
-      "icon": "revolver",
-      "w": 1,
-      "h": 3,
-      "maxSockets": 3,
-      "stats": [
-        {
-          "stat": "minDamage",
-          "value": 5
-        },
-        {
-          "stat": "maxDamage",
-          "value": 11
-        },
-        {
-          "stat": "attackSpeed",
-          "value": 1.45
-        },
-        {
-          "stat": "fireDamage",
-          "value": 3
         }
       ]
     },

@@ -1,0 +1,15 @@
+{
+  "key": "wpn_mining_pick_t3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/mining_pick",
+  "rect": [
+    119,
+    772,
+    798,
+    348
+  ],
+  "stroke": 2.0
+}

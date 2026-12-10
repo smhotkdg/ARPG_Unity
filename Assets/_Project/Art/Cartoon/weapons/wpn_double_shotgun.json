@@ -1,0 +1,15 @@
+{
+  "key": "wpn_double_shotgun",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/shotgun",
+  "rect": [
+    102,
+    428,
+    825,
+    305
+  ],
+  "stroke": 3.0
+}

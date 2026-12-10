@@ -4,12 +4,12 @@
     0.5,
     0.5
   ],
-  "src": "weapons/weapons_base",
+  "src": "weapons/flare_gun",
   "rect": [
-    566,
-    634,
-    400,
-    245
+    231,
+    422,
+    576,
+    339
   ],
   "stroke": 3.0
 }

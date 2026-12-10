@@ -1,0 +1,15 @@
+{
+  "key": "wpn_saw_blade_t2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/saw_blade",
+  "rect": [
+    124,
+    487,
+    770,
+    209
+  ],
+  "stroke": 3.0
+}

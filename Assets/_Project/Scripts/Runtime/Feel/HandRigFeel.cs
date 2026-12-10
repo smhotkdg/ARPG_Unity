@@ -56,6 +56,14 @@ namespace Game.Runtime
         [Tooltip("용수철 세기 / 감쇠")] public float ScarfSpring = 60, ScarfDamping = 9;
         public Color ScarfColor = new Color(0.86f, 0.13f, 0.14f);
 
+        [Header("u0.17.0 무기 계열별 공격 과장 (카툰 무기)")]
+        [Tooltip("과장 켜기")] public bool Exaggerate = true;
+        [Tooltip("휘두르기: 호 각도 배율 · 넘기는 순간 길이 방향 늘림 · 끝에서 멈춤(초)")] public float SwingArcMul = 1.3f, SwingSmear = 1.15f, SwingHoldSec = 0.05f;
+        [Tooltip("내려찍기: 높이 드는 각도(°, 맞기 전) · 맞는 순간 무기 세로 배율 · 몸 찌그러짐")] public float SlamLiftDeg = 35, SlamWeaponSquash = 0.8f, SlamBodySquash = 0.22f;
+        [Tooltip("찌르기: 뒤로 당기기(px, 맞기 전) · 뻗을 때 길이 배율")] public float ThrustPullPx = 5, ThrustStretch = 1.2f;
+        [Tooltip("총기: 반동 각도 배율 · 큰 총(양손)일 때 몸이 뒤로 밀리는 거리(px)")] public float GunKickMul = 1.6f, GunBodyPushPx = 3;
+        [Tooltip("무기를 바꾸면 손에서 '뿅' (초 · 최대 배율)")] public float SwapPopSec = 0.15f, SwapPopScale = 1.35f;
+
         [Header("기타")]
         [Tooltip("무기 내려놓기 부드러움 (handAnims rig.carry.smooth가 없을 때)")] public float CarrySmooth = 14;
         [Tooltip("가슴 위치 기본값 (칩 메타에 없을 때, px)")] public Vector2 ChestDefault = new Vector2(24, 27);

@@ -89,6 +89,9 @@ namespace Game.Runtime
         // ---------------- 장비 ----------------
         static string Str(JToken t) => t != null && t.Type == JTokenType.String ? (string)t : null;
         string baseId, wType, uniqueId; ArtLib.CartoonWeaponArt cw;
+        // u0.17.0 무기 형태: 손 수 · 계열 공격 과장 · 길이 배율 · 바꿀 때 '뿅'
+        string form, popFor; int? hands; string style = WeaponStyle.Swing; double lenMul = 1, popT, slamSq, holdAng, holdT; bool impactSeen;
+        public string Style => style;
         public void SetEquipment(string weaponBase, string weaponType, string offBase, string unique = null)
         {
             baseId = weaponBase; wType = weaponType; uniqueId = unique; cw = null; cwFor = null;
@@ -97,7 +100,17 @@ namespace Game.Runtime
             if (weaponBase != null && Str(A["byBase"]?[weaponBase]) is string b) w = b;
             else if (weaponType != null && Str(A["weaponTypes"]?[weaponType]) is string t) w = t;
             var o = offBase != null ? Str(A["offhands"]?[offBase]) : null;
-            if (w != WeaponId) Counters["weaponSwaps"]++;
+            if (w != WeaponId || weaponBase != popFor) { Counters["weaponSwaps"]++; if (popFor != null || WeaponId != null) popT = F.SwapPopSec; }
+            popFor = weaponBase;
+            var bd = weaponBase != null ? GameData.BASES.Find(x => x.Id == weaponBase) : null;
+            form = bd?.Form; hands = bd?.Hands; style = WeaponStyle.Of(bd, weaponType);
+            lenMul = 1;
+            if (bd?.CartoonLength is double cl && weaponBase != null && Str(A["byBase"]?[weaponBase]) == null)
+            {
+                // 형태 바탕은 계열 기본 도트 그림 길이를 같이 쓰므로 cartoonLength 비율로 늘린다 (기준 = typeKeys 바탕)
+                var rk = Str(ArtLib.Anchors["cartoon"]?["typeKeys"]?[weaponType ?? ""]); var rb = rk != null ? GameData.BASES.Find(x => x.Id == rk) : null;
+                if (rb?.CartoonLength is double rl && rl > 0) lenMul = cl / rl;
+            }
             WeaponId = w != null && ArtLib.Weapon32(w) != null ? w : null;
             OffId = o != null && ArtLib.Flat(o) != null ? o : null;
             if (OffId != null) offImg.sprite = ArtLib.Flat(OffId);
@@ -112,7 +125,7 @@ namespace Game.Runtime
                 if (wdefCache != null && wdefFor == WeaponId) return wdefCache;
                 var j = ArtLib.Anchors["weapons"]?[WeaponId]; if (j == null) return null;
                 Vec P(JToken t) => t == null ? null : new Vec((double)t["x"], (double)t["y"]);
-                wdefCache = new WDef { Grip = P(j["grip"]), Tip = P(j["tip"]), Support = P(j["supportGrip"]) ?? P(j["foreGrip"]), TwoHanded = (bool?)j["twoHanded"] ?? false, AttackAnim = Str(j["attackAnim"]), W = (double)j["size"][0], H = (double)j["size"][1] };
+                wdefCache = new WDef { Grip = P(j["grip"]), Tip = P(j["tip"]), Support = P(j["supportGrip"]) ?? P(j["foreGrip"]), TwoHanded = hands.HasValue ? hands.Value == 2 : (bool?)j["twoHanded"] ?? false, AttackAnim = Str(j["attackAnim"]), W = (double)j["size"][0], H = (double)j["size"][1] };
                 wdefFor = WeaponId; return wdefCache;
             }
         }
@@ -124,7 +137,7 @@ namespace Game.Runtime
             {
                 if (!ArtLib.IsCartoon || Wd == null) return null;
                 var k = WeaponId + baseId + uniqueId;
-                if (cwFor != k) { cw = ArtLib.CartoonWeapon(baseId, wType, uniqueId, Math.Max(4, Wd.Tip.X - Wd.Grip.X)); cwFor = k; }
+                if (cwFor != k) { cw = ArtLib.CartoonWeapon(baseId, wType, uniqueId, Math.Max(4, (Wd.Tip.X - Wd.Grip.X) * lenMul)); cwFor = k; }
                 return cw;
             }
         }
@@ -174,6 +187,49 @@ namespace Game.Runtime
         public void PlayRc(string kind) => Start(kind);
         public void Fire() { Counters["shots"]++; recoil = 1; }
 
+        double lastU = -1;
+        /// <summary>u0.17.0 계열별 과장. 반환 = (길이 방향 배율, 두께 배율). wAng·손 위치를 바꾼다</summary>
+        (double len, double thick) Exaggerate(RigState s, ref double wAng, ref double mx, ref double my)
+        {
+            double len = 1, thick = 1;
+            if (!F.Exaggerate) return (len, thick);
+            if (slamSq > 0) thick = 1 - (1 - F.SlamWeaponSquash) * slamSq;
+            var sgn = mirrored ? -1 : 1; var a = wAng * Math.PI / 180;
+            if (style == WeaponStyle.Gun && recoil > 0)
+            {
+                wAng -= recoil * F.RecoilDeg * (F.GunKickMul - 1) * sgn;
+                if (TwoHandGrip) { mx -= Math.Cos(a) * F.GunBodyPushPx * recoil; my -= Math.Sin(a) * F.GunBodyPushPx * recoil; }
+            }
+            if (s.AttackAnim == null) { impactSeen = false; lastU = -1; return (len, thick); }
+            var u = s.AttackProgress; var ui = (s.AttackImpact ?? s.AttackTotal * 0.45) / Math.Max(1e-6, s.AttackTotal);
+            if (u + 0.15 < lastU) impactSeen = false;   // 새 공격
+            lastU = u;
+            var hit = u >= ui && !impactSeen; if (hit) impactSeen = true;
+            if (style == WeaponStyle.Swing)
+            {
+                var aimBase = HandAnims.PoseAngle(aimDeg, 0, mirrored);
+                wAng = aimBase + HandAnims.NormDeg(wAng - aimBase) * F.SwingArcMul;
+                len *= 1 + (F.SwingSmear - 1) * (1 - Math.Min(1, Math.Abs(u - ui) / 0.12));
+                if (hit) { holdT = F.SwingHoldSec; holdAng = wAng; }
+                if (holdT > 0) wAng = holdAng;
+            }
+            else if (style == WeaponStyle.Slam)
+            {
+                if (u < ui) wAng -= F.SlamLiftDeg * Math.Sin(Math.PI * u / Math.Max(0.01, ui)) * sgn;
+                if (hit)
+                {
+                    slamSq = 1; cSq = -F.SlamBodySquash;
+                    if (playing?.Name != "heavy" && playing?.Name != "dig") OnImpact?.Invoke("slam", TipWorld());   // 잉크 먼지 (heavy는 원래 낸다)
+                }
+            }
+            else if (style == WeaponStyle.Thrust)
+            {
+                if (u < ui) { var k = Math.Sin(Math.PI * 0.5 * u / Math.Max(0.01, ui)); mx -= Math.Cos(a) * F.ThrustPullPx * k; my -= Math.Sin(a) * F.ThrustPullPx * k; }
+                else len *= 1 + (F.ThrustStretch - 1) * (1 - Math.Min(1, (u - ui) / Math.Max(0.05, 1 - ui)));
+            }
+            return (len, thick);
+        }
+
         static bool Has(Vec q) => q != null && (Math.Abs(q.X) > 0.01 || Math.Abs(q.Y) > 0.01);
         double Rd(string k) => (double)R[k];
 
@@ -182,6 +238,7 @@ namespace Game.Runtime
         {
             clock += dt; sinceTurn += dt;
             recoil = Math.Max(0, recoil - dt / F.RecoilSec);
+            popT = Math.Max(0, popT - dt); slamSq = Math.Max(0, slamSq - dt * 6); holdT = Math.Max(0, holdT - dt);
             var look = Has(s.Aim) ? s.Aim : Has(s.Face) ? s.Face : null;
             if (look != null && !s.Dead)
             {
@@ -361,7 +418,7 @@ namespace Game.Runtime
             var carryT = idleMode && playing == null && s.Aiming == false && !s.Dead ? 1 : 0;
             var csm = (double?)R["carry"]?["smooth"] ?? F.CarrySmooth;
             carryK = carryT > carryK ? carryK + (carryT - carryK) * (1 - Math.Exp(-csm * dt)) : carryT;
-            var ca = HandAnims.CarryAngle(GripCls, mirrored);
+            var ca = HandAnims.CarryAngle(GripCls, mirrored, form);
             if (ca.HasValue && carryK > 0.001) wAng = HandAnims.LerpDeg(wAng, ca.Value, carryK);
             var cwa = CW;
             var showW = wd != null && (wm != null || cwa != null) && !hide;
@@ -373,9 +430,14 @@ namespace Game.Runtime
                 weaponImg.sprite = cwa.Sprite; weaponImg.flipX = false;
                 weaponImg.transform.localPosition = L(mx * S, my * S);
                 weaponImg.transform.localRotation = ActorView.Rot(wAng);
-                weaponImg.transform.localScale = new Vector3((float)S, (float)(mirrored ? -S : S), 1);
+                // u0.17.0 계열별 과장 (휘두르기 호·스미어·멈춤 / 내려찍기 / 찌르기 / 총 반동) + 바꿀 때 '뿅'
+                var ex = Exaggerate(s, ref wAng, ref mx, ref my);
+                weaponImg.transform.localPosition = L(mx * S, my * S);
+                weaponImg.transform.localRotation = ActorView.Rot(wAng);
+                var pop = popT > 0 && F.SwapPopSec > 0 ? 1 + (F.SwapPopScale - 1) * Math.Sin(Math.PI * (1 - popT / F.SwapPopSec)) : 1;
+                weaponImg.transform.localScale = new Vector3((float)(S * ex.len * pop), (float)((mirrored ? -S : S) * ex.thick * pop), 1);
                 var wc = cwa.Tint; wc.a = weaponImg.color.a; weaponImg.color = wc;
-                var a = wAng * Math.PI / 180; double len = wd.Tip.X - wd.Grip.X;
+                var a = wAng * Math.PI / 180; double len = (wd.Tip.X - wd.Grip.X) * lenMul * ex.len;
                 var tip = new Vec(mx + Math.Cos(a) * len, my + Math.Sin(a) * len);
                 lastTipLocal = new Vector2((float)(tip.X * S), (float)(tip.Y * S));
                 if (TwoHandGrip && cwa.Support.HasValue)

@@ -1,15 +1,419 @@
 # 카툰(잉크 낙서풍) 그림 상태
 
-> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-10 14:22). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
+> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-10 16:31). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
 > 없음 = 게임이 기존 그림을 부드럽게 4배로 키우고 잉크 필터(흑·백·회색 + 펜 외곽선 + 빗금)를 건 것으로 대신 쓴다.
 
-| 합계 | 있음 3 | 없음 2 | 크기가 이상함 0 |
+| 합계 | 있음 315 | 없음 88 | 크기가 이상함 6 |
 |---|---|---|---|
 
 | 분류 | 키 | 상태 | 시트 | 메모 |
 |---|---|---|---|---|
-| player | `hand_open` | 있음 | `player/hands` | 64×64 · 격자(빈 칸 있음) · 선 2px |
-| player | `hand_fist` | 있음 | `player/hands` | 64×64 · 격자(빈 칸 있음) · 선 2px |
-| player | `hand_grip` | 있음 | `player/hands` | 64×64 · 격자(빈 칸 있음) · 선 2px |
-| player | `hand_point` | 없음(빠짐) | `player/hands` | 칸 2×2, 덩어리 3개 → 기존 그림 확대로 대체 |
-| player | `x` | 없음 | `player/nothing` | 시트 없음 → 기존 그림 확대 |
+| player | `body_s_idle_0` | 있음 | `frames/idle_s/00.png` | 277×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_1` | 있음 | `frames/idle_s/01.png` | 277×389 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_2` | 있음 | `frames/idle_s/02.png` | 287×390 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_3` | 있음 | `frames/idle_s/03.png` | 283×390 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_4` | 있음 | `frames/idle_s/04.png` | 275×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_5` | 있음 | `frames/idle_s/05.png` | 275×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_6` | 있음 | `frames/idle_s/06.png` | 274×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_7` | 있음 | `frames/idle_s/07.png` | 273×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_idle_8` | 있음 | `frames/idle_s/08.png` | 274×385 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_0` | 있음 | `frames/idle_se/00.png` | 287×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_1` | 있음 | `frames/idle_se/01.png` | 281×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_2` | 있음 | `frames/idle_se/02.png` | 281×390 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_3` | 있음 | `frames/idle_se/03.png` | 274×389 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_4` | 있음 | `frames/idle_se/04.png` | 267×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_5` | 있음 | `frames/idle_se/05.png` | 277×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_6` | 있음 | `frames/idle_se/06.png` | 282×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_7` | 있음 | `frames/idle_se/07.png` | 282×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_idle_8` | 있음 | `frames/idle_se/08.png` | 283×385 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_0` | 있음 | `frames/idle_e/00.png` | 270×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_1` | 있음 | `frames/idle_e/01.png` | 273×389 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_2` | 있음 | `frames/idle_e/02.png` | 271×390 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_3` | 있음 | `frames/idle_e/03.png` | 270×389 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_4` | 있음 | `frames/idle_e/04.png` | 268×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_5` | 있음 | `frames/idle_e/05.png` | 272×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_6` | 있음 | `frames/idle_e/06.png` | 271×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_7` | 있음 | `frames/idle_e/07.png` | 273×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_idle_8` | 있음 | `frames/idle_e/08.png` | 275×385 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_ne_idle_0` | 있음 | `frames/idle_ne/00.png` | 282×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_1` | 있음 | `frames/idle_ne/01.png` | 286×389 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_2` | 있음 | `frames/idle_ne/02.png` | 297×390 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_3` | 있음 | `frames/idle_ne/03.png` | 293×390 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_4` | 있음 | `frames/idle_ne/04.png` | 283×388 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_5` | 있음 | `frames/idle_ne/05.png` | 287×386 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_6` | 있음 | `frames/idle_ne/06.png` | 280×384 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_7` | 있음 | `frames/idle_ne/07.png` | 285×384 · 배율 1.07 · 머플러 |
+| player | `body_ne_idle_8` | 있음 | `frames/idle_ne/08.png` | 282×385 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_0` | 있음 | `frames/idle_n/00.png` | 260×391 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_1` | 있음 | `frames/idle_n/01.png` | 260×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_2` | 있음 | `frames/idle_n/02.png` | 261×391 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_3` | 있음 | `frames/idle_n/03.png` | 260×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_4` | 있음 | `frames/idle_n/04.png` | 260×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_5` | 있음 | `frames/idle_n/05.png` | 261×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_6` | 있음 | `frames/idle_n/06.png` | 260×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_7` | 있음 | `frames/idle_n/07.png` | 260×390 · 배율 1.07 · 머플러 |
+| player | `body_n_idle_8` | 있음 | `frames/idle_n/08.png` | 261×390 · 배율 1.07 · 머플러 |
+| player | `body_s_walk_0` | 있음 | `frames/walk_s/00.png` | 301×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_1` | 있음 | `frames/walk_s/01.png` | 291×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_2` | 있음 | `frames/walk_s/02.png` | 286×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_3` | 있음 | `frames/walk_s/03.png` | 294×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_4` | 있음 | `frames/walk_s/04.png` | 294×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_5` | 있음 | `frames/walk_s/05.png` | 288×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_6` | 있음 | `frames/walk_s/06.png` | 286×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_7` | 있음 | `frames/walk_s/07.png` | 292×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_walk_8` | 있음 | `frames/walk_s/08.png` | 298×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_0` | 있음 | `frames/walk_se/00.png` | 318×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_1` | 있음 | `frames/walk_se/01.png` | 322×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_2` | 있음 | `frames/walk_se/02.png` | 321×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_3` | 있음 | `frames/walk_se/03.png` | 335×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_4` | 있음 | `frames/walk_se/04.png` | 327×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_5` | 있음 | `frames/walk_se/05.png` | 325×386 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_6` | 있음 | `frames/walk_se/06.png` | 325×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_7` | 있음 | `frames/walk_se/07.png` | 325×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_walk_8` | 있음 | `frames/walk_se/08.png` | 325×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_0` | 있음 | `frames/walk_e/00.png` | 306×387 · 배율 1.07 · 머플러 |
+| player | `body_e_walk_1` | 있음 | `frames/walk_e/01.png` | 304×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_2` | 있음 | `frames/walk_e/02.png` | 317×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_3` | 있음 | `frames/walk_e/03.png` | 319×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_4` | 있음 | `frames/walk_e/04.png` | 323×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_5` | 있음 | `frames/walk_e/05.png` | 331×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_6` | 있음 | `frames/walk_e/06.png` | 318×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_7` | 있음 | `frames/walk_e/07.png` | 321×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_walk_8` | 있음 | `frames/walk_e/08.png` | 310×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_ne_walk_0` | 있음 | `frames/walk_ne/00.png` | 329×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_1` | 있음 | `frames/walk_ne/01.png` | 323×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_2` | 있음 | `frames/walk_ne/02.png` | 311×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_3` | 있음 | `frames/walk_ne/03.png` | 314×386 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_4` | 있음 | `frames/walk_ne/04.png` | 337×388 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_5` | 있음 | `frames/walk_ne/05.png` | 331×385 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_6` | 있음 | `frames/walk_ne/06.png` | 312×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_7` | 있음 | `frames/walk_ne/07.png` | 329×388 · 배율 1.07 · 머플러 |
+| player | `body_ne_walk_8` | 있음 | `frames/walk_ne/08.png` | 340×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_0` | 있음 | `frames/walk_n/00.png` | 264×386 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_1` | 있음 | `frames/walk_n/01.png` | 266×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_2` | 있음 | `frames/walk_n/02.png` | 286×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_3` | 있음 | `frames/walk_n/03.png` | 294×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_4` | 있음 | `frames/walk_n/04.png` | 297×386 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_5` | 있음 | `frames/walk_n/05.png` | 301×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_6` | 있음 | `frames/walk_n/06.png` | 277×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_7` | 있음 | `frames/walk_n/07.png` | 276×387 · 배율 1.07 · 머플러 |
+| player | `body_n_walk_8` | 있음 | `frames/walk_n/08.png` | 285×386 · 배율 1.07 · 머플러 |
+| player | `body_s_attack_0` | 있음 | `frames/attack_s/00.png` | 277×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_1` | 있음 | `frames/attack_s/01.png` | 285×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_2` | 있음 | `frames/attack_s/02.png` | 302×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_3` | 있음 | `frames/attack_s/03.png` | 314×383 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_4` | 있음 | `frames/attack_s/04.png` | 335×352 · 배율 1.07 · 머플러 |
+| player | `body_s_attack_5` | 있음 | `frames/attack_s/05.png` | 347×356 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_6` | 있음 | `frames/attack_s/06.png` | 319×382 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_7` | 있음 | `frames/attack_s/07.png` | 294×387 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_s_attack_8` | 있음 | `frames/attack_s/08.png` | 286×388 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_attack_0` | 있음 | `frames/attack_se/00.png` | 281×386 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_1` | 있음 | `frames/attack_se/01.png` | 289×385 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_2` | 있음 | `frames/attack_se/02.png` | 290×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_attack_3` | 있음 | `frames/attack_se/03.png` | 301×366 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_se_attack_4` | 있음 | `frames/attack_se/04.png` | 373×345 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_5` | 있음 | `frames/attack_se/05.png` | 379×344 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_6` | 있음 | `frames/attack_se/06.png` | 325×371 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_7` | 있음 | `frames/attack_se/07.png` | 307×377 · 배율 1.07 · 머플러 |
+| player | `body_se_attack_8` | 있음 | `frames/attack_se/08.png` | 285×378 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_0` | 있음 | `frames/attack_e/00.png` | 270×385 · 배율 1.07 · 머플러 |
+| player | `body_e_attack_1` | 있음 | `frames/attack_e/01.png` | 277×379 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_2` | 있음 | `frames/attack_e/02.png` | 297×379 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_3` | 있음 | `frames/attack_e/03.png` | 329×382 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_4` | 있음 | `frames/attack_e/04.png` | 399×360 · 배율 1.07 · 머플러 |
+| player | `body_e_attack_5` | 있음 | `frames/attack_e/05.png` | 394×360 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_6` | 있음 | `frames/attack_e/06.png` | 357×379 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_7` | 있음 | `frames/attack_e/07.png` | 311×384 · 배율 1.07 · 얼굴 · 머플러 |
+| player | `body_e_attack_8` | 있음 | `frames/attack_e/08.png` | 282×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_0` | 있음 | `frames/attack_ne/00.png` | 282×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_1` | 있음 | `frames/attack_ne/01.png` | 307×387 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_2` | 있음 | `frames/attack_ne/02.png` | 321×385 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_3` | 있음 | `frames/attack_ne/03.png` | 338×351 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_4` | 있음 | `frames/attack_ne/04.png` | 388×348 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_5` | 있음 | `frames/attack_ne/05.png` | 387×352 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_6` | 있음 | `frames/attack_ne/06.png` | 339×388 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_7` | 있음 | `frames/attack_ne/07.png` | 312×390 · 배율 1.07 · 머플러 |
+| player | `body_ne_attack_8` | 있음 | `frames/attack_ne/08.png` | 302×389 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_0` | 있음 | `frames/attack_n/00.png` | 260×387 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_1` | 있음 | `frames/attack_n/01.png` | 268×391 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_2` | 있음 | `frames/attack_n/02.png` | 273×356 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_3` | 있음 | `frames/attack_n/03.png` | 273×303 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_4` | 있음 | `frames/attack_n/04.png` | 260×276 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_5` | 있음 | `frames/attack_n/05.png` | 263×301 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_6` | 있음 | `frames/attack_n/06.png` | 264×373 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_7` | 있음 | `frames/attack_n/07.png` | 263×384 · 배율 1.07 · 머플러 |
+| player | `body_n_attack_8` | 있음 | `frames/attack_n/08.png` | 260×386 · 배율 1.07 · 머플러 |
+| style | `(참고용)` | 있음 | `style/style_sheet` | 1536×1024 자르지 않음 |
+| player | `body_s_0` | 있음 | `player/body_s` | 301×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_1` | 있음 | `player/body_s` | 292×387 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_2` | 있음 | `player/body_s` | 286×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_3` | 있음 | `player/body_s` | 295×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_4` | 있음 | `player/body_s` | 295×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_5` | 있음 | `player/body_s` | 289×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_6` | 있음 | `player/body_s` | 286×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_7` | 있음 | `player/body_s` | 293×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_s_8` | 있음 | `player/body_s` | 299×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_0` | 있음 | `player/body_se` | 319×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_1` | 있음 | `player/body_se` | 323×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_2` | 있음 | `player/body_se` | 322×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_3` | 있음 | `player/body_se` | 336×387 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_4` | 있음 | `player/body_se` | 328×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_5` | 있음 | `player/body_se` | 326×387 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_6` | 있음 | `player/body_se` | 326×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_7` | 있음 | `player/body_se` | 326×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_se_8` | 있음 | `player/body_se` | 326×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_0` | 있음 | `player/body_e` | 307×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_e_1` | 있음 | `player/body_e` | 305×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_2` | 있음 | `player/body_e` | 317×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_3` | 있음 | `player/body_e` | 320×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_4` | 있음 | `player/body_e` | 324×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_5` | 있음 | `player/body_e` | 331×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_6` | 있음 | `player/body_e` | 319×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_7` | 있음 | `player/body_e` | 322×388 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_e_8` | 있음 | `player/body_e` | 311×389 · 자동 9칸 · 배율 1.073 · 얼굴 · 머플러 |
+| player | `body_ne_0` | 있음 | `player/body_ne` | 330×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_1` | 있음 | `player/body_ne` | 324×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_2` | 있음 | `player/body_ne` | 312×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_3` | 있음 | `player/body_ne` | 315×387 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_4` | 있음 | `player/body_ne` | 338×389 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_5` | 있음 | `player/body_ne` | 331×386 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_6` | 있음 | `player/body_ne` | 313×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_7` | 있음 | `player/body_ne` | 330×389 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_ne_8` | 있음 | `player/body_ne` | 341×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_0` | 있음 | `player/body_n` | 265×387 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_1` | 있음 | `player/body_n` | 267×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_2` | 있음 | `player/body_n` | 286×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_3` | 있음 | `player/body_n` | 295×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_4` | 있음 | `player/body_n` | 298×387 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_5` | 있음 | `player/body_n` | 301×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_6` | 있음 | `player/body_n` | 278×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_7` | 있음 | `player/body_n` | 277×388 · 자동 9칸 · 배율 1.073 · 머플러 |
+| player | `body_n_8` | 있음 | `player/body_n` | 285×387 · 자동 9칸 · 배율 1.073 · 머플러 |
+| hands | `hand_open` | 있음 | `player/hands` | 96×95 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_fist` | 있음 | `player/hands` | 89×96 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_grip` | 있음 | `player/hands` | 88×96 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| hands | `hand_point` | 있음 | `player/hands` | 96×84 · 덩어리 · 선 4px → 굵게 +6 (화면 1.2→3px) |
+| player | `(클립으로 처리)` | 있음 | `player/idle_s` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/idle_se` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/idle_e` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/idle_ne` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/idle_n` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/walk_s` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/walk_se` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/walk_e` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/walk_ne` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/walk_n` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/attack_s` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/attack_se` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/attack_e` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/attack_ne` | animations.json 프레임을 썼다 |
+| player | `(클립으로 처리)` | 있음 | `player/attack_n` | animations.json 프레임을 썼다 |
+| faces | `face_neutral` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 12px |
+| faces | `face_determined` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 13px |
+| faces | `face_happy` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 10px |
+| faces | `face_hurt` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 10px |
+| faces | `face_dizzy` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 6px |
+| faces | `face_scared` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 5px |
+| faces | `face_excited` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 5px |
+| faces | `face_smug` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 9px |
+| faces | `face_knocked_out` | 있음 | `player/faces` | 192×192 · 칸 그대로(grid) · 선 11px |
+| weapons | `wpn_rusty_machete` | 있음 | `weapons/weapons_base` | 256×74 · 격자(빈 칸 있음) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| weapons | `wpn_rusty_cleaver` | 있음 | `weapons/weapons_base` | 255×112 · 격자(빈 칸 있음) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| weapons | `wpn_dig_pickaxe` | 있음 | `weapons/weapons_base` | 143×112 · 격자(빈 칸 있음) · 선 2px → 굵게 +6 (화면 0.8→3px) |
+| weapons | `wpn_harpoon` | 있음 | `weapons/weapons_base` | 256×108 · 격자(빈 칸 있음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| weapons | `wpn_flare_pistol` | 있음 | `weapons/weapons_base` | 182×112 · 격자(빈 칸 있음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| weapons | `wpn_six_shooter` | 없음(빠짐) | `weapons/weapons_base` | 칸 3×2, 덩어리 5개 → 기존 그림 확대로 대체 |
+| weapons | `relic_tesla_harpoon` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 81×112 · 읽는 순서(격자 안 맞음) · 선 12px (화면 4.5px) |
+| weapons | `relic_echo_pickaxe` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 76×112 · 읽는 순서(격자 안 맞음) · 선 8px (화면 3px) |
+| weapons | `relic_blood_kukri` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 136×112 · 읽는 순서(격자 안 맞음) · 선 2px → 굵게 +6 (화면 0.8→3px) |
+| weapons | `relic_powder_cleaver` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 134×112 · 읽는 순서(격자 안 맞음) · 선 2px → 굵게 +6 (화면 0.8→3px) |
+| weapons | `relic_frost_hook` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 223×112 · 읽는 순서(격자 안 맞음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| weapons | `relic_chain_sabre` | 크기가 이상함 | `weapons/weapons_relic` | 시트 비율이 다름 (1254×1254, 기대 2048×1024) · 177×112 · 읽는 순서(격자 안 맞음) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `mummy_laborer_se_0` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_se_1` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_se_2` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_ne_0` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_ne_1` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_ne_2` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_se_0` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_se_1` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_se_2` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_ne_0` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_ne_1` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `sand_jackal_ne_2` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_se_0` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_se_1` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_se_2` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_ne_0` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_ne_1` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_marksman_ne_2` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_se_0` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_se_1` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_se_2` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_ne_0` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_ne_1` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `scarab_swarm_ne_2` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_se_0` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_se_1` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_se_2` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_ne_0` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_ne_1` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `shield_mummy_ne_2` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_se_0` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_se_1` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_se_2` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_ne_0` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_ne_1` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `blast_scarab_ne_2` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_se_0` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_se_1` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_se_2` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_ne_0` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_ne_1` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `tomb_robber_ne_2` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_se_0` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_se_1` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_se_2` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_ne_0` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_ne_1` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| monsters | `cursed_high_priest_ne_2` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
+| paper | `paper_b0` | 없음 | `tiles/paper_b0` | 시트 없음 → 기존 그림 확대 |
+| tiles | `wall_b0` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
+| tiles | `wall_b1` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
+| tiles | `wall_b2` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
+| tiles | `wall_b3` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_crack_0` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_crack_1` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_crack_2` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_crack_3` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_stain_0` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_stain_1` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_stain_2` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_stain_3` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
+| decor | `decor_vines` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
+| decor | `decor_roots` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_scribble_0` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
+| decor | `ink_scribble_1` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_clay_jar` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_rubble_clay_jar` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_supply_crate` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_rubble_supply_crate` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_small_sarcophagus` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| props | `brk_rubble_small_sarcophagus` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_spark` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_ring` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_splat` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_smoke` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_bolt` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_chain_link` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_ember` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_drop` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_shard` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_star` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_slash` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_swirl` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_skull` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_leaf` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_scribble` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| fx | `fxp_dot` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| weapons | `wpn_rusty_machete` | 있음 | `weapons/jungle_machete` | 256×50 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_field_machete` | 있음 | `weapons/jungle_machete` | 256×54 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_jungle_machete_t3` | 있음 | `weapons/jungle_machete` | 256×60 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_jungle_machete_t4` | 있음 | `weapons/jungle_machete` | 256×73 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_kukri_t1` | 있음 | `weapons/kukri` | 213×78 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_kukri` | 있음 | `weapons/kukri` | 213×76 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_kukri_t3` | 있음 | `weapons/kukri` | 213×80 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_kukri_t4` | 있음 | `weapons/kukri` | 213×82 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_sabre_t1` | 있음 | `weapons/sabre` | 320×84 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_officers_sabre` | 있음 | `weapons/sabre` | 320×90 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_sabre_t3` | 있음 | `weapons/sabre` | 320×95 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_sabre_t4` | 있음 | `weapons/sabre` | 320×103 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_saw_blade_t1` | 있음 | `weapons/saw_blade` | 256×77 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_saw_blade_t2` | 있음 | `weapons/saw_blade` | 256×70 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_saw_blade_t3` | 있음 | `weapons/saw_blade` | 256×71 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_saw_blade_t4` | 있음 | `weapons/saw_blade` | 256×86 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_guard_blade_t1` | 있음 | `weapons/guard_blade` | 192×74 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_guard_blade_t2` | 있음 | `weapons/guard_blade` | 192×75 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_guard_blade_t3` | 있음 | `weapons/guard_blade` | 192×75 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_guard_blade_t4` | 있음 | `weapons/guard_blade` | 192×75 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rusty_cleaver` | 있음 | `weapons/wood_cleaver` | 277×72 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_wood_cleaver_t2` | 있음 | `weapons/wood_cleaver` | 277×75 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_wood_cleaver_t3` | 있음 | `weapons/wood_cleaver` | 277×81 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_wood_cleaver_t4` | 있음 | `weapons/wood_cleaver` | 277×90 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_great_cleaver_t1` | 있음 | `weapons/great_cleaver` | 384×115 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_cleaver` | 있음 | `weapons/great_cleaver` | 384×120 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_cleaver_t3` | 있음 | `weapons/great_cleaver` | 384×126 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_cleaver_t4` | 있음 | `weapons/great_cleaver` | 384×126 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_brush_hook_t1` | 있음 | `weapons/brush_hook` | 299×82 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_expedition_cleaver` | 있음 | `weapons/brush_hook` | 299×86 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_brush_hook_t3` | 있음 | `weapons/brush_hook` | 299×87 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_brush_hook_t4` | 있음 | `weapons/brush_hook` | 299×99 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_stoker_blade_t1` | 있음 | `weapons/stoker_blade` | 299×80 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_stoker_blade_t2` | 있음 | `weapons/stoker_blade` | 299×84 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_stoker_blade_t3` | 있음 | `weapons/stoker_blade` | 299×96 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_stoker_blade_t4` | 있음 | `weapons/stoker_blade` | 299×110 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_khopesh_t1` | 있음 | `weapons/khopesh` | 235×78 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_khopesh_t2` | 있음 | `weapons/khopesh` | 235×81 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_khopesh_t3` | 있음 | `weapons/khopesh` | 235×86 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_khopesh_t4` | 있음 | `weapons/khopesh` | 235×88 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_hand_pick` | 있음 | `weapons/hand_pick` | 192×111 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) · 쥐는 점 magenta |
+| weapons | `wpn_hand_pick_t2` | 있음 | `weapons/hand_pick` | 189×112 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_hand_pick_t3` | 있음 | `weapons/hand_pick` | 192×110 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_hand_pick_t4` | 있음 | `weapons/hand_pick` | 192×107 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_expedition_pick_t1` | 있음 | `weapons/expedition_pick` | 255×112 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_dig_pickaxe` | 있음 | `weapons/expedition_pick` | 254×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_expedition_pick_t3` | 있음 | `weapons/expedition_pick` | 256×110 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_expedition_pick_t4` | 있음 | `weapons/expedition_pick` | 256×109 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_great_pick_t1` | 있음 | `weapons/great_pick` | 340×168 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_pickaxe` | 있음 | `weapons/great_pick` | 328×168 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_pick_t3` | 있음 | `weapons/great_pick` | 331×168 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_great_pick_t4` | 있음 | `weapons/great_pick` | 346×168 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_mining_pick_t1` | 있음 | `weapons/mining_pick` | 277×116 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_mining_pick` | 있음 | `weapons/mining_pick` | 277×116 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_mining_pick_t3` | 있음 | `weapons/mining_pick` | 276×121 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_mining_pick_t4` | 있음 | `weapons/mining_pick` | 277×116 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rock_drill_t1` | 있음 | `weapons/rock_drill` | 299×110 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_rock_drill_t2` | 있음 | `weapons/rock_drill` | 299×113 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_rock_drill_t3` | 있음 | `weapons/rock_drill` | 299×116 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rock_drill_t4` | 있음 | `weapons/rock_drill` | 299×116 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_crowbar` | 있음 | `weapons/crowbar` | 277×80 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_crowbar_t2` | 있음 | `weapons/crowbar` | 277×82 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_crowbar_t3` | 있음 | `weapons/crowbar` | 277×89 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_crowbar_t4` | 있음 | `weapons/crowbar` | 277×97 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_harpoon_t1` | 있음 | `weapons/harpoon` | 320×92 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_harpoon` | 있음 | `weapons/harpoon` | 320×97 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_harpoon_t3` | 있음 | `weapons/harpoon` | 320×102 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_harpoon_t4` | 있음 | `weapons/harpoon` | 320×107 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_whaling_harpoon_t1` | 있음 | `weapons/whaling_harpoon` | 384×96 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_whaling_harpoon` | 있음 | `weapons/whaling_harpoon` | 384×101 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_whaling_harpoon_t3` | 있음 | `weapons/whaling_harpoon` | 384×111 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_whaling_harpoon_t4` | 있음 | `weapons/whaling_harpoon` | 384×124 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_boat_hook_t1` | 있음 | `weapons/boat_hook` | 341×81 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_boat_hook` | 있음 | `weapons/boat_hook` | 341×81 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_boat_hook_t3` | 있음 | `weapons/boat_hook` | 341×89 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_boat_hook_t4` | 있음 | `weapons/boat_hook` | 341×96 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_trident_t1` | 있음 | `weapons/trident` | 320×84 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_trident_t2` | 있음 | `weapons/trident` | 320×86 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_trident_t3` | 있음 | `weapons/trident` | 320×95 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_trident_t4` | 있음 | `weapons/trident` | 320×105 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_revolver_t1` | 있음 | `weapons/revolver` | 192×111 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_six_shooter` | 있음 | `weapons/revolver` | 192×96 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_revolver_t3` | 있음 | `weapons/revolver` | 192×99 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_revolver_t4` | 있음 | `weapons/revolver` | 192×99 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rifle_t1` | 있음 | `weapons/rifle` | 320×68 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_lever_rifle` | 있음 | `weapons/rifle` | 320×77 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rifle_t3` | 있음 | `weapons/rifle` | 320×76 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_rifle_t4` | 있음 | `weapons/rifle` | 320×83 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_shotgun_t1` | 있음 | `weapons/shotgun` | 320×114 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_double_shotgun` | 있음 | `weapons/shotgun` | 320×119 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_shotgun_t3` | 있음 | `weapons/shotgun` | 320×123 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_shotgun_t4` | 있음 | `weapons/shotgun` | 320×125 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_flare_gun_t1` | 있음 | `weapons/flare_gun` | 192×112 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_flare_pistol` | 있음 | `weapons/flare_gun` | 189×112 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `wpn_flare_gun_t3` | 있음 | `weapons/flare_gun` | 192×107 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_flare_gun_t4` | 있음 | `weapons/flare_gun` | 192×103 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `wpn_arc_gun_t1` | 있음 | `weapons/arc_gun` | 191×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
+| weapons | `wpn_arc_gun_t2` | 있음 | `weapons/arc_gun` | 194×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
+| weapons | `wpn_arc_gun_t3` | 있음 | `weapons/arc_gun` | 196×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
+| weapons | `wpn_arc_gun_t4` | 있음 | `weapons/arc_gun` | 210×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
+| weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 100개 기록 · 잠금 0개 그대로 |

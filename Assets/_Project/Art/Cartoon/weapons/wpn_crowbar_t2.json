@@ -1,0 +1,15 @@
+{
+  "key": "wpn_crowbar_t2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/crowbar",
+  "rect": [
+    58,
+    439,
+    907,
+    266
+  ],
+  "stroke": 2.0
+}

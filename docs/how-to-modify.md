@@ -215,3 +215,22 @@
 - 옆(e) 얼굴 폭 `HandRigFeel.FaceSideSquash`, 끄기 `FacesEnabled`.
 - 새 이벤트를 넣으려면 `GameRunner`에서 `Rig.FaceEvent("<이름>")`를 부르고 json에 같은 `when` 줄을 더합니다.
 - **확인**: EditMode `FaceRuleTests`(규칙의 표정 그림이 모두 있는지도 봅니다) · `Tools/Capture/Rig Sheets/Body Frames (u0.16.2)`의 `faces_9.png`.
+
+## 16. 새 무기 형태 추가하기 (u0.17.0~)
+- 파일: `Data/weaponForms.json` `forms`에 한 줄. 칸: `id`·`name`(형태 이름)·`family`(machete·cleaver·pickaxe·harpoon·firearm)·`hands`(1/2)·`hold`(쥐는 법 글)·`cartoonLength`(몸 키 대비 길이)·`dmg`·`spd`(성향)·`names`(T1~T4 이름 4개)·`ids`(기존 id를 쓸 칸, 새 칸은 `null` → `<형태>_t<단계>`)·`mains`(주력 가중치)·`cardAffinity`(레벨업 카드 친화 스킬)·`implicit`(`text` 4개 · `stats` 4칸 · `mechanic` 4칸, 형식은 `uniques.json`의 `mechanics`와 같고 `on`에 `crit`·`block`·`nth`(+`n`)를 더 쓸 수 있음).
+- `Tools/Data/Build Weapon Bases` → `items.json` 무기 줄을 다시 만든다. 기존 19개 id의 수치·크기는 손대지 않는다.
+- 그림: `ArtSource/cartoon/weapons/<형태 id>.png`(1024×1536, 세로 4줄 = T1~T4, 손잡이 왼쪽). 손잡이에 마젠타 점(왼쪽 = 쥐는 점, 다음 = 두 손 보조). `Tools/Art/Add Weapon Form Sheets`(layout.json 줄 추가) → `Tools/Art/Process Cartoon Sources`.
+- 대기·달리기 각도: `Data/handAnims.json` `rig.carry.forms.<형태 id>`(아래로 °, 음수 = 위로). 공격 과장 갈래는 `Runtime/WeaponStyle.cs`(계열 기본 + 형태 예외).
+- **확인**: EditMode `WeaponFormTests` · `WeaponAnchorTests` · `HandGripTests` → `Tools/Bot/Weapon Form Balance`.
+
+## 17. 무기 단계 수치 바꾸기 (u0.17.0~)
+- `Data/weaponForms.json` 위쪽 값: `tierMul`(단계 DPS 배율, 기본 1 / 1.45 / 2 / 2.7) · `tierSockets`(최대 각인 홈, 한 손 −1) · `tierDropWeight`(높은 단계일수록 낮게) · `tierMinDepth`(T1~T4가 나오는 깊이, T4는 보스면 깊이와 상관없이) · `weaponShare`(형태 하나의 드랍 가중치 = 일반 바탕 하나 대비, 0.76이면 예전 무기 비중 19/55) · `cardAffinityBonus`(친화 카드 가중치 +60%) · `bag`(가방 칸) · `codex`(도감 보상).
+- 바꾼 뒤 `Tools/Data/Build Weapon Bases`. 한 바탕만 손으로 고치려면 `items.json`의 그 줄에 `"locked": true`를 넣는다(생성기가 건너뜀).
+- **형태 보정**: `weaponForms.json`의 `balance`(형태 id → 피해 %)는 고정 특성에 "형태 보정 피해 ±N%"로 붙는다(툴팁에 보임, 바탕 DPS는 그대로). `Tools/Bot/Weapon Form Calibrate`가 시험장(근접 10마리 × 2파도, 체력 ×4, 플레이어 불사, 주력 고정)에서 형태 처치 시간을 재 한 걸음 고치고 `Build Weapon Bases`까지 한다(−60%~+100%). 끝에 닿으면 숫자 대신 그 형태의 고정 특성·주력 가중치를 고친다.
+- **확인**: `WeaponFormTests`(같은 계열·단계 DPS ±10%) → `Tools/Bot/Weapon Form Balance`(형태 편차 ±15%, 단계 사다리) → `Tools/Bot/Run Bot Set`, 규칙을 바꿨으면 이유를 적고 `Save As Baseline`.
+
+## 18. 무기 쥐는 점 고치기 (u0.17.0~)
+- 자동 값: `Data/weaponAnchors.json` `cartoon.grips.wpn_<바탕 id>` = `grip`·`support`·`tip`(그림 안 비율, 왼쪽 위 0,0)과 `auto`(magenta · default · magenta+default). Process를 다시 돌리면 덮어쓴다.
+- 손으로 고칠 때: 그 줄에 `"locked": true`를 넣고 값을 고친다(다시 처리해도 그대로). 또는 원본 시트의 마젠타 점 위치를 옮기고 다시 처리한다.
+- 마젠타 = R ≥ 200 · G ≤ 60 · B ≥ 120(#FF00FF와 그림 생성기의 분홍빛 마젠타). 처리하면서 점과 둘레 검은 고리를 지운다(외곽선 위면 검정, 아니면 둘레 흰색).
+- **확인**: `WeaponAnchorTests`(모든 무기 grip, 두 손 support, 결과 그림 마젠타 0) · `HandGripTests` · `Tools/Capture/Rig Sheets/Weapons (u0.17.0)`.

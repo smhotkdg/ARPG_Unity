@@ -1,0 +1,15 @@
+{
+  "key": "wpn_great_cleaver_t1",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/great_cleaver",
+  "rect": [
+    89,
+    127,
+    841,
+    250
+  ],
+  "stroke": 3.0
+}

@@ -1,0 +1,2367 @@
+{
+  "_comment": "u0.17.0 무기 형태 25종 (5계열 × 5형태) × 단계 4 = 바탕 100. Tools/Data/Build Weapon Bases가 이 파일로 items.json bases를 만든다(locked 바탕은 그대로). ids = 단계별 바탕 id(null = <형태>_t<단계>), 기존 19개 id·수치는 기준점이라 바꾸지 않는다. dmg·spd = 성향(피해×/속도×). implicit = 고정 특성(단계 T1→T4): text · stats(스탯) · mechanic(uniques.json mechanics 형식, on: main·kill·struck·crit·block·nth(n번째 주력 적중)). note = 표와 다르게 근사한 곳.",
+  "tierMul": [
+    1.0,
+    1.45,
+    2.0,
+    2.7
+  ],
+  "tierSockets": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "tierDropWeight": [
+    1.0,
+    0.55,
+    0.3,
+    0.15
+  ],
+  "tierMinDepth": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "cardAffinityBonus": 0.6,
+  "bag": {
+    "oneHand": [
+      1,
+      3
+    ],
+    "twoHand": [
+      2,
+      3
+    ],
+    "long": [
+      2,
+      4
+    ],
+    "longFrom": 1.7
+  },
+  "forms": [
+    {
+      "id": "jungle_machete",
+      "name": "정글 마체테",
+      "family": "machete",
+      "hands": 1,
+      "hold": "몸 앞 비스듬히 위로",
+      "cartoonLength": 1.2,
+      "dmg": 1.0,
+      "spd": 1.0,
+      "names": [
+        "녹슨 마체테",
+        "야전 마체테",
+        "정예 마체테",
+        "왕가의 마체테"
+      ],
+      "ids": [
+        "rusty_machete",
+        "field_machete",
+        null,
+        null
+      ],
+      "mains": {
+        "bash": 40,
+        "rend": 25,
+        "ember_slash": 20,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "echo_slash",
+        "battle_cry",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": [
+          "3번째 타격마다 주변으로 퍼지는 베기 (피해 20%)",
+          "3번째 타격마다 주변으로 퍼지는 베기 (피해 30%)",
+          "3번째 타격마다 주변으로 퍼지는 베기 (피해 40%)",
+          "3번째 타격마다 주변으로 퍼지는 베기 (피해 50%) · 메아리 1회"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.6
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.8
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 2.0
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 2.2
+              },
+              {
+                "mod": "echo"
+              }
+            ],
+            "n": 3
+          }
+        ],
+        "note": "휘두르기 범위 +% 스탯이 없어 '3타째 주변 퍼짐(spread)' 피해로 표현"
+      }
+    },
+    {
+      "id": "kukri",
+      "name": "쿠크리",
+      "family": "machete",
+      "hands": 1,
+      "hold": "몸 앞 낮게",
+      "cartoonLength": 1.0,
+      "dmg": 1.05,
+      "spd": 0.95,
+      "names": [
+        "낡은 쿠크리",
+        "쿠크리",
+        "구르카 쿠크리",
+        "피의 제단 쿠크리"
+      ],
+      "ids": [
+        null,
+        "kukri",
+        null,
+        null
+      ],
+      "mains": {
+        "rend": 45,
+        "bash": 25,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "blood_frenzy",
+        "execute",
+        "blood_expert"
+      ],
+      "implicit": {
+        "text": [
+          "처치 시 20%: 출혈 번짐 (반경 2타일)",
+          "처치 시 20%: 출혈 번짐 (반경 2.5타일)",
+          "처치 시 20%: 출혈 번짐 (반경 3타일)",
+          "처치 시 20%: 출혈 번짐 (반경 3.5타일) · 연쇄 +1"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "kill",
+            "chance": 20,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 2
+              }
+            ]
+          },
+          {
+            "on": "kill",
+            "chance": 20,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 2.5
+              }
+            ]
+          },
+          {
+            "on": "kill",
+            "chance": 20,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 3
+              }
+            ]
+          },
+          {
+            "on": "kill",
+            "chance": 20,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 3.5
+              },
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "note": "'출혈 적 처치 시' 조건 없이 처치마다 (출혈 원소로 번짐)"
+      }
+    },
+    {
+      "id": "sabre",
+      "name": "군도",
+      "family": "machete",
+      "hands": 1,
+      "hold": "칼끝을 아래로 늘어뜨림",
+      "cartoonLength": 1.5,
+      "dmg": 0.9,
+      "spd": 1.15,
+      "names": [
+        "낡은 기병도",
+        "장교용 군도",
+        "근위대 군도",
+        "파라오 근위 군도"
+      ],
+      "ids": [
+        null,
+        "officers_sabre",
+        null,
+        null
+      ],
+      "mains": {
+        "bash": 35,
+        "rend": 30,
+        "ember_slash": 25,
+        "shield_bash": 10
+      },
+      "cardAffinity": [
+        "arc_lash",
+        "static_lance",
+        "echo_slash",
+        "sharp_blades"
+      ],
+      "implicit": {
+        "text": [
+          "치명타 시 근처 적에게 체인 (피해 40%)",
+          "치명타 시 근처 적에게 체인 (피해 50%)",
+          "치명타 시 근처 적에게 체인 (피해 60%)",
+          "치명타 시 근처 적에게 체인 (피해 70%) · 2회"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "crit",
+            "chance": 100,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "crit",
+            "chance": 100,
+            "element": "physical",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "crit",
+            "chance": 100,
+            "element": "physical",
+            "pct": 60,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "crit",
+            "chance": 100,
+            "element": "physical",
+            "pct": 70,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "saw_blade",
+      "name": "톱날칼",
+      "family": "machete",
+      "hands": 1,
+      "hold": "몸 앞 수평",
+      "cartoonLength": 1.2,
+      "dmg": 0.85,
+      "spd": 1.2,
+      "names": [
+        "톱날 정글도",
+        "벌채 톱칼",
+        "이중 톱날",
+        "악어 이빨 칼"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "rend": 40,
+        "bash": 30,
+        "ember_slash": 15,
+        "shield_bash": 15
+      },
+      "cardAffinity": [
+        "venom_slash",
+        "venom_split",
+        "cascade_mastery"
+      ],
+      "implicit": {
+        "text": [
+          "5타마다 연쇄 1회 더 (피해 25%)",
+          "5타마다 연쇄 1회 더 (피해 30%)",
+          "5타마다 연쇄 1회 더 (피해 35%)",
+          "2타마다 연쇄 1회 더 (피해 40%)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "bleed",
+            "pct": 25,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ],
+            "n": 5
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ],
+            "n": 5
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "bleed",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ],
+            "n": 5
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "bleed",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ],
+            "n": 5
+          }
+        ],
+        "note": "'같은 적 연타' 대신 주력 적중 N번째마다 (연쇄 깊이 +1 → 연쇄 1회 추가)"
+      }
+    },
+    {
+      "id": "guard_blade",
+      "name": "손보호 칼",
+      "family": "machete",
+      "hands": 1,
+      "hold": "주먹 쥐듯 몸 가까이",
+      "cartoonLength": 0.9,
+      "dmg": 1.1,
+      "spd": 0.9,
+      "names": [
+        "손보호 단도",
+        "너클 마체테",
+        "철갑 손칼",
+        "스핑크스 발톱"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "shield_bash": 45,
+        "bash": 35,
+        "rend": 10,
+        "ember_slash": 10
+      },
+      "cardAffinity": [
+        "counter",
+        "iron_will",
+        "iron_skin",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": [
+          "막기 성공 시 주변 적에게 튕김 1회 (피해 40%)",
+          "막기 성공 시 주변 적에게 튕김 1회 (피해 50%)",
+          "막기 성공 시 주변 적에게 튕김 2회 (피해 60%)",
+          "막기 성공 시 주변 적에게 튕김 2회 (피해 70%) · 기절"
+        ],
+        "stats": [
+          [],
+          [],
+          [],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 20
+            }
+          ]
+        ],
+        "mechanic": [
+          {
+            "on": "block",
+            "chance": 100,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "block",
+            "chance": 100,
+            "element": "physical",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "block",
+            "chance": 100,
+            "element": "physical",
+            "pct": 60,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "on": "block",
+            "chance": 100,
+            "element": "physical",
+            "pct": 70,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "note": "T4 기절은 무력화 +20%로 표현"
+      }
+    },
+    {
+      "id": "wood_cleaver",
+      "name": "벌목도",
+      "family": "cleaver",
+      "hands": 2,
+      "hold": "어깨에 얹음",
+      "cartoonLength": 1.3,
+      "dmg": 1.0,
+      "spd": 1.0,
+      "names": [
+        "녹슨 벌목도",
+        "벌목꾼의 벌목도",
+        "정예 벌목도",
+        "신전 벌목도"
+      ],
+      "ids": [
+        "rusty_cleaver",
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "cleave": 40,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 15
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "fissure",
+        "tremor"
+      ],
+      "implicit": {
+        "text": [
+          "근접 스킬 피해 +8% (여럿을 베면 더 강하게)",
+          "근접 스킬 피해 +10% (여럿을 베면 더 강하게)",
+          "근접 스킬 피해 +12% (여럿을 베면 더 강하게)",
+          "근접 스킬 피해 +16% (여럿을 베면 더 강하게)"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 8
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 12
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 16
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "'맞은 적 1명당 +%'는 평균 2명 기준 근접 스킬 피해로 근사"
+      }
+    },
+    {
+      "id": "great_cleaver",
+      "name": "대형 벌목도",
+      "family": "cleaver",
+      "hands": 2,
+      "hold": "어깨에 무겁게 걸침",
+      "cartoonLength": 1.8,
+      "dmg": 1.25,
+      "spd": 0.75,
+      "names": [
+        "녹슨 문짝칼",
+        "대형 벌목도",
+        "성벽 가르개",
+        "오벨리스크 칼"
+      ],
+      "ids": [
+        null,
+        "great_cleaver",
+        null,
+        null
+      ],
+      "mains": {
+        "gs_whirl": 40,
+        "cleave": 35,
+        "sweep": 15,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "powder_keg",
+        "chain_reaction"
+      ],
+      "implicit": {
+        "text": [
+          "무력화 +15%",
+          "무력화 +20%",
+          "무력화 +25%",
+          "무력화 +30% · 처치 시 시체 폭발"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "staggerPct",
+              "value": 15
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 20
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 25
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 30
+            }
+          ]
+        ],
+        "mechanic": [
+          null,
+          null,
+          null,
+          {
+            "on": "kill",
+            "chance": 100,
+            "element": "fire",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "detonate"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "brush_hook",
+      "name": "덤불 낫칼",
+      "family": "cleaver",
+      "hands": 2,
+      "hold": "몸 옆에 늘어뜨림",
+      "cartoonLength": 1.4,
+      "dmg": 0.95,
+      "spd": 1.05,
+      "names": [
+        "덤불칼",
+        "탐험대 벌채도",
+        "갈고리 벌채도",
+        "덩굴신의 낫칼"
+      ],
+      "ids": [
+        null,
+        "expedition_cleaver",
+        null,
+        null
+      ],
+      "mains": {
+        "sweep": 40,
+        "cleave": 30,
+        "gs_whirl": 20,
+        "blood_reap": 10
+      },
+      "cardAffinity": [
+        "grave_pull",
+        "chain_hook",
+        "sand_whirl"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 30%: 주변 적을 당김 (1.0타일)",
+          "주력 적중 30%: 주변 적을 당김 (1.3타일)",
+          "주력 적중 30%: 주변 적을 당김 (1.6타일)",
+          "주력 적중 30%: 주변 적을 당김 (2.0타일)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 0.8
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.04
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.2800000000000002
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.6
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stoker_blade",
+      "name": "화부 삽칼",
+      "family": "cleaver",
+      "hands": 2,
+      "hold": "삽처럼 앞으로",
+      "cartoonLength": 1.4,
+      "dmg": 1.0,
+      "spd": 0.95,
+      "names": [
+        "그을린 삽칼",
+        "화부의 삽칼",
+        "기관실 삽칼",
+        "라의 화로칼"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "cleave": 35,
+        "sweep": 25,
+        "gs_whirl": 20,
+        "blood_reap": 20
+      },
+      "cardAffinity": [
+        "flame_cleave",
+        "ember_cascade",
+        "ember_ricochet",
+        "ember_expert"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 10%: 화상 + 불길 번짐",
+          "주력 적중 15%: 화상 + 불길 번짐",
+          "주력 적중 20%: 화상 + 불길 번짐",
+          "주력 적중 25%: 화상 + 불길 번짐 2회"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 25,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "spread"
+              },
+              {
+                "mod": "spread"
+              }
+            ]
+          }
+        ],
+        "note": "'화상 적 처치 시 번짐'은 적중 시 화상 + 번짐으로 근사"
+      }
+    },
+    {
+      "id": "khopesh",
+      "name": "케페시",
+      "family": "cleaver",
+      "hands": 1,
+      "hold": "한 손, 갈고리를 앞으로",
+      "cartoonLength": 1.1,
+      "dmg": 0.95,
+      "spd": 1.1,
+      "names": [
+        "낡은 케페시",
+        "케페시",
+        "근위대 케페시",
+        "세트의 케페시"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "blood_reap": 45,
+        "sweep": 25,
+        "cleave": 20,
+        "gs_whirl": 10
+      },
+      "cardAffinity": [
+        "blood_frenzy",
+        "berserker",
+        "lifesteal",
+        "curse_brand"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 10%: 쌓인 출혈 30% 즉시 터뜨림",
+          "주력 적중 10%: 쌓인 출혈 40% 즉시 터뜨림",
+          "주력 적중 10%: 쌓인 출혈 50% 즉시 터뜨림",
+          "주력 적중 10%: 쌓인 출혈 60% 즉시 터뜨림 · 처치 시 생명 +3"
+        ],
+        "stats": [
+          [],
+          [],
+          [],
+          [
+            {
+              "stat": "lifeOnKill",
+              "value": 3
+            }
+          ]
+        ],
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "bleed",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "detonate"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "bleed",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "detonate"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "bleed",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "detonate"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "bleed",
+            "pct": 60,
+            "mods": [
+              {
+                "mod": "detonate"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand_pick",
+      "name": "손 곡괭이",
+      "family": "pickaxe",
+      "hands": 1,
+      "hold": "한 손, 머리를 위로",
+      "cartoonLength": 0.9,
+      "dmg": 0.8,
+      "spd": 1.3,
+      "names": [
+        "손 곡괭이",
+        "강철 손곡괭이",
+        "발굴 대장 손곡괭이",
+        "석공의 망치곡괭이"
+      ],
+      "ids": [
+        "hand_pick",
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "smash": 45,
+        "quake_line": 25,
+        "shockwave": 20,
+        "quake_slam": 10
+      },
+      "cardAffinity": [
+        "tremor",
+        "echo_mind",
+        "kill_haste"
+      ],
+      "implicit": {
+        "text": [
+          "3타마다 작은 충격파 (반경 1.2)",
+          "3타마다 작은 충격파 (반경 1.4)",
+          "3타마다 작은 충격파 (반경 1.6)",
+          "3타마다 작은 충격파 (반경 1.8)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "earth",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.2
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "earth",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.4
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "earth",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.6
+              }
+            ],
+            "n": 3
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "earth",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "spread",
+                "radius": 1.8
+              }
+            ],
+            "n": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "expedition_pick",
+      "name": "원정 곡괭이",
+      "family": "pickaxe",
+      "hands": 2,
+      "hold": "어깨 뒤로 걸침",
+      "cartoonLength": 1.2,
+      "dmg": 1.0,
+      "spd": 1.0,
+      "names": [
+        "낡은 곡괭이",
+        "원정대 곡괭이",
+        "정예 곡괭이",
+        "왕묘 발굴 곡괭이"
+      ],
+      "ids": [
+        null,
+        "dig_pickaxe",
+        null,
+        null
+      ],
+      "mains": {
+        "smash": 35,
+        "quake_line": 25,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "sand_whirl",
+        "iron_skin"
+      ],
+      "implicit": {
+        "text": [
+          "발굴 운 +20% · 차지 속도 +10%",
+          "발굴 운 +30% · 차지 속도 +15%",
+          "발굴 운 +40% · 차지 속도 +20%",
+          "발굴 운 +50% · 차지 속도 +25%"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "digLuckPct",
+              "value": 20
+            },
+            {
+              "stat": "chargeSpeedPct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "digLuckPct",
+              "value": 30
+            },
+            {
+              "stat": "chargeSpeedPct",
+              "value": 15
+            }
+          ],
+          [
+            {
+              "stat": "digLuckPct",
+              "value": 40
+            },
+            {
+              "stat": "chargeSpeedPct",
+              "value": 20
+            }
+          ],
+          [
+            {
+              "stat": "digLuckPct",
+              "value": 50
+            },
+            {
+              "stat": "chargeSpeedPct",
+              "value": 25
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "파기 속도·내려찍기 범위 스탯이 없어 발굴 운·차지 속도로 근사"
+      }
+    },
+    {
+      "id": "great_pick",
+      "name": "대형 곡괭이",
+      "family": "pickaxe",
+      "hands": 2,
+      "hold": "머리를 등 뒤로 크게",
+      "cartoonLength": 1.8,
+      "dmg": 1.3,
+      "spd": 0.75,
+      "names": [
+        "바위 깨는 곡괭이",
+        "대형 곡괭이",
+        "암반 파쇄기",
+        "피라미드 쐐기"
+      ],
+      "ids": [
+        null,
+        "great_pickaxe",
+        null,
+        null
+      ],
+      "mains": {
+        "quake_slam": 40,
+        "shockwave": 30,
+        "smash": 20,
+        "quake_line": 10
+      },
+      "cardAffinity": [
+        "ground_slam",
+        "ice_crush",
+        "seismic_charge"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 35%: 지진 메아리 1회 (피해 30%)",
+          "주력 적중 35%: 지진 메아리 1회 (피해 40%)",
+          "주력 적중 35%: 지진 메아리 1회 (피해 50%)",
+          "주력 적중 35%: 지진 메아리 1회 (피해 60%)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 35,
+            "element": "earth",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "echo"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 35,
+            "element": "earth",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "echo"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 35,
+            "element": "earth",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "echo"
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 35,
+            "element": "earth",
+            "pct": 60,
+            "mods": [
+              {
+                "mod": "echo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mining_pick",
+      "name": "광산 곡괭이",
+      "family": "pickaxe",
+      "hands": 2,
+      "hold": "어깨에 걸치고 랜턴이 흔들림",
+      "cartoonLength": 1.3,
+      "dmg": 1.0,
+      "spd": 1.0,
+      "names": [
+        "갱도 곡괭이",
+        "광산용 곡괭이",
+        "탄광 감독 곡괭이",
+        "지하왕국 곡괭이"
+      ],
+      "ids": [
+        null,
+        "mining_pick",
+        null,
+        null
+      ],
+      "mains": {
+        "smash": 30,
+        "shockwave": 30,
+        "quake_line": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "sun_strike",
+        "sentry_lantern",
+        "mana_tide"
+      ],
+      "implicit": {
+        "text": [
+          "빛 피해 +3%",
+          "빛 피해 +6%",
+          "빛 피해 +10%",
+          "빛 피해 +15%"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "lightDamagePct",
+              "value": 3
+            }
+          ],
+          [
+            {
+              "stat": "lightDamagePct",
+              "value": 6
+            }
+          ],
+          [
+            {
+              "stat": "lightDamagePct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "lightDamagePct",
+              "value": 15
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "랜턴 빛 반경(lanternSlow)은 수치 기준이 없어 뺌"
+      }
+    },
+    {
+      "id": "rock_drill",
+      "name": "착암기",
+      "family": "pickaxe",
+      "hands": 2,
+      "hold": "두 손으로 앞에 수평",
+      "cartoonLength": 1.4,
+      "dmg": 0.95,
+      "spd": 1.05,
+      "names": [
+        "수동 착암 정",
+        "증기 착암기",
+        "전동 착암기",
+        "테슬라 착암기"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "smash": 30,
+        "quake_line": 30,
+        "shockwave": 25,
+        "quake_slam": 15
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "tesla_coil",
+        "overcharge",
+        "static_field",
+        "storm_web"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 10%: 감전 + 체인 1회",
+          "주력 적중 15%: 감전 + 체인 1회",
+          "주력 적중 20%: 감전 + 체인 1회",
+          "주력 적중 25%: 감전 + 체인 2회"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 10,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 25,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowbar",
+      "name": "쇠지렛대",
+      "family": "harpoon",
+      "hands": 2,
+      "hold": "한 손으로 질질 끔, 끝이 바닥 가까이",
+      "cartoonLength": 1.3,
+      "dmg": 1.1,
+      "spd": 0.95,
+      "names": [
+        "쇠지렛대",
+        "강철 지렛대",
+        "금고털이 지렛대",
+        "석관 여는 지렛대"
+      ],
+      "ids": [
+        "crowbar",
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "spear_sweep": 45,
+        "pierce": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "charge",
+        "counter",
+        "rush"
+      ],
+      "implicit": {
+        "text": [
+          "무력화 +5% · 발굴 운 +10%",
+          "무력화 +8% · 발굴 운 +10%",
+          "무력화 +11% · 발굴 운 +10%",
+          "무력화 +15% · 발굴 운 +10%"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "staggerPct",
+              "value": 5
+            },
+            {
+              "stat": "digLuckPct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 8
+            },
+            {
+              "stat": "digLuckPct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 11
+            },
+            {
+              "stat": "digLuckPct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "staggerPct",
+              "value": 15
+            },
+            {
+              "stat": "digLuckPct",
+              "value": 10
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "기절 확률·상자 열기 속도 스탯이 없어 무력화·발굴 운으로 근사. 손 수는 작살 계열 그대로(두 손)"
+      }
+    },
+    {
+      "id": "harpoon",
+      "name": "작살",
+      "family": "harpoon",
+      "hands": 2,
+      "hold": "창처럼 앞으로, 두 손 벌림",
+      "cartoonLength": 1.5,
+      "dmg": 1.0,
+      "spd": 1.0,
+      "names": [
+        "낡은 작살",
+        "작살",
+        "정예 작살",
+        "나일 사냥 작살"
+      ],
+      "ids": [
+        null,
+        "harpoon",
+        null,
+        null
+      ],
+      "mains": {
+        "pierce": 40,
+        "triple_thrust": 30,
+        "spear_sweep": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "chain_hook",
+        "chain_spear",
+        "rush"
+      ],
+      "implicit": {
+        "text": [
+          "근접 스킬 피해 +6%",
+          "근접 스킬 피해 +8%",
+          "근접 스킬 피해 +10%",
+          "근접 스킬 피해 +12%"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 6
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 8
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "meleeSkillDamagePct",
+              "value": 12
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "'꿰뚫은 적 1명당 다음 찌르기 +%'는 평균 1명 기준 근접 스킬 피해로 근사"
+      }
+    },
+    {
+      "id": "whaling_harpoon",
+      "name": "포경 작살",
+      "family": "harpoon",
+      "hands": 2,
+      "hold": "어깨 위로 들고 던질 듯",
+      "cartoonLength": 1.8,
+      "dmg": 1.2,
+      "spd": 0.8,
+      "names": [
+        "녹슨 포경 작살",
+        "포경 작살",
+        "포경선장의 작살",
+        "리바이어던 작살"
+      ],
+      "ids": [
+        null,
+        "whaling_harpoon",
+        null,
+        null
+      ],
+      "mains": {
+        "pierce": 45,
+        "spear_sweep": 25,
+        "triple_thrust": 20,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "blood_chain",
+        "chain_spear",
+        "grave_pull"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 20%)",
+          "주력 적중 30%: 사슬로 묶음 2명 (피해 공유 25%)",
+          "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 30%)",
+          "주력 적중 30%: 사슬로 묶음 3명 (피해 공유 35%)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "tether",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 25,
+            "mods": [
+              {
+                "mod": "tether",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "tether",
+                "n": 3
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 35,
+            "mods": [
+              {
+                "mod": "tether",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boat_hook",
+      "name": "갈고리 장대",
+      "family": "harpoon",
+      "hands": 2,
+      "hold": "장대를 비스듬히 세움",
+      "cartoonLength": 1.6,
+      "dmg": 0.9,
+      "spd": 1.05,
+      "names": [
+        "낡은 갈고리 장대",
+        "갈고리 장대",
+        "항만 갈고리",
+        "나일 뱃사공 갈고리"
+      ],
+      "ids": [
+        null,
+        "boat_hook",
+        null,
+        null
+      ],
+      "mains": {
+        "spear_sweep": 35,
+        "pierce": 30,
+        "triple_thrust": 25,
+        "venom_spear": 10
+      },
+      "cardAffinity": [
+        "tidal_wave",
+        "rain_bolt",
+        "frost_web"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 30%: 당기기 (1.2타일)",
+          "주력 적중 30%: 당기기 (1.5타일)",
+          "주력 적중 30%: 당기기 (1.8타일)",
+          "주력 적중 30%: 당기기 (2.2타일) · 젖음"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 0.96
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.2000000000000002
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.4400000000000002
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "water",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "pull",
+                "force": 1.7600000000000002
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trident",
+      "name": "삼지창",
+      "family": "harpoon",
+      "hands": 2,
+      "hold": "창처럼 앞으로",
+      "cartoonLength": 1.5,
+      "dmg": 0.95,
+      "spd": 1.05,
+      "names": [
+        "어부의 삼지창",
+        "늪지 삼지창",
+        "독사냥 삼지창",
+        "소베크의 삼지창"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "venom_spear": 45,
+        "triple_thrust": 30,
+        "pierce": 15,
+        "spear_sweep": 10
+      },
+      "cardAffinity": [
+        "venom_split",
+        "poison_dart",
+        "scarab_familiar",
+        "venom_expert"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 30%)",
+          "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 40%)",
+          "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 50%)",
+          "주력 적중 15%: 독이 3갈래로 갈라짐 (피해 60%)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "poison",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "split",
+                "n": 3
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "poison",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "split",
+                "n": 3
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "poison",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "split",
+                "n": 3
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 15,
+            "element": "poison",
+            "pct": 60,
+            "mods": [
+              {
+                "mod": "split",
+                "n": 3
+              }
+            ]
+          }
+        ],
+        "note": "'독 적 명중 시' 조건 없이 적중 확률로"
+      }
+    },
+    {
+      "id": "revolver",
+      "name": "리볼버",
+      "family": "firearm",
+      "hands": 1,
+      "hold": "한 손으로 앞을 겨눔",
+      "cartoonLength": 0.9,
+      "dmg": 0.9,
+      "spd": 1.2,
+      "names": [
+        "낡은 리볼버",
+        "6연발 리볼버",
+        "보안관 리볼버",
+        "황금 탄창 리볼버"
+      ],
+      "ids": [
+        null,
+        "six_shooter",
+        null,
+        null
+      ],
+      "mains": {
+        "rapid_shot": 50,
+        "pierce_arrow": 20,
+        "spread_shot": 15,
+        "frost_shot": 15
+      },
+      "cardAffinity": [
+        "trigger_habit",
+        "roll_reload",
+        "ricochet_shot"
+      ],
+      "implicit": {
+        "text": [
+          "6발째마다 같은 적에게 한 발 더 (피해 20%)",
+          "6발째마다 같은 적에게 한 발 더 (피해 30%)",
+          "6발째마다 같은 적에게 한 발 더 (피해 40%)",
+          "6발째마다 같은 적에게 한 발 더 (피해 50%)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 20,
+            "mods": [
+              {
+                "mod": "echo",
+                "mul": 100,
+                "delay": 0.12
+              }
+            ],
+            "n": 6
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "echo",
+                "mul": 100,
+                "delay": 0.12
+              }
+            ],
+            "n": 6
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "echo",
+                "mul": 100,
+                "delay": 0.12
+              }
+            ],
+            "n": 6
+          },
+          {
+            "on": "nth",
+            "chance": 100,
+            "element": "physical",
+            "pct": 50,
+            "mods": [
+              {
+                "mod": "echo",
+                "mul": 100,
+                "delay": 0.12
+              }
+            ],
+            "n": 6
+          }
+        ],
+        "note": "'6발째 치명타 확정 + 피해'는 6발째 추가 탄(메아리)으로 근사"
+      }
+    },
+    {
+      "id": "rifle",
+      "name": "소총",
+      "family": "firearm",
+      "hands": 2,
+      "hold": "두 손, 앞손은 총열 아래",
+      "cartoonLength": 1.5,
+      "dmg": 1.2,
+      "spd": 0.8,
+      "names": [
+        "낡은 사냥총",
+        "레버식 소총",
+        "사냥꾼 소총",
+        "사막의 저격총"
+      ],
+      "ids": [
+        null,
+        "lever_rifle",
+        null,
+        null
+      ],
+      "mains": {
+        "pierce_arrow": 45,
+        "rapid_shot": 25,
+        "frost_shot": 15,
+        "spread_shot": 15
+      },
+      "cardAffinity": [
+        "mark",
+        "marksman",
+        "static_lance"
+      ],
+      "implicit": {
+        "text": [
+          "원거리 스킬 피해 +10%",
+          "원거리 스킬 피해 +15%",
+          "원거리 스킬 피해 +20%",
+          "원거리 스킬 피해 +25%"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "rangedSkillDamagePct",
+              "value": 10
+            }
+          ],
+          [
+            {
+              "stat": "rangedSkillDamagePct",
+              "value": 15
+            }
+          ],
+          [
+            {
+              "stat": "rangedSkillDamagePct",
+              "value": 20
+            }
+          ],
+          [
+            {
+              "stat": "rangedSkillDamagePct",
+              "value": 25
+            }
+          ]
+        ],
+        "mechanic": null,
+        "note": "관통 +·거리 비례 피해는 원거리 스킬 피해로 근사"
+      }
+    },
+    {
+      "id": "shotgun",
+      "name": "엽총",
+      "family": "firearm",
+      "hands": 2,
+      "hold": "두 손, 허리 높이",
+      "cartoonLength": 1.5,
+      "dmg": 1.15,
+      "spd": 0.85,
+      "names": [
+        "톱질한 엽총",
+        "쌍발 엽총",
+        "코끼리 엽총",
+        "나팔 총구 엽총"
+      ],
+      "ids": [
+        null,
+        "double_shotgun",
+        null,
+        null
+      ],
+      "mains": {
+        "spread_shot": 50,
+        "rapid_shot": 20,
+        "frost_shot": 15,
+        "pierce_arrow": 15
+      },
+      "cardAffinity": [
+        "frost_volley",
+        "incendiary_round",
+        "disengage"
+      ],
+      "implicit": {
+        "text": [
+          "밀쳐내기 +15%",
+          "밀쳐내기 +20% · 주력 적중 25%: 튕김 1회",
+          "밀쳐내기 +25% · 주력 적중 25%: 튕김 1회",
+          "밀쳐내기 +30% · 주력 적중 25%: 튕김 2회"
+        ],
+        "stats": [
+          [
+            {
+              "stat": "kickPushPct",
+              "value": 15
+            }
+          ],
+          [
+            {
+              "stat": "kickPushPct",
+              "value": 20
+            }
+          ],
+          [
+            {
+              "stat": "kickPushPct",
+              "value": 25
+            }
+          ],
+          [
+            {
+              "stat": "kickPushPct",
+              "value": 30
+            }
+          ]
+        ],
+        "mechanic": [
+          null,
+          {
+            "on": "main",
+            "chance": 25,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 25,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 25,
+            "element": "physical",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "bounce",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "flare_gun",
+      "name": "신호총",
+      "family": "firearm",
+      "hands": 1,
+      "hold": "한 손, 하늘 쪽으로 살짝",
+      "cartoonLength": 0.9,
+      "dmg": 1.0,
+      "spd": 0.95,
+      "names": [
+        "낡은 신호총",
+        "신호탄 권총",
+        "해군 신호총",
+        "라의 신호총"
+      ],
+      "ids": [
+        null,
+        "flare_pistol",
+        null,
+        null
+      ],
+      "mains": {
+        "spread_shot": 30,
+        "pierce_arrow": 25,
+        "rapid_shot": 25,
+        "frost_shot": 20
+      },
+      "cardAffinity": [
+        "flare_shot",
+        "incendiary_round",
+        "explosive_arrow",
+        "ember_ricochet"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 20%: 작은 화염 폭발 (반경 0.8)",
+          "주력 적중 20%: 작은 화염 폭발 (반경 1.0)",
+          "주력 적중 20%: 작은 화염 폭발 (반경 1.2)",
+          "주력 적중 20%: 작은 화염 폭발 (반경 1.5)"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "detonate",
+                "radius": 0.8
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "detonate",
+                "radius": 1.0
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "detonate",
+                "radius": 1.2
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 20,
+            "element": "fire",
+            "pct": 30,
+            "mods": [
+              {
+                "mod": "detonate",
+                "radius": 1.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arc_gun",
+      "name": "방전총",
+      "family": "firearm",
+      "hands": 2,
+      "hold": "두 손, 코일이 빛남",
+      "cartoonLength": 1.2,
+      "dmg": 0.95,
+      "spd": 1.05,
+      "names": [
+        "전기 실험 권총",
+        "방전총",
+        "아크 방사기",
+        "번개신의 방사기"
+      ],
+      "ids": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mains": {
+        "rapid_shot": 30,
+        "pierce_arrow": 30,
+        "frost_shot": 20,
+        "spread_shot": 20
+      },
+      "cardAffinity": [
+        "spark_bolt",
+        "arc_lash",
+        "ball_lightning",
+        "storm_call"
+      ],
+      "implicit": {
+        "text": [
+          "주력 적중 30%: 감전 체인 1회",
+          "주력 적중 30%: 감전 체인 1회",
+          "주력 적중 30%: 감전 체인 2회",
+          "주력 적중 30%: 감전 체인 3회"
+        ],
+        "stats": null,
+        "mechanic": [
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "on": "main",
+            "chance": 30,
+            "element": "lightning",
+            "pct": 40,
+            "mods": [
+              {
+                "mod": "chain",
+                "n": 3
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "codex": [
+    {
+      "count": 10,
+      "reward": {
+        "type": "stashRows",
+        "amount": 1
+      },
+      "text": "창고 +1줄"
+    },
+    {
+      "count": 25,
+      "reward": {
+        "type": "gold",
+        "amount": 2500
+      },
+      "text": "골드 2,500 (한 번)"
+    },
+    {
+      "count": 50,
+      "reward": {
+        "type": "gambleDiscount",
+        "pct": 10
+      },
+      "text": "암시장 상인 무기 값 −10%"
+    },
+    {
+      "count": 75,
+      "reward": {
+        "type": "startWeapon"
+      },
+      "text": "기본 보급 무기를 찾은 T1 무기 중에서 고르기"
+    },
+    {
+      "count": 100,
+      "reward": {
+        "type": "title",
+        "title": "무기고의 주인"
+      },
+      "text": "칭호 '무기고의 주인'"
+    }
+  ],
+  "balance": {
+    "jungle_machete": 10.0,
+    "kukri": -55.0,
+    "sabre": 45.0,
+    "saw_blade": -50.0,
+    "guard_blade": 100.0,
+    "wood_cleaver": 45.0,
+    "great_cleaver": -20.0,
+    "brush_hook": -25.0,
+    "stoker_blade": 50.0,
+    "khopesh": -30.0,
+    "hand_pick": 0.0,
+    "expedition_pick": 0.0,
+    "great_pick": 5.0,
+    "mining_pick": -5.0,
+    "rock_drill": -5.0,
+    "crowbar": 35.0,
+    "harpoon": 30.0,
+    "whaling_harpoon": 20.0,
+    "boat_hook": -25.0,
+    "trident": -40.0,
+    "revolver": 40.0,
+    "rifle": 30.0,
+    "shotgun": 0.0,
+    "flare_gun": -30.0,
+    "arc_gun": 5.0
+  }
+}

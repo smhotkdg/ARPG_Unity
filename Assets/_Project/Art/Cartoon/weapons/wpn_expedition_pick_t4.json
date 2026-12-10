@@ -1,0 +1,15 @@
+{
+  "key": "wpn_expedition_pick_t4",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/expedition_pick",
+  "rect": [
+    54,
+    1138,
+    913,
+    385
+  ],
+  "stroke": 2.0
+}

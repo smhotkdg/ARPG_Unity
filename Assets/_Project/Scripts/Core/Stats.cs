@@ -85,6 +85,7 @@ namespace Game.Core
                 outL.Add(new Effect(a.Stat, a.Value) { Proc = def?.Proc, Convert = def?.Convert });
             }
             if (!string.IsNullOrEmpty(item.UniqueId)) outL.AddRange(GameData.GetUnique(item.UniqueId).Effects);
+            if (b.Implicit?.Stats != null) outL.AddRange(b.Implicit.Stats);   // u0.17.0 무기 고정 특성
             var weaponTable = b.Slot == "weapon";
             foreach (var r in item.Socketed) outL.AddRange(weaponTable ? GameData.GetRune(r).Weapon : GameData.GetRune(r).Armor);
             outL.AddRange(RunewordEffects(item));
@@ -106,7 +107,7 @@ namespace Game.Core
             var weapon = equipment.Get("weapon");
             var all = new List<Effect>();
             var wt = weapon != null ? GameData.GetBase(weapon.BaseId).WeaponType : null;
-            var twoHanded = weapon != null && !string.IsNullOrEmpty(wt) && GameData.WEAPON_TYPES[wt].TwoHanded;
+            var twoHanded = weapon != null && !string.IsNullOrEmpty(wt) && Weapons.IsTwoHanded(weapon);
             foreach (var slot in Slots.SLOTS)
             {
                 var it = equipment.Get(slot);

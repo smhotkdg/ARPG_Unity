@@ -1,0 +1,15 @@
+{
+  "key": "wpn_brush_hook_t3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/brush_hook",
+  "rect": [
+    48,
+    794,
+    935,
+    270
+  ],
+  "stroke": 2.0
+}

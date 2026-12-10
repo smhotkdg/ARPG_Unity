@@ -135,6 +135,10 @@ namespace Game.Sim
             // u0.16.0 연쇄: 유물 반지 발동(처치·피격)과 조합 발견 기록
             World.MonsterKilled += m => { if (World.Cascade.Items.Count > 0) World.Cascade.OnItemTrigger("kill", m); };
             World.PlayerDamaged += _ => { if (World.Cascade.Items.Count > 0) World.Cascade.OnItemTrigger("struck", null); };
+            World.Blocked += _ => { if (World.Cascade.Items.Count > 0) World.Cascade.OnItemTrigger("block", null); };   // u0.17.0 막기 고정 특성
+            // u0.17.0 무기 도감: 손에 넣은 무기(주운 것·들고 들어온 것)
+            Picked += gi => { if (gi.Drop.Type == "item") NoteWeapon(gi.Drop.Item); };
+            NoteWeapon(Run.Equipment.Get("weapon"));
             World.Cascade.ComboKnown = id => Profile.Combos.Contains(id);
             World.Cascade.ComboFound += id =>
             {
@@ -480,6 +484,14 @@ namespace Game.Sim
             Loot.Remove(gi);
             Picked?.Invoke(gi);
             return true;
+        }
+        void NoteWeapon(Item it)
+        {
+            var got = WeaponCodex.Discover(Profile, it);
+            if (got == null) return;
+            Persist();
+            var b = GameData.GetBase(((EquipItem)it).BaseId);
+            Toast?.Invoke($"🗡 무기 도감 등록: {b.Name} ({WeaponCodex.Count(Profile)}/{WeaponCodex.Total})" + (got.Count > 0 ? $" — 보상: {string.Join(" · ", got.Select(m => m.Text))}" : ""), 3000);
         }
         double bagFullAt = -9;
         void BagFullNotice()

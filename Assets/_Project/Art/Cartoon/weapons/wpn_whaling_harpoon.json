@@ -1,0 +1,15 @@
+{
+  "key": "wpn_whaling_harpoon",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/whaling_harpoon",
+  "rect": [
+    27,
+    460,
+    969,
+    252
+  ],
+  "stroke": 2.0
+}

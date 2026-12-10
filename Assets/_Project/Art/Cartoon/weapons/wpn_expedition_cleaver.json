@@ -1,0 +1,15 @@
+{
+  "key": "wpn_expedition_cleaver",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/brush_hook",
+  "rect": [
+    74,
+    451,
+    881,
+    252
+  ],
+  "stroke": 2.0
+}

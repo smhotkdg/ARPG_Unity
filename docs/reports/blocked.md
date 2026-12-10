@@ -86,3 +86,9 @@
 ## 13. 헤드리스 테스트 DLL 실행 거부 (u0.16.0)
 - `tools/simcheck/build-tests.sh`로 만든 `simtests.dll`을 dotnet이 열 때 "액세스가 거부되었습니다" (새로 만든 DLL을 Windows 보안이 막는 것으로 보임). `build-tests.sh`는 EditMode의 Unity 의존 테스트도 함께 컴파일하려다 실패한다.
 - 대신 에디터 Test Runner(브리지 `run_tests`)로 돌렸다. 컴파일 검사 `build.sh`·`build-runtime.sh`는 그대로 된다.
+
+## 14. 무기 형태 편차 ±15% 미달 (u0.17.0)
+- `Tools/Bot/Weapon Form Balance`: 같은 계열 안 형태 처치 시간 편차가 50칸 중 14칸에서 ±15%를 넘는다(최대 51%). 측정 잡음(시드 4개)이 같은 크기라 형태 보정 숫자만으로는 더 좁힐 수 없었다.
+- 지금: 형태 보정(`weaponForms.json balance`, −60%~+100%) + 고정 특성 5개 약화. 연쇄 예산 넘침은 0.
+- **풀기**: 시드를 늘린 측정(`SEEDS` 8+), 끝값에 닿은 형태(가드 블레이드·쿠크리·톱날·삼지창)의 주력 가중치·고정 특성 조정. 자세한 표 `docs/reports/bot/u0.17-weapons.md`.
+

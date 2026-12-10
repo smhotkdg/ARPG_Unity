@@ -118,14 +118,16 @@ namespace Game.Core
         {
             var g = G["gambler"];
             var b = pick.WeaponType != null ? (double)g["price"]["weapon"] : (double)g["price"][pick.Slot];
-            return JsMath.Round(b * (1 + (double)g["depthMul"] * (GenDepth(p) - 1)));
+            var price = JsMath.Round(b * (1 + (double)g["depthMul"] * (GenDepth(p) - 1)));
+            var off = pick.WeaponType != null ? WeaponCodex.GambleDiscountPct(p) : 0;   // u0.17.0 무기 도감 50
+            return off > 0 ? JsMath.Round(price * (1 - off / 100)) : price;
         }
         public static GambleResult DoGamble(Profile p, GamblerPick pick, Rng rng)
         {
             var price = GamblerPrice(p, pick);
             if (p.Gold < price) return GambleResult.FailWith($"골드가 부족합니다 ({JsFmt.Num(price)})");
             p.Gold -= price;
-            var bases = GameData.BASES.Where(b => pick.WeaponType != null ? b.WeaponType == pick.WeaponType : b.Slot == pick.Slot).ToList();
+            var bases = GameData.BASES.Where(b => (pick.WeaponType != null ? b.WeaponType == pick.WeaponType : b.Slot == pick.Slot) && WeaponForms.TierAllowed(b.Tier, GenDepth(p))).ToList();   // u0.17.0 단계는 깊이까지
             var o = RollOutcome(rng, "gambler", p.Pity.Get("gambler", 0), p);
             var res = new GambleResult { Ok = true, Outcome = o, Jackpot = o.Jackpot == true, Text = "" };
             EquipItem it;
@@ -141,8 +143,9 @@ namespace Game.Core
             }
             else it = Items.GenerateItem(rng, new GenOptions { Rarity = o.Rarity, BaseId = rng.Pick(bases).Id, Depth = GenDepth(p), Unidentified = true });
             if (string.IsNullOrEmpty(it.MainSkill) && !string.IsNullOrEmpty(GameData.GetBase(it.BaseId).WeaponType))
-                it.MainSkill = rng.Weighted(GameData.WEAPON_TYPES[GameData.GetBase(it.BaseId).WeaponType].Mains);
+                it.MainSkill = rng.Weighted(WeaponForms.MainsOf(GameData.GetBase(it.BaseId)));
             res.Items.Add(it);
+            WeaponCodex.Discover(p, it);   // u0.17.0 무기 도감
             res.Text = it.Unid == true ? $"미감정 {(it.Rarity == "rare" ? "레어" : "")} {GameData.GetBase(it.BaseId).Name}" : it.Name;
             SettlePity(p, "gambler", res.Jackpot, $"암시장 상인 — {(!string.IsNullOrEmpty(it.UniqueId) ? it.Name : $"정교한 {GameData.GetBase(it.BaseId).Name} (각인 홈 {it.Sockets})")}");
             return res;

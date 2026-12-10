@@ -13,6 +13,8 @@ namespace Game.Core
         public List<string> SmartSkills;
         /// <summary>레어를 미감정으로 (드랍·암시장 상인). 감정은 IdentifyItem</summary>
         public bool Unidentified;
+        /// <summary>u0.17.0 보스 드랍 (무기 T4가 깊이와 상관없이 나온다)</summary>
+        public bool Boss;
     }
     public class SkillModResult { public string Card; public double Stacks; public bool Smart; }
 
@@ -111,7 +113,7 @@ namespace Game.Core
         static void AssignMainSkill(Rng rng, EquipItem it)
         {
             var t = GameData.GetBase(it.BaseId).WeaponType;
-            if (!string.IsNullOrEmpty(t)) it.MainSkill = Weapons.RollMainSkill(rng, t);
+            if (!string.IsNullOrEmpty(t)) it.MainSkill = Weapons.RollMainSkill(rng, t, null, it.BaseId);
         }
 
         /// <summary>베이스 품질 굴림 (items.json qualities 가중치)</summary>
@@ -154,7 +156,7 @@ namespace Game.Core
                 AssignMainSkill(rng, it0);
                 return it0;
             }
-            var b = opts.BaseId != null ? GameData.GetBase(opts.BaseId) : rng.Pick(GameData.BASES);
+            var b = opts.BaseId != null ? GameData.GetBase(opts.BaseId) : WeaponForms.PickBase(rng, depth, opts.Boss);
             var it = CreateItem(b.Id, rarity);
             it.Quality = quality;
             AssignMainSkill(rng, it);
@@ -268,7 +270,7 @@ namespace Game.Core
             var depth = ctx.Depth ?? 1;
             var dc = GameData.GetDepth(depth);
             var outL = new List<Drop>();
-            EquipItem Gen(string minRarity = null) => GenerateItem(rng, new GenOptions { Depth = depth, MagicFind = ctx.MagicFind, UniqueFind = ctx.UniqueFind, MinRarity = minRarity, SmartSkills = ctx.SmartSkills, Unidentified = ctx.Unidentified });
+            EquipItem Gen(string minRarity = null) => GenerateItem(rng, new GenOptions { Depth = depth, MagicFind = ctx.MagicFind, UniqueFind = ctx.UniqueFind, MinRarity = minRarity, SmartSkills = ctx.SmartSkills, Unidentified = ctx.Unidentified, Boss = category == "boss" });
             if (rng.Chance(c.ItemChance))
                 for (int i = 0; i < c.ItemCount; i++) outL.Add(Drop.Of("item", Gen(i == 0 ? c.MinRarity : null)));
             // 아이템 수량: 추가 아이템 1개 확률 = 기본 아이템 확률 × 수량%

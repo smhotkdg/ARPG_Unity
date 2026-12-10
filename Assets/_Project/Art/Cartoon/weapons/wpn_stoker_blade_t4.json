@@ -1,0 +1,15 @@
+{
+  "key": "wpn_stoker_blade_t4",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/stoker_blade",
+  "rect": [
+    30,
+    1148,
+    972,
+    354
+  ],
+  "stroke": 2.0
+}

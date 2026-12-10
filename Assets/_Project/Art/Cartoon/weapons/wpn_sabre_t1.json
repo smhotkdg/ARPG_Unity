@@ -1,0 +1,15 @@
+{
+  "key": "wpn_sabre_t1",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/sabre",
+  "rect": [
+    74,
+    124,
+    876,
+    226
+  ],
+  "stroke": 3.0
+}

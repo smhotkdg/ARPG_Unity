@@ -15,6 +15,8 @@ namespace Game.Core
         public JsDict<double> Cards = new CardStacks();
         public string MainSkill;
         public string Tag;   // melee | ranged
+        /// <summary>u0.17.0 무기 카드 친화: 이 스킬(과 그 카드)의 가중치 +CardAffinityBonus. 비면 예전처럼 균등</summary>
+        public List<string> Affinity;
     }
     public class ChoicePoolsResult
     {
@@ -49,6 +51,18 @@ namespace Game.Core
             return new ChoicePoolsResult { MainCard = mainCard, OwnedCard = ownedCard, NewSkill = newSkill, Passive = passive, SlotsFull = slotsFull };
         }
 
+        /// <summary>u0.17.0 카드 친화 가중치 (친화가 없거나 후보에 하나도 없으면 rng.Pick — 예전과 같은 소비)</summary>
+        static (string Id, string Group) AffinityPick(Rng rng, List<(string Id, string Group)> ok, string cat, List<string> aff)
+        {
+            if (aff == null || aff.Count == 0) return rng.Pick(ok);
+            string SkillOf(string id) => cat == "mainCard" || cat == "ownedCard" ? GameData.CARDS.FirstOrDefault(c => c.Id == id)?.Skill : id;
+            if (!ok.Any(x => aff.Contains(SkillOf(x.Id)))) return rng.Pick(ok);
+            var bonus = 1 + WeaponForms.CardAffinityBonus;
+            var w = new List<(string key, double w)>();
+            for (int i = 0; i < ok.Count; i++) w.Add((i.ToString(), aff.Contains(SkillOf(ok[i].Id)) ? bonus : 1));
+            return ok[int.Parse(rng.Weighted(w))];
+        }
+
         /// <summary>선택지 n장 (종류를 가중치로, 그 안에서 무작위. 같은 종류만 n장 금지. 액티브가 없으면 새 스킬 1장 보장)</summary>
         public static List<Choice> RollChoices(Rng rng, BuildState st, int? nOpt = null)
         {
@@ -61,7 +75,7 @@ namespace Game.Core
                 var usedGroups = new HashSet<string>(used.Select(id => GameData.CARDS.FirstOrDefault(c => c.Id == id)?.Group).Where(g => !string.IsNullOrEmpty(g)));
                 var ok = list.Where(x => string.IsNullOrEmpty(x.Group) || !usedGroups.Contains(x.Group)).ToList();
                 if (ok.Count == 0) return null;
-                var pick = rng.Pick(ok);
+                var pick = AffinityPick(rng, ok, cat, st.Affinity);
                 if (!used.Contains(pick.Id)) used.Add(pick.Id);
                 if (cat == "mainCard" || cat == "ownedCard") return new Choice { Type = cat, CardId = pick.Id };
                 if (cat == "newSkill") return new Choice { Type = "newSkill", SkillId = pick.Id, Replace = pools.SlotsFull };

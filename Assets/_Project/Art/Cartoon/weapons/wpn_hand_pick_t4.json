@@ -1,0 +1,15 @@
+{
+  "key": "wpn_hand_pick_t4",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/hand_pick",
+  "rect": [
+    168,
+    1152,
+    681,
+    379
+  ],
+  "stroke": 3.0
+}

@@ -139,7 +139,7 @@ namespace Game.Core
             var cost = MainRerollCost(item, p);
             if (useMaterials) { var c = Salvage.AltCost("mainReroll", item); if (!Salvage.PayMaterials(p, c)) return Fail($"재료가 부족합니다 ({Salvage.FormatMaterials(c)})"); }
             else if (!Pay(p, cost)) return Fail($"골드가 부족합니다 ({N(cost)})");
-            item.MainSkill = Weapons.RollMainSkill(rng, t, item.MainSkill);
+            item.MainSkill = Weapons.RollMainSkill(rng, t, item.MainSkill, item.BaseId);
             item.MainRerolls = (item.MainRerolls ?? 0) + 1;
             return new SmithResult { Ok = true, Msg = "주력 스킬이 바뀌었습니다" };
         }

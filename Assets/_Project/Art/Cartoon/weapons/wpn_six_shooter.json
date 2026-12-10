@@ -1,0 +1,15 @@
+{
+  "key": "wpn_six_shooter",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/revolver",
+  "rect": [
+    178,
+    396,
+    591,
+    294
+  ],
+  "stroke": 3.0
+}

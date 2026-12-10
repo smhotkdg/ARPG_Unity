@@ -92,6 +92,8 @@ namespace Game.Core
         public List<string> Reactions = new List<string>();
         /// <summary>u0.16.0 발견한 조합 id (combos.json). 비어 있으면 저장하지 않는다 (웹 세이브와 같은 모양)</summary>
         public List<string> Combos = new List<string>();
+        /// <summary>u0.17.0 무기 도감 (바탕 id) · 고른 시작 무기. 비어 있으면 저장 안 함</summary>
+        public List<string> Weapons = new List<string>(); public string StartWeapon;
         public bool? SupplyMigrated;
     }
 
@@ -136,6 +138,8 @@ namespace Game.Core
                 ["materials"] = Ser(p.Materials), ["overflow"] = Items(p.Overflow), ["junkCart"] = Ser(p.JunkCart), ["reactions"] = Ser(p.Reactions), ["supplyMigrated"] = true,
             };
             if (p.Combos != null && p.Combos.Count > 0) o["combos"] = Ser(p.Combos);   // u0.16.0 (비어 있으면 웹과 같은 모양)
+            if (p.Weapons != null && p.Weapons.Count > 0) o["weapons"] = Ser(p.Weapons);   // u0.17.0
+            if (p.StartWeapon != null) o["startWeapon"] = p.StartWeapon;
             return o;
         }
 
@@ -196,7 +200,7 @@ namespace Game.Core
                 Museum = new Museum { Fame = Num(museum, "fame"), Donations = ListOf<Donation>(museum, "donations") },
                 Materials = Merge(d.Materials, F(s, "materials")), Overflow = ItemList(s, "overflow"), JunkCart = Json.To<JunkCart>(F(s, "junkCart")),
                 Reactions = ListOf<string>(s, "reactions"),
-                Combos = ListOf<string>(s, "combos"),
+                Combos = ListOf<string>(s, "combos"), Weapons = ListOf<string>(s, "weapons"), StartWeapon = (string)s["startWeapon"],
             };
             // v0.11.0: 흔들림 단계가 4단계로 바뀌며 기존 프로필도 한 번 '약하게'로 맞춘다
             if (!(settingsIn?["shakeV11"] is JValue sv && JsTruthy(sv))) { p.Settings.Shake = 1; p.Settings.ShakeV11 = true; }
@@ -213,7 +217,7 @@ namespace Game.Core
                 if (!string.IsNullOrEmpty(it.Runeword) && it.RwRolls == null) Runewords.RollRunewordValues(it);
                 // v0.6.0: 무기에 주력 스킬 부여, 이름이 바뀐 베이스·유니크 정리
                 var b = GameData.GetBase(it.BaseId);
-                if (!string.IsNullOrEmpty(b.WeaponType) && string.IsNullOrEmpty(it.MainSkill)) it.MainSkill = Weapons.RollMainSkill(GlobalRng.Instance, b.WeaponType);
+                if (!string.IsNullOrEmpty(b.WeaponType) && string.IsNullOrEmpty(it.MainSkill)) it.MainSkill = Weapons.RollMainSkill(GlobalRng.Instance, b.WeaponType, null, b.Id);
                 if (!string.IsNullOrEmpty(it.UniqueId)) it.Name = GameData.GetUnique(it.UniqueId).Name;
                 else if (!string.IsNullOrEmpty(it.Runeword)) it.Name = GameData.GetRuneword(it.Runeword).Name;
                 else if (it.Rarity == "normal" && it.Unid != true) it.Name = b.Name;

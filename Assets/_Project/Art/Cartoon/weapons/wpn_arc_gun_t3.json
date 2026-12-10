@@ -1,0 +1,15 @@
+{
+  "key": "wpn_arc_gun_t3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/arc_gun",
+  "rect": [
+    193,
+    772,
+    663,
+    377
+  ],
+  "stroke": 2.0
+}

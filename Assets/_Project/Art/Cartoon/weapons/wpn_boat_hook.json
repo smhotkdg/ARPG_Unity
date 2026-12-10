@@ -1,0 +1,15 @@
+{
+  "key": "wpn_boat_hook",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/boat_hook",
+  "rect": [
+    62,
+    492,
+    905,
+    213
+  ],
+  "stroke": 3.0
+}

@@ -1,9 +1,11 @@
 // u0.16.1 편집 모드 확인 그림: 플레이 없이 지금 씬 바깥 먼 곳에 손 리그·몬스터를 임시로 세워 한 장(접촉 시트)으로 찍는다. 씬은 저장하지 않는다.
 //   Tools/Capture/Rig Sheets/Hands   — 무기 5계열 × 조준 8방향 × 대기·공격 → docs/screenshots/<버전>/hands/<무기>_<스타일>.png
+//   Tools/Capture/Rig Sheets/Weapons (u0.17.0) — 계열마다 형태 5 × T1·T4 × 대기·공격 × 좌우 → docs/screenshots/<버전>/weapons/<계열>.png
 //   Tools/Capture/Rig Sheets/Hp Bars — 몬스터 8종 × 대기·이동·공격, 카툰·도트 → docs/screenshots/<버전>/hpbar/<스타일>.png
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Core;
 using Game.Runtime;
 using UnityEditor;
@@ -13,7 +15,7 @@ namespace Game.EditorTools
 {
     public static class RigCaptureTools
     {
-        public static string Version = "u0.16.2";
+        public static string Version = "u0.17.0";
         static readonly Vector3 ORIGIN = new Vector3(5000, 5000, 0);
         public static readonly string[] WEAPONS = { "rusty_machete", "rusty_cleaver", "dig_pickaxe", "harpoon", "six_shooter" };
         static readonly string[] MONS = { "mummy_laborer", "sand_jackal", "cursed_marksman", "scarab_swarm", "shield_mummy", "blast_scarab", "tomb_robber", "cursed_high_priest" };
@@ -79,6 +81,49 @@ namespace Game.EditorTools
                         v.SetLabel(null);
                     }
                 s.Save(path, 1600, 440);
+            }
+        }
+
+        // ---------------- u0.17.0 무기 100종 ----------------
+        [MenuItem("Tools/Capture/Rig Sheets/Weapons (u0.17.0)")]
+        public static void WeaponsAll()
+        {
+            WithStyle(ArtStyleKind.Cartoon, () =>
+            {
+                foreach (var fam in WeaponForms.Forms.GroupBy(f => (string)f["family"]))
+                    WeaponSheet(fam.Select(f => (string)f["id"]).ToList(), Path.Combine("docs", "screenshots", Version, "weapons", fam.Key + ".png"));
+            });
+        }
+
+        /// <summary>한 계열: 형태 5(행) × [T1 대기·공격, T4 대기·공격] × 오른쪽·왼쪽 조준(열 8)</summary>
+        public static void WeaponSheet(List<string> forms, string path)
+        {
+            const float cell = 2.2f;
+            using (var s = new Stage(cell * forms.Count * 0.5f + 0.2f, cell * 3.5f, -cell * (forms.Count - 1) * 0.5f))
+            {
+                ArtLib.LoadChibi();
+                for (int row = 0; row < forms.Count; row++)
+                    for (int col = 0; col < 8; col++)
+                    {
+                        int tier = col < 4 ? 1 : 4; bool attack = col % 2 == 1; bool left = col % 4 >= 2;
+                        var baseId = WeaponForms.BaseIdOf(WeaponForms.Form(forms[row]), tier);
+                        var def = GameData.BASES.Find(b => b.Id == baseId); if (def == null) continue;
+                        var at = ORIGIN + new Vector3(col * cell, -row * cell - cell * 0.15f, 0);
+                        var go = s.Add(WorldConfig.I.Prefabs.Spawn("Player", null, "~cap"));
+                        var v = new ActorView(go.GetComponent<ActorParts>(), ArtLib.Chibi("idle_se_0"), 1.5);
+                        Refresh(v, ArtLib.CartoonBody("s", 0) ?? ArtLib.Chibi("idle_s_0"));
+                        var fx = s.Add(new GameObject("~fx"));
+                        var rig = new HandRigView(v, go.GetComponent<HandRigParts>(), fx.transform);
+                        rig.SetEquipment(baseId, def.WeaponType, null);
+                        var a = (left ? 160.0 : 20.0) * Math.PI / 180;
+                        var st = new RigState { Aim = new Vec(Math.Cos(a), Math.Sin(a)), Face = new Vec(Math.Cos(a), Math.Sin(a)), Aiming = true };
+                        for (int k = 0; k < 8; k++) rig.Update(0.05, st);
+                        if (attack) { st.AttackAnim = rig.AttackAnim; st.AttackTotal = 0.4; st.AttackImpact = 0.18; for (int k = 0; k <= 5; k++) { st.AttackProgress = k * 0.09; rig.Update(0.036, st); } }
+                        v.SetPosition(0, 0, 0); go.transform.position = at;
+                        v.Tick(0, rig.BodySx, rig.BodySy, rig.BodyAngle);
+                        v.SetLabel(null);
+                    }
+                s.Save(path, 1600, 200 * forms.Count + 40);
             }
         }
 

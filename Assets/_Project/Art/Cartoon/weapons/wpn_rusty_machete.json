@@ -4,12 +4,12 @@
     0.5,
     0.5
   ],
-  "src": "weapons/weapons_base",
+  "src": "weapons/jungle_machete",
   "rect": [
-    48,
-    222,
-    455,
-    130
+    83,
+    142,
+    860,
+    164
   ],
-  "stroke": 4.0
+  "stroke": 2.0
 }

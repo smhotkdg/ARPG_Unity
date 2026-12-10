@@ -5,6 +5,7 @@ using System.IO;
 using Game.Art;
 using Game.Runtime;
 using Game.Sim;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -138,6 +139,29 @@ namespace Game.Core.Tests
         }
 
         [Test]
+        public void 무기_100종과_유물_8종_모두_쥔다()
+        {
+            ArtLib.SetStyle(ArtStyleKind.Cartoon);
+            var rig = MakeRig(out _);
+            int n = 0;
+            foreach (var it in GameData.BASES.FindAll(x => x.Slot == "weapon"))
+            {
+                rig.SetEquipment(it.Id, it.WeaponType, null);
+                CheckAllAngles(rig, it.Id); n++;
+                if (WeaponForms.HandsOf(it) == 2 && it.WeaponType != "firearm") Assert.IsTrue(rig.SupportLocal.HasValue, it.Id + ": 두 손 무기인데 보조 쥐는 점 없음");
+            }
+            Assert.AreEqual(100, n);
+            int r = 0;
+            foreach (var u in GameData.UNIQUES.FindAll(x => x.Relic == true && GameData.GetBase(x.Base).Slot == "weapon"))
+            {
+                var b = GameData.GetBase(u.Base);
+                rig.SetEquipment(b.Id, b.WeaponType, null, u.Id);
+                CheckAllAngles(rig, u.Id); r++;
+            }
+            Assert.AreEqual(8, r, "유물 무기 8종");
+        }
+
+        [Test]
         public void 엄지_방향_규칙()
         {
             for (int deg = 0; deg < 360; deg += 10)
@@ -211,6 +235,61 @@ namespace Game.Core.Tests
             CartoonSheet.CleanHalo(img);
             Assert.AreEqual(0, CartoonSheet.OuterSemiCount(img), $"전 {before}");
             TestContext.WriteLine($"body_s 바깥 반투명: {before} → 0");
+        }
+    }
+}
+
+namespace Game.Core.Tests
+{
+    /// <summary>u0.17.0 카툰 무기 그림·쥐는 점 (Process Cartoon Sources 결과)</summary>
+    public class WeaponAnchorTests : ViewTestBase
+    {
+        static JObject Grips => (JObject)Db.Raw("weaponAnchors")["cartoon"]["grips"];
+
+        [Test]
+        public void 모든_무기에_grip_두손은_support()
+        {
+            foreach (var b in GameData.BASES.FindAll(x => x.Slot == "weapon"))
+            {
+                var g = Grips["wpn_" + b.Id] as JObject;
+                Assert.NotNull(g, b.Id + ": 쥐는 점 없음");
+                Assert.NotNull(g["grip"], b.Id); Assert.NotNull(g["tip"], b.Id);
+                var gx = (double)g["grip"][0]; var tx = (double)g["tip"][0];
+                Assert.Less(gx, tx, b.Id + ": 쥐는 점이 끝보다 오른쪽");
+                if (WeaponForms.HandsOf(b) == 2) Assert.NotNull(g["support"], b.Id + ": 두 손인데 support 없음");
+            }
+        }
+
+        [Test]
+        public void 결과_그림에_마젠타가_없다()
+        {
+            var dir = Path.Combine(Application.dataPath, "_Project", "Art", "Cartoon", "weapons");
+            int files = 0;
+            foreach (var f in Directory.GetFiles(dir, "wpn_*.png"))
+            {
+                var t = new Texture2D(2, 2); Assert.IsTrue(t.LoadImage(File.ReadAllBytes(f)), f);
+                var px = t.GetPixels32(); var img = new Img(t.width, t.height);
+                for (int i = 0; i < px.Length; i++) { var j = i * 4; img.Px[j] = px[i].r; img.Px[j + 1] = px[i].g; img.Px[j + 2] = px[i].b; img.Px[j + 3] = px[i].a; }
+                UnityEngine.Object.DestroyImmediate(t);
+                Assert.AreEqual(0, WeaponGrip.CountMagenta(img), Path.GetFileName(f));
+                files++;
+            }
+            Assert.GreaterOrEqual(files, 100);
+        }
+
+        [Test]
+        public void 마젠타_점_찾기와_지우기()
+        {
+            var img = new Img(60, 30);
+            for (int y = 10; y < 20; y++) for (int x = 2; x < 58; x++) { var i = (y * 60 + x) * 4; img.Px[i] = img.Px[i + 1] = img.Px[i + 2] = 250; img.Px[i + 3] = 255; }
+            void Dot(int cx, int cy) { for (int y = cy - 2; y <= cy + 2; y++) for (int x = cx - 2; x <= cx + 2; x++) { var i = (y * 60 + x) * 4; img.Px[i] = 255; img.Px[i + 1] = 0; img.Px[i + 2] = 200; } }
+            Dot(40, 15); Dot(10, 15);
+            var dots = WeaponGrip.FindAndErase(img, new IRect(0, 0, 60, 30));
+            Assert.AreEqual(2, dots.Count);
+            Assert.AreEqual(10.5, dots[0].X, 0.6, "왼쪽 점이 먼저 (grip)");
+            Assert.AreEqual(0, WeaponGrip.CountMagenta(img));
+            var d = WeaponGrip.Default(img, 0.18);
+            Assert.AreEqual(0.5, d.y, 0.05);
         }
     }
 }

@@ -54,10 +54,11 @@ namespace Game.Runtime
                 i => i == 1 ? new[] { "lightning", "fire", "cold", "poison", "bleed", "curse", "light", "earth" } : i == 2 ? new[] { "lightning", "chain", "bounce", "spread", "detonate" } : null);
             Add("combo", "<이름> [first]", "u0.15.0 조합 배너 데모", a => Sess(s => { s.World.Fx.Combo(a.Length > 0 ? a[0].Replace('_', ' ') : "천둥 사슬", a.Length > 1 && a[1] == "first", "#ffd21a"); return "배너"; }));
             Add("combodemo", "<조합id>", "u0.16.0 조합을 실제 연쇄로 터뜨린다 (근처 몬스터 필요 — spawn 먼저)", ComboDemo, i => i == 0 ? CascadeData.COMBOS.Select(c => c.Id) : null);
+            Add("weapon", "<무기 바탕id>", "u0.17.0 무기를 바로 든다 (주력 = 형태의 가장 흔한 것)", Weapon, i => i == 0 ? GameData.BASES.Where(b => b.Slot == "weapon").Select(b => b.Id) : null);
             Add("relic", "<유물id>", "u0.16.0 유물을 바로 장착 (무기는 무기 칸, 반지는 빈 반지 칸)", Relic, i => i == 0 ? GameData.UNIQUES.Where(u => u.Relic == true).Select(u => u.Id) : null);
             Add("monsterhp", "<배>", "살아 있는 몬스터 체력 배율 (캡처·연쇄 시험용)", a => Sess(s => { var k = Num(a, 0, 10); int n = 0; foreach (var m in s.World.Monsters) if (!m.Dead && m.Breakable == null) { m.MaxHp *= k; m.Hp *= k; n++; } return $"{n}마리 체력 ×{k}"; }));
             Add("despawn", "", "몬스터를 드랍 없이 모두 치운다 (캡처용)", a => Sess(s => { int n = 0; foreach (var m in s.World.Monsters) if (!m.Dead && m.Breakable == null && !m.IsBoss) { m.Dead = true; m.View.Destroyed = true; n++; } s.World.Monsters.RemoveAll(m => m.Dead); return $"{n}마리 치움"; }));
-            Add("codex", "[탭]", "도감 열기 (runewords·resonance·runes·reactions·combos)", a => { var g = runner(); if (g?.Ui?.Codex == null) return "UI 없음"; g.Ui.Codex.ShowTab(a.Length > 0 ? a[0] : "combos"); return "도감"; }, i => i == 0 ? new[] { "combos", "reactions", "runewords", "resonance", "runes" } : null);
+            Add("codex", "[탭]", "도감 열기 (runewords·resonance·runes·reactions·combos·weapons)", a => { var g = runner(); if (g?.Ui?.Codex == null) return "UI 없음"; g.Ui.Codex.ShowTab(a.Length > 0 ? a[0] : "combos"); return "도감"; }, i => i == 0 ? new[] { "combos", "reactions", "runewords", "resonance", "runes", "weapons" } : null);
             Add("cascadestats", "", "u0.16.0 이번 맵 연쇄 통계", a => Sess(s => { var t = s.World.Cascade.Stats; return $"연쇄 {t.Cascades} · 타격 {t.Events} · 최대 깊이 {t.MaxDepth} · 깊이 한도 {t.DepthCapped} · 자식 한도 {t.ChildCapped} · 간격 {t.CooldownSkips} · 피해 상한 {t.DamageCapped} · 넘침 {t.QueueOverflow} · 조합 {t.Combos}"; }));
             Add("clear", "", "기록 지우기", a => { Log.Clear(); return null; });
         }
@@ -139,6 +140,15 @@ namespace Game.Runtime
             if (near == null) return "근처에 몬스터가 없음 (spawn)";
             s.World.Cascade.Demo(c, near);
             return $"조합 데모: {c.Name}";
+        });
+        string Weapon(string[] a) => Sess(s =>
+        {
+            if (a.Length == 0) return "무기 바탕 id";
+            var b = GameData.BASES.FirstOrDefault(x => x.Id == a[0] && x.Slot == "weapon"); if (b == null) return "모르는 무기";
+            var mains = WeaponForms.MainsOf(b);
+            Departure.EquipWeapon(s.Run, b.Id, mains != null && mains.Count > 0 ? mains.OrderByDescending(kv => kv.Value).First().Key : null);
+            s.OnEquipmentChanged();
+            return $"{b.Name} ({WeaponForms.Describe(b) ?? b.WeaponType})";
         });
         string Relic(string[] a) => Sess(s =>
         {

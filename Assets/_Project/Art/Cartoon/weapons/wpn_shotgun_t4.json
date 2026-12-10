@@ -1,0 +1,15 @@
+{
+  "key": "wpn_shotgun_t4",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/shotgun",
+  "rect": [
+    41,
+    1141,
+    944,
+    366
+  ],
+  "stroke": 3.0
+}

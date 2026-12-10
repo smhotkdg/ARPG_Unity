@@ -2,12 +2,15 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.16.2 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.16.1-u0.17.0-final.md 진행 중
+## 지금 버전: u0.17.0 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.16.1-u0.17.0-final.md 끝
 
 ### u0.16.1~u0.17.0 진행
 - [x] u0.16.1 손 쥐기·체력바 높이·번짐 (보고서 docs/reports/u0.16.1.md)
 - [x] u0.16.2 몸통 프레임 자동·기준점·표정·머플러 (보고서 docs/reports/u0.16.2.md)
-- [ ] u0.17.0 무기 100종
+- [x] u0.17.0 무기 100종 (보고서 docs/reports/u0.17.0.md, 밸런스 docs/reports/bot/u0.17-weapons.md)
+- u0.17.0: 형태 원본 = Data/weaponForms.json → Tools/Data/Build Weapon Bases. 형태 보정 = Tools/Bot/Weapon Form Calibrate(한 걸음씩, 80초). 긴 봇 작업은 에디터 포커스가 없으면 update가 안 돌아 execute_code로 private Tick을 리플렉션 반복 호출(110초씩).
+- 커밋에서 뺀 사용자 파일: ArtSource/cartoon/weapons/*.png(형태 시트 25)·icons/*.png, weapons_relic.png와 relic_*·hand_* 결과.
+- 다음 후보: 형태 편차 ±15%(시드 8+ 측정, 주력 가중치), 식칼 단계 사다리, 봇이 무기 바꿔 들기, arc_gun 두 번째 쥐는 점.
 - 새 그림: player/idle_·walk_·attack_<dir>.png (3×3, 9칸), body_<dir>.png도 3×3, faces.png(3×3), frames/<clip>/NN.png(512² 이미 자른 것, 발 (256,448)), animations.json(클립·fps·hit 프레임), equipment/(fist·grip·open·point·pickaxe).
 - u0.16.2: 카툰 몸통 = body_index.json 세트(clips 1순위), 기준점 = 키 .json anchors (덮어쓰기 Data/Overrides/bodyAnchors.json), 표정 = playerFaces.json. 사용자 미커밋 weapons_relic.png(13:38)는 커밋에서 뺌.
 - 확인 그림: Tools/Capture/Rig Sheets/* (플레이 없이), 전후 비교는 런타임 파일을 잠시 되돌려 같은 도구로 찍음.

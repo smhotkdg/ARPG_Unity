@@ -46,12 +46,13 @@ namespace Game.Runtime.UI
             d.T(string.Join("  ", Resonance.MILESTONES.Select(m => n >= m.Count ? $"<color=#ffd84a>◆ {N(m.Count)}</color>" : $"<color=#5a5048>◇ {N(m.Count)}</color>")), "Hint").Tip = string.Join("\n", Resonance.MILESTONES.Select(m => $"{N(m.Count)}종: {m.Text}"));
             d.T($"등록 <b>{n}</b> / {total} (고대 주문 + 공명) · 해독 노트 누적 <b>{N(p.Fragments)}</b> · " + (next != null ? $"다음 보상 <b>{N(next.Count)}종</b>: {next.Text}" : "<b>모든 보상 해금</b>"), "Sub");
             var rwFound = GameData.RUNEWORDS.Count(rw => p.Codex.Contains(rw.Id));
-            d.Tabs(new[] { ("runewords", $"고대 주문 {rwFound}/{GameData.RUNEWORDS.Count}"), ("resonance", $"주문 공명 {p.Resonances.Count}/{Resonance.RESONANCES.Count}"), ("runes", "석판 사전"), ("reactions", $"상태 반응 {p.Reactions.Count}/{Combat.REACTION_DEFS.Count}"), ("combos", $"조합 {p.Combos.Count}/{CascadeData.COMBOS.Count}") }
+            d.Tabs(new[] { ("runewords", $"고대 주문 {rwFound}/{GameData.RUNEWORDS.Count}"), ("resonance", $"주문 공명 {p.Resonances.Count}/{Resonance.RESONANCES.Count}"), ("runes", "석판 사전"), ("reactions", $"상태 반응 {p.Reactions.Count}/{Combat.REACTION_DEFS.Count}"), ("combos", $"조합 {p.Combos.Count}/{CascadeData.COMBOS.Count}"), ("weapons", $"무기 {WeaponCodex.Count(p)}/{WeaponCodex.Total}") }
                 .Select(t => new BtnData(t.Item2, () => { tab = t.Item1; Render(true); }) { On = tab == t.Item1 }).ToList());
             if (tab == "runewords") Runewords(d, p);
             else if (tab == "resonance") Resonances(d, p);
             else if (tab == "reactions") Reactions(d, p);
             else if (tab == "combos") Combos(d, p);
+            else if (tab == "weapons") WeaponsTab(d, p);
             else Runes(d);
             v.SetBody(d, top);
         }
@@ -130,6 +131,36 @@ namespace Game.Runtime.UI
             foreach (var r in CascadeData.REACTIONS)
                 rc.Add(Blk.Card("Normal", Blk.T($"<color={r.Color}>{r.Name}</color>", "Title"), Line("조합", string.Join(" + ", r.Need.Select(CascadeText.StatusName)), true), Line("효과", r.Description, true)));
             Grid(d, rc);
+        }
+        /// <summary>u0.17.0 무기 도감: 계열마다 형태 5 × 단계 4. 못 찾은 것은 실루엣</summary>
+        void WeaponsTab(Doc d, Profile p)
+        {
+            int n = WeaponCodex.Count(p);
+            d.Bar("", WeaponCodex.Total > 0 ? (float)n / WeaponCodex.Total : 0, $"{n}/{WeaponCodex.Total}");
+            d.T(string.Join("  ", WeaponCodex.MILESTONES.Select(m => n >= m.Count ? $"<color=#ffd84a>◆ {m.Count} {m.Text}</color>" : $"<color=#5a5048>◇ {m.Count} {m.Text}</color>")), "Hint");
+            if (WeaponCodex.Unlocked(p, "startWeapon"))
+            {
+                var cur = WeaponCodex.StartWeapon(p);
+                d.Opts("기본 보급 무기", new[] { new BtnData("기본", () => { p.StartWeapon = null; Render(); }) { On = cur == null } }
+                    .Concat(WeaponCodex.StartChoices(p).Select(b => new BtnData(b.Name, () => { p.StartWeapon = b.Id; Render(); }) { On = cur == b.Id })).ToList());
+            }
+            foreach (var fam in WeaponCodex.All.Select(b => b.WeaponType).Distinct())
+            {
+                var wt = GameData.WEAPON_TYPES[fam];
+                d.T($"{wt.Name} — {WeaponCodex.All.Count(b => b.WeaponType == fam && WeaponCodex.Found(p, b.Id))}/{WeaponCodex.All.Count(b => b.WeaponType == fam)}", "Sub");
+                var cells = new List<CellData>();
+                foreach (var b in WeaponCodex.All.Where(x => x.WeaponType == fam))
+                {
+                    var found = WeaponCodex.Found(p, b.Id);
+                    var icon = ItemArt.Texture(Items.CreateItem(b.Id, "normal"));
+                    cells.Add(new CellData
+                    {
+                        Icon = found ? icon : ItemArt.Silhouette(icon), Name = found ? b.Name : "???", Count = $"T{b.Tier}", State = found ? "Full" : "Empty",
+                        Tip = found ? $"{b.Name} · T{b.Tier} · {(WeaponForms.HandsOf(b) == 2 ? "양손" : "한 손")}\n{b.Hold}\n고정 특성: {b.Implicit?.Text}" : $"미발견 · T{b.Tier} ({wt.Name})",
+                    });
+                }
+                d.Grid(cells, "Gallery");
+            }
         }
         void Runes(Doc d)
         {

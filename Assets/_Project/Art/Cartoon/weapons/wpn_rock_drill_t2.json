@@ -1,0 +1,15 @@
+{
+  "key": "wpn_rock_drill_t2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/rock_drill",
+  "rect": [
+    109,
+    427,
+    810,
+    304
+  ],
+  "stroke": 3.0
+}

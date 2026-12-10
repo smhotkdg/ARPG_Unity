@@ -65,6 +65,8 @@ namespace Game.Core
         public List<RunewordEffect> Effects = new List<RunewordEffect>();
         public List<string> LegacyRunes;
     }
+    /// <summary>u0.17.0 무기 고정 특성: 글 · 스탯 · 연쇄 동작(uniques.json mechanics 형식)</summary>
+    public class ImplicitDef { public string Text; public List<Effect> Stats; public Newtonsoft.Json.Linq.JObject Mechanic; }
     public class QualityDef { public string Id, Name; public double Chance, StatMul, SocketBonus, RwFloor; }
     public class BaseItemDef
     {
@@ -72,6 +74,9 @@ namespace Game.Core
         public int W, H, MaxSockets;
         public List<Effect> Stats = new List<Effect>();
         public int? PotionSlots;
+        // u0.17.0 무기 형태 (weaponForms.json에서 생성)
+        public string Form, Hold; public int? Tier, Hands; public double? CartoonLength; public bool? Locked;
+        public JsDict<double> MainsOverride; public List<string> CardAffinity; public ImplicitDef Implicit;
     }
     public class AffixDef
     {

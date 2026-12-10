@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.16.2** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.17.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -106,6 +106,14 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 스킬은 `element`·`mods` 칸만 붙이면 연쇄한다(`CastGeneric.OnHit`). 유물은 `uniques.json`의 `relic: true` + `mechanics`. 일반 유니크 풀에서 빠진다.
 - 무작위는 전역 rng만. 새 한도는 cascade.json `limits`에. 조합·반응 테스트는 데이터에서 자동으로 늘어난다(`CascadeTests`).
 - 밸런스 확인: `Tools/Bot/Cascade Balance`(켬/끔 처치 속도 +40% 이하) → `Tools/Bot/Run Bot Set`. 규칙을 바꿨으면 이유를 적고 `Save As Baseline`.
+
+## 2-6. 무기 형태 (u0.17.0~)
+
+- 형태 원본 `Data/weaponForms.json` → `Tools/Data/Build Weapon Bases`가 `items.json` 무기 바탕을 다시 만든다. 원본 19개 id·수치는 바꾸지 않는다. 손으로 고친 바탕은 `"locked": true`.
+- 규칙은 `Core/WeaponForms`(단계·드랍·주력·손), 도감 `Core/WeaponCodex`. 고정 특성은 연쇄 엔진 항목 `implicit:<바탕>`(바쁠 때 양보).
+- 형태 차이는 `balance`(고정 특성의 "형태 보정 피해")로 맞춘다. 바탕 DPS는 같은 계열·단계 ±10%(`WeaponFormTests`).
+- 쥐는 점 = 형태 시트의 마젠타 점 → `weaponAnchors.json` `cartoon.grips`(`locked` 유지). 확인: `Tools/Capture/Rig Sheets/Weapons (u0.17.0)`.
+- 밸런스 확인: `Tools/Bot/Weapon Form Balance`(시험장 처치 시간, 단계 사다리, 연쇄 예산) → `Tools/Bot/Run Bot Set`.
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -230,3 +238,7 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.16.2 | 카툰 몸통 = 한 벌(body_index.json) 같은 배율·같은 발 기준선, 프레임 수 자동, 걷기 = 거리 기반 | 그림마다 칸 수·크기가 달라도 크기가 튀지 않고 발이 미끄러지지 않게 |
 | u0.16.2 | 손·얼굴·머플러 위치 = 처리 때 잰 몸 기준점(키마다), 고침은 Overrides/bodyAnchors.json. 표정 = playerFaces.json(연출만) | 그림이 바뀌면 다시 재기만 하면 되고 코드 상수가 없게 |
 | u0.16.1 | 카툰 손 = 무기를 들면 주먹을 쥐는 점에, 무기 각도 회전 + 왼쪽 반원 y배율 −1, 늘 무기 위 | 옆에서 본 손 그림이 무기 방향과 따로 놀았다 |
+| u0.17.0 | 무기 = 형태(weaponForms.json) × 단계 4, 바탕은 생성기가 만든다. 원본 19개 id·수치 고정 | 세이브·골든 호환을 지키면서 100종 |
+| u0.17.0 | 형태 밸런스 = 시험장 처치 시간 + 고정 특성의 보이는 "형태 보정", 바탕 DPS는 계열·단계 규칙 그대로 | 실제 판은 사망 잡음이 커서 비교할 수 없었고, 숨은 수치 조정은 단계 규칙을 깬다 |
+| u0.17.0 | 고정 특성 = 연쇄 엔진 항목(새 트리거 nth·crit·block), 엔진이 바쁘면 양보 | 연쇄 예산(대기열·프레임 피해 상한)을 넘지 않게 |
+| u0.17.0 | 쥐는 점 = 그림의 마젠타 점(분홍빛 포함), 없으면 손잡이 비율 기본값, locked는 유지 | 그림을 바꿔도 다시 처리만 하면 되게 |

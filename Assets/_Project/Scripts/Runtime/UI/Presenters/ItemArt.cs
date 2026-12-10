@@ -36,6 +36,18 @@ namespace Game.Runtime.UI
             tex[art.Key] = t;
             return t;
         }
+        static readonly Dictionary<Texture2D, Texture2D> sil = new Dictionary<Texture2D, Texture2D>();
+        /// <summary>u0.17.0 도감 실루엣: 같은 모양을 어두운 단색으로</summary>
+        public static Texture2D Silhouette(Texture2D src)
+        {
+            if (src == null) return null;
+            if (sil.TryGetValue(src, out var t) && t != null) return t;
+            var px = src.GetPixels32();
+            for (int i = 0; i < px.Length; i++) px[i] = new Color32(40, 34, 30, (byte)(px[i].a > 20 ? 230 : 0));
+            t = new Texture2D(src.width, src.height, TextureFormat.RGBA32, false) { filterMode = src.filterMode, wrapMode = TextureWrapMode.Clamp, name = src.name + "_sil" };
+            t.SetPixels32(px); t.Apply();
+            sil[src] = t; return t;
+        }
         static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         /// <summary>바닥 아이템용 (1px = 웹 1px)</summary>
         public static Sprite Sprite(Item item)

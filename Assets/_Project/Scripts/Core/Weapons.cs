@@ -22,7 +22,8 @@ namespace Game.Core
             var t = GameData.GetBase(item.BaseId).WeaponType;
             return string.IsNullOrEmpty(t) ? null : t;
         }
-        public static bool IsTwoHanded(EquipItem item) { var t = WeaponTypeOf(item); return t != null && GameData.WEAPON_TYPES[t].TwoHanded; }
+        /// <summary>u0.17.0 바탕 hands가 있으면 그것 (형태마다 다름), 없으면 계열 twoHanded</summary>
+        public static bool IsTwoHanded(EquipItem item) { var t = WeaponTypeOf(item); return t != null && WeaponForms.HandsOf(GameData.GetBase(item.BaseId)) == 2; }
         /// <summary>장착 무기의 태그 (무기 없음 = 근접)</summary>
         public static string WeaponTag(Equipment eq)
         {
@@ -30,9 +31,9 @@ namespace Game.Core
             return t != null ? GameData.WEAPON_TYPES[t].Tag : "melee";
         }
         /// <summary>주력 스킬 굴림 (무기 종류 후보 가중치)</summary>
-        public static string RollMainSkill(Rng rng, string type, string exclude = null)
+        public static string RollMainSkill(Rng rng, string type, string exclude = null, string baseId = null)
         {
-            var w = GameData.WEAPON_TYPES[type].Mains.Clone();
+            var w = (baseId != null ? WeaponForms.MainsOf(GameData.GetBase(baseId)) : GameData.WEAPON_TYPES[type].Mains).Clone();
             if (!string.IsNullOrEmpty(exclude) && w.Count > 1) w.Remove(exclude);
             return rng.Weighted(w);
         }
@@ -41,7 +42,7 @@ namespace Game.Core
         {
             var w = eq.Get("weapon");
             if (w == null || WeaponTypeOf(w) == null) return UNARMED_MAIN;
-            return w.MainSkill ?? GameData.WEAPON_TYPES[WeaponTypeOf(w)].Mains.KeysInOrder()[0];
+            return w.MainSkill ?? WeaponForms.MainsOf(GameData.GetBase(w.BaseId)).KeysInOrder()[0];
         }
         /// <summary>이 무기 태그로 쓸 수 있는 스킬인가 (공용은 항상)</summary>
         public static bool SkillUsable(string skillId, string tag)

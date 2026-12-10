@@ -1,0 +1,15 @@
+{
+  "key": "wpn_khopesh_t3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/khopesh",
+  "rect": [
+    108,
+    807,
+    809,
+    292
+  ],
+  "stroke": 2.0
+}
