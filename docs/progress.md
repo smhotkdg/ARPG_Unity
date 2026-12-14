@@ -2,7 +2,17 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.18.1 완료 (2026-12-14) — 지시서 claude-code-prompt-unity-u0.18.1-fx-relics.md 끝
+## 지금 버전: u0.19.0 완료 (2026-12-14) — 지시서 claude-code-prompt-unity-u0.19.0-visual-cleanup.md 진행 중 (u0.19.1·u0.19.2 남음)
+
+### u0.19.0~u0.19.2 진행
+- [x] u0.19.0 스타일 규칙·검은 띠·종이 바깥·카메라·벽·바닥·플레이어 강조 (보고서 docs/reports/u0.19.0.md)
+- [ ] u0.19.1 이펙트 잉크 규율·피해 숫자 합치기·라벨 종이 꼬리표·이름 위치
+- [ ] u0.19.2 종이 UI 전체 교체. `docs/art/gpt-ui-kit.md`와 `ArtSource/cartoon/ui/`가 아직 없어 코드로 그린다
+- 메모:
+  - 전후 사진은 플레이 중 Visual Scenes Before → 변경 → After로 찍는다.
+  - "before"는 바꾸기 전 코드로 찍어야 해서, 런타임 변경을 잠시 빼 두고 찍었다.
+
+## 이전: u0.18.1 완료 (2026-12-14) — 지시서 claude-code-prompt-unity-u0.18.1-fx-relics.md 끝
 
 ### u0.18.1 진행
 - [x] 이펙트 시트 9장과 uniques_c를 적용했다(보고서 docs/reports/u0.18.1.md, 성능 docs/reports/perf/u0.18.1-fx.md).

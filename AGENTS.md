@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.18.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.19.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -137,6 +137,14 @@ docs/                core-map.md (TS ↔ C# 대응표)
   3. `Tools/Capture/Fx Sheets (u0.18.1)`
   4. `Tools/Perf/Fx Sheet Stress`(코드 대비 +10% 이하)
   5. `Tools/Bot/Run Bot Set`
+
+## 2-9. 화면 스타일 규칙 (u0.19.0~)
+
+- 모든 화면 작업은 `docs/art/style-guide.md`를 따른다. 코드 값은 `Runtime/InkStyle.cs`이고, 둘을 같이 고친다.
+  - 색: 종이 `#F4F1EA` · 바깥 `#E4DFD4` · 잉크 `#1E1B18`. 강조색은 원소·머플러·위험에만 쓴다.
+  - 층: 바깥 < 바닥 번짐 < 바닥 < 바닥 장식 < 발밑 원 < 벽·개체(깊이) < 내 이펙트 < 적 경고 < 월드 글자 < 화면 덮개.
+- 카메라 줌은 `FeelSettings.FreeZoom`이다. 기본 줌의 플레이어 키 9~10%는 `VisualRuleTests`가 확인한다.
+- 전후 비교는 플레이 중 `Tools/Capture/Visual Scenes - Before` → 코드 변경 → `- After`(고정 시드 190190)로 찍는다.
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -274,3 +282,5 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.18.0 | 밸런스 비교에서 600초 시간 초과(봇이 길을 못 찾음) 판은 짝째 빼고 보고서에 적는다 | 한 판이 평균을 뒤집어 판정을 흐렸다(+73% → 정상 짝 +27%) |
 | u0.18.1 | 이펙트 = 흑백 시트 칸(격자 배정) + `InkTint`, 크기는 코드 그림 월드 폭에 맞추고 낮은 품질·그림 없음은 코드 연출 | 시트를 바꿔도 화면 크기·판정이 흔들리지 않고 그림이 없어도 돈다 |
 | u0.18.1 | 낙뢰·떨어지는 것·폭발 연출은 화면 전용 SimFx 이벤트로 | Sim 결과(봇·골든)를 그대로 두고 그림만 바꾸려고 |
+| u0.19.0 | 화면 스타일 규칙 한 곳(`style-guide.md` ↔ `InkStyle`), 맵 바깥 = 진한 종이, 벽 = 낮고 이웃 쪽 테 없는 잉크 블록 | 벽·바닥이 캐릭터보다 눈에 띄고 검은 바깥이 종이 느낌을 깼다 |
+| u0.19.0 | 카툰 카메라는 매 프레임 화면 칸 전체 + 좁은 화면은 세로를 늘림 | Pixel Perfect를 끈 뒤 잘린 rect가 남아 위아래 검은 띠가 생겼다 |

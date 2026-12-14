@@ -15,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.18.1";
+        public const string VERSION = "u0.19.0";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -192,6 +192,44 @@ namespace Game.EditorTools
             Start(l);
         }
         /// <summary>u0.18.1 이펙트 시트: 체인 번개·사슬 근접 · 낙뢰 · 조합 배너·연쇄 카운터(게임 뷰) · 유물 무기 6 손에 든 모습(대기·공격)</summary>
+        // ---------------- u0.19 화면 정리: 같은 6장면(+ 연쇄 폭주) 전후 비교 ----------------
+        // 고정 시드(GameSession.NextSeed)로 같은 맵을 만들고, 화면 전체(UI 포함)를 Game 뷰 크기로 찍는다.
+        // 장면: 1층 빈 방 · 1층 전투 · 3층 전투 · 연쇄 ×10 · 베이스캠프 · 가방 (+ 폭주 = 연쇄 ×12 불)
+        public const double VisualSeed = 190190;
+        [MenuItem("Tools/Capture/Visual Scenes - Before")] public static void VisualBefore() => VisualScenes("before");
+        [MenuItem("Tools/Capture/Visual Scenes - After")] public static void VisualAfter() => VisualScenes("after");
+        public static void VisualScenes(string prefix)
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            var l = new List<Step>();
+            Step Snap(string name, double wait = 0.4) => new Step { Wait = wait, Do = () => { Directory.CreateDirectory(Dir); ScreenCapture.CaptureScreenshot(Path.Combine(Dir, prefix + "_" + name + ".png")); } };
+            Step Town() => new Step { Wait = 1.5, Do = () => { var g = GameRunner.Instance; if (g == null) return; g.Ui?.Inventory?.Toggle(false); g.GoTown(); } };
+            Step Go(int depth) => new Step { Wait = 2.5, Do = () =>
+            {
+                var g = GameRunner.Instance; if (g == null) return;
+                Game.Sim.GameSession.NextSeed = VisualSeed; g.Depart();
+                if (depth > 1) { Game.Sim.GameSession.NextSeed = VisualSeed + depth; (DebugHud.Panel?.Console ?? new DevConsole(() => g)).Execute("depth " + depth); }
+            } };
+            Step Quiet() => new Step { Wait = 0.3, Do = () => { var g = GameRunner.Instance; if (g?.Ui?.Codex != null && g.Ui.Codex.IsOpen) g.Ui.Codex.Toggle(false); g?.Ui?.Inventory?.Toggle(false); } };
+            l.Add(Style(ArtStyleKind.Cartoon)); l.Add(Town()); l.Add(NoTutorials());
+            // 1층 빈 방
+            l.Add(Go(1)); l.Add(NoTutorials()); l.Add(Console("god on")); l.Add(Console("time 1")); l.Add(Quiet()); l.Add(Console("despawn", 0.6)); l.Add(Snap("f1_empty"));
+            // 1층 전투
+            l.Add(Console("spawn sand_jackal 5")); l.Add(Console("spawn mummy_laborer 3")); l.Add(Console("monsterhp 20", 1.6)); l.Add(NoTutorials()); l.Add(Quiet()); l.Add(Snap("f1_fight"));
+            // 연쇄 ×10
+            l.Add(Console("cascade 10 lightning lightning", 0.12)); l.Add(Snap("cascade10", 0.1));
+            // 연쇄 폭주
+            l.Add(new Step { Wait = 1.5 }); l.Add(Console("spawn sand_jackal 5", 1.0)); l.Add(Console("cascade 12 fire fire", 0.15)); l.Add(Snap("cascade_frenzy", 0.1));
+            // 3층 전투
+            l.Add(Town()); l.Add(Go(3)); l.Add(NoTutorials()); l.Add(Console("god on")); l.Add(Quiet()); l.Add(Console("despawn", 0.3));
+            l.Add(Console("spawn sand_jackal 4")); l.Add(Console("spawn mummy_laborer 4")); l.Add(Console("monsterhp 20", 1.6)); l.Add(NoTutorials()); l.Add(Quiet()); l.Add(Snap("f3_fight"));
+            // 베이스캠프 · 가방
+            l.Add(Town()); l.Add(NoTutorials()); l.Add(Quiet()); l.Add(Snap("town", 0.8));
+            l.Add(new Step { Wait = 0.6, Do = () => GameRunner.Instance?.Ui?.Inventory?.Toggle(true) }); l.Add(Snap("bag", 0.3));
+            l.Add(new Step { Wait = 0.3, Do = () => GameRunner.Instance?.Ui?.Inventory?.Toggle(false) });
+            Start(l);
+        }
+
         [MenuItem("Tools/Capture/Fx Sheets (u0.18.1)")]
         public static void FxSheets()
         {

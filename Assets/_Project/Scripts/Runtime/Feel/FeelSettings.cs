@@ -13,7 +13,7 @@ namespace Game.Runtime
         [Tooltip("커서 쪽 앞당기기 최대 (웹 px)")] public Vector2 LookAhead = new Vector2(90, 55);
         [Tooltip("앞당기기 속도 (초당)")] public float LookAheadSpeed = 5;
         [Tooltip("화면 크기 단계 (Pixel Perfect 기준 해상도): 0 = 보통, 1 = 크게")] public Vector2Int[] ZoomLevels = { new Vector2Int(960, 540), new Vector2Int(640, 360) };
-        [Tooltip("u0.14.0 자유 배율 (Pixel Perfect 끔 — 카툰): 단계별 확대 배율. 1 = 세로 540 웹 px가 화면에 들어온다")] public float[] FreeZoom = { 1f, 1.5f };
+        [Tooltip("u0.14.0 자유 배율 (Pixel Perfect 끔 — 카툰): 단계별 확대 배율. 1 = 세로 540 웹 px가 화면에 들어온다. u0.19.0 기본(0번) = 플레이어 키가 화면 높이의 9~10% (VisualRuleTests)")] public float[] FreeZoom = { 0.955f, 1.4f };
         [Tooltip("자유 배율이 바뀔 때 부드럽게 따라가는 속도 (초당)")] public float FreeZoomLerp = 8;
 
         [Header("흔들림")]

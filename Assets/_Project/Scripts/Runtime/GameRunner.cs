@@ -428,10 +428,43 @@ namespace Game.Runtime
             }
             else PlayerView.SetFacing(p.View.FacingSx);
             PlayerView.Lift = Session.Ctrl.Lift;
-            PlayerView.SetPosition(p.X, p.Y, nowMs);
+            PlayerView.SetPosition(p.X, p.Y, nowMs, PlayerDepthBias(w, p));
             PlayerView.SetAlpha(p.View.Alpha);
+            PlayerMark(p);
             if (Rig != null) PlayerView.Tick(dt, Rig.BodySx, Rig.BodySy, Rig.BodyAngle); else PlayerView.Tick(dt);
         }
+
+        // ---------------- u0.19.0 플레이어 강조 ----------------
+        /// <summary>몬스터와 겹치면(0.9칸 안, 앞쪽에 있는 몬스터) 플레이어를 그 위에 그린다. 할당 없음</summary>
+        public static double PlayerDepthBias(World w, Player p)
+        {
+            double bias = 1, mine = Iso.DepthOf(p.X, p.Y, 1);
+            if (!ArtLib.IsCartoon) return bias;
+            foreach (var m in w.Monsters)
+            {
+                if (m.Dead) continue;
+                double dx = m.X - p.X, dy = m.Y - p.Y; if (dx * dx + dy * dy > 0.81) continue;
+                var md = Iso.DepthOf(m.X, m.Y, 1) + 0.5;
+                if (md >= mine + bias - 1) bias = Math.Max(bias, md - mine + 1.5);
+            }
+            return Math.Min(bias, 24);
+        }
+        SpriteRenderer playerMark;
+        /// <summary>발밑 옅은 빨간 잉크 원 (머플러 색, 알파 25%) — 무리 속에서 플레이어를 찾게</summary>
+        void PlayerMark(Player p)
+        {
+            if (!ArtLib.IsCartoon || p.Dead) { if (playerMark) playerMark.enabled = false; return; }
+            if (!playerMark)
+            {
+                playerMark = WorldConfig.I.Prefabs.Spawn("Fx_Sprite", worldRoot, "PlayerMark").GetComponent<SpriteRenderer>();
+                playerMark.sprite = ArtLib.SoftDisc(true); playerMark.sortingOrder = InkStyle.PlayerMark;
+                playerMark.color = InkStyle.C(InkStyle.Muffler, InkStyle.PlayerMarkAlpha);
+                playerMark.transform.localScale = new Vector3(1.3f, 0.65f, 1);
+            }
+            playerMark.enabled = true;
+            playerMark.transform.position = Coords.Tile(p.X, p.Y);
+        }
+        public SpriteRenderer PlayerMarkRenderer => playerMark;
 
         // ---------------- 디버그 HUD에서 ----------------
         public void PickChoice(Choice c, int? slot)

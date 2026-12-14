@@ -10,12 +10,12 @@ namespace Game.Art
 {
     public sealed class InkParams
     {
-        public int Outline = 5;          // 바깥 펜 선 굵기 (4배 그림 픽셀). 1920×1080에서 약 2~3px
+        public int Outline = 6;          // 바깥 펜 선 굵기 (4배 그림 픽셀). 1920×1080 기본 줌에서 3px (u0.19.0 주인공 선)
         public int InnerLine = 3;        // 안쪽 색 경계 선 굵기
         public double EdgeLum = 0.16;    // 이웃 밝기 차가 이보다 크면 안쪽 선
         public double White = 0.52;      // 이보다 밝으면 흰 면
         public double Mid = 0.28;        // White~Mid: 흰 면 + 옅은 빗금 / Mid 아래: 회색 + 촘촘한 빗금
-        public int HatchGap = 7;         // 빗금 간격
+        public int HatchGap = 14;        // 빗금 간격 (u0.19.0 7 → 14: 줄 수 절반)
         public byte Ink = 24;            // 펜 색 (거의 검정)
         public byte Paper = 250;         // 흰 면
         public byte Gray = 168;          // 어두운 면 회색
@@ -267,6 +267,83 @@ namespace Game.Art
             return o;
         }
     
+        /// <summary>u0.19.0 낮은 벽 블록: 윗면 = 종이, 옆면 = 가는 빗금 2~3줄, 외곽선은 드러난 변에만(이웃 벽 쪽은 안 그림 → 이어진 벽은 한 덩어리).
+        /// mask 비트 = 이웃 벽: 1 x−1(왼쪽 위) · 2 y−1(오른쪽 위) · 4 x+1(오른쪽 아래) · 8 y+1(왼쪽 아래). seam = 블록 이음새(몇 칸에 한 번).
+        /// ghost = 가림 처리용(면은 비우고 선만). lw = 외곽선 굵기(그림 픽셀)</summary>
+        public static Img WallInk(int w, int h, int topH, int mask, bool seam, bool ghost, double lw, uint paper, int seed)
+        {
+            var o = new Img(w, h); var rnd = new Random(seed);
+            double hw = w / 2.0, th = topH, fh = h - th;
+            bool nNW = (mask & 1) != 0, nNE = (mask & 2) != 0, nSE = (mask & 4) != 0, nSW = (mask & 8) != 0;
+            byte pr = (byte)(paper >> 16), pg = (byte)(paper >> 8), pb = (byte)paper;
+            bool Top(double x, double y) => Math.Abs(x - hw) / hw + Math.Abs(y - th / 2) / (th / 2) <= 1.02;
+            bool Left(double x, double y) => x <= hw && y >= th / 2 + x / hw * th / 2 && y <= th / 2 + fh + x / hw * th / 2;
+            bool Right(double x, double y) => x >= hw && y >= th - (x - hw) / hw * th / 2 && y <= th + fh - (x - hw) / hw * th / 2;
+            if (!ghost)
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        int k; if (Top(x, y)) k = 0; else if (Left(x, y)) k = 6; else if (Right(x, y)) k = 14; else continue;
+                        var i = (y * w + x) * 4; o.Px[i] = (byte)(pr - k); o.Px[i + 1] = (byte)(pg - k); o.Px[i + 2] = (byte)(pb - k); o.Px[i + 3] = 255;
+                    }
+            byte ink = 30; double J() => (rnd.NextDouble() - 0.5) * 2;
+            // 윗면 테: 이웃이 없는 변만
+            if (!nNW) Line(o, 1, th / 2, hw, 1, lw, ink);
+            if (!nNE) Line(o, hw, 1, w - 1, th / 2, lw, ink);
+            if (!nSE) Line(o, w - 1, th / 2, hw, th, lw, ink);
+            if (!nSW) Line(o, hw, th, 1, th / 2, lw, ink);
+            // 옆면: 보이는 면(앞쪽 이웃 없음)만 — 아래 변 · 세로 모서리 · 빗금
+            bool left = !nSW, right = !nSE;
+            if (left) Line(o, 1, th / 2 + fh, hw, th + fh - 1, lw, ink);
+            if (right) Line(o, hw, th + fh - 1, w - 1, th / 2 + fh, lw, ink);
+            if (left && (!nNW || seam)) Line(o, 1 + J(), th / 2, 1 + J(), th / 2 + fh, lw, ink);
+            if (right && (!nNE || seam)) Line(o, w - 1 + J(), th / 2, w - 1 + J(), th / 2 + fh, lw, ink);
+            if ((left && right) || (seam && (left || right))) Line(o, hw + J(), th, hw + J(), th + fh - 1, lw, ink);
+            if (!ghost)
+            {
+                byte hv = 120; double hl = lw * 0.45;
+                // 그늘진 오른쪽 면 3줄, 왼쪽 면 2줄 (짧은 사선 빗금)
+                if (right) for (int k = 0; k < 3; k++) { var x0 = hw + (w - hw) * (0.25 + 0.22 * k); var y0 = th - (x0 - hw) / hw * th / 2 + fh * 0.25; Line(o, x0, y0, x0 + fh * 0.18, y0 + fh * 0.5, hl, hv, 200); }
+                if (left) for (int k = 0; k < 2; k++) { var x0 = hw * (0.3 + 0.3 * k); var y0 = th / 2 + x0 / hw * th / 2 + fh * 0.3; Line(o, x0, y0, x0 + fh * 0.15, y0 + fh * 0.4, hl, hv, 150); }
+            }
+            return o;
+        }
+
+        /// <summary>u0.19.0 맵 바깥: 옅은 연필 빗금(이음새 없음, 알파만 — 바탕 색은 카메라 종이)</summary>
+        public static Img OutsideHatch(int size, int seed)
+        {
+            var o = new Img(size, size); var rnd = new Random(seed);
+            for (int k = 0; k < 14; k++)
+            {
+                double cx = rnd.NextDouble() * size, cy = rnd.NextDouble() * size; int n = 3 + rnd.Next(4); double len = 18 + rnd.NextDouble() * 26;
+                for (int j = 0; j < n; j++)
+                {
+                    double x0 = cx + j * 6, y0 = cy;
+                    for (int t = 0; t < len * 2; t++)
+                    {
+                        int px = (int)(x0 + t * 0.35) % size, py = (int)(y0 - t * 0.5 + size * 4) % size;
+                        var i = (py * size + px) * 4; o.Px[i] = 90; o.Px[i + 1] = 86; o.Px[i + 2] = 80; o.Px[i + 3] = (byte)Math.Min(255, o.Px[i + 3] + 55);
+                    }
+                }
+            }
+            return o;
+        }
+
+        /// <summary>u0.19.0 부드러운 원판 (흰색, 가장자리로 갈수록 투명): 바닥 가장자리 번짐·플레이어 발밑 원</summary>
+        public static Img SoftDisc(int size, double hard = 0.55, double rim = 0)
+        {
+            var o = new Img(size, size); double c = size / 2.0;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    var d = Math.Sqrt((x + 0.5 - c) * (x + 0.5 - c) + (y + 0.5 - c) * (y + 0.5 - c)) / c; if (d > 1) continue;
+                    var a = d <= hard ? 1 : 1 - (d - hard) / (1 - hard); a = a * a * (3 - 2 * a);
+                    byte v = 255; if (rim > 0 && d > 0.78 && d < 0.9) { v = 150; a = Math.Max(a, 0.9); }
+                    var i = (y * size + x) * 4; o.Px[i] = o.Px[i + 1] = o.Px[i + 2] = v; o.Px[i + 3] = (byte)(255 * a);
+                }
+            return o;
+        }
+
         // ---------------- u0.15.0 잉크 이펙트 ----------------
         /// <summary>이펙트 그림에 검은 펜 외곽선을 두른다 (안쪽 색은 그대로 — 흰 그림이면 코드가 원소 색으로 물들인다).
         /// alphaCut보다 진한 픽셀 바깥 width 픽셀을 검게. 부드러운 빛(glow)은 넣지 않는다</summary>

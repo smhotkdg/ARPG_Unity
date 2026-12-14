@@ -29,7 +29,16 @@ namespace Game.Runtime
         float freeOrtho;
         /// <summary>자유 배율 모드 (Pixel Perfect 꺼짐)</summary>
         public bool FreeZoomMode => Ppc == null || !Ppc.isActiveAndEnabled;
-        float FreeTarget { get { var z = Feel.FreeZoom; var k = z != null && z.Length > 0 ? z[Mathf.Clamp(zoomIdx, 0, z.Length - 1)] : 1; return 540f / 2 / Coords.PPU / Mathf.Max(0.1f, k); } }
+        float FreeTarget { get { var z = Feel.FreeZoom; var k = z != null && z.Length > 0 ? z[Mathf.Clamp(zoomIdx, 0, z.Length - 1)] : 1; return 540f / 2 / Coords.PPU / Mathf.Max(0.1f, k) * WideFit(Cam != null ? Cam.aspect : 16f / 9); } }
+        /// <summary>u0.19.0 16:9보다 좁은 화면(4:3 등)은 세로를 늘려 가로 시야를 16:9와 같게. 넓은 화면은 가로로 더 보인다 (띠 없음)</summary>
+        public static float WideFit(float aspect) => aspect >= 16f / 9 - 0.001f ? 1 : (16f / 9) / Mathf.Max(0.5f, aspect);
+        /// <summary>u0.19.0 화면 전체를 쓴다: Pixel Perfect를 껐을 때 남는 잘린 화면 칸(rect)을 되돌리고, 바탕은 종이</summary>
+        void FullFrame()
+        {
+            if (!FreeZoomMode) return;
+            var full = new Rect(0, 0, 1, 1); if (Cam.rect != full) Cam.rect = full;
+            var bg = ArtLib.IsCartoon ? InkStyle.C(InkStyle.OutsidePaper) : Color.black; if (Cam.backgroundColor != bg) Cam.backgroundColor = bg;
+        }
 
         void Awake() { Setup(); }
         public void Setup()
@@ -42,13 +51,14 @@ namespace Game.Runtime
             Ppc.assetsPPU = 64;
             Ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
             if (ArtLib.IsCartoon) Ppc.enabled = false;   // u0.14.0 카툰은 자유 배율
+            FullFrame();
             ArtLib.StyleChanged += OnStyle;
             SetZoom(0);
             if (flash == null) flash = WorldConfig.I.Prefabs.Spawn("ScreenFlash", transform, "ScreenFlash").GetComponent<SpriteRenderer>();   // 흰 판 40×40, 순서 32700 (프리팹)
             flash.enabled = false;
         }
         void OnDestroy() { ArtLib.StyleChanged -= OnStyle; }
-        void OnStyle() { if (ArtLib.IsCartoon && Ppc != null) Ppc.enabled = false; freeOrtho = 0; ApplyRes(0); }
+        void OnStyle() { if (this == null || Cam == null) { ArtLib.StyleChanged -= OnStyle; return; } if (ArtLib.IsCartoon && Ppc != null) Ppc.enabled = false; FullFrame(); freeOrtho = 0; ApplyRes(0); }   // 지워진 카메라(Awake 없이 지운 것)는 구독을 푼다
         /// <summary>0 = 보통(960×540), 1 = 크게(640×360)</summary>
         public void SetZoom(int i)
         {
@@ -103,6 +113,7 @@ namespace Game.Runtime
             transform.position = p;
             if (FreeZoomMode)
             {
+                FullFrame();
                 var tgt = FreeTarget; if (freeOrtho <= 0) freeOrtho = tgt;
                 freeOrtho += (tgt - freeOrtho) * Mathf.Min(1, dt * Feel.FreeZoomLerp);
                 if (punchLeft <= 0) ApplyRes(0);

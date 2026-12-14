@@ -359,7 +359,7 @@ namespace Game.Runtime
                 shadow = new Color(1, 1, 1, 0.9f);
             }
             double x0 = p.X + Random.Range(-F.NumberJitter, F.NumberJitter + 1), y0 = p.Y - e.H - (reaction ? 18 : 6);
-            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", (reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize) * (ink ? 1.25 : 1) * (ink && crit ? 1.2 : 1), color, FXO + 10);
+            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", (reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize) * (ink ? 1.25 : 1) * (ink && crit ? 1.2 : 1), color, InkStyle.WorldText);
             if (ink) WorldText.UseFont(t, WorldConfig.I.InkFont);
             if (e.Key != 0) numbers[e.Key] = t;
             var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-F.NumberDrift, F.NumberDrift + 1), rise = big ? F.BigRise : F.NumberRise, dur = big ? F.BigDur : F.NumberDur, delay = big ? F.BigDelay : 0;
@@ -376,13 +376,13 @@ namespace Game.Runtime
         }
         void Floating(double tx, double ty, double h, string text, string color, double size)
         {
-            var p = S(tx, ty); var t = Pool.Text(text, size, Coords.Css(color), FXO + 11);
+            var p = S(tx, ty); var t = Pool.Text(text, size, Coords.Css(color), InkStyle.WorldText + 1);
             double y0 = p.Y - h - 10;
             Run(t.gameObject, tt => { var k = Math.Min(1, tt / 1.1); var c = CubicOut(k); t.transform.position = Coords.Screen(p.X, y0 - 40 * c); var col = t.color; col.a = (float)(1 - c); WorldText.Set(t, t.text, col); return k < 1; });
         }
         void Callout(FxEvent e)
         {
-            var p = S(e.X, e.Y); var t = Pool.Text(e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), FXO + 12);
+            var p = S(e.X, e.Y); var t = Pool.Text(e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), InkStyle.WorldText + 2);
             var baseS = t.transform.localScale.x; double y0 = p.Y - e.H - 28;
             Run(t.gameObject, tt =>
             {

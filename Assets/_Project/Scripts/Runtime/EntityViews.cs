@@ -319,15 +319,15 @@ namespace Game.Runtime
                 var text = $"유물 더미 · {JsFmt.Num(c.Count ?? 0)}개{(c.Notable > 0 ? $" (희귀 {JsFmt.Num(c.Notable.Value)})" : "")} ▾";
                 if (!collapsedTexts.TryGetValue(c.Id, out var ct))
                 {
-                    var t = WorldText.Make(root, text, 13, Coords.Css("#e8d8b0"), 30500, shadow: false);
-                    var bg = pool.Spawn("LabelBg", null, "pileBg").GetComponent<SpriteRenderer>(); bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = 30499;
+                    var t = WorldText.Make(root, text, 13, Coords.Css("#e8d8b0"), InkStyle.WorldText + 5, shadow: false);
+                    var bg = pool.Spawn("LabelBg", null, "pileBg").GetComponent<SpriteRenderer>(); bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = InkStyle.WorldText + 4;
                     collapsedTexts[c.Id] = ct = (t, bg);
                 }
                 WorldText.Set(ct.t, text);
                 ct.t.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2);
                 ct.bg.transform.position = Coords.Screen(c.X, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
             }
-            if (labelLines == null) labelLines = Gfx.Make(root, "labelLines", 30498);
+            if (labelLines == null) labelLines = Gfx.Make(root, "labelLines", InkStyle.WorldText + 3);
             labelLines.Clear();
             foreach (var l in res.Labels.Concat(res.Collapsed))
             {
@@ -408,7 +408,7 @@ namespace Game.Runtime
                 At(exitImg, ex.X, ex.Y, 0.5); FxBlend.Apply(exitImg);
                 if (!ex.Open) exitImg.color = new Color(0.5f, 0.5f, 0.6f, 0.45f);
                 var text = boss ? $"보스방 — 저주받은 대제사장 ({key})" : $"▼ 지하 {JsFmt.Num(s.Run.Depth)}층 다음 구역 ({key})";
-                if (exitLabel == null) exitLabel = WorldText.Make(root, text, 14, Coords.Css(boss ? "#d8a0ff" : "#9fd0ff"), 30600);
+                if (exitLabel == null) exitLabel = WorldText.Make(root, text, 14, Coords.Css(boss ? "#d8a0ff" : "#9fd0ff"), InkStyle.WorldText + 10);
                 WorldText.Set(exitLabel, text);
                 exitLabel.gameObject.SetActive(ex.Open);
                 Place(exitLabel, ex.X, ex.Y, 96); if (ex.Open) Hi(exitLabel, ex.X, ex.Y);
@@ -418,7 +418,7 @@ namespace Game.Runtime
                 if (sealedImg == null) { sealedImg = Img("Sealed", "ring", "sealed"); sealedImg.color = Coords.Col(0x7fd0ff, 0.8f); sealedImg.transform.localScale = Vector3.one * 1.6f; }
                 var sp = Iso.TileToScreen(s.Sealed.X, s.Sealed.Y); sealedImg.transform.position = Coords.Screen(sp.X, sp.Y); sealedImg.sortingOrder = Coords.Order(-3600);
                 var a = 0.6f + 0.2f * Mathf.Cos(Time.time * Mathf.PI / 1.1f); sealedImg.color = Coords.Col(0x7fd0ff, a);
-                if (sealedLabel == null) sealedLabel = WorldText.Make(root, $"무너진 갱 [{key}]", 13, Coords.Css("#9fd0ff"), 30600);
+                if (sealedLabel == null) sealedLabel = WorldText.Make(root, $"무너진 갱 [{key}]", 13, Coords.Css("#9fd0ff"), InkStyle.WorldText + 10);
                 Place(sealedLabel, s.Sealed.X, s.Sealed.Y, 34);
             }
             while (portalImgs.Count < s.Portals.Count) portalImgs.Add(Img("Portal", "portal", "bossPortal"));
@@ -427,7 +427,7 @@ namespace Game.Runtime
                 var p = s.Portals[i]; At(portalImgs[i], p.X, p.Y, 0.5); FxBlend.Apply(portalImgs[i]);
                 portalImgs[i].color = p.Kind == "rope" ? Coords.Col(0xffe0a0) : Coords.Col(0xc0a0ff);
                 var text = p.Kind == "rope" ? $"⌂ 탈출 밧줄 — 지상으로 ({key})" : $"✦ 심연의 균열 — 지하 {JsFmt.Num(s.Run.Depth + 1)}층 ({key})";
-                if (portalLabels.Count <= i) portalLabels.Add(WorldText.Make(root, text, 14, Coords.Css(p.Kind == "rope" ? "#ffd090" : "#d0a0ff"), 30600));
+                if (portalLabels.Count <= i) portalLabels.Add(WorldText.Make(root, text, 14, Coords.Css(p.Kind == "rope" ? "#ffd090" : "#d0a0ff"), InkStyle.WorldText + 10));
                 WorldText.Set(portalLabels[i], text);
                 Place(portalLabels[i], p.X, p.Y, 96); Hi(portalLabels[i], p.X, p.Y);
             }

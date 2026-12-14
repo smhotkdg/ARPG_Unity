@@ -178,7 +178,9 @@ namespace Game.Runtime
             var s = Sprite.Create(t, new Rect(0, 0, img.W, img.H), new Vector2((float)px, 1 - (float)py), ppu, 0, SpriteMeshType.FullRect);
             s.name = key; return s;
         }
-        /// <summary>종이 칸 (바닥 타일 대체): 경계선 없는 단색 종이 마름모. 바이옴 색조는 아주 약하게</summary>
+        /// <summary>종이 칸 (바닥 타일 대체): 경계선 없는 단색 종이 마름모. 바이옴 색조는 아주 약하게.
+        /// u0.19.0 투명 픽셀도 종이 색(알파 0)으로 채운다 — 검정이면 필터링 때 칸 테두리에 점선 마름모가 비쳤다</summary>
+        public static Img PaperTile(int w, int h, string key) => PaperDiamond(w, h, key);
         static Img PaperDiamond(int w, int h, string key)
         {
             var o = new Img(w, h); var tint = PaperTint(key);
@@ -186,16 +188,43 @@ namespace Game.Runtime
                 for (int x = 0; x < w; x++)
                 {
                     // 칸 경계에 틈·선이 보이지 않게 마름모를 넉넉히 넓게 (이웃 칸과 같은 색으로 겹친다)
-                    if (Math.Abs(x + 0.5 - w / 2.0) / (w / 2.0) + Math.Abs(y + 0.5 - h / 2.0) / (h / 2.0) > 1.3) continue;
-                    var i = (y * w + x) * 4; o.Px[i] = (byte)(tint >> 16); o.Px[i + 1] = (byte)(tint >> 8); o.Px[i + 2] = (byte)tint; o.Px[i + 3] = 255;
+                    var i = (y * w + x) * 4; o.Px[i] = (byte)(tint >> 16); o.Px[i + 1] = (byte)(tint >> 8); o.Px[i + 2] = (byte)tint;
+                    o.Px[i + 3] = Math.Abs(x + 0.5 - w / 2.0) / (w / 2.0) + Math.Abs(y + 0.5 - h / 2.0) / (h / 2.0) > 1.3 ? (byte)0 : (byte)255;
                 }
             return o;
         }
-        /// <summary>바이옴 종이 색 (밝은 회색 + 아주 약한 색조): floor_b&lt;n&gt;_*</summary>
+        /// <summary>바이옴 종이 색 (u0.19.0 스타일 규칙 종이 #F4F1EA + 아주 약한 색조): floor_b&lt;n&gt;_*</summary>
         public static uint PaperTint(string key)
         {
             int b = 0; if (key.StartsWith("floor_b") && key.Length > 7) int.TryParse(key.Substring(7, 1), out b);
-            switch (b) { case 1: return 0xdcdfe0; case 2: return 0xdcdfd8; case 3: return 0xd6d4da; default: return 0xe2dfd8; }
+            switch (b) { case 1: return 0xEEF0EC; case 2: return 0xF0F0E6; case 3: return 0xEDEAEE; default: return InkStyle.Paper; }
+        }
+        public static bool HasOverride(string key) => File.Exists(OverridePath(key));
+
+        // ---------------- u0.19.0 월드 단순화 그림 ----------------
+        /// <summary>낮은 벽 (InkStyle.WallHeightK), 이웃 벽 쪽 테는 안 그림. 키 inkwall_&lt;mask&gt;_&lt;seam&gt;_&lt;ghost&gt;_b&lt;바이옴&gt;</summary>
+        public static Sprite InkWall(int biome, int mask, bool seam, bool ghost)
+        {
+            var key = $"inkwall_{mask}_{(seam ? 1 : 0)}_{(ghost ? 1 : 0)}_b{biome}";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int W = Textures.TILE_W * 4, TH = Textures.TILE_H * 4; int fh = (int)Math.Round(Textures.WALL_H * 4 * InkStyle.WallHeightK); int H = TH + fh;
+            var img = InkArt.WallInk(W, H, TH, mask, seam, ghost, 4.5, PaperTint($"floor_b{biome}_0"), 7 + mask * 31 + biome);
+            s = Make(key, img, 0.5, (H - TH / 2.0) / H, Coords.PPU * 4);
+            code[key] = s; return s;
+        }
+        /// <summary>맵 바깥 연필 빗금 (반복 타일)</summary>
+        public static Sprite OutsideHatch()
+        {
+            const string key = "ink_outside_hatch";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            s = Make(key, InkArt.OutsideHatch(256, 4242), 0.5, 0.5, Coords.PPU * 2); code[key] = s; return s;
+        }
+        /// <summary>부드러운 원판 (rim = 잉크 테 있는 것: 플레이어 발밑 원)</summary>
+        public static Sprite SoftDisc(bool rim = false)
+        {
+            var key = rim ? "ink_soft_disc_rim" : "ink_soft_disc";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            s = Make(key, InkArt.SoftDisc(128, rim ? 0.7 : 0.45, rim ? 1 : 0), 0.5, 0.5, Coords.PPU * 2); code[key] = s; return s;
         }
         static int StableHash(string s) { unchecked { int h = 17; foreach (var ch in s) h = h * 31 + ch; return h & 0x7fffffff; } }
 
