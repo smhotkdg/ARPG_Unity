@@ -40,7 +40,43 @@ namespace Game.Runtime
 
         /// <summary>품질 이름 정리: low / med / high (모르는 값은 high)</summary>
         public static string Quality(string q) => q == "low" || q == "med" ? q : "high";
-        public static int SplatMax(string quality) => (int?)Ink["splat"]?["max"]?[Quality(quality)] ?? 48;
+        public static int SplatMax(string quality) => (int?)Ink["splat"]?["max"]?[Quality(quality)] ?? 24;
+        /// <summary>u0.19.1 큰 이펙트 예산·크기 단계 (fx.json ink.bigFx · ink.size)</summary>
+        public static int BigMax => (int?)Ink["bigFx"]?["max"] ?? 12;
+        public static double BigFade => (double?)Ink["bigFx"]?["fadeSec"] ?? 0.15;
+        /// <summary>반지름이 이 칸 수 이상이면 큰 이펙트 (고리·장판)</summary>
+        public static double BigTiles => (double?)Ink["bigFx"]?["minTiles"] ?? 1.5;
+        /// <summary>시트 그림이 이 웹 픽셀 폭 이상이면 큰 이펙트</summary>
+        public static double BigPx => (double?)Ink["bigFx"]?["minPx"] ?? 96;
+        /// <summary>한 이펙트의 최대 화면 폭 비율 (폭주 제외)</summary>
+        public static double MaxScreenShare => (double?)Ink["size"]?["maxScreen"] ?? 0.35;
+        /// <summary>작은 타격 불꽃의 최대 폭 = 몸 높이 × 이 값</summary>
+        public static double HitBodyShare => (double?)Ink["size"]?["hit"] ?? 0.6;
+
+        /// <summary>u0.19.1 줄 이펙트의 잉크 규칙: 검은 펜 외곽선 + (원소 색 몸통) + 심지. 모든 줄 이펙트가 이 표를 쓴다</summary>
+        public struct InkLine { public double Outline, Body, Core; }
+        /// <summary>체인 번개 (시트가 없을 때): 외곽선 4px + 심지 2px (이전 6/2.6의 약 60%)</summary>
+        public static InkLine BoltInk(double tierWidth) => new InkLine { Outline = 4 * tierWidth, Body = 2 * tierWidth, Core = 2 * tierWidth };
+        /// <summary>광선: 외곽선 = 몸통 + 4px, 몸통 = 반지름 × 0.6, 흰 심지 = 몸통의 1/3</summary>
+        public static InkLine BeamInk(double r) { var b = Math.Max(2, r * 0.6); return new InkLine { Outline = b + 4, Body = b, Core = Math.Max(1, b / 3) }; }
+        /// <summary>시험용 목록: 잉크 화면의 줄 이펙트 이름 → 규칙 (외곽선이 몸통보다 굵어야 한다)</summary>
+        public static string[] LineEffects => new[] { "bolt", "beam" };
+        public static InkLine LineFor(string name, double w) => name == "beam" ? BeamInk(w) : BoltInk(w);
+
+        /// <summary>u0.19.1 얼룩 절제: 처치 때 작은 방울 수·크기, 맞을 때 바닥 얼룩 여부, 흩뿌림 배율, 채도 배율</summary>
+        public static int SplatKillDrops => (int?)Ink["splat"]?["killDrops"] ?? 2;
+        public static double SplatDropSize => (double?)Ink["splat"]?["dropSize"] ?? 0.3;
+        public static bool SplatOnHit => (bool?)Ink["splat"]?["hitSplat"] ?? false;
+        public static double SplatSpread => (double?)Ink["splat"]?["spread"] ?? 0.5;
+        public static double SplatSaturation => (double?)Ink["splat"]?["saturation"] ?? 0.7;
+        /// <summary>얼룩·튀김 색: 피(무채색 피격) 또는 원소 색을 진하게 한 뒤 채도를 SplatSaturation배로 낮춘다</summary>
+        public static uint StainColor(uint rgb)
+        {
+            var c = IsPale(rgb) ? Blood : Saturate(rgb);
+            double k = SplatSaturation, r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, y = 0.3 * r + 0.59 * g + 0.11 * b;
+            uint M(double q) => (uint)Math.Max(0, Math.Min(255, Math.Round(y + (q - y) * k)));
+            return M(r) << 16 | M(g) << 8 | M(b);
+        }
         public static int Budget(string quality) => (int?)Ink["budget"]?[Quality(quality)] ?? 2500;
         /// <summary>임팩트 프레임을 이 품질에서 쓰는가 (낮음은 impactFrame.low)</summary>
         public static bool ImpactAllowed(string quality) => Quality(quality) != "low" || ((bool?)Ink["impactFrame"]?["low"] ?? false);

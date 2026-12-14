@@ -29,7 +29,7 @@ namespace Game.Runtime
         double now;
         public bool ShowAllLabels;
 
-        public class LootView { public GroundItem G; public LootParts Parts; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; }
+        public class LootView { public GroundItem G; public LootParts Parts; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; public bool PaperTag; }
 
         // u0.12.0: 화면 오브젝트는 등록표(WorldPrefabs) 프리팹에서 — 투사체·함정·깃발·설치물은 풀로 다시 쓴다
         readonly FxPool pool;
@@ -309,7 +309,8 @@ namespace Game.Runtime
                 if (!show) continue;
                 // 라벨 상자 (l.X,l.Y 왼쪽 위, 크기 l.W×l.H) — 글자는 가운데
                 lv.LabelBg.transform.position = Coords.Screen(l.X, l.Y + l.H / 2);   // 흰 점 피벗 = 왼쪽 가운데
-                lv.LabelBg.transform.localScale = new Vector3(Coords.U(l.W), Coords.U(l.H), 1);
+                if (lv.PaperTag) { lv.LabelBg.transform.localScale = Vector3.one; lv.LabelBg.size = new Vector2(Coords.U(l.W), Coords.U(l.H)); }
+                else lv.LabelBg.transform.localScale = new Vector3(Coords.U(l.W), Coords.U(l.H), 1);
                 lv.Label.transform.position = Coords.Screen(l.X + l.W / 2, l.Y + l.H / 2);
             }
             var keep = new HashSet<int>(res.Collapsed.Select(c => c.Id));
@@ -384,9 +385,23 @@ namespace Game.Runtime
             var lv = new LootView { G = g, Parts = parts, Sprite = sr };
             var hasLabel = !string.IsNullOrEmpty(g.Text);
             parts.SetLabel(hasLabel ? g.Text : null, Coords.Css(g.Css ?? "#ffffff"));
-            if (hasLabel) { lv.Label = parts.Label; lv.LabelBg = parts.LabelBg; }
+            if (hasLabel) { lv.Label = parts.Label; lv.LabelBg = parts.LabelBg; if (ArtLib.IsCartoon) PaperLabel(lv); }
             return lv;
         }
+
+        /// <summary>u0.19.1 카툰 라벨 = 종이 꼬리표 (흰 종이 + 1px 잉크 테 + 검은 글자) + 앞에 등급 점. 골드 = 동전 점 + 숫자</summary>
+        void PaperLabel(LootView lv)
+        {
+            var g = lv.G; string dot; string text = g.Text;
+            if (g.Drop.Type == "gold") { dot = Hex(InkStyle.Coin); text = JsFmt.Num(g.Drop.Amount ?? 0); }
+            else if (g.Drop.Type == "crystal") dot = Hex(0x7A4FB0);
+            else dot = Hex(InkStyle.RarityColor(g.ColorKey ?? "common"));
+            WorldText.Set(lv.Label, $"<color=#{dot}>●</color> {text}", InkStyle.C(InkStyle.Ink), null);
+            WorldText.ShadowOff(lv.Label);
+            var bg = lv.LabelBg; bg.sprite = ArtLib.PaperTag(); bg.drawMode = SpriteDrawMode.Sliced; bg.color = Color.white;
+            lv.PaperTag = true;
+        }
+        static string Hex(uint c) => c.ToString("X6");
 
         void SyncPortals()
         {

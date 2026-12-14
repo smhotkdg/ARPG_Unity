@@ -226,6 +226,24 @@ namespace Game.Runtime
             if (code.TryGetValue(key, out var s) && s != null) return s;
             s = Make(key, InkArt.SoftDisc(128, rim ? 0.7 : 0.45, rim ? 1 : 0), 0.5, 0.5, Coords.PPU * 2); code[key] = s; return s;
         }
+        /// <summary>u0.19.1 종이 꼬리표 (라벨 바탕): 종이 + 1px 잉크 테, 9칸 늘이기(테 4px). 피벗 = 왼쪽 가운데, 1px = 웹 1px</summary>
+        public static Sprite PaperTag()
+        {
+            const string key = "ink_paper_tag";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int W = 16, H = 12;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = key };
+            var paper = InkStyle.C(InkStyle.Paper); var ink = InkStyle.C(InkStyle.Ink); var px = new Color[W * H];
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+            {
+                var edge = x == 0 || y == 0 || x == W - 1 || y == H - 1;
+                var corner = (x == 0 || x == W - 1) && (y == 0 || y == H - 1);
+                px[y * W + x] = corner ? new Color(ink.r, ink.g, ink.b, 0.35f) : edge ? ink : paper;
+            }
+            t.SetPixels(px); t.Apply(false, false);
+            s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0, 0.5f), Coords.PPU, 0, SpriteMeshType.FullRect, new Vector4(4, 4, 4, 4));
+            s.name = key; code[key] = s; return s;
+        }
         static int StableHash(string s) { unchecked { int h = 17; foreach (var ch in s) h = h * 31 + ch; return h & 0x7fffffff; } }
 
         /// <summary>이 키가 어디서 왔나 (갤러리·도구용): override · cartoon · generated · code · none</summary>

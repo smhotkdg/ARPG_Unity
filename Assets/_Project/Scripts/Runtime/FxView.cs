@@ -21,7 +21,38 @@ namespace Game.Runtime
         readonly Transform root;
         readonly Dictionary<int, GameObject> telegraphs = new Dictionary<int, GameObject>();
         readonly Dictionary<int, TMPro.TextMeshPro> numbers = new Dictionary<int, TMPro.TextMeshPro>();
+        /// <summary>u0.19.1 대상마다 떠 있는 피해 숫자 줄 (최대 3줄, 새 숫자가 아래에 오고 이전 것은 위로 밀린다)</summary>
+        readonly NumberStacks<TMPro.TextMeshPro> lines = new NumberStacks<TMPro.TextMeshPro>();
+        /// <summary>대상의 지금 떠 있는 피해 숫자 줄 수 (테스트·디버그)</summary>
+        public int NumberLines(int target) => lines.Count(target);
         public readonly Dictionary<FxKind, int> Counts = new Dictionary<FxKind, int>();
+        /// <summary>u0.19.1 큰 이펙트 예산 (FxView·InkFx 공용, 최대 12개 · 넘치면 오래된 것부터 0.15초에 사라짐)</summary>
+        public readonly BigFxBudget<GameObject> Big = new BigFxBudget<GameObject>();
+        readonly List<SpriteRenderer> fadeSr = new List<SpriteRenderer>(8);
+        readonly List<LineRenderer> fadeLr = new List<LineRenderer>(4);
+        /// <summary>큰 이펙트로 등록 (잉크 화면에서만 예산을 쓴다)</summary>
+        public void AddBig(GameObject go) { if (InkFx.On && go) Big.Add(go); }
+        /// <summary>조각 갱신 뒤 예산 처리: 사라지는 중이면 불투명도를 곱하고, 다 사라졌으면 alive = false. 끝난 조각은 예산에서 뺀다</summary>
+        public void Budget(GameObject go, ref bool alive)
+        {
+            if (alive && Big.Fading(go, out var k))
+            {
+                if (k <= 0) alive = false;
+                else
+                {
+                    go.GetComponentsInChildren(fadeSr); foreach (var s in fadeSr) { var c = s.color; c.a *= k; s.color = c; }
+                    go.GetComponentsInChildren(fadeLr); foreach (var l in fadeLr) { var c = l.startColor; c.a *= k; l.startColor = c; c = l.endColor; c.a *= k; l.endColor = c; }
+                }
+            }
+            if (!alive) Big.Gone(go);
+        }
+        /// <summary>u0.19.1 한 이펙트의 화면 폭 상한 (화면 가로의 35%, 폭주 때는 제한 없음). px = 웹 픽셀</summary>
+        public double CapPx(double px)
+        {
+            if (!InkFx.On || FxBlend.Overload || Cam == null || Cam.Cam == null) return px;
+            var screenPx = Cam.Cam.orthographicSize * 2 * Cam.Cam.aspect * Coords.PPU;
+            return Math.Min(px, screenPx * InkRules.MaxScreenShare);
+        }
         public Func<Actor, ActorView> ViewOf;
         public Action<string, double, double, string, double> OnSfx;
         public Action<string, double?> OnRigPlay;
@@ -107,6 +138,7 @@ namespace Game.Runtime
         public void Update(double dt, SimFx fx, World w)
         {
             now += dt;
+            Big.Max = InkRules.BigMax; Big.FadeSec = InkRules.BigFade; Big.Tick(dt);
             mine = (float)FxPrefs.Opacity(Settings); Ink.Settings = Settings;
             foreach (var e in fx.Events) { Counts[e.Kind] = (Counts.TryGetValue(e.Kind, out var n) ? n : 0) + 1; try { Handle(e, w); } catch (Exception ex) { Debug.LogException(ex); } }
             fx.Events.Clear();
@@ -115,6 +147,7 @@ namespace Game.Runtime
                 var p = pieces[i]; p.T += dt;
                 bool alive;
                 if (!p.Go) alive = false; else alive = p.Step(p.T);
+                Budget(p.Go, ref alive);
                 if (!alive) { Pool.Release(p.Go); pieces.RemoveAt(i); }
             }
             Ink.Update(dt);
@@ -136,20 +169,32 @@ namespace Game.Runtime
                 case FxKind.HitSpark:
                     {
                         var p = S(e.X, e.Y); var s = Img("spark", "fx_hit_impact_s", p.X, p.Y - e.H * 0.6, e.Color, FXO);
-                        Tween(s.gameObject, 0.14, k => { var sc = 0.6 + 1.6 * k; Scale(s, sc, sc); Alpha(s, 1 - k); });
-                        if (InkFx.On) { var ic = InkRules.IsPale(e.Color) ? InkRules.Blood : InkRules.Saturate(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(false)); Ink.Burst(p.X, p.Y - e.H * 0.6, ic, 5, 0.8, 0.8); }
+                        // u0.19.1 작은 타격 = 몸 높이의 0.6 이하
+                        var sw = s.sprite ? s.sprite.rect.width * Coords.PPU / s.sprite.pixelsPerUnit : 0; var hf = InkFx.On && sw > 0 && e.H > 0 ? Math.Min(1, InkRules.HitBodyShare * e.H / (sw * 2.2)) : 1;
+                        Tween(s.gameObject, 0.14, k => { var sc = (0.6 + 1.6 * k) * hf; Scale(s, sc, sc); Alpha(s, 1 - k); });
+                        // u0.19.1 맞을 때는 튀김만 (바닥 얼룩은 처치 때만, fx.json ink.splat.hitSplat)
+                        if (InkFx.On) { var ic = InkRules.StainColor(e.Color); if (InkRules.SplatOnHit) Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(false)); Ink.Burst(p.X, p.Y - e.H * 0.6, ic, 4, 0.8 * InkRules.SplatSpread, 0.8); }
                         break;
                     }
                 case FxKind.DeathBurst:
                     DeathBurst(e);
-                    if (InkFx.On) { var ic = InkRules.IsPale(e.Color) ? InkRules.Blood : InkRules.Saturate(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(true)); var dp = S(e.X, e.Y); Ink.Burst(dp.X, dp.Y - e.H * 0.5, ic, 12, 1.2, 1.1, -30); }
+                    if (InkFx.On)
+                    {
+                        // u0.19.1 처치 = 큰 얼룩 1 + 작은 방울 2 (흩뿌림 반경 절반)
+                        var ic = InkRules.StainColor(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(true));
+                        var sp = InkRules.SplatSpread;
+                        for (int d = 0; d < InkRules.SplatKillDrops; d++) { var a = Random.Range(0, Mathf.PI * 2); Ink.Splat(e.X + Mathf.Cos(a) * 0.7 * sp, e.Y + Mathf.Sin(a) * 0.7 * sp, ic, InkRules.SplatDropSize); }
+                        var dp = S(e.X, e.Y); Ink.Burst(dp.X, dp.Y - e.H * 0.5, ic, 8, 1.2 * sp, 1.0, -30 * sp);
+                    }
                     break;
                 case FxKind.CascadeHop: Ink.Hop(e.X, e.Y, e.X2, e.Y2, e.H, Math.Max(1, e.Count), e.Text, e.Css, e.Key); if (e.Count > 0) OnSfx?.Invoke(e.Css == "chain" || e.Css == "tether" || e.Css == "pull" ? "chain_bind" : e.Css == "spread" || e.Css == "detonate" ? "spread" : "zap_hop", 0.7, InkRules.Pitch(e.Count), "sfx", InkRules.HopDelay * Math.Max(0, e.Key)); break;
                 case FxKind.Combo: Ink.Combo(e.Text, e.Flag, e.Css); OnSfx?.Invoke("combo_found", e.Flag ? 1 : 0.7, 1, "sfx", 0); break;
                 case FxKind.Ring:
                     {
                         var p = S(e.X, e.Y); var s = Img(e.Flag ? "disc" : "ring", e.Flag ? null : e.R >= 2.5 ? "fx_hit_ring_crack" : "fx_hit_ring", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, -2)), e.Flag ? 0.5 : 1);
-                        double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64 * YK(s, "ring"); var a0 = e.Flag ? 0.5 : 1;
+                        double d0 = e.R * ISO_RX * 2, cap = d0 > 0 ? CapPx(d0) / d0 : 1;
+                        double sx = e.R * ISO_RX * 2 / 128 * cap, sy = e.R * ISO_RY * 2 / 64 * YK(s, "ring") * cap; var a0 = e.Flag ? 0.5 : 1;
+                        if (e.R >= InkRules.BigTiles) AddBig(s.gameObject);
                         Tween(s.gameObject, e.Ms / 1000, k => { var c = CubicOut(k); Scale(s, sx * (0.3 + 0.7 * c), sy * (0.3 + 0.7 * c)); Alpha(s, a0 * (1 - c)); });
                         break;
                     }
@@ -300,7 +345,11 @@ namespace Game.Runtime
                     {
                         Vec a = S(e.X, e.Y), b = S(e.X2, e.Y2);
                         var bp = Pool.Spawn("Fx_Beam", null, "beam").GetComponent<BeamParts>(); var go = bp.gameObject;
-                        var ls = new[] { (e.R * 2.2, 0.35f, e.Color), (e.R, 1f, e.Color), (Math.Max(1, e.R / 3), 1f, 0xffffffu) };
+                        // u0.19.1 잉크: 넓은 번짐 대신 검은 펜 외곽선 + 원소 색 몸통 + 흰 심지 (굵기 60%)
+                        var ib = InkRules.BeamInk(e.R);
+                        var ls = InkFx.On ? new[] { (ib.Outline, 1f, InkStyle.Ink), (ib.Body, 1f, e.Color), (ib.Core, 1f, 0xffffffu) }
+                                          : new[] { (e.R * 2.2, 0.35f, e.Color), (e.R, 1f, e.Color), (Math.Max(1, e.R / 3), 1f, 0xffffffu) };
+                        AddBig(go);
                         var lines = new[] { bp.Wide, bp.Body, bp.Core };
                         var lrs = new List<(LineRenderer l, float a)>();
                         int o = 0;
@@ -318,6 +367,7 @@ namespace Game.Runtime
                     {
                         var p = S(e.X, e.Y); double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64;
                         var s = Img("disc", p.X, p.Y, e.Color, -29500, 0.35); Scale(s, sx, sy); var dur = e.Ms / 1000;
+                        if (e.R >= InkRules.BigTiles) AddBig(s.gameObject);
                         Run(s.gameObject, t => { Alpha(s, 0.35 * Math.Min(1, (dur - t) / 0.3)); return t < dur; });
                         break;
                     }
@@ -355,22 +405,31 @@ namespace Game.Runtime
             bool ink = InkFx.On; Color? shadow = null;
             if (ink)
             {
-                color = e.Css != null ? Coords.Col(InkRules.Saturate(InkRules.Css(e.Css)), 1) : e.Flag2 ? Coords.Col(InkRules.Blood, 1) : crit ? Coords.Col(0xd8202a, 1) : new Color(0.08f, 0.08f, 0.08f, 1);
+                // u0.19.1 일반 = 작은 회색 잉크 · 치명타 = 빨강 크게 · 내가 받은 피해 = 머플러 빨강 · 원소 = 원소 색
+                color = e.Css != null ? Coords.Col(InkRules.Saturate(InkRules.Css(e.Css)), 1) : e.Flag2 ? InkStyle.C(InkStyle.Muffler) : crit ? Coords.Col(0xd8202a, 1) : InkStyle.C(InkStyle.Gray1);
                 shadow = new Color(1, 1, 1, 0.9f);
             }
-            double x0 = p.X + Random.Range(-F.NumberJitter, F.NumberJitter + 1), y0 = p.Y - e.H - (reaction ? 18 : 6);
-            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", (reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize) * (ink ? 1.25 : 1) * (ink && crit ? 1.2 : 1), color, InkStyle.WorldText);
+            double x0 = p.X + (ink ? 0 : Random.Range(-F.NumberJitter, F.NumberJitter + 1)), y0 = p.Y - e.H - (reaction ? 18 : 6);
+            var size = (reaction ? F.ReactionSize : crit ? F.CritSize : F.NumberSize) * (ink ? (crit || e.Flag2 ? 1.5 : 1.0) : 1);
+            var t = Pool.Text($"{JsMath.Round(e.A)}{(crit ? "!" : "")}", size, color, InkStyle.WorldText);
             if (ink) WorldText.UseFont(t, WorldConfig.I.InkFont);
             if (e.Key != 0) numbers[e.Key] = t;
+            // u0.19.1 같은 대상의 숫자는 위로 쌓는다 (최대 3줄, 넘으면 가장 오래된 것이 빨리 사라짐). 대상 = key/2 (Sim 합산 키), 없으면 쌓지 않음
+            int target = e.Key != 0 ? e.Key / 2 : e.Flag2 ? -1 : 0;
+            var line = ink && target != 0 ? lines.Push(target, t, now) : null;
             var go = t.gameObject; var baseS = go.transform.localScale.x; double dx = Random.Range(-F.NumberDrift, F.NumberDrift + 1), rise = big ? F.BigRise : F.NumberRise, dur = big ? F.BigDur : F.NumberDur, delay = big ? F.BigDelay : 0;
             double s0 = big ? 0.4 : 0.6, s1 = big ? 1.3 : 1.05, sd = big ? 0.12 : 0.09; var key = e.Key;
+            if (ink) dx = 0;
             Run(go, tt =>
             {
                 var sk = s0 + (s1 - s0) * BackOut(Math.Min(1, tt / sd)); go.transform.localScale = Vector3.one * (float)(baseS * sk);
                 var k = Math.Max(0, Math.Min(1, (tt - delay) / dur)); var c = CubicOut(k);
-                go.transform.position = Coords.Screen(x0 + dx * c, y0 - rise * c);
-                var col = t.color; col.a = (float)(1 - k); WorldText.Set(t, t.text, col, shadow);
-                var alive = tt < delay + dur; if (!alive && key != 0) numbers.Remove(key);
+                double lift = 0, killA = 1;
+                if (line != null) { line.Lift += (line.LiftTo - line.Lift) * 0.35; lift = line.Lift; if (line.KilledAt >= 0) killA = Math.Max(0, 1 - (now - line.KilledAt) / 0.15); }
+                go.transform.position = Coords.Screen(x0 + dx * c, y0 - rise * c - lift);
+                var col = t.color; col.a = (float)((1 - k) * killA); WorldText.Set(t, t.text, col, shadow);
+                var alive = tt < delay + dur && killA > 0;
+                if (!alive) { if (key != 0 && numbers.TryGetValue(key, out var cur) && cur == t) numbers.Remove(key); lines.Remove(line); }
                 return alive;
             });
         }
@@ -382,6 +441,7 @@ namespace Game.Runtime
         }
         void Callout(FxEvent e)
         {
+            if (e.Flag && InkFx.On) return;   // u0.19.1 조합·반응 이름은 위 배너에만 (style-guide 동시 노출)
             var p = S(e.X, e.Y); var t = Pool.Text(e.Text, 22, Coords.Css(e.Css ?? "#ffffff"), InkStyle.WorldText + 2);
             var baseS = t.transform.localScale.x; double y0 = p.Y - e.H - 28;
             Run(t.gameObject, tt =>
@@ -476,7 +536,7 @@ namespace Game.Runtime
             foreach (var p in pieces) Pool.Release(p.Go);
             pieces.Clear();
             foreach (var t in telegraphs.Values) if (t) Pool.Release(t);
-            telegraphs.Clear(); numbers.Clear(); Corpses.Clear();
+            telegraphs.Clear(); numbers.Clear(); lines.Clear(); Corpses.Clear(); Big.Clear();
             Ink.Clear();
         }
     }

@@ -18,6 +18,7 @@ namespace Game.Runtime
         [Optional, SerializeField, Tooltip("시체 연출 (처음엔 꺼 둔다)")] CorpseAnim corpse;
 
         Vector3 hpAuthored, labelAuthored; bool captured;
+        double labelGap = LabelGapPx, lastH = double.NaN, lastOff;
         Sprite authoredBody;
 
         public SortingGroup Group => group;
@@ -44,9 +45,9 @@ namespace Game.Runtime
         /// <summary>몸 그림 높이(px, 고정)에 맞춰 체력바·이름표를 둔다. bodyOffsetY = 몸의 세로 이동(px, 아래 +) — u0.16.1 몸을 따라간다</summary>
         public void SetHeight(double heightPx, double bodyOffsetY = 0)
         {
-            Capture();
+            Capture(); lastH = heightPx; lastOff = bodyOffsetY;
             if (hpBar) hpBar.localPosition = hpAuthored + Coords.Screen(0, bodyOffsetY - heightPx - HpGapPx);
-            if (label) label.transform.localPosition = labelAuthored + Coords.Screen(0, bodyOffsetY - heightPx - LabelGapPx);
+            if (label) label.transform.localPosition = labelAuthored + Coords.Screen(0, bodyOffsetY - heightPx - labelGap);
         }
         /// <summary>체력바 높이 (루트 기준 px, 위로 +) — 테스트·도구용</summary>
         public double HpBarHeightPx => hpBar ? hpBar.localPosition.y * Coords.PPU : 0;
@@ -63,6 +64,16 @@ namespace Game.Runtime
             if (!label) return;
             label.gameObject.SetActive(text != null);
             if (text != null) WorldText.Set(label, text, color);
+            labelGap = text != null ? NameGapPx(label, hpBar && hpBg && hpBg.gameObject.activeInHierarchy ? hpBg : null) : LabelGapPx;
+            if (!double.IsNaN(lastH)) SetHeight(lastH, lastOff);
+        }
+        /// <summary>u0.19.1 카툰: 이름 아랫변 = 체력 바 윗변 위 InkStyle.NameAboveBar(4px). 도트·바 없음 = 이전 간격</summary>
+        static double NameGapPx(TMPro.TextMeshPro label, SpriteRenderer bar)
+        {
+            if (!ArtLib.IsCartoon || bar == null || bar.sprite == null) return LabelGapPx;
+            var barH = bar.sprite.bounds.size.y * Mathf.Abs(bar.transform.lossyScale.y) * Coords.PPU;
+            var textH = WorldText.SizePx(label).y;
+            return HpGapPx + barH / 2 + InkStyle.NameAboveBar + textH / 2;
         }
         public void ShowShield(bool on) { if (shield) shield.gameObject.SetActive(on); if (guard) guard.gameObject.SetActive(on); }
     }

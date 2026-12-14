@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.19.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.19.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -145,6 +145,15 @@ docs/                core-map.md (TS ↔ C# 대응표)
   - 층: 바깥 < 바닥 번짐 < 바닥 < 바닥 장식 < 발밑 원 < 벽·개체(깊이) < 내 이펙트 < 적 경고 < 월드 글자 < 화면 덮개.
 - 카메라 줌은 `FeelSettings.FreeZoom`이다. 기본 줌의 플레이어 키 9~10%는 `VisualRuleTests`가 확인한다.
 - 전후 비교는 플레이 중 `Tools/Capture/Visual Scenes - Before` → 코드 변경 → `- After`(고정 시드 190190)로 찍는다.
+
+## 2-10. 이펙트 규율 (u0.19.1~)
+
+- 값은 `fx.json` `ink.splat`·`ink.size`·`ink.bigFx`·`ink.cascadeTiers`에 있다.
+  - 큰 이펙트는 `FxView.AddBig`(예산 12)로 등록한다.
+  - 크기는 `FxView.CapPx`(화면 35%)로 자른다.
+- 새 줄 이펙트는 `InkRules.LineFor`에 규칙을 더한다. 외곽선 > 몸통 ≥ 심지이고, `InkDisciplineTests`가 확인한다.
+- 피해 숫자 쌓기는 `Fx/NumberStacks`, 합치기 창은 `combat.json` `damageNumbers.mergeWindow`다.
+- 이 테스트 어셈블리는 GoldenData 사본을 읽는다. 화면 값 테스트는 `Db.DataDir`를 실제 `Data/`로 바꾼다(FxSheetTests·InkDisciplineTests).
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -284,3 +293,4 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.18.1 | 낙뢰·떨어지는 것·폭발 연출은 화면 전용 SimFx 이벤트로 | Sim 결과(봇·골든)를 그대로 두고 그림만 바꾸려고 |
 | u0.19.0 | 화면 스타일 규칙 한 곳(`style-guide.md` ↔ `InkStyle`), 맵 바깥 = 진한 종이, 벽 = 낮고 이웃 쪽 테 없는 잉크 블록 | 벽·바닥이 캐릭터보다 눈에 띄고 검은 바깥이 종이 느낌을 깼다 |
 | u0.19.0 | 카툰 카메라는 매 프레임 화면 칸 전체 + 좁은 화면은 세로를 늘림 | Pixel Perfect를 끈 뒤 잘린 rect가 남아 위아래 검은 띠가 생겼다 |
+| u0.19.1 | 큰 이펙트 예산 12 + 화면 35% 상한 + 대상당 숫자 3줄, 반응 이름은 월드에 띄우지 않음 | 연쇄가 커지면 덩어리·숫자가 캐릭터를 덮어 무엇이 일어나는지 읽히지 않았다 |

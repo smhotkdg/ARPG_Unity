@@ -32,8 +32,9 @@ namespace Game.Core.Tests
             Assert.AreEqual(3, InkRules.Tier(40).Index);
             Assert.IsTrue(InkRules.Tier(9).Glow, "폭주 단계만 빛남(가산)");
             Assert.IsFalse(InkRules.Tier(8).Glow);
-            Assert.AreEqual(1.4, InkRules.Tier(3).Width, 1e-9, "3~5단계 선 굵기 ×1.4");
-            Assert.IsTrue(InkRules.Tier(6).EdgeScribble);
+            Assert.AreEqual(1.15, InkRules.Tier(3).Width, 1e-9, "3~5단계 선 굵기 ×1.15 (u0.19.1 크기 대신 색·외곽선)");
+            Assert.IsFalse(InkRules.Tier(6).EdgeScribble, "u0.19.1 가장자리 낙서는 폭주 단계만");
+            Assert.IsTrue(InkRules.Tier(9).EdgeScribble);
         }
 
         [Test]

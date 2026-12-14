@@ -42,17 +42,19 @@
     "elements": { "physical": "#2b2b2b", "fire": "#ff6a1a", "cold": "#3fb4ff", "lightning": "#ffd21a", "poison": "#8fdc1e", "bleed": "#d8202a", "curse": "#9a3cff", "light": "#f2b81c", "earth": "#9a5a2a" },
     "blood": "#b3221a",
     "telegraph": "#e0302a",
-    "splat": { "max": { "low": 12, "med": 28, "high": 48 }, "fadeSec": 4.5, "hitSize": 0.45, "killSize": 0.9 },
+    "splat": { "_comment": "u0.19.1 얼룩 절제: 화면에 최대 max개(24 이하) · 수명 fadeSec · 처치 1회 = 큰 얼룩 1 + 작은 방울 killDrops개 · 맞을 때는 바닥 얼룩 없음(hitSplat) · 흩뿌림 spread배 · 색 = 원소 색 채도 saturation배", "max": { "low": 12, "med": 18, "high": 24 }, "fadeSec": 4, "hitSize": 0.45, "killSize": 0.9, "killDrops": 2, "dropSize": 0.3, "hitSplat": false, "spread": 0.5, "saturation": 0.7 },
     "budget": { "low": 500, "med": 1200, "high": 2500 },
+    "bigFx": { "_comment": "u0.19.1 큰 이펙트 예산: 화면에 최대 max개, 넘치면 오래된 것부터 fadeSec초에 사라짐. 큰 이펙트 = 반지름 minTiles칸 이상 고리·장판, 폭 minPx 이상 시트 그림, 광선", "max": 12, "fadeSec": 0.15, "minTiles": 1.5, "minPx": 96 },
+    "size": { "_comment": "u0.19.1 크기 단계: 작은 타격 = 몸 높이 × hit, 한 이펙트 최대 화면 폭 maxScreen (폭주 단계는 제한 없음)", "hit": 0.6, "maxScreen": 0.35 },
     "impactFrame": { "frames": 2, "cooldown": 0.45, "low": false },
     "hopDelay": 0.04,
     "sheets": { "_comment": "u0.18.1 이펙트 시트(Art/Cartoon/fx/fx_<시트>_<칸>) 연출. animFps = 애니메이션 칸 넘기는 속도, chainSwap = 체인 번개 조각 바꾸는 간격(초), objectScale = 스킬 오브젝트 크기 배율(종류별, 없으면 1, swarm 1.72 = 메뚜기 한 마리 14px → 24px), lowUsesCode = 이펙트 품질 낮음이면 시트 대신 코드 그림", "animFps": 11, "chainSwap": 0.05, "lowUsesCode": true, "objectScale": { "swarm": 1.72 } },
     "semitoneMax": 12,
     "cascadeTiers": [
       { "min": 1, "name": "기본", "width": 1.0, "bright": 1.0, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },
-      { "min": 3, "name": "밝게", "width": 1.4, "bright": 1.25, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },
-      { "min": 6, "name": "거세게", "width": 1.6, "bright": 1.35, "splat": 1.6, "edgeScribble": true, "shake": 0.002, "darken": 0, "glow": false },
-      { "min": 9, "name": "폭주", "width": 2.0, "bright": 1.5, "splat": 2.0, "edgeScribble": true, "shake": 0.0045, "darken": 0.35, "glow": true }
+      { "min": 3, "name": "밝게", "width": 1.15, "bright": 1.25, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },
+      { "min": 6, "name": "거세게", "width": 1.25, "bright": 1.35, "splat": 1.0, "edgeScribble": false, "shake": 0.002, "darken": 0, "glow": false },
+      { "min": 9, "name": "폭주", "width": 1.5, "bright": 1.5, "splat": 1.2, "edgeScribble": true, "shake": 0.0045, "darken": 0.35, "glow": true }
     ]
   }
 }

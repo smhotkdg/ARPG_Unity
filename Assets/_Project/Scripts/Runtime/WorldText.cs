@@ -36,6 +36,8 @@ namespace Game.Runtime
             if (color.HasValue) tm.color = color.Value;
             if (tm.transform.childCount > 0) { var s = tm.transform.GetChild(0).GetComponent<TextMeshPro>(); if (s) { if (s.text != text) s.text = text; var a = tm.color.a; var sc = shadow ?? new Color(0, 0, 0, 0.9f); s.color = new Color(sc.r, sc.g, sc.b, a * sc.a); } }
         }
+        /// <summary>u0.19.1 그림자 끄기 (종이 꼬리표 라벨)</summary>
+        public static void ShadowOff(TextMeshPro tm) { if (tm != null && tm.transform.childCount > 0) tm.transform.GetChild(0).gameObject.SetActive(false); }
         /// <summary>u0.15.0 글꼴 바꾸기 (잉크 피해 숫자 = 손글씨). 다음 Reset 때 기본 글꼴로 돌아간다</summary>
         public static void UseFont(TextMeshPro tm, TMP_FontAsset f)
         {

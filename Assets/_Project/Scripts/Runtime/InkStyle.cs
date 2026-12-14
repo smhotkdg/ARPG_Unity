@@ -16,6 +16,16 @@ namespace Game.Runtime
         /// <summary>종이 위 등급 색 (채도를 낮추고 어둡게): 아이콘 테두리·툴팁 이름·바닥 라벨 점에만</summary>
         public static readonly string[] RarityKeys = { "common", "magic", "rare", "unique", "relic" };
         public static readonly uint[] RarityInk = { 0x5A5650, 0x2F5E9E, 0xA87A12, 0xB0541E, 0x8A2E6E };
+        /// <summary>등급 키 → 종이 위에서 읽히는 잉크 색 (모르는 키 = 일반)</summary>
+        public static uint RarityColor(string key)
+        {
+            if (key == "runeword" || key == "set") key = "unique";
+            for (int i = 0; i < RarityKeys.Length; i++) if (RarityKeys[i] == key) return RarityInk[i];
+            return RarityInk[0];
+        }
+        public const uint Coin = 0xC9A227;         // 골드 동전 점
+        /// <summary>정예·보스 이름 = 체력 바 위 이 픽셀 (u0.19.1)</summary>
+        public const double NameAboveBar = 4;
 
         // ---------------- 선 굵기 (1920×1080 화면 px) ----------------
         public const float LineHero = 3, LineBack = 2, LineDeco = 1;

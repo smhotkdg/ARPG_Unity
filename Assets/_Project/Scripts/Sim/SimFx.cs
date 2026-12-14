@@ -67,7 +67,8 @@ namespace Game.Sim
         public void ScreenFlash(uint color = 0xffffff, double alpha = 0.15, double ms = 120) { var e = E(FxKind.ScreenFlash); e.Color = color; e.A = alpha; e.Ms = ms; }
         public void ZoomPunch(double amount = 0.03, double ms = 80) { var e = E(FxKind.ZoomPunch); e.A = amount; e.Ms = ms; }
         public void Afterimage(Actor a, uint color = 0x80b0ff, double ms = 260) { var e = E(FxKind.Afterimage); e.Actor = a; if (a != null) { e.X = a.X; e.Y = a.Y; } e.Color = color; e.Ms = ms; }
-        public void Callout(double tx, double ty, double h, string text, string color = "#ffffff") { var e = E(FxKind.Callout); e.X = tx; e.Y = ty; e.H = h; e.Text = text; e.Css = color; }
+        /// <summary>월드 외침 글자. combo = 연쇄 반응·상호작용 이름 (u0.19.1 잉크 화면에서는 위 배너에만 보이고 월드에는 띄우지 않는다 — 화면 전용 표시)</summary>
+        public void Callout(double tx, double ty, double h, string text, string color = "#ffffff", bool combo = false) { var e = E(FxKind.Callout); e.X = tx; e.Y = ty; e.H = h; e.Text = text; e.Css = color; e.Flag = combo; }
         public void GroundMarker(double tx, double ty, uint color = 0x9fd0ff) { var e = E(FxKind.GroundMarker); e.X = tx; e.Y = ty; e.Color = color; }
         public void Dust(double tx, double ty, int count = 6, double spread = 1, uint color = 0x8a7a66) { var e = E(FxKind.Dust); e.X = tx; e.Y = ty; e.Count = count; e.R = spread; e.Color = color; }
         public void Spikes(double tx, double ty, int count = 3) { var e = E(FxKind.Spikes); e.X = tx; e.Y = ty; e.Count = count; }

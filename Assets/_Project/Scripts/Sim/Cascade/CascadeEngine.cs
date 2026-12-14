@@ -429,7 +429,7 @@ namespace Game.Sim
             var amp = 1.0;
             if (w.Run.PassiveOn("chain_reaction")) amp += w.Run.PassiveParams("chain_reaction").Get("reactionPct", 0) / 100;
             var col = r.Color ?? "#ffffff";
-            w.Fx.Callout(m.X, m.Y, m.View.Height + 8, r.Name, col);
+            w.Fx.Callout(m.X, m.Y, m.View.Height + 8, r.Name, col, true);
             w.Fx.Sfx(r.Id == "overload" ? "overload" : "zap_hop", 0.9, 1);
             var nd = depth + 1; var pct = (r.Pct ?? 50) * amp;
             switch (r.Id)

@@ -217,7 +217,7 @@ namespace Game.Sim
             var r = InteractData.Get(id);
             var name = r?.Name ?? CascadeData.GetCombo(id)?.Name ?? id;
             var col = r?.Color ?? CascadeData.GetCombo(id)?.Color ?? "#ffffff";
-            w.Fx.Callout(x, y, 44, name, col);
+            w.Fx.Callout(x, y, 44, name, col, true);
             w.Fx.Ring(x, y, 1.2, World.Hex(col), 320, false);
             Fired?.Invoke(id);
             w.Cascade.InteractionCombo(id, x, y);

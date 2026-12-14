@@ -43,6 +43,7 @@ namespace Game.Runtime
             {
                 var p = pieces[i]; p.T += dt;
                 var alive = p.Go && p.Step(p.T);
+                fx.Budget(p.Go, ref alive);
                 if (!alive) { pool.Release(p.Go); pieces.RemoveAt(i); }
             }
             // 오래된 얼룩 지우기 (사라지는 중인 것은 Step이 지운다)
@@ -216,8 +217,9 @@ namespace Game.Runtime
             }
             Shape();
             var white = Color.white; var core = Coords.Col(Brighten(color, tier.Bright), 1);
-            if (lp.Outline) { lp.Outline.widthMultiplier = Coords.U(6 * tier.Width); lp.Outline.startColor = lp.Outline.endColor = new Color(0.08f, 0.08f, 0.08f, 1); lp.Outline.sortingOrder = FxView.FXO + 2; }
-            if (lp.Core) { lp.Core.widthMultiplier = Coords.U(2.6 * tier.Width); lp.Core.startColor = lp.Core.endColor = core; lp.Core.sortingOrder = FxView.FXO + 3; FxBlend.Apply(lp.Core); }
+            var il = InkRules.BoltInk(tier.Width);   // u0.19.1 외곽선 4px + 심지 2px
+            if (lp.Outline) { lp.Outline.widthMultiplier = Coords.U(il.Outline); lp.Outline.startColor = lp.Outline.endColor = new Color(0.08f, 0.08f, 0.08f, 1); lp.Outline.sortingOrder = FxView.FXO + 2; }
+            if (lp.Core) { lp.Core.widthMultiplier = Coords.U(il.Core); lp.Core.startColor = lp.Core.endColor = core; lp.Core.sortingOrder = FxView.FXO + 3; FxBlend.Apply(lp.Core); }
             Run(go, t =>
             {
                 if (jitter > 0 && t - reshape >= 0.05) { reshape = t; Shape(); }
@@ -311,9 +313,11 @@ namespace Game.Runtime
         {
             var sr = pool.Spawn("Fx_Sprite", null, "fxSheet").GetComponent<SpriteRenderer>(); if (!sr) return null;
             sr.sprite = sp; sr.transform.position = Coords.Screen(sx, sy); sr.transform.rotation = Quaternion.Euler(0, 0, (float)rotDeg);
+            px = fx.CapPx(px);   // u0.19.1 화면 35% 상한 (폭주 제외)
             var w = sp.rect.width * Coords.PPU / sp.pixelsPerUnit; var s = (float)(px / Math.Max(1, w)); sr.transform.localScale = new Vector3(s, s, 1);
             var c = Coords.Col(color, (float)alpha); sr.color = c; sr.sortingOrder = order;
             Run(sr.gameObject, t => { var cc = c; cc.a = (float)(alpha * (1 - Math.Min(1, t / life))); sr.color = cc; return t < life; });
+            if (px >= InkRules.BigPx && order > Coords.FLOOR_ORDER + 50) fx.AddBig(sr.gameObject);   // 바닥 그을음은 예산에서 뺀다
             return sr;
         }
         /// <summary>체인 번개: chain_seg_0/1을 길이에 맞춰 반복, chainSwap초마다 0↔1. 갈래 fork, 튀는 점 crackle</summary>
@@ -364,7 +368,7 @@ namespace Game.Runtime
             var hPx = 200 + 40 * Math.Min(2, r);
             b.sprite = sky[Random.Range(0, sky.Length)]; b.transform.position = Coords.Screen(p.X, p.Y); b.transform.rotation = Quaternion.identity;
             var s0 = (float)(hPx / (b.sprite.rect.height * Coords.PPU / b.sprite.pixelsPerUnit)); b.transform.localScale = new Vector3(s0, s0, 1);
-            var bc = Coords.Col(core, 1); b.color = bc; b.sortingOrder = order;
+            var bc = Coords.Col(core, 1); b.color = bc; b.sortingOrder = order; fx.AddBig(b.gameObject);
             double flick = 0; const double life = 0.32;
             Run(b.gameObject, t =>
             {

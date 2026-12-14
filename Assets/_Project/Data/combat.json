@@ -23,7 +23,7 @@
   },
   "overkill": { "mul": 2, "flySpeed": 9, "flyTime": 0.45, "wallShake": 0.003 },
   "massacre": { "window": 2, "minShow": 2, "xpPerKillPct": 10, "maxXpPct": 100 },
-  "damageNumbers": { "mergeWindow": 0.3 },
+  "damageNumbers": { "mergeWindow": 0.25 },
   "lowHp": { "threshold": 0.3, "heartbeatMin": 0.55, "heartbeatMax": 1.1 },
   "step": { "melee": 0.15, "gunRecoil": 0.07 },
   "materials": {
