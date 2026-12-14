@@ -137,7 +137,7 @@ namespace Game.Sim
         public void Strike(double x, double y, double r, double pct, string skillId, int depth, bool again = true, double bonus = 0)
         {
             Stats.Strikes++;
-            w.Fx.LightBeam(x, y, 0xffe14a); w.Fx.Ring(x, y, r, 0xffe14a, 220, true); w.Fx.Sparks(x, y, 4, 0xfff4a0, 10, 1.2);
+            w.Fx.Strike(x, y, r, 0xffe14a); w.Fx.Ring(x, y, r, 0xffe14a, 220, true); w.Fx.Sparks(x, y, 4, 0xfff4a0, 10, 1.2);
             w.Fx.Sfx("zap_hop", 0.6, 1.1);
             foreach (var m in w.MonstersInRadius(x, y, r)) pending2.Add(m);
             foreach (var m in pending2) HitPlain(skillId, m, pct, "lightning", 0.2, bonus);

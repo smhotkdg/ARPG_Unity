@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_sun_disc",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    965,
+    338,
+    264,
+    262
+  ],
+  "stroke": 6.0
+}

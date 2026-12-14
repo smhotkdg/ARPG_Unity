@@ -1,0 +1,15 @@
+{
+  "key": "icon_void_lantern",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_c",
+  "rect": [
+    972,
+    456,
+    274,
+    417
+  ],
+  "stroke": 7.0
+}

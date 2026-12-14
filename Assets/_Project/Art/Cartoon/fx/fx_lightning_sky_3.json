@@ -1,0 +1,15 @@
+{
+  "key": "fx_lightning_sky_3",
+  "pivot": [
+    0.5,
+    0.9945
+  ],
+  "src": "fx/lightning",
+  "rect": [
+    822,
+    13,
+    163,
+    360
+  ],
+  "stroke": 5.0
+}

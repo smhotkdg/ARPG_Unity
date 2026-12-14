@@ -1,0 +1,15 @@
+{
+  "key": "fx_fire_oil_puddle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fire",
+  "rect": [
+    951,
+    1057,
+    273,
+    140
+  ],
+  "stroke": 7.0
+}

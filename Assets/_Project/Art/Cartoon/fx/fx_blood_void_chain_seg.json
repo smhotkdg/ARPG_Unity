@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_chain_seg",
+  "pivot": [
+    0.0072,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    332,
+    443,
+    272,
+    77
+  ],
+  "stroke": 6.0
+}

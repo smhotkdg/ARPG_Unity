@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_frozen_patch",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    648,
+    1040,
+    260,
+    143
+  ],
+  "stroke": 5.0
+}

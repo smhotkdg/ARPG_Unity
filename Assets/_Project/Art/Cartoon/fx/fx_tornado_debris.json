@@ -1,0 +1,15 @@
+{
+  "key": "fx_tornado_debris",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/tornado",
+  "rect": [
+    353,
+    1025,
+    226,
+    148
+  ],
+  "stroke": 8.0
+}

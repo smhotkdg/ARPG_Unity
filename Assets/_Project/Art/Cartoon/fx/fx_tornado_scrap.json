@@ -1,0 +1,15 @@
+{
+  "key": "fx_tornado_scrap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/tornado",
+  "rect": [
+    683,
+    1015,
+    202,
+    174
+  ],
+  "stroke": 7.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_rune_pillar",
+  "pivot": [
+    0.5,
+    0.9924
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    48,
+    962,
+    215,
+    260
+  ],
+  "stroke": 5.0
+}

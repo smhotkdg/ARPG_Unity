@@ -161,6 +161,7 @@ namespace Game.Sim
                 else at = center;
                 var t = O(q, "delay", 0) + i * O(q, "interval", 0.2);
                 if (t > 0.05) w.Fx.TelegraphCircle(at.X, at.Y, r, t * 1000, color);
+                if (!T(q, "bolt")) w.Fx.SkyDrop(at.X, at.Y, r, t, id);   // u0.18.1 화면만 (유성·혜성·우박·두꺼비)
                 var x = at.X; var y = at.Y;
                 w.Schedule(t, () => Impact(x, y));
             }

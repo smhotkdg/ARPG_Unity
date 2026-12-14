@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_crystal_burst",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    961,
+    30,
+    263,
+    264
+  ],
+  "stroke": 5.0
+}

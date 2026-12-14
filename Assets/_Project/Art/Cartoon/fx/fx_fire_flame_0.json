@@ -1,0 +1,15 @@
+{
+  "key": "fx_fire_flame_0",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fire",
+  "rect": [
+    70,
+    48,
+    204,
+    231
+  ],
+  "stroke": 6.0
+}

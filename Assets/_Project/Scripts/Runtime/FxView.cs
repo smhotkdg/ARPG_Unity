@@ -51,6 +51,22 @@ namespace Game.Runtime
             sr.color = Coords.Col(tint, (float)alpha * mine); sr.sortingOrder = order;
             return sr;
         }
+        /// <summary>u0.18.1 이펙트 시트 칸이 있으면 그 그림(코드 그림과 같은 폭), 없으면 코드 그림</summary>
+        SpriteRenderer Img(string key, string sheet, double sx, double sy, uint tint, int order, double alpha = 1)
+        {
+            var sr = Img(key, sx, sy, tint, order, alpha);
+            if (InkFx.On) { var sp = FxSheets.Fit(sheet, key); if (sp != null) sr.sprite = sp; }
+            return sr;
+        }
+        double lastPow = -9;
+        /// <summary>시트 칸으로 바뀐 납작한 그림(고리·원판 128×64)의 세로 보정: 코드 그림 세로/가로 ÷ 지금 그림 세로/가로</summary>
+        static double YK(SpriteRenderer sr, string codeKey)
+        {
+            var code = ArtLib.Code(codeKey); var sp = sr.sprite;
+            if (code == null || sp == null || sp == code) return 1;
+            double ca = code.rect.height / code.rect.width, sa = sp.rect.height / sp.rect.width;
+            return sa > 0 ? ca / sa : 1;
+        }
         /// <summary>프리팹 안 스프라이트에 값 넣기 (그림이 비어 있으면 코드 그림)</summary>
         static SpriteRenderer Part(SpriteRenderer sr, string key, double sx, double sy, uint tint, int order, double alpha)
         {
@@ -119,7 +135,7 @@ namespace Game.Runtime
                 case FxKind.Callout: Callout(e); break;
                 case FxKind.HitSpark:
                     {
-                        var p = S(e.X, e.Y); var s = Img("spark", p.X, p.Y - e.H * 0.6, e.Color, FXO);
+                        var p = S(e.X, e.Y); var s = Img("spark", "fx_hit_impact_s", p.X, p.Y - e.H * 0.6, e.Color, FXO);
                         Tween(s.gameObject, 0.14, k => { var sc = 0.6 + 1.6 * k; Scale(s, sc, sc); Alpha(s, 1 - k); });
                         if (InkFx.On) { var ic = InkRules.IsPale(e.Color) ? InkRules.Blood : InkRules.Saturate(e.Color); Ink.Splat(e.X, e.Y, ic, InkRules.SplatSize(false)); Ink.Burst(p.X, p.Y - e.H * 0.6, ic, 5, 0.8, 0.8); }
                         break;
@@ -132,8 +148,8 @@ namespace Game.Runtime
                 case FxKind.Combo: Ink.Combo(e.Text, e.Flag, e.Css); OnSfx?.Invoke("combo_found", e.Flag ? 1 : 0.7, 1, "sfx", 0); break;
                 case FxKind.Ring:
                     {
-                        var p = S(e.X, e.Y); var s = Img(e.Flag ? "disc" : "ring", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, -2)), e.Flag ? 0.5 : 1);
-                        double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64; var a0 = e.Flag ? 0.5 : 1;
+                        var p = S(e.X, e.Y); var s = Img(e.Flag ? "disc" : "ring", e.Flag ? null : e.R >= 2.5 ? "fx_hit_ring_crack" : "fx_hit_ring", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, -2)), e.Flag ? 0.5 : 1);
+                        double sx = e.R * ISO_RX * 2 / 128, sy = e.R * ISO_RY * 2 / 64 * YK(s, "ring"); var a0 = e.Flag ? 0.5 : 1;
                         Tween(s.gameObject, e.Ms / 1000, k => { var c = CubicOut(k); Scale(s, sx * (0.3 + 0.7 * c), sy * (0.3 + 0.7 * c)); Alpha(s, a0 * (1 - c)); });
                         break;
                     }
@@ -156,8 +172,8 @@ namespace Game.Runtime
                 case FxKind.ClearTelegraph: if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) Pool.Release(tg); telegraphs.Remove(e.Key); } break;
                 case FxKind.Crack:
                     {
-                        var p = S(e.X, e.Y); var d = Img("disc", p.X, p.Y, e.Color, -29000, 0.7); Scale(d, 0.35, 0.35);
-                        Tween(d.gameObject, 0.45, k => { Scale(d, 0.35 + 0.25 * k, 0.35 + 0.25 * k); Alpha(d, 0.7 * (1 - k)); });
+                        var p = S(e.X, e.Y); var d = Img("disc", "fx_hit_ring_crack", p.X, p.Y, e.Color, -29000, 0.7); var dy = YK(d, "disc"); Scale(d, 0.35, 0.35 * dy);
+                        Tween(d.gameObject, 0.45, k => { Scale(d, 0.35 + 0.25 * k, (0.35 + 0.25 * k) * dy); Alpha(d, 0.7 * (1 - k)); });
                         for (int i = 0; i < 4; i++)
                         {
                             var x = p.X + R(-12, 12); var s = Img("shard", x, p.Y, 0x6a5a44, Coords.Order(Iso.DepthOf(e.X, e.Y, 3))); var up = R(16, 36);
@@ -166,6 +182,9 @@ namespace Game.Runtime
                         break;
                     }
                 case FxKind.LightBeam: LightBeam(e, w); break;
+                case FxKind.Strike: if (!Ink.Strike(e.X, e.Y, e.R, e.Color)) LightBeam(e, w); break;
+                case FxKind.SkyDrop: Ink.SkyDrop(e.X, e.Y, e.R, e.Ms / 1000, e.Text); break;
+                case FxKind.Blast: Ink.Blast(e.X, e.Y, e.R, e.Text); break;
                 case FxKind.Shake: Shake(e.A, e.Ms); break;
                 case FxKind.ZoomPunch:
                     if (Settings?.ZoomFx == false) break;
@@ -174,7 +193,7 @@ namespace Game.Runtime
                 case FxKind.ScreenFlash: Cam?.Flash(Coords.Col(e.Color, (float)e.A), e.Ms / 1000); break;
                 case FxKind.Slash:
                     {
-                        var p = S(e.X, e.Y); var s = Img("slash", p.X, p.Y - e.H, e.Color, FXO - 1);
+                        var p = S(e.X, e.Y); var s = Img("slash", e.Scale >= 1.3 ? "fx_hit_slash_thick" : "fx_hit_slash_thin", p.X, p.Y - e.H, e.Color, FXO - 1);
                         double a0 = e.A - 0.5 * e.Power, a1 = e.A + 0.5 * e.Power, ms = e.Ms / 1000, sc = e.Scale;
                         Run(s.gameObject, t =>
                         {
@@ -220,7 +239,7 @@ namespace Game.Runtime
                         var p = S(e.X, e.Y);
                         for (int i = 0; i < e.Count; i++)
                         {
-                            var s = Img("glow", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2)), 0.55); Scale(s, 0.4, 0.4);
+                            var s = Img("glow", "fx_hit_dust", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2)), 0.55); Scale(s, 0.4, 0.4);
                             var a = R(0, Math.PI * 2); var r = R(16, 40) * e.R; var dur = R(0.35, 0.55);
                             double x1 = p.X + Math.Cos(a) * r, y1 = p.Y + Math.Sin(a) * r * 0.5 - 8;
                             Tween(s.gameObject, dur, k => { var c = CubicOut(k); Pos(s, p.X + (x1 - p.X) * c, p.Y + (y1 - p.Y) * c); Scale(s, 0.4 + 0.7 * c, 0.4 + 0.7 * c); Alpha(s, 0.55 * (1 - c)); });
@@ -324,6 +343,12 @@ namespace Game.Runtime
             if (Settings?.DamageNumbers == "off") return;
             var p = S(e.X, e.Y); bool crit = e.Flag, reaction = e.Count == 1, big = crit || reaction;
             if (crit && !e.Flag2) OnPlayerCrit?.Invoke();
+            // u0.18.1 큰 치명 = pow (0.3초에 한 번)
+            if (crit && !e.Flag2 && InkFx.On && now - lastPow > 0.3 && FxSheets.Has("fx_hit_pow"))
+            {
+                lastPow = now; var pw = Img("spark", "fx_hit_pow", p.X, p.Y - e.H * 0.7, InkRules.ElementColor("fire"), FXO + 1);
+                Tween(pw.gameObject, 0.22, k => { var sc = 1.2 + 0.8 * CubicOut(k); Scale(pw, sc, sc); Alpha(pw, 1 - k * k); });
+            }
             var F = Feel;
             var color = e.Css != null ? Coords.Css(e.Css) : e.Flag2 ? F.HurtColor : crit ? F.CritColor : F.NumberColor;
             // u0.15.0 잉크: 손글씨 글꼴, 보통 = 검정 · 치명타 = 빨강(크게) · 원소 = 원소 색

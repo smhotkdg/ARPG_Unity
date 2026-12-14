@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_acid_puddle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    650,
+    87,
+    270,
+    207
+  ],
+  "stroke": 7.0
+}

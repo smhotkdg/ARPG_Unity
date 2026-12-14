@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_rune_circle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    26,
+    664,
+    273,
+    246
+  ],
+  "stroke": 5.0
+}

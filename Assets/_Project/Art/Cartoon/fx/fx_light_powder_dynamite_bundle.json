@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_dynamite_bundle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    354,
+    656,
+    207,
+    250
+  ],
+  "stroke": 6.0
+}

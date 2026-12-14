@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_shackle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    948,
+    380,
+    278,
+    206
+  ],
+  "stroke": 5.0
+}

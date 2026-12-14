@@ -2,7 +2,7 @@
 //   찾는 순서 (카툰일 때만 — 도트는 지금까지의 코드 아이콘):
 //     룬          tablet_<등급> + glyph_<룬 id>  → 석판 합성
 //     소모품      icon_cons_<cid> (봉인 석관 = icon_cons_chest<1~3>)
-//     유물 무기    relic_<유니크 id> (무기 그림)  → 자동(무기)       유물 장비   icon_relic_<유니크 id> (끝 _a·_b 빼고 한 번 더)
+//     유물 무기    relic_<유니크 id> (무기 그림)  → 자동(무기)       유물 장비   icon_relic_<유니크 id> (끝 _a·_b 빼고 한 번 더) → icon_<유니크 id> (u0.18.1)
 //     유니크      icon_u_<유니크 id> → (무기면) 바탕 무기 그림 자동
 //     무기 바탕    wpn_<바탕 id> → 칸에 맞게 돌려 넣기 (자동(무기))     그 밖 바탕  icon_<바탕 id>
 //   없으면 null → ItemArt가 코드 아이콘(대체)을 쓴다. 등급 테두리: 일반·소켓·룬·소모품이 아니면 그림 둘레에 등급 색.
@@ -45,6 +45,8 @@ namespace Game.Runtime.UI
                     var rk = "icon_relic_" + e.UniqueId;
                     if (ArtLib.HasCartoon(rk)) return new Source { Kind = "그림", Key = rk };
                     var trim = TrimPair(rk); if (trim != null && ArtLib.HasCartoon(trim)) return new Source { Kind = "그림", Key = trim };
+                    var ik = "icon_" + e.UniqueId;   // u0.18.1 uniques_c 시트 (유물 장비 8, 키 icon_<id>)
+                    if (!weapon && ArtLib.HasCartoon(ik)) return new Source { Kind = "그림", Key = ik };
                 }
                 var uk = "icon_u_" + e.UniqueId;
                 if (ArtLib.HasCartoon(uk)) return new Source { Kind = "그림", Key = uk };

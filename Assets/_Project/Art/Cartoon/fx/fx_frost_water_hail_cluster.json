@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_hail_cluster",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    362,
+    355,
+    213,
+    227
+  ],
+  "stroke": 5.0
+}

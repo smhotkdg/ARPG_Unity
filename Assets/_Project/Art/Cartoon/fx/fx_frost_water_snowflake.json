@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_snowflake",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    991,
+    362,
+    213,
+    227
+  ],
+  "stroke": 6.0
+}

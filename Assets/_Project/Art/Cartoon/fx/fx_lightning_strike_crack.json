@@ -1,0 +1,15 @@
+{
+  "key": "fx_lightning_strike_crack",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/lightning",
+  "rect": [
+    522,
+    1177,
+    222,
+    315
+  ],
+  "stroke": 5.0
+}

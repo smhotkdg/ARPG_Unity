@@ -1,0 +1,15 @@
+{
+  "key": "icon_thundercloud_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_c",
+  "rect": [
+    1336,
+    106,
+    430,
+    300
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_curse_mist",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    964,
+    961,
+    264,
+    271
+  ],
+  "stroke": 6.0
+}

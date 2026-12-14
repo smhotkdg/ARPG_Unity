@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_void_0",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    37,
+    967,
+    249,
+    255
+  ],
+  "stroke": 6.0
+}

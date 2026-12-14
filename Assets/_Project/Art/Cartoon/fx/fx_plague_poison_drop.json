@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_poison_drop",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    1018,
+    32,
+    167,
+    266
+  ],
+  "stroke": 5.0
+}

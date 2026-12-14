@@ -37,6 +37,7 @@ namespace Game.Runtime
         public void Update(double dt)
         {
             now += dt;
+            FxSheets.Low = InkRules.Quality(Quality) == "low";
             for (int i = later.Count - 1; i >= 0; i--) if (later[i].at <= now) { var f = later[i].fn; later.RemoveAt(i); try { f(); } catch (Exception e) { Debug.LogException(e); } }
             for (int i = pieces.Count - 1; i >= 0; i--)
             {
@@ -67,7 +68,11 @@ namespace Game.Runtime
         {
             if (!On || size <= 0) return;
             var p = Iso.TileToScreen(tx, ty);
-            var sr = pool.Sprite("ink_splat_" + Random.Range(0, 4));
+            var sk = "ink_splat_" + Random.Range(0, 4);
+            var sr = pool.Sprite(sk);
+            // u0.18.1 잉크 얼룩 데칼 = splat_l · splat_s · drip (시트가 있으면)
+            var ss = FxSheets.Fit(size >= 0.7 ? "fx_hit_splat_l" : Random.value < 0.25f ? "fx_hit_drip" : "fx_hit_splat_s", sk);
+            if (ss != null) sr.sprite = ss;
             sr.transform.position = Coords.Screen(p.X + Random.Range(-4f, 4f), p.Y + Random.Range(-2f, 2f));
             sr.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360f));
             var s = (float)size * Random.Range(0.8f, 1.2f); sr.transform.localScale = new Vector3(s, s * 0.55f, 1);
@@ -193,6 +198,7 @@ namespace Game.Runtime
         /// <summary>번개: 검은 외곽선 + 원소 색 심지, 0.05초마다 지그재그를 다시 만든다. jitter 0 = 곧은 튕김 궤적</summary>
         void Bolt(double x0, double y0, double x1, double y1, uint color, CascadeTier tier, double jitter, double life)
         {
+            if (jitter > 0 && SheetBolt(x0, y0, x1, y1, color, tier, life)) return;
             if (!WorldConfig.I.Prefabs.HasKind("Fx_Lightning")) return;
             var lp = pool.Spawn("Fx_Lightning", null, "lightning").GetComponent<LightningParts>(); if (!lp) return;
             var go = lp.gameObject; go.transform.localPosition = Vector3.zero;
@@ -225,6 +231,7 @@ namespace Game.Runtime
         /// <summary>사슬: 고리 그림을 이어 붙여 흔들리게. 끝에서 조여드는 느낌으로 사라진다</summary>
         void Chain(double x0, double y0, double x1, double y1, uint color, CascadeTier tier, double life)
         {
+            if (SheetChain(x0, y0, x1, y1, color, tier, life, life < 0.4)) return;
             var sr = pool.Sprite("chain_link"); if (!sr) return;
             double dx = x1 - x0, dy = y1 - y0, len = Math.Sqrt(dx * dx + dy * dy);
             var ang = Math.Atan2(dy, dx) * 180 / Math.PI;
@@ -282,6 +289,157 @@ namespace Game.Runtime
             }
             Cover(darkLayer, Coords.FLOOR_ORDER + 6);
             darkLayer.color = new Color(0.05f, 0.04f, 0.06f, (float)darkK);
+        }
+
+        // ---------------- u0.18.1 이펙트 시트 연출 (그림이 없으면 false → 기존 코드 연출) ----------------
+        /// <summary>이어 붙이는 조각 하나: 왼쪽 가운데 피벗 그림을 a→b로 반복(Tiled). 굵기 thickPx(화면 px)</summary>
+        SpriteRenderer Strip(Sprite seg, double x0, double y0, double x1, double y1, double thickPx, uint color, int order)
+        {
+            var sr = pool.Spawn("Fx_Sprite", null, "fxStrip").GetComponent<SpriteRenderer>(); if (!sr) return null;
+            sr.sprite = seg; sr.drawMode = SpriteDrawMode.Tiled; sr.tileMode = SpriteTileMode.Continuous;
+            double dx = x1 - x0, dy = y1 - y0, len = Math.Max(1, Math.Sqrt(dx * dx + dy * dy));
+            var h = seg.bounds.size.y; var k = Coords.U((float)thickPx) / Math.Max(1e-4f, h);
+            sr.transform.position = Coords.Screen(x0, y0);
+            sr.transform.rotation = ActorView.Rot(Math.Atan2(dy, dx) * 180 / Math.PI);
+            sr.transform.localScale = new Vector3(k, k, 1);
+            sr.size = new Vector2(Coords.U((float)len) / k, h);
+            sr.color = Coords.Col(color, 1); sr.sortingOrder = order;
+            return sr;
+        }
+        /// <summary>그림 하나를 잠깐 띄운다 (폭 px, 수명, 회전 도)</summary>
+        SpriteRenderer Flash(Sprite sp, double sx, double sy, double px, uint color, int order, double life, double rotDeg = 0, double alpha = 1)
+        {
+            var sr = pool.Spawn("Fx_Sprite", null, "fxSheet").GetComponent<SpriteRenderer>(); if (!sr) return null;
+            sr.sprite = sp; sr.transform.position = Coords.Screen(sx, sy); sr.transform.rotation = Quaternion.Euler(0, 0, (float)rotDeg);
+            var w = sp.rect.width * Coords.PPU / sp.pixelsPerUnit; var s = (float)(px / Math.Max(1, w)); sr.transform.localScale = new Vector3(s, s, 1);
+            var c = Coords.Col(color, (float)alpha); sr.color = c; sr.sortingOrder = order;
+            Run(sr.gameObject, t => { var cc = c; cc.a = (float)(alpha * (1 - Math.Min(1, t / life))); sr.color = cc; return t < life; });
+            return sr;
+        }
+        /// <summary>체인 번개: chain_seg_0/1을 길이에 맞춰 반복, chainSwap초마다 0↔1. 갈래 fork, 튀는 점 crackle</summary>
+        bool SheetBolt(double x0, double y0, double x1, double y1, uint color, CascadeTier tier, double life)
+        {
+            var segs = FxSheets.Frames("fx_lightning_chain_seg"); if (segs.Length == 0) return false;
+            var core = Brighten(color, tier.Bright);
+            var sr = Strip(segs[0], x0, y0, x1, y1, 22 * tier.Width, core, FxView.FXO + 3); if (!sr) return false;
+            double swap = 0; int idx = 0; var swapEvery = InkRules.ChainSwap;
+            Run(sr.gameObject, t =>
+            {
+                if (t - swap >= swapEvery) { swap = t; idx = (idx + 1) % segs.Length; sr.sprite = segs[idx]; sr.flipY = Random.value < 0.5f; }
+                var k = Math.Min(1, t / life); var c = sr.color; c.a = (float)(1 - k * k); sr.color = c;
+                return t < life;
+            });
+            var dx = x1 - x0; var dy = y1 - y0;
+            var fork = FxSheets.Get("fx_lightning_fork");
+            if (fork != null && tier.Index >= 1) Flash(fork, x0 + dx * 0.55, y0 + dy * 0.55, 26 * tier.Width, core, FxView.FXO + 2, life * 0.8, Random.Range(0, 360f), 0.85);
+            var cr = FxSheets.Get("fx_lightning_crackle");
+            if (cr != null) Flash(cr, x1, y1, 30 * tier.Width, core, FxView.FXO + 4, life, Random.Range(0, 360f));
+            return true;
+        }
+        /// <summary>사슬: chain_seg 반복(팽팽하면 chain_tense), 묶인 쪽에 shackle</summary>
+        bool SheetChain(double x0, double y0, double x1, double y1, uint color, CascadeTier tier, double life, bool tense)
+        {
+            var seg = FxSheets.Get(tense ? "fx_blood_void_chain_tense" : "fx_blood_void_chain_seg") ?? FxSheets.Get("fx_blood_void_chain_seg");
+            if (seg == null) return false;
+            var col = Brighten(color, 0.9);
+            var sr = Strip(seg, x0, y0, x1, y1, 14 * tier.Width, col, FxView.FXO + 2); if (!sr) return false;
+            double dx = x1 - x0, dy = y1 - y0; var ang = Math.Atan2(dy, dx) * 180 / Math.PI; var ph = Random.value * 6;
+            Run(sr.gameObject, t =>
+            {
+                sr.transform.rotation = ActorView.Rot(ang + Math.Sin(t * 30 + ph) * (tense ? 1 : 3));
+                var k = Math.Min(1, t / life); var c = sr.color; c.a = (float)(1 - k * k * k); sr.color = c;
+                return t < life;
+            });
+            var sh = FxSheets.Get("fx_blood_void_shackle");
+            if (sh != null) Flash(sh, x1, y1, 22 * tier.Width, col, FxView.FXO + 3, life);
+            return true;
+        }
+        /// <summary>낙뢰: sky_0~3 무작위로 깜빡이며 내리꽂고, 땅에 strike_crack, 남는 자국 scorch(데칼). 그림이 없으면 false</summary>
+        public bool Strike(double tx, double ty, double r, uint color)
+        {
+            var sky = FxSheets.Frames("fx_lightning_sky"); if (sky.Length == 0) return false;
+            var p = Iso.TileToScreen(tx, ty); var order = Coords.OrderAt(tx, ty, 3);
+            var core = Brighten(InkRules.ElementColor("lightning"), 1.1);
+            var b = pool.Spawn("Fx_Sprite", null, "strike").GetComponent<SpriteRenderer>(); if (!b) return false;
+            var hPx = 200 + 40 * Math.Min(2, r);
+            b.sprite = sky[Random.Range(0, sky.Length)]; b.transform.position = Coords.Screen(p.X, p.Y); b.transform.rotation = Quaternion.identity;
+            var s0 = (float)(hPx / (b.sprite.rect.height * Coords.PPU / b.sprite.pixelsPerUnit)); b.transform.localScale = new Vector3(s0, s0, 1);
+            var bc = Coords.Col(core, 1); b.color = bc; b.sortingOrder = order;
+            double flick = 0; const double life = 0.32;
+            Run(b.gameObject, t =>
+            {
+                if (t - flick >= InkRules.ChainSwap && t < life * 0.6) { flick = t; b.sprite = sky[Random.Range(0, sky.Length)]; b.flipX = Random.value < 0.5f; }
+                var k = Math.Max(0, (t - life * 0.5) / (life * 0.5)); var c = bc; c.a = (float)(1 - Math.Min(1, k)); b.color = c;
+                return t < life;
+            });
+            var crack = FxSheets.Get("fx_lightning_strike_crack");
+            if (crack != null) { var cs = Flash(crack, p.X, p.Y, 70 * Math.Max(0.8, r * 0.7), core, order + 1, 0.4); if (cs) cs.transform.localScale = new Vector3(cs.transform.localScale.x, cs.transform.localScale.y * 0.8f, 1); }
+            var sc = FxSheets.Get("fx_lightning_scorch");
+            if (sc != null)
+            {
+                var d = Flash(sc, p.X, p.Y, Iso.TILE_W * Math.Max(0.8, r) * 1.2, 0x2a2a2a, Coords.FLOOR_ORDER + 4, InkRules.SplatFade * 0.6, 0, 0.75);
+                if (d) d.transform.localScale = new Vector3(d.transform.localScale.x, d.transform.localScale.y * 0.55f, 1);
+            }
+            Burst(p.X, p.Y - 10, core, 8, 1.3, 1);
+            return true;
+        }
+
+        /// <summary>그림 여러 칸을 한 번 재생 (animFps, 끝 칸에서 사라짐)</summary>
+        SpriteRenderer Anim(Sprite[] frames, double sx, double sy, double px, uint color, int order, double hold = 0.1)
+        {
+            if (frames.Length == 0) return null;
+            var sr = Flash(frames[0], sx, sy, px, color, order, 999); if (!sr) return null;
+            var life = frames.Length / InkRules.SheetFps + hold; var c = sr.color;
+            pieces[pieces.Count - 1].Step = t =>
+            {
+                sr.sprite = frames[Math.Min(frames.Length - 1, (int)(t * InkRules.SheetFps))];
+                var k = Math.Max(0, (t - (life - hold)) / Math.Max(0.01, hold)); var cc = c; cc.a = (float)(1 - Math.Min(1, k)); sr.color = cc;
+                return t < life;
+            };
+            return sr;
+        }
+        /// <summary>폭발: blast_0~3 (그림이 없으면 아무것도 — 기존 고리·불꽃은 그대로)</summary>
+        public void Blast(double tx, double ty, double r, string element)
+        {
+            if (!FxSheets.On) return;
+            var a = FxSheets.Frames("fx_fire_blast"); if (a.Length == 0) return;
+            var p = Iso.TileToScreen(tx, ty);
+            var px = Iso.TILE_W * Math.Max(0.8, r) * 1.1;
+            Anim(a, p.X, p.Y - 10, px, InkRules.ElementColor(element == "fire" ? "fire" : element), Coords.OrderAt(tx, ty, 2));
+            // 터진 뒤 연기 (회색) · 불티
+            var sm = FxSheets.Get("fx_hit_smoke_l"); var em = FxSheets.Get("fx_fire_embers");
+            if (sm != null) After(a.Length / InkRules.SheetFps * 0.6, () => Flash(sm, p.X, p.Y - 24, px * 0.8, 0x9a9a9a, Coords.OrderAt(tx, ty, 1), 0.7, 0, 0.8));
+            if (em != null && element == "fire") Flash(em, p.X, p.Y - 30, px * 0.7, InkRules.ElementColor("fire"), Coords.OrderAt(tx, ty, 3), 0.5);
+        }
+        /// <summary>하늘에서 떨어지는 것: 유성 → 운석 구덩이, 혜성 → 얼음 폭발, 우박 → 우박 덩이, 두꺼비 비 → 착지한 두꺼비 (불기둥은 SkillObjectView pillar)</summary>
+        public void SkyDrop(double tx, double ty, double r, double delay, string kind)
+        {
+            if (!FxSheets.On) return;
+            string fall, land; uint col; double size = Iso.TILE_W * Math.Max(0.6, r);
+            switch (kind)
+            {
+                case "meteor_shower": fall = "fx_fire_meteor"; land = "fx_fire_crater"; col = InkRules.ElementColor("fire"); break;
+                case "frost_comet": fall = "fx_frost_water_comet"; land = "fx_frost_water_crystal_burst"; col = InkRules.ElementColor("cold"); break;
+                case "hailstorm": fall = "fx_frost_water_hailstone"; land = "fx_frost_water_hail_cluster"; col = InkRules.ElementColor("cold"); break;
+                case "toad_rain": fall = "fx_plague_toad_fall"; land = "fx_plague_toad"; col = InkRules.ElementColor("poison"); break;
+                default: return;
+            }
+            var fs = FxSheets.Get(fall); var ls = FxSheets.Get(land); if (fs == null) return;
+            var p = Iso.TileToScreen(tx, ty); var order = Coords.OrderAt(tx, ty, 3);
+            var dur = Math.Min(0.45, Math.Max(0.12, delay)); var start = Math.Max(0, delay - dur);
+            var fallPx = size * (kind == "hailstorm" ? 0.35 : kind == "toad_rain" ? 0.55 : 0.8);
+            var fromX = p.X - 120; var fromY = p.Y - 260; if (kind == "toad_rain" || kind == "hailstorm") { fromX = p.X; }
+            After(start, () =>
+            {
+                var sr = Flash(fs, fromX, fromY, fallPx, col, order, 999); if (!sr) return;
+                pieces[pieces.Count - 1].Step = t =>
+                {
+                    var k = Math.Min(1, t / dur); var e = k * k;
+                    sr.transform.position = Coords.Screen(fromX + (p.X - fromX) * e, fromY + (p.Y - fromY) * e);
+                    return t < dur;
+                };
+            });
+            if (ls != null) After(delay, () => { var l = Flash(ls, p.X, p.Y, size * (kind == "toad_rain" ? 0.55 : 1.1), col, kind == "meteor_shower" ? Coords.FLOOR_ORDER + 5 : order, kind == "meteor_shower" ? 2.5 : 0.8); });
         }
 
         /// <summary>조합 배너 (HUD) + 소리</summary>

@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-10 · 현재 버전 **u0.18.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.18.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -123,6 +123,20 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 새 규칙 = JSON 한 줄 + `Rules.cs` `case` + `Demo.cs` `case`(테스트가 자동으로 는다). 조합으로 보이려면 combos.json `requires.interactions`.
 - 상호작용 한 번 = 연쇄 깊이 +1, 무작위는 전역 rng만, 상한은 오래된 것부터 밀어낸다. 공유 버퍼를 겹쳐 쓰지 않는다(접촉은 다시 불린다).
 - 확인: `InteractionTests`·`NewSkillTests`·`RelicMechanicsTests` → 콘솔 `lab`·`interact` → `Tools/Bot/Interaction Balance`(+40% 이하) → `Tools/Perf/Interaction Stress` → `Tools/Bot/Run Bot Set`.
+
+## 2-8. 이펙트 시트 (u0.18.1~)
+
+- 원본은 `ArtSource/cartoon/fx/<시트>.png`, 칸 이름표는 `layout.json` 분류 `fx`(격자, `pivots`로 칸별 피벗).
+  - 결과: `Art/Cartoon/fx/fx_<시트>_<칸>.png`. 애니메이션 칸은 `_0`부터 빈 번호 없이 이어진다.
+- 런타임에서 찾는 곳은 `Runtime/Fx/FxSheets` 한 곳(`Get`·`Loop`·`Once`·`Fit`). 값은 `fx.json ink.sheets`.
+  - 시트가 없거나 효과 품질이 낮음이면 반드시 이전 코드 연출로 돌아가게 쓴다.
+- 새 연출에 Sim 이벤트가 필요하면 `SimFx`에 화면 전용 이벤트를 더한다(`Strike`·`SkyDrop`·`Blast`처럼). 무작위·피해·순서는 건드리지 않는다.
+- 확인 순서:
+  1. `FxSheetTests`
+  2. `Tools/Art/Fx Sheet Browser`
+  3. `Tools/Capture/Fx Sheets (u0.18.1)`
+  4. `Tools/Perf/Fx Sheet Stress`(코드 대비 +10% 이하)
+  5. `Tools/Bot/Run Bot Set`
 
 ## 3. Core 이식 원칙 (U1)
 
@@ -258,3 +272,5 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.18.0 | 이펙트 그림 = 흑백 한 장 + `Game/InkTint`(흰색→원소 색, 검정 유지), 없으면 `InkFxArt` 코드 그림 | 원소마다 그림을 따로 그리지 않고 시트가 없어도 돌아가게 |
 | u0.18.0 | 상호작용 실험실 = 게임 안 콘솔 `lab <A> <B>` | 월드 갤러리 씬에는 Sim이 없어 실제 규칙을 일으킬 수 없다 |
 | u0.18.0 | 밸런스 비교에서 600초 시간 초과(봇이 길을 못 찾음) 판은 짝째 빼고 보고서에 적는다 | 한 판이 평균을 뒤집어 판정을 흐렸다(+73% → 정상 짝 +27%) |
+| u0.18.1 | 이펙트 = 흑백 시트 칸(격자 배정) + `InkTint`, 크기는 코드 그림 월드 폭에 맞추고 낮은 품질·그림 없음은 코드 연출 | 시트를 바꿔도 화면 크기·판정이 흔들리지 않고 그림이 없어도 돈다 |
+| u0.18.1 | 낙뢰·떨어지는 것·폭발 연출은 화면 전용 SimFx 이벤트로 | Sim 결과(봇·골든)를 그대로 두고 그림만 바꾸려고 |

@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_scarab_wing",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    327,
+    978,
+    285,
+    218
+  ],
+  "stroke": 5.0
+}

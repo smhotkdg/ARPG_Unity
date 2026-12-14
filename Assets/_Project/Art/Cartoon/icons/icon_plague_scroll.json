@@ -1,0 +1,15 @@
+{
+  "key": "icon_plague_scroll",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_c",
+  "rect": [
+    952,
+    36,
+    308,
+    388
+  ],
+  "stroke": 7.0
+}

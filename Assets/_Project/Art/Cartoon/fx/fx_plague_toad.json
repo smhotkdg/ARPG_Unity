@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_toad",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    28,
+    696,
+    262,
+    209
+  ],
+  "stroke": 6.0
+}

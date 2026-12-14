@@ -1,0 +1,15 @@
+{
+  "key": "icon_oil_belt",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/uniques_c",
+  "rect": [
+    20,
+    548,
+    404,
+    308
+  ],
+  "stroke": 7.0
+}

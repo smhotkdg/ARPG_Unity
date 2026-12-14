@@ -31,6 +31,12 @@ namespace Game.Runtime
         public static double SplatSize(bool kill) => (double?)Ink["splat"]?[kill ? "killSize" : "hitSize"] ?? (kill ? 0.9 : 0.45);
         public static int ImpactFrames => (int?)Ink["impactFrame"]?["frames"] ?? 2;
         public static double ImpactCooldown => (double?)Ink["impactFrame"]?["cooldown"] ?? 0.45;
+        // u0.18.1 이펙트 시트 (fx.json ink.sheets)
+        public static double SheetFps => Math.Max(1, (double?)Ink["sheets"]?["animFps"] ?? 11);
+        public static double ChainSwap => Math.Max(0.01, (double?)Ink["sheets"]?["chainSwap"] ?? 0.05);
+        public static bool LowUsesCode => (bool?)Ink["sheets"]?["lowUsesCode"] ?? true;
+        /// <summary>스킬 오브젝트 크기 배율 (종류별, 없으면 1)</summary>
+        public static double ObjectScale(string kind) => (double?)Ink["sheets"]?["objectScale"]?[kind ?? ""] ?? 1;
 
         /// <summary>품질 이름 정리: low / med / high (모르는 값은 high)</summary>
         public static string Quality(string q) => q == "low" || q == "med" ? q : "high";

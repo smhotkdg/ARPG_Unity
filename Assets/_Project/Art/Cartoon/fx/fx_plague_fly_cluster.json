@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_fly_cluster",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    963,
+    661,
+    249,
+    242
+  ],
+  "stroke": 4.0
+}

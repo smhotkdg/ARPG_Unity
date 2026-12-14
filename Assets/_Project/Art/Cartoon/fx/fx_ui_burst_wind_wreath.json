@@ -1,0 +1,15 @@
+{
+  "key": "fx_ui_burst_wind_wreath",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/ui_burst",
+  "rect": [
+    1026,
+    573,
+    476,
+    357
+  ],
+  "stroke": 7.0
+}

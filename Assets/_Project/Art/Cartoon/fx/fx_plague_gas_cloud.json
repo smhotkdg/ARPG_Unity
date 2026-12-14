@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_gas_cloud",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    340,
+    31,
+    268,
+    269
+  ],
+  "stroke": 6.0
+}

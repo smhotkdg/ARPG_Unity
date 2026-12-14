@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_beam_start",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    342,
+    67,
+    251,
+    195
+  ],
+  "stroke": 6.0
+}

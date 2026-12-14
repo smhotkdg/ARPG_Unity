@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_icicle",
+  "pivot": [
+    0.5,
+    0.9914
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    975,
+    962,
+    229,
+    229
+  ],
+  "stroke": 5.0
+}

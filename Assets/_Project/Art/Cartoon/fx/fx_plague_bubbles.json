@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_bubbles",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    50,
+    36,
+    228,
+    257
+  ],
+  "stroke": 6.0
+}

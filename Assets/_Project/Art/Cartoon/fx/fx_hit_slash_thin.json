@@ -1,0 +1,15 @@
+{
+  "key": "fx_hit_slash_thin",
+  "pivot": [
+    0.0087,
+    0.5
+  ],
+  "src": "fx/hit",
+  "rect": [
+    66,
+    67,
+    227,
+    195
+  ],
+  "stroke": 7.0
+}

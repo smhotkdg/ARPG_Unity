@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_shard_1",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    385,
+    77,
+    164,
+    185
+  ],
+  "stroke": 7.0
+}

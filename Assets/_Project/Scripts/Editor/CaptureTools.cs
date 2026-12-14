@@ -15,7 +15,7 @@ namespace Game.EditorTools
     public static class CaptureTools
     {
         /// <summary>스크린샷 폴더 버전 (버전을 올릴 때 바꾼다)</summary>
-        public const string VERSION = "u0.18.0";
+        public const string VERSION = "u0.18.1";
         public static string Dir => Path.Combine("docs", "screenshots", VERSION);
 
         class Step { public double Wait; public Action Do; }
@@ -189,6 +189,49 @@ namespace Game.EditorTools
             foreach (var id in new[] { "shu_whirl_harpoon", "set_storm_pick", "locust_khopesh", "ra_prism_gun", "hail_shotgun", "blood_river_trident", "eye_of_storm_helm", "lightning_rod_coat", "plague_scroll", "thundercloud_boots", "oil_belt", "prism_gloves", "void_lantern", "storm_ring" })
             { Mobs(); l.Add(Console("relic " + id, 0.6)); l.Add(Console("relicfx", 0.5)); l.Add(Shot("relic_" + id)); }
             l.Add(Console("objclear")); l.Add(Console("codex combos", 0.8)); l.Add(GameShot("codex_combos"));
+            Start(l);
+        }
+        /// <summary>u0.18.1 이펙트 시트: 체인 번개·사슬 근접 · 낙뢰 · 조합 배너·연쇄 카운터(게임 뷰) · 유물 무기 6 손에 든 모습(대기·공격)</summary>
+        [MenuItem("Tools/Capture/Fx Sheets (u0.18.1)")]
+        public static void FxSheets()
+        {
+            if (!EditorApplication.isPlaying) { Debug.LogWarning("[Capture] 플레이 중에만"); return; }
+            var l = new List<Step>
+            {
+                new Step { Wait = 3, Do = () => { var g = GameRunner.Instance; if (g != null && g.Session == null) g.Depart(); } },
+                Style(ArtStyleKind.Cartoon), Console("god on"), NoTutorials(), Console("time 1"),
+                new Step { Wait = 0.1, Do = () => Game.Runtime.DebugHud.Panel?.SetOpen(false) },
+            };
+            void Mobs() { l.Add(Console("objclear")); l.Add(Console("despawn", 0.2)); l.Add(Console("spawn sand_jackal 5")); l.Add(Console("spawn mummy_laborer 4", 1.2)); l.Add(Console("monsterhp 100")); l.Add(NoTutorials()); }
+            Mobs(); l.Add(Console("cascade 4 lightning lightning", 0.12)); l.Add(Shot("fx_chain_lightning"));
+            Mobs(); l.Add(Console("cascade 4 curse chain", 0.15)); l.Add(Shot("fx_chain_tether"));
+            // 낙뢰 연출은 0.32초라 기다리면 놓친다: 같은 프레임에 두 번 내리꽂고 바로 찍는다
+            Mobs(); l.Add(new Step { Wait = 0.2, Do = () =>
+            {
+                var g = GameRunner.Instance; var p = g?.Session?.World?.Player; if (p == null) return;
+                g.Fx.Ink.Strike(p.X + 1.5, p.Y - 0.5, 1.2, 0xffe14a); g.Fx.Ink.Strike(p.X - 1.2, p.Y + 1.0, 1.2, 0xffe14a);
+                Directory.CreateDirectory(Dir); RenderCamera(Path.Combine(Dir, "fx_strike.png"));
+            } });
+            // 하늘에서 떨어지는 것 (유성·혜성·우박·두꺼비) + 폭발: 떨어지는 중 한 장, 닿은 뒤 한 장
+            l.Add(Console("objclear")); l.Add(Console("despawn", 0.2));
+            l.Add(new Step { Wait = 0.1, Do = () =>
+            {
+                var g = GameRunner.Instance; var p = g?.Session?.World?.Player; if (p == null) return;
+                var ink = g.Fx.Ink; string[] k = { "meteor_shower", "frost_comet", "hailstorm", "toad_rain" };
+                for (int i = 0; i < 4; i++) { ink.SkyDrop(p.X - 3 + i * 2, p.Y - 1.5, 1.2, 0.4, k[i]); ink.SkyDrop(p.X - 3 + i * 2, p.Y + 1.5, 1.2, 0.05, k[i]); }
+                ink.Blast(p.X + 3.5, p.Y + 3, 1.6, "fire");
+            } });
+            l.Add(new Step { Wait = 0.2, Do = () => { Directory.CreateDirectory(Dir); RenderCamera(Path.Combine(Dir, "fx_skydrop.png")); } });
+            // 도감이 열려 있으면 닫는다 (앞 캡처가 열어 둔 것)
+            Mobs(); l.Add(new Step { Wait = 0.1, Do = () => { var c = GameRunner.Instance?.Ui?.Codex; if (c != null && c.IsOpen) c.Toggle(false); } });
+            l.Add(Console("cascade 9 lightning lightning", 0.05)); l.Add(Console("combo 천둥_사슬 first", 0.3));
+            l.Add(new Step { Wait = 0.25, Do = () => { Directory.CreateDirectory(Dir); ScreenCapture.CaptureScreenshot(Path.Combine(Dir, "fx_banner_counter.png")); } });
+            l.Add(new Step { Wait = 3.5 });
+            foreach (var id in new[] { "shu_whirl_harpoon", "set_storm_pick", "locust_khopesh", "ra_prism_gun", "hail_shotgun", "blood_river_trident" })
+            {
+                l.Add(Console("objclear")); l.Add(Console("despawn", 0.2)); l.Add(Console("relic " + id, 0.8)); l.Add(Shot("hold_" + id + "_idle"));   // 몬스터 없이 (손이 가려지지 않게)
+                l.Add(new Step { Wait = 0.05, Do = () => GameRunner.Instance?.Session?.World?.Fx.RigPlay("heavy", 300) }); l.Add(new Step { Wait = 0.12 }); l.Add(Shot("hold_" + id + "_attack"));
+            }
             Start(l);
         }
         /// <summary>게임 뷰 그대로(화면 UI 포함)</summary>

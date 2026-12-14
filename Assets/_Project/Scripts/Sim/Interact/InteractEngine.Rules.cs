@@ -204,7 +204,7 @@ namespace Game.Sim
         public void Boom(double x, double y, double r, double pct, string skillId, string element, int depth)
         {
             var col = element == "fire" ? 0xff8a30u : 0xfff0c0u;
-            w.Fx.Ring(x, y, r, col, 340, true); w.Fx.Ring(x, y, r * 1.2, 0xfff0c0, 300);
+            w.Fx.Ring(x, y, r, col, 340, true); w.Fx.Ring(x, y, r * 1.2, 0xfff0c0, 300); w.Fx.Blast(x, y, r, element);
             w.Fx.Sparks(x, y, 20, col, 16, 1.3); w.Fx.Shake(0.006, 130); w.Fx.Sfx("skill_explode", 0.8);
             foreach (var m in w.MonstersInRadius(x, y, r)) HitPlain(skillId, m, pct, element, 0.6);
             var touchR = w.Run.PassiveOn("fuse_master") ? Math.Max(r, w.Run.PassiveParams("fuse_master").Get("radius", 3)) : r;

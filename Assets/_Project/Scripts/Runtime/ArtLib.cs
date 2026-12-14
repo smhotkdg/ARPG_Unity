@@ -40,7 +40,7 @@ namespace Game.Runtime
         /// <summary>모든 그림 캐시를 비운다 (스타일 전환·카툰 그림 다시 처리 뒤)</summary>
         /// <summary>u0.17.1 플레이 시작: 나머지(색인·메타)도 비운다 (필드는 PlaySession이 먼저 비움)</summary>
         [ResetOnPlay] static void ResetOnPlay() { ClearAll(); overrideTex.Clear(); }
-        public static void ClearAll() { SpriteTop.Clear(); Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
+        public static void ClearAll() { SpriteTop.Clear(); FxSheets.Clear(); Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); chibi.Clear(); w32.Clear(); flat.Clear(); cartoon.Clear(); cartoonIndex = null; ChibiMeta = null; cwpn.Clear(); paperTex = null; paperFor = -1; }
 
         public static string ArtDir
         {
@@ -244,7 +244,7 @@ namespace Game.Runtime
             sp.name = key; return sp;
         }
         /// <summary>그림 캐시를 비운다 (Overrides PNG를 바꾼 뒤 — 다음에 만드는 것부터)</summary>
-        public static void ClearCache() { Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); code.Clear(); cartoon.Clear(); cartoonIndex = null; overrideTex.Clear(); }
+        public static void ClearCache() { Game.Runtime.CartoonBody.Clear(); CartoonOverlay.Clear(); FxSheets.Clear(); code.Clear(); cartoon.Clear(); cartoonIndex = null; overrideTex.Clear(); }
 
         // ---------------- 카툰 그림 (Art/Cartoon/<분류>/<키>.png + .json) ----------------
         static string CartoonPath(string key)

@@ -1,0 +1,15 @@
+{
+  "key": "fx_ui_burst_crossed_bolts",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/ui_burst",
+  "rect": [
+    573,
+    572,
+    385,
+    383
+  ],
+  "stroke": 11.0
+}

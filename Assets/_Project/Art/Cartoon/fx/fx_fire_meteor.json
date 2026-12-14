@@ -1,0 +1,15 @@
+{
+  "key": "fx_fire_meteor",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fire",
+  "rect": [
+    30,
+    944,
+    261,
+    282
+  ],
+  "stroke": 5.0
+}

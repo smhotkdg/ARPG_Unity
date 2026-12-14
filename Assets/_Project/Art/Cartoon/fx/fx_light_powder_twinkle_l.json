@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_twinkle_l",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    974,
+    973,
+    243,
+    243
+  ],
+  "stroke": 5.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "fx_fire_oil_flask",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fire",
+  "rect": [
+    673,
+    979,
+    213,
+    228
+  ],
+  "stroke": 6.0
+}

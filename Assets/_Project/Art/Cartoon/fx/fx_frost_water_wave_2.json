@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_wave_2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    651,
+    688,
+    258,
+    180
+  ],
+  "stroke": 5.0
+}

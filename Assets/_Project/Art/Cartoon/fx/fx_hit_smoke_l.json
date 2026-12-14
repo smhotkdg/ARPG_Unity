@@ -1,0 +1,15 @@
+{
+  "key": "fx_hit_smoke_l",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/hit",
+  "rect": [
+    32,
+    962,
+    262,
+    246
+  ],
+  "stroke": 5.0
+}

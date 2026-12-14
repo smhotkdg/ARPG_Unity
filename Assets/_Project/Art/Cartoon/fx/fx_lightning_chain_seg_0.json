@@ -1,0 +1,15 @@
+{
+  "key": "fx_lightning_chain_seg_0",
+  "pivot": [
+    0.0083,
+    0.5
+  ],
+  "src": "fx/lightning",
+  "rect": [
+    12,
+    542,
+    237,
+    117
+  ],
+  "stroke": 6.0
+}

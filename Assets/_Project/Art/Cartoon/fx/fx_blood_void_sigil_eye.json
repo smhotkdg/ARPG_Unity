@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_sigil_eye",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    341,
+    644,
+    262,
+    265
+  ],
+  "stroke": 5.0
+}

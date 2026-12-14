@@ -46,6 +46,7 @@
     "budget": { "low": 500, "med": 1200, "high": 2500 },
     "impactFrame": { "frames": 2, "cooldown": 0.45, "low": false },
     "hopDelay": 0.04,
+    "sheets": { "_comment": "u0.18.1 이펙트 시트(Art/Cartoon/fx/fx_<시트>_<칸>) 연출. animFps = 애니메이션 칸 넘기는 속도, chainSwap = 체인 번개 조각 바꾸는 간격(초), objectScale = 스킬 오브젝트 크기 배율(종류별, 없으면 1, swarm 1.72 = 메뚜기 한 마리 14px → 24px), lowUsesCode = 이펙트 품질 낮음이면 시트 대신 코드 그림", "animFps": 11, "chainSwap": 0.05, "lowUsesCode": true, "objectScale": { "swarm": 1.72 } },
     "semitoneMax": 12,
     "cascadeTiers": [
       { "min": 1, "name": "기본", "width": 1.0, "bright": 1.0, "splat": 1.0, "edgeScribble": false, "shake": 0, "darken": 0, "glow": false },

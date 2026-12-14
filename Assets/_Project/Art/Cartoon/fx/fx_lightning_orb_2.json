@@ -1,0 +1,15 @@
+{
+  "key": "fx_lightning_orb_2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/lightning",
+  "rect": [
+    538,
+    840,
+    204,
+    220
+  ],
+  "stroke": 6.0
+}

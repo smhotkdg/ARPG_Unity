@@ -1,0 +1,15 @@
+{
+  "key": "fx_ui_burst_burst",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/ui_burst",
+  "rect": [
+    558,
+    109,
+    414,
+    355
+  ],
+  "stroke": 9.0
+}

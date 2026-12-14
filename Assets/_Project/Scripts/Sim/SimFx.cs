@@ -17,6 +17,8 @@ namespace Game.Sim
         RigPlay, RigFire, RigPlayRc,
         // u0.15.0 연쇄 연출 (화면만: Sim은 u0.16.0부터 보낸다)
         CascadeHop, Combo,
+        // u0.18.1 낙뢰 (화면만: 하늘 번개 + 땅 균열 + 그을음)
+        Strike, SkyDrop, Blast,
     }
 
     public class FxEvent
@@ -52,6 +54,12 @@ namespace Game.Sim
         public void TelegraphCircle(double tx, double ty, double r, double ms, uint color = 0xff3030) { var e = E(FxKind.TelegraphCircle); e.X = tx; e.Y = ty; e.R = r; e.Ms = ms; e.Color = color; }
         public void TelegraphLine(double ax, double ay, double bx, double by, double width, uint color = 0xff3030, double ms = 0, int key = 0) { var e = E(FxKind.TelegraphLine); e.Key = key; e.X = ax; e.Y = ay; e.X2 = bx; e.Y2 = by; e.R = width; e.Color = color; e.Ms = ms; }
         public void Crack(double tx, double ty, uint color = 0xd08a3a) { var e = E(FxKind.Crack); e.X = tx; e.Y = ty; e.Color = color; }
+        /// <summary>u0.18.1 낙뢰 연출 (반경 r). 그림 시트가 없으면 화면이 빛기둥으로 대신한다</summary>
+        public void Strike(double tx, double ty, double r, uint color) { var e = E(FxKind.Strike); e.X = tx; e.Y = ty; e.R = r; e.Color = color; }
+        /// <summary>u0.18.1 하늘에서 떨어지는 것 (유성·혜성·우박·두꺼비 비, 화면만). delay초 뒤 (tx,ty)에 닿는다. kind = 스킬 id</summary>
+        public void SkyDrop(double tx, double ty, double r, double delay, string kind) { var e = E(FxKind.SkyDrop); e.X = tx; e.Y = ty; e.R = r; e.Ms = delay * 1000; e.Text = kind; }
+        /// <summary>u0.18.1 폭발 (화면만: blast_0~3)</summary>
+        public void Blast(double tx, double ty, double r, string element) { var e = E(FxKind.Blast); e.X = tx; e.Y = ty; e.R = r; e.Text = element; }
         public void LightBeam(double tx, double ty, uint color) { var e = E(FxKind.LightBeam); e.X = tx; e.Y = ty; e.Color = color; }
         public void Shake(double intensity = 0.004, double ms = 90) { var e = E(FxKind.Shake); e.A = intensity; e.Ms = ms; }
         public void Slash(double tx, double ty, double h, double angle, uint color = 0xffffff, double scale = 1, double ms = 170, double sweep = 1) { var e = E(FxKind.Slash); e.X = tx; e.Y = ty; e.H = h; e.A = angle; e.Color = color; e.Scale = scale; e.Ms = ms; e.Power = sweep; }

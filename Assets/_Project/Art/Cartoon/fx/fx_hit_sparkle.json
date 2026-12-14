@@ -1,0 +1,15 @@
+{
+  "key": "fx_hit_sparkle",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/hit",
+  "rect": [
+    1001,
+    363,
+    193,
+    201
+  ],
+  "stroke": 6.0
+}

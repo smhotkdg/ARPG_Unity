@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_falling_star",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    361,
+    978,
+    238,
+    228
+  ],
+  "stroke": 7.0
+}

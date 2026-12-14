@@ -1,0 +1,15 @@
+{
+  "key": "fx_blood_void_curse_mark",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/blood_void",
+  "rect": [
+    957,
+    652,
+    272,
+    250
+  ],
+  "stroke": 5.0
+}

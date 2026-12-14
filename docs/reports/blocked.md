@@ -100,7 +100,7 @@
 - MCP로 에디터를 다시 띄우면 연결이 끊긴다. 컴파일(도메인 새로 읽기) 직후 플레이는 정상.
 - **풀기 (사용자)**: 에디터를 껐다 켜고 플레이 → 원정 → `Tools/Debug/Replay Check`.
 
-## 17. 이펙트 시트·칸 순서 문서·유물 시트 없음 (u0.18.0)
+## 17. ~~이펙트 시트·칸 순서 문서·유물 시트 없음 (u0.18.0)~~ → u0.18.1에서 풀림 (`weapons_relic2`만 남음 → #19)
 - `ArtSource/cartoon/fx/`(시트 9장), `docs/art/gpt-fx-and-relics.md`(칸 순서), `weapons_relic2`(유물 무기 6), `uniques_c`(유물 장비 8)가 저장소·작업 폴더에 없다.
 - 대신: 스킬 오브젝트 14종 = `InkFxArt` 코드 그림 + `Game/InkTint` 물들이기, 낙뢰·사슬·조합 배너 = 기존 코드 연출, 유물 아이콘 = 바탕 그림 + 유물 테두리. `layout.json` `fx` 분류는 칸 순서를 몰라 적지 않았다.
 - **풀기 (사용자)**: 시트와 문서를 넣으면 `layout.json`에 `fx` 분류 → `Tools/Art/Process Cartoon Sources`. 낱장이면 `Art/Overrides/ifx_<종류>.png`·`relic_<id>.png`.
@@ -108,3 +108,8 @@
 ## 18. 번개 저항 능력치 없음 (u0.18.0)
 - 피뢰침 외투의 "번개 저항 +"를 넣을 능력치가 없다(저항은 불·냉기·전체뿐). 지금은 전체 저항 +8.
 - **결정 (사용자)**: 번개 저항을 새로 둘지.
+
+## 19. 유물 무기 시트 `weapons_relic2.png` 없음 (u0.18.1)
+- 찾은 곳(정확한 파일 이름만): 저장소 루트 · `ArtSource/cartoon/` · `ArtSource/cartoon/weapons/` · `ArtSource/cartoon/icons/` · 사용자 폴더의 Downloads·Desktop·Pictures(하위 폴더 포함). 없음.
+- 대신: 유물 무기 6종(`shu_whirl_harpoon`·`set_storm_pick`·`locust_khopesh`·`ra_prism_gun`·`hail_shotgun`·`blood_river_trident`)은 바탕 무기 그림(`wpn_<바탕>`)·쥐는 점 + 유물 테두리. `layout.json`의 `weapons/weapons_relic2` 항목(3×2, 마젠타 쥐는 점, 이름 `relic_<id>`)은 이미 적어 두었다.
+- **풀기 (사용자)**: `ArtSource/cartoon/weapons/weapons_relic2.png`(1536×1024, 3×2) 넣기 → `Tools/Art/Process Cartoon Sources` → EditMode `RelicArtTests`. 손에 든 모습 `Tools/Capture/Fx Sheets (u0.18.1)`(hold_*).

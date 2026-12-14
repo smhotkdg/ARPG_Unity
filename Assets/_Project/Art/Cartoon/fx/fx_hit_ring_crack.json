@@ -1,0 +1,15 @@
+{
+  "key": "fx_hit_ring_crack",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/hit",
+  "rect": [
+    316,
+    641,
+    285,
+    261
+  ],
+  "stroke": 5.0
+}

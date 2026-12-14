@@ -1,9 +1,9 @@
 # 카툰(잉크 낙서풍) 그림 상태
 
-> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-10 17:18). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
+> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-14 11:30). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
 > 없음 = 게임이 기존 그림을 부드럽게 4배로 키우고 잉크 필터(흑·백·회색 + 펜 외곽선 + 빗금)를 건 것으로 대신 쓴다.
 
-| 합계 | 있음 422 | 없음 88 | 크기가 이상함 0 |
+| 합계 | 있음 564 | 없음 94 | 크기가 이상함 0 |
 |---|---|---|---|
 
 | 분류 | 키 | 상태 | 시트 | 메모 |
@@ -422,51 +422,51 @@
 | weapons | `wpn_arc_gun_t2` | 있음 | `weapons/arc_gun` | 194×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
 | weapons | `wpn_arc_gun_t3` | 있음 | `weapons/arc_gun` | 196×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
 | weapons | `wpn_arc_gun_t4` | 있음 | `weapons/arc_gun` | 210×112 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta+default |
-| icons | `(확인)` | 확인 | `icons/helm` | 1254×1254 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `(확인)` | 확인 | `icons/helm` | 1254×1254 · 격자 2×2 · 덩어리 4 · 칸별 [1 1 1 1] · 빈 칸 0 · 이름 4 · 위치 `ArtSource/cartoon/icons/helm.png` |
 | icons | `icon_miners_cap` | 있음 | `icons/helm` | 256×196 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_pith_helmet` | 있음 | `icons/helm` | 256×202 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_leaders_pith` | 있음 | `icons/helm` | 256×235 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_desert_keffiyeh` | 있음 | `icons/helm` | 252×256 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/armor` | 1024×1536 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `(확인)` | 확인 | `icons/armor` | 1024×1536 · 격자 2×2 · 덩어리 4 · 칸별 [1 1 1 1] · 빈 칸 0 · 이름 4 · 위치 `ArtSource/cartoon/icons/armor.png` |
 | icons | `icon_khaki_coveralls` | 있음 | `icons/armor` | 179×256 · 칸 그대로(grid) · 선 4px |
 | icons | `icon_leather_vest` | 있음 | `icons/armor` | 152×256 · 칸 그대로(grid) · 선 4px |
 | icons | `icon_canvas_duster` | 있음 | `icons/armor` | 174×256 · 칸 그대로(grid) · 선 3px |
 | icons | `icon_oilskin_coat` | 있음 | `icons/armor` | 187×256 · 칸 그대로(grid) · 선 3px |
-| icons | `(확인)` | 확인 | `icons/offhand` | 1536×1024 · 격자 3×2 · 덩어리 10 · 빈 칸 1 · 이름 5 |
+| icons | `(확인)` | 확인 | `icons/offhand` | 1536×1024 · 격자 3×2 · 덩어리 10 · 칸별 [1 1 5 1 1 0] · 빈 칸 1 · 이름 5 · 위치 `ArtSource/cartoon/icons/offhand.png` |
 | icons | `icon_leather_shield` | 있음 | `icons/offhand` | 248×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_iron_plate_shield` | 있음 | `icons/offhand` | 187×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_storm_lantern` | 있음 | `icons/offhand` | 220×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_miners_lantern` | 있음 | `icons/offhand` | 158×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_oil_lantern` | 있음 | `icons/offhand` | 207×256 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/gloves` | 1254×1254 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `(확인)` | 확인 | `icons/gloves` | 1254×1254 · 격자 2×2 · 덩어리 4 · 칸별 [1 1 1 1] · 빈 칸 0 · 이름 4 · 위치 `ArtSource/cartoon/icons/gloves.png` |
 | icons | `icon_leather_gloves` | 있음 | `icons/gloves` | 223×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_work_gloves` | 있음 | `icons/gloves` | 225×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_brass_gloves` | 있음 | `icons/gloves` | 234×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_climbing_gloves` | 있음 | `icons/gloves` | 256×245 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/boots` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `(확인)` | 확인 | `icons/boots` | 1536×1024 · 격자 3×2 · 덩어리 5 · 칸별 [1 1 1 1 1 0] · 빈 칸 1 · 이름 5 · 위치 `ArtSource/cartoon/icons/boots.png` |
 | icons | `icon_desert_boots` | 있음 | `icons/boots` | 256×203 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_hobnail_boots` | 있음 | `icons/boots` | 256×254 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_riding_boots` | 있음 | `icons/boots` | 248×256 · 칸 그대로(grid) · 선 4px |
 | icons | `icon_wading_boots` | 있음 | `icons/boots` | 217×256 · 칸 그대로(grid) · 선 4px |
 | icons | `icon_climbing_boots` | 있음 | `icons/boots` | 256×252 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/belts` | 1774×887 · 격자 2×2 · 덩어리 4 · 빈 칸 0 · 이름 4 |
+| icons | `(확인)` | 확인 | `icons/belts` | 1774×887 · 격자 2×2 · 덩어리 4 · 칸별 [1 1 4 1] · 빈 칸 0 · 이름 4 · 위치 `ArtSource/cartoon/icons/belts.png` |
 | icons | `icon_rope_belt` | 있음 | `icons/belts` | 256×103 · 칸 그대로(grid) · 선 3px |
 | icons | `icon_leather_belt` | 있음 | `icons/belts` | 256×103 · 칸 그대로(grid) · 선 4px |
 | icons | `icon_bandolier` | 있음 | `icons/belts` | 256×120 · 칸 그대로(grid) · 선 3px |
 | icons | `icon_medic_belt` | 있음 | `icons/belts` | 256×84 · 칸 그대로(grid) · 선 3px |
-| icons | `(확인)` | 확인 | `icons/amulets` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `(확인)` | 확인 | `icons/amulets` | 1536×1024 · 격자 3×2 · 덩어리 5 · 칸별 [1 1 1 1 1 0] · 빈 칸 1 · 이름 5 · 위치 `ArtSource/cartoon/icons/amulets.png` |
 | icons | `icon_silver_pendant` | 있음 | `icons/amulets` | 217×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_charm_necklace` | 있음 | `icons/amulets` | 256×249 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_scarab_amulet` | 있음 | `icons/amulets` | 254×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_compass_locket` | 있음 | `icons/amulets` | 248×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_idol_necklace` | 있음 | `icons/amulets` | 220×256 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/rings` | 1536×1024 · 격자 3×2 · 덩어리 5 · 빈 칸 1 · 이름 5 |
+| icons | `(확인)` | 확인 | `icons/rings` | 1536×1024 · 격자 3×2 · 덩어리 5 · 칸별 [1 1 1 1 1 0] · 빈 칸 1 · 이름 5 · 위치 `ArtSource/cartoon/icons/rings.png` |
 | icons | `icon_signet_ring` | 있음 | `icons/rings` | 243×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_brass_ring` | 있음 | `icons/rings` | 256×249 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_bone_ring` | 있음 | `icons/rings` | 239×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_turquoise_ring` | 있음 | `icons/rings` | 230×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_gold_band` | 있음 | `icons/rings` | 256×230 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/uniques_a` | 1774×887 · 격자 4×2 · 덩어리 8 · 빈 칸 0 · 이름 8 |
+| icons | `(확인)` | 확인 | `icons/uniques_a` | 1774×887 · 격자 4×2 · 덩어리 8 · 칸별 [1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 8 · 위치 `ArtSource/cartoon/icons/uniques_a.png` |
 | icons | `icon_u_vanished_leader_helm` | 있음 | `icons/uniques_a` | 256×243 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_u_burnt_surveyor_coat` | 있음 | `icons/uniques_a` | 243×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_u_abyss_witness_gloves` | 있음 | `icons/uniques_a` | 256×225 · 칸 그대로(grid) · 선 5px |
@@ -475,7 +475,7 @@
 | icons | `icon_u_surveyor_signet` | 있음 | `icons/uniques_a` | 243×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_u_robber_wedding_ring` | 있음 | `icons/uniques_a` | 256×253 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_u_priest_eye_charm` | 있음 | `icons/uniques_a` | 256×252 · 칸 그대로(grid) · 선 5px |
-| icons | `(확인)` | 확인 | `icons/uniques_b` | 1774×887 · 격자 4×2 · 덩어리 9 · 빈 칸 1 · 이름 7 |
+| icons | `(확인)` | 확인 | `icons/uniques_b` | 1774×887 · 격자 4×2 · 덩어리 9 · 칸별 [1 1 1 2 1 1 1 0] · 빈 칸 1 · 이름 7 · 위치 `ArtSource/cartoon/icons/uniques_b.png` |
 | icons | `icon_u_sun_disc_pendant` | 있음 | `icons/uniques_b` | 256×250 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_u_signal_cap` | 있음 | `icons/uniques_b` | 256×191 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_u_drowned_diver_suit` | 있음 | `icons/uniques_b` | 218×256 · 칸 그대로(grid) · 선 6px |
@@ -483,7 +483,7 @@
 | icons | `icon_u_lighthouse_lantern` | 있음 | `icons/uniques_b` | 242×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_u_deserter_boots` | 있음 | `icons/uniques_b` | 231×256 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_u_twin_elder_ring` | 있음 | `icons/uniques_b` | 256×217 · 칸 그대로(grid) · 선 7px |
-| icons | `(확인)` | 확인 | `icons/rings_relic` | 1774×887 · 격자 4×2 · 덩어리 14 · 빈 칸 0 · 이름 8 |
+| icons | `(확인)` | 확인 | `icons/rings_relic` | 1774×887 · 격자 4×2 · 덩어리 14 · 칸별 [1 1 1 1 1 1 3 4] · 빈 칸 0 · 이름 8 · 위치 `ArtSource/cartoon/icons/rings_relic.png` |
 | icons | `icon_relic_conductor_ring` | 있음 | `icons/rings_relic` | 243×256 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_relic_echo_ring` | 있음 | `icons/rings_relic` | 256×237 · 칸 그대로(grid) · 선 7px |
 | icons | `icon_relic_prism_ring` | 있음 | `icons/rings_relic` | 242×256 · 칸 그대로(grid) · 선 7px |
@@ -492,11 +492,11 @@
 | icons | `icon_relic_twin_ring` | 있음 | `icons/rings_relic` | 229×256 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_relic_lightning_rod_ring` | 있음 | `icons/rings_relic` | 215×256 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_relic_void_ring` | 있음 | `icons/rings_relic` | 249×256 · 칸 그대로(grid) · 선 8px |
-| icons | `(확인)` | 확인 | `icons/tablets` | 2172×724 · 격자 3×1 · 덩어리 3 · 빈 칸 0 · 이름 3 |
+| icons | `(확인)` | 확인 | `icons/tablets` | 2172×724 · 격자 3×1 · 덩어리 3 · 칸별 [1 1 1] · 빈 칸 0 · 이름 3 · 위치 `ArtSource/cartoon/icons/tablets.png` |
 | icons | `tablet_lesser` | 있음 | `icons/tablets` | 236×256 · 칸 그대로(grid) · 선 7px |
 | icons | `tablet_middle` | 있음 | `icons/tablets` | 239×256 · 칸 그대로(grid) · 선 6px |
 | icons | `tablet_greater` | 있음 | `icons/tablets` | 236×256 · 칸 그대로(grid) · 선 6px |
-| icons | `(확인)` | 확인 | `icons/glyphs` | 1536×1024 · 격자 6×4 · 덩어리 30 · 빈 칸 0 · 이름 24 |
+| icons | `(확인)` | 확인 | `icons/glyphs` | 1536×1024 · 격자 6×4 · 덩어리 30 · 칸별 [1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 5 1 1 1 2 3 1 1 1] · 빈 칸 0 · 이름 24 · 위치 `ArtSource/cartoon/icons/glyphs.png` |
 | icons | `glyph_scarab` | 있음 | `icons/glyphs` | 237×256 · 칸 그대로(grid) · 선 16px |
 | icons | `glyph_bull` | 있음 | `icons/glyphs` | 256×235 · 칸 그대로(grid) · 선 13px |
 | icons | `glyph_scorpion` | 있음 | `icons/glyphs` | 233×256 · 칸 그대로(grid) · 선 15px |
@@ -521,7 +521,7 @@
 | icons | `glyph_golden_mask` | 있음 | `icons/glyphs` | 249×256 · 칸 그대로(grid) · 선 12px |
 | icons | `glyph_dawn_star` | 있음 | `icons/glyphs` | 256×256 · 칸 그대로(grid) · 선 12px |
 | icons | `glyph_abyss_gate` | 있음 | `icons/glyphs` | 256×249 · 칸 그대로(grid) · 선 12px |
-| icons | `(확인)` | 확인 | `icons/misc` | 1254×1254 · 격자 3×3 · 덩어리 9 · 빈 칸 0 · 이름 9 |
+| icons | `(확인)` | 확인 | `icons/misc` | 1254×1254 · 격자 3×3 · 덩어리 9 · 칸별 [1 1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 9 · 위치 `ArtSource/cartoon/icons/misc.png` |
 | icons | `icon_cons_identify_scroll` | 있음 | `icons/misc` | 232×256 · 칸 그대로(grid) · 선 5px |
 | icons | `icon_cons_relic` | 있음 | `icons/misc` | 179×256 · 칸 그대로(grid) · 선 6px |
 | icons | `icon_cons_chest1` | 있음 | `icons/misc` | 256×189 · 칸 그대로(grid) · 선 5px |
@@ -532,4 +532,162 @@
 | icons | `misc_coins` | 있음 | `icons/misc` | 256×183 · 칸 그대로(grid) · 선 4px |
 | icons | `misc_ankh_key` | 있음 | `icons/misc` | 226×256 · 칸 그대로(grid) · 선 6px |
 | weapons | `wpn_dig_pickaxe` | 미사용 | `equipment/pickaxe` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| fx | `(확인)` | 확인 | `fx/hit` | 1254×1254 · 격자 4×4 · 덩어리 38 · 칸별 [1 2 2 1 5 3 2 5 6 1 2 1 1 2 2 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/hit.png` |
+| fx | `fx_hit_slash_thin` | 있음 | `fx/hit` | 192×165 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_slash_thick` | 있음 | `fx/hit` | 192×172 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_slash_x` | 있음 | `fx/hit` | 192×159 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_thrust` | 있음 | `fx/hit` | 192×101 · 칸 그대로(grid) · 선 10px |
+| fx | `fx_hit_impact_s` | 있음 | `fx/hit` | 172×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_impact_l` | 있음 | `fx/hit` | 192×174 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_pow` | 있음 | `fx/hit` | 192×161 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_sparkle` | 있음 | `fx/hit` | 185×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_hit_ring` | 있음 | `fx/hit` | 192×174 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_ring_crack` | 있음 | `fx/hit` | 192×176 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_dust` | 있음 | `fx/hit` | 192×120 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_hit_smoke_s` | 있음 | `fx/hit` | 163×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_smoke_l` | 있음 | `fx/hit` | 192×180 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_splat_l` | 있음 | `fx/hit` | 192×176 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_hit_splat_s` | 있음 | `fx/hit` | 192×171 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_hit_drip` | 있음 | `fx/hit` | 175×192 · 칸 그대로(grid) · 선 6px |
+| fx | `(확인)` | 확인 | `fx/tornado` | 1254×1254 · 격자 4×4 · 덩어리 35 · 칸별 [2 1 1 3 5 2 1 2 2 1 5 2 2 2 3 2] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/tornado.png` |
+| fx | `fx_tornado_tornado_0` | 있음 | `fx/tornado` | 184×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_1` | 있음 | `fx/tornado` | 182×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_2` | 있음 | `fx/tornado` | 180×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_3` | 있음 | `fx/tornado` | 187×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_4` | 있음 | `fx/tornado` | 188×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_5` | 있음 | `fx/tornado` | 174×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_6` | 있음 | `fx/tornado` | 182×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_tornado_7` | 있음 | `fx/tornado` | 178×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_mega_0` | 있음 | `fx/tornado` | 192×183 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_tornado_mega_1` | 있음 | `fx/tornado` | 192×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_mega_2` | 있음 | `fx/tornado` | 192×189 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_tornado_mega_3` | 있음 | `fx/tornado` | 192×188 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_tornado_base_swirl` | 있음 | `fx/tornado` | 192×135 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_tornado_debris` | 있음 | `fx/tornado` | 192×127 · 칸 그대로(grid) · 선 8px |
+| fx | `fx_tornado_scrap` | 있음 | `fx/tornado` | 192×166 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_tornado_gust_line` | 있음 | `fx/tornado` | 192×134 · 칸 그대로(grid) · 선 6px |
+| fx | `(확인)` | 확인 | `fx/lightning` | 1024×1536 · 격자 4×4 · 덩어리 39 · 칸별 [1 1 1 1 1 1 1 5 5 3 5 4 1 1 5 3] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/lightning.png` |
+| fx | `fx_lightning_sky_0` | 있음 | `fx/lightning` | 127×288 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_sky_1` | 있음 | `fx/lightning` | 135×288 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_sky_2` | 있음 | `fx/lightning` | 120×288 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_sky_3` | 있음 | `fx/lightning` | 132×288 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_chain_seg_0` | 있음 | `fx/lightning` | 192×96 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_chain_seg_1` | 있음 | `fx/lightning` | 192×100 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_lightning_fork` | 있음 | `fx/lightning` | 192×234 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_crackle` | 있음 | `fx/lightning` | 192×171 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_lightning_orb_0` | 있음 | `fx/lightning` | 192×176 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_orb_1` | 있음 | `fx/lightning` | 192×186 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_orb_2` | 있음 | `fx/lightning` | 192×207 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_orb_3` | 있음 | `fx/lightning` | 192×174 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_lightning_cloud_0` | 있음 | `fx/lightning` | 192×198 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_cloud_1` | 있음 | `fx/lightning` | 192×199 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_strike_crack` | 있음 | `fx/lightning` | 192×271 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_lightning_scorch` | 있음 | `fx/lightning` | 192×105 · 칸 그대로(grid) · 선 9px |
+| fx | `(확인)` | 확인 | `fx/fire` | 1254×1254 · 격자 4×4 · 덩어리 52 · 칸별 [2 2 2 8 3 5 4 3 6 1 1 5 1 4 1 2] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/fire.png` |
+| fx | `fx_fire_flame_0` | 있음 | `fx/fire` | 170×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_fire_flame_1` | 있음 | `fx/fire` | 176×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_fire_flame_2` | 있음 | `fx/fire` | 185×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_fire_embers` | 있음 | `fx/fire` | 179×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_fire_pillar_0` | 있음 | `fx/fire` | 176×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_fire_pillar_1` | 있음 | `fx/fire` | 155×192 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_fire_pillar_2` | 있음 | `fx/fire` | 155×192 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_fire_pillar_3` | 있음 | `fx/fire` | 146×192 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_fire_blast_0` | 있음 | `fx/fire` | 188×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_fire_blast_1` | 있음 | `fx/fire` | 192×183 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_fire_blast_2` | 있음 | `fx/fire` | 192×175 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_fire_blast_3` | 있음 | `fx/fire` | 192×176 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_fire_meteor` | 있음 | `fx/fire` | 178×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_fire_crater` | 있음 | `fx/fire` | 192×106 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_fire_oil_flask` | 있음 | `fx/fire` | 180×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_fire_oil_puddle` | 있음 | `fx/fire` | 192×100 · 칸 그대로(grid) · 선 7px |
+| fx | `(확인)` | 확인 | `fx/frost_water` | 1254×1254 · 격자 4×4 · 덩어리 42 · 칸별 [3 1 3 4 2 7 2 2 1 3 1 2 1 3 1 4] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/frost_water.png` |
+| fx | `fx_frost_water_shard_0` | 있음 | `fx/frost_water` | 159×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_frost_water_shard_1` | 있음 | `fx/frost_water` | 171×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_frost_water_shard_2` | 있음 | `fx/frost_water` | 164×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_frost_water_crystal_burst` | 있음 | `fx/frost_water` | 191×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_frost_water_comet` | 있음 | `fx/frost_water` | 165×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_frost_water_hail_cluster` | 있음 | `fx/frost_water` | 180×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_frost_water_hailstone` | 있음 | `fx/frost_water` | 192×181 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_frost_water_snowflake` | 있음 | `fx/frost_water` | 180×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_frost_water_wave_0` | 있음 | `fx/frost_water` | 192×97 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_frost_water_wave_1` | 있음 | `fx/frost_water` | 192×125 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_frost_water_wave_2` | 있음 | `fx/frost_water` | 192×135 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_frost_water_wave_3` | 있음 | `fx/frost_water` | 192×130 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_frost_water_water_puddle` | 있음 | `fx/frost_water` | 192×99 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_frost_water_splash` | 있음 | `fx/frost_water` | 192×154 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_frost_water_frozen_patch` | 있음 | `fx/frost_water` | 192×107 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_frost_water_icicle` | 있음 | `fx/frost_water` | 192×192 · 칸 그대로(grid) · 선 5px |
+| fx | `(확인)` | 확인 | `fx/plague` | 1254×1254 · 격자 4×4 · 덩어리 41 · 칸별 [2 2 2 2 1 1 1 1 1 10 1 7 5 4 1 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/plague.png` |
+| fx | `fx_plague_bubbles` | 있음 | `fx/plague` | 171×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_plague_gas_cloud` | 있음 | `fx/plague` | 191×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_plague_acid_puddle` | 있음 | `fx/plague` | 192×148 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_plague_poison_drop` | 있음 | `fx/plague` | 122×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_plague_locust` | 있음 | `fx/plague` | 192×151 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_plague_swarm_0` | 있음 | `fx/plague` | 192×163 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_plague_swarm_1` | 있음 | `fx/plague` | 192×160 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_plague_swarm_2` | 있음 | `fx/plague` | 192×158 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_plague_toad` | 있음 | `fx/plague` | 192×154 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_plague_toad_fall` | 있음 | `fx/plague` | 172×192 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_plague_fly` | 있음 | `fx/plague` | 192×182 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_plague_fly_cluster` | 있음 | `fx/plague` | 192×187 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_plague_scarab` | 있음 | `fx/plague` | 192×118 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_plague_scarab_wing` | 있음 | `fx/plague` | 192×147 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_plague_plague_wisp` | 있음 | `fx/plague` | 146×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_plague_curse_mist` | 있음 | `fx/plague` | 187×192 · 칸 그대로(grid) · 선 6px |
+| fx | `(확인)` | 확인 | `fx/blood_void` | 1254×1254 · 격자 4×4 · 덩어리 43 · 칸별 [3 2 3 3 1 1 2 2 3 3 2 5 4 3 2 2] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/blood_void.png` |
+| fx | `fx_blood_void_blood_drops` | 있음 | `fx/blood_void` | 173×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_blood_void_blood_wave_0` | 있음 | `fx/blood_void` | 192×117 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_blood_void_blood_wave_1` | 있음 | `fx/blood_void` | 192×148 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_blood_wave_2` | 있음 | `fx/blood_void` | 192×162 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_chain_link` | 있음 | `fx/blood_void` | 192×182 · 칸 그대로(grid) · 선 11px |
+| fx | `fx_blood_void_chain_seg` | 있음 | `fx/blood_void` | 192×56 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_chain_tense` | 있음 | `fx/blood_void` | 192×139 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_shackle` | 있음 | `fx/blood_void` | 192×143 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_blood_void_rune_circle` | 있음 | `fx/blood_void` | 192×173 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_blood_void_sigil_eye` | 있음 | `fx/blood_void` | 190×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_blood_void_skull_wisp` | 있음 | `fx/blood_void` | 183×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_curse_mark` | 있음 | `fx/blood_void` | 192×177 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_blood_void_void_0` | 있음 | `fx/blood_void` | 188×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_void_1` | 있음 | `fx/blood_void` | 192×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_blood_void_void_2` | 있음 | `fx/blood_void` | 192×186 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_blood_void_void_3` | 있음 | `fx/blood_void` | 192×181 · 칸 그대로(grid) · 선 7px |
+| fx | `(확인)` | 확인 | `fx/light_powder` | 1254×1254 · 격자 4×4 · 덩어리 52 · 칸별 [3 3 3 8 2 1 7 2 1 1 3 3 2 3 3 6] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/fx/light_powder.png` |
+| fx | `fx_light_powder_beam_seg` | 있음 | `fx/light_powder` | 192×102 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_beam_start` | 있음 | `fx/light_powder` | 192×150 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_beam_end` | 있음 | `fx/light_powder` | 192×153 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_sun_rays` | 있음 | `fx/light_powder` | 192×185 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_prism` | 있음 | `fx/light_powder` | 185×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_light_powder_prism_split` | 있음 | `fx/light_powder` | 192×123 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_light_powder_halo` | 있음 | `fx/light_powder` | 192×161 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_light_powder_sun_disc` | 있음 | `fx/light_powder` | 192×191 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_dynamite` | 있음 | `fx/light_powder` | 148×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_dynamite_bundle` | 있음 | `fx/light_powder` | 159×192 · 칸 그대로(grid) · 선 6px |
+| fx | `fx_light_powder_fuse_spark` | 있음 | `fx/light_powder` | 175×192 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_light_powder_dynamite_string` | 있음 | `fx/light_powder` | 192×70 · 칸 그대로(grid) · 선 4px |
+| fx | `fx_light_powder_rune_pillar` | 있음 | `fx/light_powder` | 159×192 · 칸 그대로(grid) · 선 5px |
+| fx | `fx_light_powder_falling_star` | 있음 | `fx/light_powder` | 192×184 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_light_powder_twinkle_s` | 있음 | `fx/light_powder` | 192×163 · 칸 그대로(grid) · 선 8px |
+| fx | `fx_light_powder_twinkle_l` | 있음 | `fx/light_powder` | 192×192 · 칸 그대로(grid) · 선 5px |
+| fx | `(확인)` | 확인 | `fx/ui_burst` | 1536×1024 · 격자 3×2 · 덩어리 32 · 칸별 [7 3 3 8 8 4] · 빈 칸 0 · 이름 6 · 위치 `ArtSource/cartoon/fx/ui_burst.png` |
+| fx | `fx_ui_burst_ribbon` | 있음 | `fx/ui_burst` | 384×268 · 칸 그대로(grid) · 선 7px |
+| fx | `fx_ui_burst_burst` | 있음 | `fx/ui_burst` | 384×330 · 칸 그대로(grid) · 선 9px |
+| fx | `fx_ui_burst_badge` | 있음 | `fx/ui_burst` | 384×316 · 칸 그대로(grid) · 선 10px |
+| fx | `fx_ui_burst_star_chain` | 있음 | `fx/ui_burst` | 384×302 · 칸 그대로(grid) · 선 9px |
+| fx | `fx_ui_burst_crossed_bolts` | 있음 | `fx/ui_burst` | 384×382 · 칸 그대로(grid) · 선 11px |
+| fx | `fx_ui_burst_wind_wreath` | 있음 | `fx/ui_burst` | 384×289 · 칸 그대로(grid) · 선 7px |
+| weapons | `relic_shu_whirl_harpoon` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_set_storm_pick` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_locust_khopesh` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_ra_prism_gun` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_hail_shotgun` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_blood_river_trident` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| icons | `(확인)` | 확인 | `icons/uniques_c` | 1774×887 · 격자 4×2 · 덩어리 8 · 칸별 [1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 8 · 위치 `ArtSource/cartoon/icons/uniques_c.png` |
+| icons | `icon_eye_of_storm_helm` | 있음 | `icons/uniques_c` | 256×253 · 칸 그대로(grid) · 선 9px |
+| icons | `icon_lightning_rod_coat` | 있음 | `icons/uniques_c` | 199×256 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_plague_scroll` | 있음 | `icons/uniques_c` | 204×256 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_thundercloud_boots` | 있음 | `icons/uniques_c` | 256×179 · 칸 그대로(grid) · 선 6px |
+| icons | `icon_oil_belt` | 있음 | `icons/uniques_c` | 256×196 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_prism_gloves` | 있음 | `icons/uniques_c` | 239×256 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_void_lantern` | 있음 | `icons/uniques_c` | 169×256 · 칸 그대로(grid) · 선 7px |
+| icons | `icon_storm_ring` | 있음 | `icons/uniques_c` | 215×256 · 칸 그대로(grid) · 선 8px |
 | weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 108개 기록 · 잠금 0개 그대로 |

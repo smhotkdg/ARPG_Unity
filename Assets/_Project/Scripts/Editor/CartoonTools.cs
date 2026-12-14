@@ -92,12 +92,18 @@ namespace Game.EditorTools
                 var asg = CartoonSheet.Assign(sheet, cols, rws, names, (int?)Get("gap") ?? 6);
                 if ((bool?)Get("grid") == true)
                 {
-                    if (cat == "icons")
+                    if (cat == "icons" || cat == "fx")
                     {
                         // u0.17.2 덩어리 감지는 확인용: 시트 전체 덩어리 수와 빈 칸(불투명 픽셀 없는 칸)을 적는다. 칸 배정은 격자
-                        int empty = 0; int gw = sheet.W / cols, gh = sheet.H / rws;
-                        for (int i = 0; i < cols * rws; i++) if (!CartoonSheet.OpaqueBounds(sheet, new IRect(i % cols * gw, i / cols * gh, gw, gh)).HasValue) empty++;
-                        rows.Add(new Row { Sheet = file, Category = cat, Key = "(확인)", State = "확인", Note = $"{sheet.W}×{sheet.H} · 격자 {cols}×{rws} · 덩어리 {CartoonSheet.Blobs(sheet, (int?)Get("gap") ?? 6).Count} · 빈 칸 {empty} · 이름 {names.Count}" });
+                        // u0.18.1 칸별 덩어리 수도 (번개·메뚜기 떼처럼 끊긴 선이 많아도 한 칸 = 한 그림)
+                        int empty = 0; int gw = sheet.W / cols, gh = sheet.H / rws; var per = new List<int>();
+                        for (int i = 0; i < cols * rws; i++)
+                        {
+                            var cr = new IRect(i % cols * gw, i / cols * gh, gw, gh);
+                            if (!CartoonSheet.OpaqueBounds(sheet, cr).HasValue) { empty++; per.Add(0); continue; }
+                            per.Add(CartoonSheet.Blobs(CartoonSheet.Crop(sheet, cr), (int?)Get("gap") ?? 6).Count);
+                        }
+                        rows.Add(new Row { Sheet = file, Category = cat, Key = "(확인)", State = "확인", Note = $"{sheet.W}×{sheet.H} · 격자 {cols}×{rws} · 덩어리 {CartoonSheet.Blobs(sheet, (int?)Get("gap") ?? 6).Count} · 칸별 [{string.Join(" ", per)}] · 빈 칸 {empty} · 이름 {names.Count} · 위치 `{srcDir}/{file}.png`" });
                     }
                     // u0.16.2 칸 그대로 (표정처럼 한 칸에 떨어진 덩어리가 여럿): 칸 사각형 전체를 같은 배율로
                     var gf = new List<(string, IRect)>(); int cw0 = sheet.W / cols, ch0 = sheet.H / rws;
@@ -109,13 +115,14 @@ namespace Game.EditorTools
                 var magenta = (bool?)Get("magenta") == true;
                 if (sh["cartoonLength"] != null) { var ls = (double)sh["cartoonLength"] / ((double?)Get("refLength") ?? 1.2); tw = (int)Math.Round(tw * ls); th = (int)Math.Round(th * Math.Max(1, ls)); }   // u0.17.0 길이에 맞춘 해상도
                 var pivot = (string)Get("pivot") ?? "foot";
+                var pivots = sh["pivots"] as JObject;   // u0.18.1 칸별 피벗 (이펙트 시트: 이어 붙이는 조각 = left, 땅에 선 것 = bottom)
                 var dir = Path.Combine(outDir, cat); Directory.CreateDirectory(dir);
                 var lineTarget = (double?)Get("lineTargetPx") ?? 0;       // 1920×1080에서 보일 외곽선 굵기(px), 0 = 재기만
                 var screenPerOut = (double?)Get("screenPxPerOutPx") ?? 0; // 처리 결과 1px가 1080p 화면에서 몇 px인가
                 foreach (var (name, rect) in asg.found)
                 {
                     var dots = magenta ? WeaponGrip.FindAndErase(sheet, new IRect(rect.X - 8, rect.Y - 8, rect.W + 16, rect.H + 16)) : null;
-                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, pivot, 2, (bool?)Get("cleanHalo") ?? true);
+                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, (string)pivots?[name] ?? pivot, 2, (bool?)Get("cleanHalo") ?? true);
                     if (cell.Empty) { rows.Add(new Row { Sheet = file, Category = cat, Key = name, State = "없음", Note = "빈 칸" }); continue; }
                     var img = cell.Image;
                     var stroke = InkStroke.Measure(img);

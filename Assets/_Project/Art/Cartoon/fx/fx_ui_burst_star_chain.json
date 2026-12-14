@@ -1,0 +1,15 @@
+{
+  "key": "fx_ui_burst_star_chain",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/ui_burst",
+  "rect": [
+    45,
+    606,
+    424,
+    333
+  ],
+  "stroke": 9.0
+}

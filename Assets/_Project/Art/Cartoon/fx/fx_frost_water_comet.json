@@ -1,0 +1,15 @@
+{
+  "key": "fx_frost_water_comet",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/frost_water",
+  "rect": [
+    68,
+    349,
+    207,
+    242
+  ],
+  "stroke": 6.0
+}

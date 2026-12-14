@@ -36,9 +36,12 @@ namespace Game.Runtime.UI
 
     public class CascadePresenter
     {
+        /// <summary>star_chain 채움: 단계가 하나 오를 때마다 별 한 칸 (그림의 별 3개)</summary>
+        public static float StarFill(int tier) => Math.Max(0, Math.Min(3, tier)) / 3f;
         readonly CascadeView v;
         public readonly CascadeCounter Counter = new CascadeCounter();
-        string bName = "", bSmall = ""; Color bColor = Color.white; double bT = -1, bDur = 2.2; bool bFirst;
+        string bName = "", bSmall = ""; Color bColor = Color.white; double bT = -1, bDur = 2.2; bool bFirst, bBolt;
+        int artState = -1;
         static readonly Color[] TIER = { new Color(0.12f, 0.12f, 0.12f), new Color(0.95f, 0.55f, 0.1f), new Color(0.9f, 0.2f, 0.15f), new Color(1f, 0.82f, 0.1f) };
 
         public CascadePresenter(CascadeView view) { v = view; if (v) { v.SetCounter("", 0, 1, null); v.SetBanner("", "", 0, 1, Color.white); } }
@@ -48,7 +51,14 @@ namespace Game.Runtime.UI
         {
             bName = name ?? ""; bFirst = first; bSmall = first ? "새 조합 발견!" : "";
             bColor = first ? new Color(1f, 0.8f, 0.2f) : string.IsNullOrEmpty(css) ? Color.white : Coords.Css(css);
-            bDur = first ? 2.8 : 1.8; bT = 0;
+            bDur = first ? 2.8 : 1.8; bT = 0; bBolt = IsLightning(name);
+        }
+        /// <summary>번개 조합인가 (combos.json requires.elements에 lightning)</summary>
+        static bool IsLightning(string name)
+        {
+            foreach (var c in Game.Core.CascadeData.COMBOS)
+                if (c.Name == name) return c.Requires?.Elements != null && c.Requires.Elements.Contains("lightning");
+            return false;
         }
 
         public void Update()
@@ -56,7 +66,10 @@ namespace Game.Runtime.UI
             if (!v) return;
             var dt = Time.unscaledDeltaTime; Counter.Tick(dt);
             var (show, a, sc) = Counter.Look();
-            v.SetCounter(show ? $"연쇄 ×{Counter.Depth}" : "", show ? (float)a : 0, (float)sc, TIER[Math.Min(TIER.Length - 1, Counter.Tier)]);
+            // u0.18.1 그림 장식: 카툰 스타일일 때만, 바뀔 때만 켜고 끈다
+            var st = (ArtLib.IsCartoon ? 1 : 0) | (bFirst ? 2 : 0) | (bBolt ? 4 : 0);
+            if (st != artState) { artState = st; v.SetArt(ArtLib.IsCartoon, bFirst, bBolt); }
+            v.SetCounter(show ? $"연쇄 ×{Counter.Depth}" : "", show ? (float)a : 0, (float)sc, TIER[Math.Min(TIER.Length - 1, Counter.Tier)], StarFill(Counter.Tier));
             if (bT >= 0)
             {
                 bT += dt;

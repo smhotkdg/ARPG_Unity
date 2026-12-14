@@ -1,0 +1,15 @@
+{
+  "key": "fx_tornado_base_swirl",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/tornado",
+  "rect": [
+    37,
+    1027,
+    232,
+    162
+  ],
+  "stroke": 7.0
+}

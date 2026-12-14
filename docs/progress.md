@@ -2,7 +2,22 @@
 
 > 맥락이 압축되거나 세션이 다시 시작되면 이 파일부터 읽고 이어서 진행한다.
 
-## 지금 버전: u0.18.0 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.17.1-u0.18.0.md 끝
+## 지금 버전: u0.18.1 완료 (2026-12-14) — 지시서 claude-code-prompt-unity-u0.18.1-fx-relics.md 끝
+
+### u0.18.1 진행
+- [x] 이펙트 시트 9장과 uniques_c를 적용했다(보고서 docs/reports/u0.18.1.md, 성능 docs/reports/perf/u0.18.1-fx.md).
+- `weapons_relic2.png`가 없어 blocked #19로 남겼다. 들어오면 Process Cartoon Sources → RelicArtTests만 돌리면 된다.
+- 다음 후보:
+  - 예비 칸 34개를 저주·룬·빛 계열 스킬 연출에 쓰기
+  - 메뚜기 크기 확인
+  - 번개 저항 결정
+  - 작살 묶음 +39% 조정
+- 메모:
+  - 배치 테스트는 에디터가 열려 있으면 못 돈다.
+  - 에디터가 테스트 중 꺼졌다 켜져도 같은 job을 이어서 끝낸다(get_test_job으로 확인).
+  - simcheck.dll 실행은 "액세스 거부"(원인 미확인)라 봇 확인은 에디터 봇 세트로 했다.
+
+## 이전: u0.18.0 완료 (2026-12-10) — 지시서 claude-code-prompt-unity-u0.17.1-u0.18.0.md 끝
 
 ### u0.17.1~u0.18.0 진행
 - [x] u0.17.1 다시 플레이 버그 (보고서 docs/reports/u0.17.1.md). 원인 = Domain Reload 끔 + 캐시가 사라진 스프라이트 반환.

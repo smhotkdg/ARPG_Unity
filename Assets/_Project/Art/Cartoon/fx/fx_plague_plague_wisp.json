@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_plague_wisp",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    677,
+    955,
+    209,
+    277
+  ],
+  "stroke": 5.0
+}

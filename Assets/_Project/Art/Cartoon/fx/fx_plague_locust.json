@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_locust",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    32,
+    374,
+    260,
+    203
+  ],
+  "stroke": 6.0
+}

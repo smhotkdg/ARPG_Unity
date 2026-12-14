@@ -1,0 +1,15 @@
+{
+  "key": "fx_plague_swarm_2",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/plague",
+  "rect": [
+    952,
+    354,
+    285,
+    234
+  ],
+  "stroke": 4.0
+}

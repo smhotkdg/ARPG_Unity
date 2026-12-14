@@ -1,0 +1,15 @@
+{
+  "key": "fx_light_powder_prism_split",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/light_powder",
+  "rect": [
+    324,
+    388,
+    284,
+    181
+  ],
+  "stroke": 5.0
+}

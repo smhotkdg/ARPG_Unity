@@ -1,0 +1,15 @@
+{
+  "key": "fx_fire_crater",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fire",
+  "rect": [
+    331,
+    1046,
+    271,
+    148
+  ],
+  "stroke": 5.0
+}

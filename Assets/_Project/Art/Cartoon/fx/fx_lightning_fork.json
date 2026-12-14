@@ -1,0 +1,15 @@
+{
+  "key": "fx_lightning_fork",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/lightning",
+  "rect": [
+    529,
+    445,
+    232,
+    284
+  ],
+  "stroke": 5.0
+}

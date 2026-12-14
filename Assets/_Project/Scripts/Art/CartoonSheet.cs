@@ -254,6 +254,7 @@ namespace Game.Art
             double px = 0.5, py = 0.5;
             if (pivot == "foot") { var f = Foot(img); px = f.x / img.W; py = Math.Min(1, (f.y - 0.5) / img.H); }
             else if (pivot == "bottom") { px = 0.5; py = 1 - (double)pad / img.H; }
+            else if (pivot == "left") { px = (double)pad / img.W; py = 0.5; }   // u0.18.1 이어 붙이는 조각(사슬·번개·광선): 왼쪽 가운데
             return new CellOut { Image = outImg, PivotX = px, PivotY = py, Src = r };
         }
 
