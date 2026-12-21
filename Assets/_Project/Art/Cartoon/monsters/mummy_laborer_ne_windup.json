@@ -1,0 +1,15 @@
+{
+  "key": "mummy_laborer_ne_windup",
+  "pivot": [
+    0.6976,
+    0.9935
+  ],
+  "src": "monsters/mummy_laborer_act",
+  "rect": [
+    435,
+    626,
+    282,
+    379
+  ],
+  "stroke": 5.0
+}

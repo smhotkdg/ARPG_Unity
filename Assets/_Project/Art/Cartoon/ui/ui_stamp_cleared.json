@@ -1,0 +1,15 @@
+{
+  "key": "ui_stamp_cleared",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/stamps",
+  "rect": [
+    1124,
+    99,
+    313,
+    314
+  ],
+  "stroke": 10.0
+}

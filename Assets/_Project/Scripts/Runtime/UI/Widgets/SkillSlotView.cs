@@ -13,6 +13,7 @@ namespace Game.Runtime.UI
     {
         [SerializeField] Image background;
         [SerializeField] TMP_Text glyph;
+        [SerializeField, Optional] Image iconImage;   // u0.19.2 스킬 아이콘 그림 (있으면 문양 글자 대신)
         [SerializeField, Optional] TMP_Text title;
         [SerializeField] TMP_Text key;
         [SerializeField, Optional] TMP_Text rank;
@@ -29,10 +30,11 @@ namespace Game.Runtime.UI
         static void T(TMP_Text t, string s) { if (!t) return; UiText.Show(t, !string.IsNullOrEmpty(s)); UiText.Set(t, s); }
 
         /// <summary>바탕색: null이면 프리팹 색</summary>
-        public void SetLook(string glyphText, string name, string keyText, Color? bg)
+        public void SetLook(string glyphText, string name, string keyText, Color? bg, Sprite icon = null)
         {
             if (!baseSet && background) { baseColor = background.color; baseSet = true; }
             T(glyph, glyphText); T(title, name); T(key, keyText);
+            if (iconImage) { iconImage.sprite = icon; iconImage.enabled = icon != null; if (icon != null && glyph) UiText.Show(glyph, false); }
             if (background) background.color = bg ?? baseColor;
         }
         public void SetRank(string s) => T(rank, s);

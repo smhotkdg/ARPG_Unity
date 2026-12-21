@@ -100,9 +100,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 0.22745098, g: 0.1882353, b: 0.14117648, a: 1}
+  BorderColor: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
   Border: {x: 2, y: 2, z: 2, w: 2}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!114 &750785487114218303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,6 +154,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotAmulet
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -235,6 +251,18 @@ PrefabInstance:
       propertyPath: slot
       value: amulet
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -267,6 +295,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotBelt
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -352,6 +392,18 @@ PrefabInstance:
       propertyPath: slot
       value: belt
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -384,6 +436,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotRing1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -469,6 +533,18 @@ PrefabInstance:
       propertyPath: slot
       value: ring1
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -501,6 +577,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotGloves
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -586,6 +674,18 @@ PrefabInstance:
       propertyPath: slot
       value: gloves
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -618,6 +718,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotWeapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -703,6 +815,18 @@ PrefabInstance:
       propertyPath: slot
       value: weapon
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -735,6 +859,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotRing2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -820,6 +956,18 @@ PrefabInstance:
       propertyPath: slot
       value: ring2
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -852,6 +1000,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotArmor
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -937,6 +1097,18 @@ PrefabInstance:
       propertyPath: slot
       value: armor
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -969,6 +1141,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotShield
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -1054,6 +1238,18 @@ PrefabInstance:
       propertyPath: slot
       value: shield
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1086,6 +1282,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotBoots
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -1171,6 +1379,18 @@ PrefabInstance:
       propertyPath: slot
       value: boots
       objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1203,6 +1423,18 @@ PrefabInstance:
     - target: {fileID: 3657310125038179556, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Name
       value: SlotHelm
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008505763473915320, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7261073214783356231, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: m_Pivot.x
@@ -1287,6 +1519,18 @@ PrefabInstance:
     - target: {fileID: 7316618266757664929, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
       propertyPath: slot
       value: helm
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.b
+      value: 0.28235295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.g
+      value: 0.45490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847634970775601448, guid: 37d830fe69a837048897c04a8173dc67, type: 3}
+      propertyPath: Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

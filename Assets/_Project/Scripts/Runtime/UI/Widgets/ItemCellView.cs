@@ -40,7 +40,7 @@ namespace Game.Runtime.UI
                 glyphs.Sync(d.Glyphs, (t, g, _) =>
                 {
                     var s = g.Size * k * UiRoot.K;
-                    t.fontSize = s; t.color = g.Color; t.fontStyle = g.Bold ? FontStyles.Bold : FontStyles.Normal; UiText.Set(t, g.Text);
+                    t.fontSize = s; t.color = InkStyle.ForUi(g.Color); t.fontStyle = g.Bold ? FontStyles.Bold : FontStyles.Normal; UiText.Set(t, g.Text);
                     var rt = t.rectTransform; rt.sizeDelta = new Vector2(s * 2, s * 1.3f);
                     rt.anchoredPosition = new Vector2(g.Pos.x * k * UiRoot.K, -g.Pos.y * k * UiRoot.K);
                 });

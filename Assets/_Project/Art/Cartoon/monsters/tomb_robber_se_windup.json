@@ -1,0 +1,15 @@
+{
+  "key": "tomb_robber_se_windup",
+  "pivot": [
+    0.4207,
+    0.9915
+  ],
+  "src": "monsters/tomb_robber_act",
+  "rect": [
+    447,
+    204,
+    258,
+    289
+  ],
+  "stroke": 6.0
+}

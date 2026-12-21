@@ -9,6 +9,8 @@ namespace Game.Runtime.UI
     public class CascadeCounter
     {
         public const double GAP = 0.8, POP = 0.22, FADE = 0.25;
+        /// <summary>플레이 점검(u0.19.1): 깊이 1("연쇄 ×1")은 첫 타격일 뿐이라 숨긴다 — 유물을 끼면 거의 매번 떠 소음이었다</summary>
+        public const int MIN_SHOW = 2;
         public int Depth { get; private set; }
         public int Tier { get; private set; }
         double lastHop = -99, popAt = -99, now;
@@ -18,7 +20,8 @@ namespace Game.Runtime.UI
             if (now - lastHop > GAP) { Depth = 0; Tier = 0; }
             lastHop = now;
             var up = tier > Tier || Depth == 0;
-            Depth = Math.Max(Depth, depth); if (up) popAt = now; Tier = Math.Max(Tier, tier);
+            var wasHidden = Depth < MIN_SHOW;
+            Depth = Math.Max(Depth, depth); if (up || (wasHidden && Depth >= MIN_SHOW)) popAt = now; Tier = Math.Max(Tier, tier);
             return up;
         }
         public void Tick(double dt) { now += dt; }
@@ -28,6 +31,7 @@ namespace Game.Runtime.UI
             if (Depth <= 0) return (false, 0, 1);
             var since = now - lastHop;
             if (since > GAP + FADE) { Depth = 0; Tier = 0; return (false, 0, 1); }
+            if (Depth < MIN_SHOW) return (false, 0, 1);
             var a = since > GAP ? 1 - (since - GAP) / FADE : 1;
             var p = now - popAt; var sc = p < POP ? 1 + 0.35 * Math.Sin(Math.PI * p / POP) * (1 + Tier * 0.15) : 1 + Tier * 0.06;
             return (true, a, sc);
@@ -51,7 +55,7 @@ namespace Game.Runtime.UI
         {
             bName = name ?? ""; bFirst = first; bSmall = first ? "새 조합 발견!" : "";
             bColor = first ? new Color(1f, 0.8f, 0.2f) : string.IsNullOrEmpty(css) ? Color.white : Coords.Css(css);
-            bDur = first ? 2.8 : 1.8; bT = 0; bBolt = IsLightning(name);
+            bDur = first ? 1.6 : 1.0; bT = 0; bBolt = IsLightning(name);   // 플레이 점검(u0.19.1): 2.8/1.8초는 전투를 오래 가렸다
         }
         /// <summary>번개 조합인가 (combos.json requires.elements에 lightning)</summary>
         static bool IsLightning(string name)
@@ -68,7 +72,7 @@ namespace Game.Runtime.UI
             var (show, a, sc) = Counter.Look();
             // u0.18.1 그림 장식: 카툰 스타일일 때만, 바뀔 때만 켜고 끈다
             var st = (ArtLib.IsCartoon ? 1 : 0) | (bFirst ? 2 : 0) | (bBolt ? 4 : 0);
-            if (st != artState) { artState = st; v.SetArt(ArtLib.IsCartoon, bFirst, bBolt); }
+            if (st != artState) { artState = st; v.SetTagArt(ArtLib.IsCartoon ? ArtLib.UiSprite("ui_banner_combo_small") : null); v.SetArt(ArtLib.IsCartoon, bFirst, bBolt); }
             v.SetCounter(show ? $"연쇄 ×{Counter.Depth}" : "", show ? (float)a : 0, (float)sc, TIER[Math.Min(TIER.Length - 1, Counter.Tier)], StarFill(Counter.Tier));
             if (bT >= 0)
             {
@@ -77,7 +81,7 @@ namespace Game.Runtime.UI
                 else
                 {
                     var k = Math.Min(1, bT / 0.2); var fade = bT > bDur ? 1 - (bT - bDur) / 0.4 : 1;
-                    var big = bFirst ? 1.15 : 1;
+                    var big = bFirst ? 1.15 : 0.75;   // 이미 본 조합은 작게
                     v.SetBanner(bName, bSmall, (float)(k * fade), (float)(big * (0.8 + 0.2 * k)), bColor);
                 }
             }

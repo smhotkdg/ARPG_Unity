@@ -17,11 +17,15 @@ namespace Game.Runtime.UI
         public List<CursorPair> Cursors = new List<CursorPair>();
         [KeepOnPlay("에셋 참조(플레이를 멈춰도 남음). UiRoot.Awake가 다시 넣는다")] public static UiColors Current;
 
-        /// <summary>희귀도 키 → 색 (덮어쓰기 없으면 웹 색)</summary>
+        /// <summary>희귀도 키 → 색 (덮어쓰기 없으면 스타일 규칙의 등급 잉크)</summary>
         public static Color RarityColor(string key)
         {
-            if (Current != null) foreach (var p in Current.Rarity) if (p.Key == key) return p.Color;
-            return Coords.Css(Game.Sim.LootModel.RarityCss(key));
+            if (Current != null) foreach (var p in Current.Rarity) if (p.Key == key) return InkStyle.ForUi(p.Color);
+            if (InkStyle.UiDark) return InkStyle.UiRarity(key);   // u0.19.2 다크 UI = 웹 원래 등급 색
+            // u0.19.2 종이 위에서 읽히는 등급 잉크 (스타일 규칙). 그 밖의 키는 웹 색을 종이용으로
+            foreach (var k in InkStyle.RarityKeys) if (k == key) return InkStyle.C(InkStyle.RarityColor(key));
+            if (key == "runeword" || key == "set") return InkStyle.C(InkStyle.RarityColor(key));
+            return InkStyle.OnPaper(Coords.Css(Game.Sim.LootModel.RarityCss(key)));
         }
         /// <summary>커서 덮어쓰기 (없으면 null)</summary>
         public static CursorPair Cursor(string key)

@@ -99,7 +99,7 @@ PrefabInstance:
     - target: {fileID: 7289836368393046132, guid: d3024ecc59aaa35449c66df91bce8466, type: 3}
       propertyPath: colsTemplate
       value: 
-      objectReference: {fileID: 201280519961091826}
+      objectReference: {fileID: 3284953032073401408}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -108,7 +108,7 @@ PrefabInstance:
       addedObject: {fileID: 8669607498134441247}
     - targetCorrespondingSourceObject: {fileID: 6480399337713588918, guid: d3024ecc59aaa35449c66df91bce8466, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6674411069715447605}
+      addedObject: {fileID: 8357886444940670343}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d3024ecc59aaa35449c66df91bce8466, type: 3}
 --- !u!224 &5723892358038863739 stripped
@@ -358,18 +358,7 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8574918140988945132}
   m_SourcePrefab: {fileID: 100100000, guid: dbf96c426bf92b4428867a34ed870516, type: 3}
---- !u!114 &201280519961091826 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5785961357839893556, guid: dbf96c426bf92b4428867a34ed870516, type: 3}
-  m_PrefabInstance: {fileID: 9069583705428512884}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573577766115711353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aada78f8fd3ece14b97083b3348aab07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.ColsView
---- !u!1 &573577766115711353 stripped
+--- !u!1 &2929777382192370635 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6157840514028667839, guid: dbf96c426bf92b4428867a34ed870516, type: 3}
   m_PrefabInstance: {fileID: 9069583705428512884}
@@ -380,14 +369,25 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 573577766115711353}
+  m_GameObject: {fileID: 2929777382192370635}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecbbb192775b494499d663b2838b3124, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.TutorialTarget
   Key: 
---- !u!224 &6674411069715447605 stripped
+--- !u!114 &3284953032073401408 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5785961357839893556, guid: dbf96c426bf92b4428867a34ed870516, type: 3}
+  m_PrefabInstance: {fileID: 9069583705428512884}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2929777382192370635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aada78f8fd3ece14b97083b3348aab07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.ColsView
+--- !u!224 &8357886444940670343 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1017970897362970099, guid: dbf96c426bf92b4428867a34ed870516, type: 3}
   m_PrefabInstance: {fileID: 9069583705428512884}

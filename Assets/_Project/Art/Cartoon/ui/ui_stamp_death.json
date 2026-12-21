@@ -1,0 +1,15 @@
+{
+  "key": "ui_stamp_death",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/stamps",
+  "rect": [
+    10,
+    118,
+    492,
+    275
+  ],
+  "stroke": 7.0
+}

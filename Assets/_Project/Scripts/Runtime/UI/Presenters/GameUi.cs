@@ -44,7 +44,7 @@ namespace Game.Runtime.UI
         public GameUi(UiRoot root, GameRunner g)
         {
             Root = root; this.g = g;
-            Notify = new NotifyPresenter(root.Show<NotifyView>(NOTIFY));
+            Notify = new NotifyPresenter(root.Show<NotifyView>(NOTIFY)) { Covered = () => root && root.Covered };
             Cascade = new CascadePresenter(root.Has("Cascade") ? root.Show<CascadeView>("Cascade") : null);
             LevelUp = new LevelUpPresenter(root, g);
             Gate = new GatePresenter(root);
@@ -79,11 +79,14 @@ namespace Game.Runtime.UI
         public void RebindProfile() { TutorialsPresenter.Profile = g.Profile; }
 
         /// <summary>베이스캠프 화면 (web TownScene)</summary>
-        public void ShowTown(bool openBulk)
+        /// <summary>u0.20.0 제목 화면 (게임을 켰을 때 한 번)</summary>
+        public TitlePresenter Title;
+        public void ShowTitle(System.Action onStart) { Title?.Destroy(); Title = new TitlePresenter(Root, g, onStart); }
+        public void ShowTown(bool openBulk, bool walk = false)
         {
             ClearSession();
             Town?.Destroy();
-            Town = new TownPresenter(Root, g, openBulk);
+            Town = new TownPresenter(Root, g, openBulk, walk);
         }
 
         void After(float sec, System.Action fn) => later.Add((Time.unscaledTime + sec, s, fn));
@@ -176,6 +179,7 @@ namespace Game.Runtime.UI
         {
             if (feed.Count == 0 || g.PlayerView == null || Camera.main == null || Hud == null) return;
             var p = s.World.Player; var basePos = g.PlayerView.Root.transform.position;
+            var hide = Root && Root.Covered;   // u0.19.2 패널이 열려 있으면 머리 위 알림을 숨긴다 (판넬 빈 곳으로 비쳐 보였다)
             foreach (var f in feed.ToList())
             {
                 var left = f.Until - Time.time;
@@ -183,7 +187,7 @@ namespace Game.Runtime.UI
                 var wp = basePos + new Vector3(0, Coords.U(g.PlayerView.Height - g.PlayerView.BodyOffsetY + 26 + f.Slot * 15), 0);
                 var pp = Root.ScreenToPanel(Camera.main.WorldToScreenPoint(wp));
                 UiRoot.Place(f.L.Rect, new Vector2(pp.x - 150, pp.y - 16));
-                f.L.SetAlpha(Mathf.Clamp01(left / 0.3f));
+                f.L.SetAlpha(hide ? 0 : Mathf.Clamp01(left / 0.3f));
             }
         }
 
@@ -222,6 +226,7 @@ namespace Game.Runtime.UI
             TutorialsPresenter.Update();
             Pause?.PollCapture();
             Town?.Update();
+            if (Title != null) { Title.Update(); if (Title.Done) Title = null; }
             if (later.Count > 0)
             {
                 var now = Time.unscaledTime;

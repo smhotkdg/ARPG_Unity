@@ -1,0 +1,15 @@
+{
+  "key": "ui_slot_boots",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/slots",
+  "rect": [
+    145,
+    151,
+    95,
+    78
+  ],
+  "stroke": 0.0
+}

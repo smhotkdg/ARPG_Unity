@@ -31,7 +31,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2840647908348058798}
-  - {fileID: 369342349635972231}
+  - {fileID: 1302810432355640916}
   - {fileID: 930447354653784141}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -79,7 +79,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.ButtonRowView
   buttonTemplate: {fileID: 7210388944432464775}
-  primaryTemplate: {fileID: 5070026627246240686}
+  primaryTemplate: {fileID: 5866206372676041085}
   dangerTemplate: {fileID: 5734749470618347364}
 --- !u!1001 &5506292927565873181
 PrefabInstance:
@@ -96,6 +96,18 @@ PrefabInstance:
     - target: {fileID: 1508352503615161027, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.g
+      value: 0.24313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.r
+      value: 0.29411766
       objectReference: {fileID: 0}
     - target: {fileID: 7711932804195785907, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Pivot.x
@@ -416,12 +428,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0310e0526ae56e2499584d0833daad86, type: 3}
---- !u!224 &369342349635972231 stripped
+--- !u!224 &1302810432355640916 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5281142186560203930, guid: 0310e0526ae56e2499584d0833daad86, type: 3}
   m_PrefabInstance: {fileID: 6583948164833413838}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5070026627246240686 stripped
+--- !u!114 &5866206372676041085 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 735795812210570163, guid: 0310e0526ae56e2499584d0833daad86, type: 3}
   m_PrefabInstance: {fileID: 6583948164833413838}

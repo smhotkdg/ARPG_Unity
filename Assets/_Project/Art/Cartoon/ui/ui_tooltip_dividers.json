@@ -1,0 +1,15 @@
+{
+  "key": "ui_tooltip_dividers",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/tooltip",
+  "rect": [
+    35,
+    686,
+    442,
+    162
+  ],
+  "stroke": 4.0
+}

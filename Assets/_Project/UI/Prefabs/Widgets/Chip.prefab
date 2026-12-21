@@ -91,6 +91,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &9076072894324875892
 GameObject:
   m_ObjectHideFlags: 0
@@ -261,6 +265,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!114 &4616803882847725770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,6 +311,10 @@ MonoBehaviour:
   Selectable: {fileID: 0}
   Group: {fileID: 0}
   DisabledAlpha: 0.45
+  Box: {fileID: 0}
+  HoverBorder: 1.5
+  Tilt: 1.2
+  PressDown: 1.5
 --- !u!114 &7311076133851726686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,7 +418,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

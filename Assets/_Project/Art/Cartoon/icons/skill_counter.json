@@ -1,0 +1,15 @@
+{
+  "key": "skill_counter",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    269,
+    12,
+    230,
+    232
+  ],
+  "stroke": 8.0
+}

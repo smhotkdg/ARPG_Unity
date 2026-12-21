@@ -1,0 +1,15 @@
+{
+  "key": "ui_button_hover",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/buttons",
+  "rect": [
+    271,
+    12,
+    228,
+    68
+  ],
+  "stroke": 4.0
+}

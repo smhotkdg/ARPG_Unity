@@ -1,0 +1,15 @@
+{
+  "key": "cursed_marksman_ne_windup",
+  "pivot": [
+    0.3454,
+    0.993
+  ],
+  "src": "monsters/cursed_marksman_act",
+  "rect": [
+    416,
+    645,
+    320,
+    354
+  ],
+  "stroke": 6.0
+}

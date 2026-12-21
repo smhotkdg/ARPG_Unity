@@ -87,7 +87,8 @@ namespace Game.EditorTools
                     var ar = (sheet.W / (double)sheet.H) / (ew / eh);
                     if (ar < 0.85 || ar > 1.18) sizeNote = $"시트 비율이 다름 ({sheet.W}×{sheet.H}, 기대 {ew}×{eh})";
                 }
-                if (!CartoonSheet.HasTransparency(sheet)) CartoonSheet.KeyOutBackground(sheet, (int?)Get("bgTolerance") ?? 28);
+                // u0.19.2 keepBackground: 종이 바닥처럼 그림 전체가 바탕인 시트는 바탕을 지우지 않는다
+                if ((bool?)Get("keepBackground") != true && !CartoonSheet.HasTransparency(sheet)) CartoonSheet.KeyOutBackground(sheet, (int?)Get("bgTolerance") ?? 28);
                 int cols = (int?)sh["cols"] ?? 1, rws = (int?)sh["rows"] ?? 1;
                 var asg = CartoonSheet.Assign(sheet, cols, rws, names, (int?)Get("gap") ?? 6);
                 if ((bool?)Get("grid") == true)
@@ -119,10 +120,15 @@ namespace Game.EditorTools
                 var dir = Path.Combine(outDir, cat); Directory.CreateDirectory(dir);
                 var lineTarget = (double?)Get("lineTargetPx") ?? 0;       // 1920×1080에서 보일 외곽선 굵기(px), 0 = 재기만
                 var screenPerOut = (double?)Get("screenPxPerOutPx") ?? 0; // 처리 결과 1px가 1080p 화면에서 몇 px인가
+                // u0.19.2 "uniform": "row" — 한 줄의 칸을 그 줄 첫 칸의 배율로 (몬스터 동작 시트: 쓰러진 자세가 키에 맞춰 부풀지 않게)
+                var uniformRow = (string)Get("uniform") == "row"; var rowK = new Dictionary<int, double>();
                 foreach (var (name, rect) in asg.found)
                 {
                     var dots = magenta ? WeaponGrip.FindAndErase(sheet, new IRect(rect.X - 8, rect.Y - 8, rect.W + 16, rect.H + 16)) : null;
-                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, (string)pivots?[name] ?? pivot, 2, (bool?)Get("cleanHalo") ?? true);
+                    var rowIx = names.IndexOf(name) / Math.Max(1, cols);
+                    double? fk = uniformRow && rowK.TryGetValue(rowIx, out var rk) ? rk : (double?)null;
+                    var cell = CartoonSheet.ProcessCell(sheet, rect, fit, tw, th, (string)pivots?[name] ?? pivot, 2, (bool?)Get("cleanHalo") ?? true, fk);
+                    if (uniformRow && !cell.Empty && !rowK.ContainsKey(rowIx)) rowK[rowIx] = cell.K;
                     if (cell.Empty) { rows.Add(new Row { Sheet = file, Category = cat, Key = name, State = "없음", Note = "빈 칸" }); continue; }
                     var img = cell.Image;
                     var stroke = InkStroke.Measure(img);

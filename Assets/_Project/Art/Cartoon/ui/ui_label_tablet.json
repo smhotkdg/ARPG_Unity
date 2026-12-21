@@ -1,0 +1,15 @@
+{
+  "key": "ui_label_tablet",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/labels",
+  "rect": [
+    15,
+    110,
+    226,
+    67
+  ],
+  "stroke": 10.0
+}

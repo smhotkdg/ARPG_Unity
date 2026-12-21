@@ -1,0 +1,15 @@
+{
+  "key": "decor_vines",
+  "pivot": [
+    0.3832,
+    0.9923
+  ],
+  "src": "tiles/scribbles",
+  "rect": [
+    173,
+    95,
+    167,
+    322
+  ],
+  "stroke": 2.0
+}

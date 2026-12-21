@@ -1,0 +1,15 @@
+{
+  "key": "skill_rain",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    522,
+    779,
+    234,
+    234
+  ],
+  "stroke": 6.0
+}

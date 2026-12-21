@@ -1,0 +1,15 @@
+{
+  "key": "ui_pickup_gold_l",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/pickups",
+  "rect": [
+    397,
+    26,
+    101,
+    78
+  ],
+  "stroke": 5.0
+}

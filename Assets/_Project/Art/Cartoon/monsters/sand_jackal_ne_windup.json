@@ -1,0 +1,15 @@
+{
+  "key": "sand_jackal_ne_windup",
+  "pivot": [
+    0.4555,
+    0.9868
+  ],
+  "src": "monsters/sand_jackal_act",
+  "rect": [
+    416,
+    819,
+    320,
+    186
+  ],
+  "stroke": 7.0
+}

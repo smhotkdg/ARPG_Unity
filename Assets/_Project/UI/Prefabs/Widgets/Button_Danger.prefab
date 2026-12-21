@@ -12,17 +12,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: Button_Danger
       objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.g
+      value: 0.24313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.r
+      value: 0.29411766
+      objectReference: {fileID: 0}
     - target: {fileID: 5377346178867472932, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_fontColor.b
-      value: 0.6901961
+      value: 0.41649997
       objectReference: {fileID: 0}
     - target: {fileID: 5377346178867472932, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_fontColor.g
-      value: 0.7529412
+      value: 0.5042975
       objectReference: {fileID: 0}
     - target: {fileID: 5377346178867472932, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_fontColor.r
-      value: 1
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 7711932804195785907, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Pivot.x
@@ -106,15 +118,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8988845974026671367, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Color.b
-      value: 0.0627451
+      value: 0.08235294
       objectReference: {fileID: 0}
     - target: {fileID: 8988845974026671367, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Color.g
-      value: 0.08627451
+      value: 0.09803922
       objectReference: {fileID: 0}
     - target: {fileID: 8988845974026671367, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Color.r
-      value: 0.2901961
+      value: 0.11372549
       objectReference: {fileID: 0}
     - target: {fileID: 8988845974026671367, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: BorderColor.b

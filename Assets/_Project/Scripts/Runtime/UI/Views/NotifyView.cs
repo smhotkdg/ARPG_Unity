@@ -15,13 +15,14 @@ namespace Game.Runtime.UI
         [SerializeField] CanvasGroup bannerGroup;
         [SerializeField] TMP_Text bannerBig;
         [SerializeField, Optional] TMP_Text bannerSmall;
+        [SerializeField, Optional] Image bannerBack;   // u0.19.2 보스 리본 (ui_banner_boss), 없으면 글자만
         [SerializeField] LabelView toastTemplate;
         UiPool<LabelView> toasts; Color bigColor; bool colorSet;
         public void ShowBanner(string big, string small, Color? color)
         {
             if (!Has(banner, "banner")) return;
             if (!colorSet && bannerBig) { bigColor = bannerBig.color; colorSet = true; }
-            UiText.Show(banner, true); UiText.Set(bannerBig, big); if (bannerBig) bannerBig.color = color ?? bigColor;
+            UiText.Show(banner, true); UiText.Set(bannerBig, big); if (bannerBig) bannerBig.color = color.HasValue ? InkStyle.ForUi(color.Value) : bigColor;
             if (bannerSmall) { UiText.Show(bannerSmall, !string.IsNullOrEmpty(small)); UiText.Set(bannerSmall, small); }
         }
         /// <summary>배너 등장·퇴장 연출 값 (투명도·배율·아래로 밀림 px)</summary>
@@ -30,6 +31,7 @@ namespace Game.Runtime.UI
             if (bannerGroup) bannerGroup.alpha = alpha;
             if (banner) { banner.localScale = new Vector3(scale, scale, 1); banner.anchoredPosition = new Vector2(banner.anchoredPosition.x, -150 * UiRoot.K - dy * UiRoot.K); }
         }
+        public void SetBannerBack(Sprite sp) { if (!bannerBack) return; bannerBack.sprite = sp; bannerBack.gameObject.SetActive(sp != null); }
         public void HideBanner() { if (banner) UiText.Show(banner, false); }
         public LabelView AddToast(string text)
         {

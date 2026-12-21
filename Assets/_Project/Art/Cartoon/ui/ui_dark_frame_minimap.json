@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_frame_minimap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_frames",
+  "rect": [
+    13,
+    13,
+    486,
+    486
+  ],
+  "stroke": 4.0
+}

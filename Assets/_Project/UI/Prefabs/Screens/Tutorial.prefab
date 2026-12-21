@@ -68,6 +68,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &1793466659123629766
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,7 +147,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -273,6 +277,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &3158363736474953956
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,6 +349,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &3796110553818046478
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,6 +366,7 @@ GameObject:
   - component: {fileID: 1260859587436598508}
   - component: {fileID: 4123971860870501737}
   - component: {fileID: 3186766475032617190}
+  - component: {fileID: 7350990365460571674}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -373,6 +386,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 6229615456086511330}
   - {fileID: 7985349601079231051}
   - {fileID: 1427703192748341020}
   - {fileID: 8299906202240701058}
@@ -404,16 +418,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiBox
   m_Material: {fileID: 0}
-  m_Color: {r: 0.0627451, g: 0.050980393, b: 0.07058824, a: 0.98}
+  m_Color: {r: 0.078431375, g: 0.06666667, b: 0.05490196, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 0.83137256, g: 0.6862745, b: 0.21568628, a: 1}
+  BorderColor: {r: 0.54901963, g: 0.45490196, b: 0.28235295, a: 1}
   Border: {x: 3, y: 3, z: 3, w: 3}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!114 &4123971860870501737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -454,6 +472,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &7350990365460571674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3796110553818046478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af65782271ca4654a8be604669d7af4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiSkin
+  art: {fileID: 4884213129082029491}
+  box: {fileID: 1260859587436598508}
+  Key: ui_tooltip_card
+  Border: {x: 40, y: 40, z: 40, w: 40}
+  Thin: 1.6
+  TintFromBox: 0
+  selectable: {fileID: 0}
+  HoverKey: 
+  PressedKey: 
+  DisabledKey: 
 --- !u!1 &6258559535280683873
 GameObject:
   m_ObjectHideFlags: 0
@@ -520,6 +560,104 @@ MonoBehaviour:
   dontShow: {fileID: 2154882702656799354}
   skipButton: {fileID: 3578557685184251580}
   nextButton: {fileID: 2725168717727888388}
+--- !u!1 &6317101600564841691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6229615456086511330}
+  - component: {fileID: 6496757220059389711}
+  - component: {fileID: 4884213129082029491}
+  - component: {fileID: 356411124157459953}
+  m_Layer: 0
+  m_Name: Art
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &6229615456086511330
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6317101600564841691}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8241847281031391400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6496757220059389711
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6317101600564841691}
+  m_CullTransparentMesh: 1
+--- !u!114 &4884213129082029491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6317101600564841691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &356411124157459953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6317101600564841691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &6374763319032012850
 GameObject:
   m_ObjectHideFlags: 0
@@ -588,6 +726,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &7889502374921808775
 GameObject:
   m_ObjectHideFlags: 0
@@ -663,7 +805,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -855,9 +997,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 1, g: 0.84705883, b: 0.2901961, a: 1}
+  BorderColor: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
   Border: {x: 3, y: 3, z: 3, w: 3}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1001 &3451917743566784439
 PrefabInstance:
   m_ObjectHideFlags: 0

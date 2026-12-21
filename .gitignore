@@ -38,3 +38,4 @@ crashlytics-buildid.txt
 # Tools
 tools/node_modules/
 tools/simcheck/out/
+Backups/

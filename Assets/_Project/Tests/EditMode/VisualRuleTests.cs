@@ -13,7 +13,7 @@ namespace Game.Core.Tests
         [SetUp] public void Cartoon() { prev = ArtLib.Style; ArtLib.SetStyle(ArtStyleKind.Cartoon); }
         [TearDown] public void Back() { ArtLib.SetStyle(prev); }
 
-        /// <summary>기본 줌(0번)에서 플레이어 키 / 화면 높이 = 9~10%. 키 = 게임과 같은 측정(ActorView.RefreshHeight 기준 프레임, 기본 설정 배율)</summary>
+        /// <summary>기본 줌(0번)에서 플레이어 키 / 화면 높이 = 6.5~7.5% (u0.19.2). 키 = 게임과 같은 측정(ActorView.RefreshHeight 기준 프레임, 기본 설정 배율)</summary>
         public static double PlayerScreenRatio(float zoom, float aspect = 16f / 9)
         {
             ArtLib.LoadChibi();

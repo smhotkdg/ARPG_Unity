@@ -1,0 +1,15 @@
+{
+  "key": "ui_button_normal",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/buttons",
+  "rect": [
+    15,
+    14,
+    225,
+    66
+  ],
+  "stroke": 5.0
+}

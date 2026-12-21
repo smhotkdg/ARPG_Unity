@@ -1,0 +1,15 @@
+{
+  "key": "skill_blood",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    10,
+    524,
+    234,
+    232
+  ],
+  "stroke": 7.0
+}

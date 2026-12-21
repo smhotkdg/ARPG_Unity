@@ -30,7 +30,34 @@ namespace Game.Runtime
         public static double SplatFade => (double?)Ink["splat"]?["fadeSec"] ?? 4.5;
         public static double SplatSize(bool kill) => (double?)Ink["splat"]?[kill ? "killSize" : "hitSize"] ?? (kill ? 0.9 : 0.45);
         public static int ImpactFrames => (int?)Ink["impactFrame"]?["frames"] ?? 2;
-        public static double ImpactCooldown => (double?)Ink["impactFrame"]?["cooldown"] ?? 0.45;
+        public static double ImpactCooldown => (double?)Ink["impactFrame"]?["cooldown"] ?? 1.5;
+        /// <summary>u0.19.2 흑백 반전은 줌 펀치가 이 값 이상일 때만 (치명타 0.025는 빠짐)</summary>
+        /// <summary>u0.19.2 잉크 무기 궤적 그림 키 (fx.json ink.trail). 없으면 null → 이전 선 궤적</summary>
+        public static string TrailKey(string weaponId, double widthPx)
+        {
+            if (!(Ink["trail"] is Newtonsoft.Json.Linq.JObject t)) return null;
+            if (weaponId != null && t["thrust"] is Newtonsoft.Json.Linq.JArray th) foreach (var x in th) if ((string)x == weaponId) return (string)t["thrustKey"];
+            if (t["byWidth"] is Newtonsoft.Json.Linq.JArray bw) foreach (var r in bw) if (widthPx <= (double)r[0]) return (string)r[1];
+            return null;
+        }
+        /// <summary>u0.19.2 잉크 모드 파편·먼지 색: 원래 색의 밝기로 흑·진회색·옅은 회색 (fx.json ink.debris)</summary>
+        public static uint Debris(uint c)
+        {
+            var d = Ink["debris"];
+            double r = (c >> 16 & 255) / 255.0, g = (c >> 8 & 255) / 255.0, b = (c & 255) / 255.0, l = 0.299 * r + 0.587 * g + 0.114 * b;
+            var key = l < ((double?)d?["darkBelow"] ?? 0.3) ? "dark" : l < ((double?)d?["midBelow"] ?? 0.6) ? "mid" : "light";
+            return Css((string)d?[key] ?? (key == "dark" ? "#1e1b18" : key == "mid" ? "#6e6a63" : "#b9b4aa"));
+        }
+        /// <summary>u0.19.2 카툰 몬스터 보이는 키(월드 단위). 값이 없으면 null (fx.json ink.actorSize)</summary>
+        public static double? MonsterHeight(string id)
+        {
+            var a = Ink["actorSize"]; if (a == null) return null;
+            return (double?)a["monsters"]?[id ?? ""] ?? (double?)a["default"];
+        }
+        public static double DebrisLife => (double?)Ink["debris"]?["life"] ?? 0.6;
+        public static double TrailWidthMul => (double?)Ink["trail"]?["widthMul"] ?? 4.5;
+        public static double TrailMinK => (double?)Ink["trail"]?["minK"] ?? 0.35;
+        public static double ImpactMinZoom => (double?)Ink["impactFrame"]?["minZoom"] ?? 0.035;
         // u0.18.1 이펙트 시트 (fx.json ink.sheets)
         public static double SheetFps => Math.Max(1, (double?)Ink["sheets"]?["animFps"] ?? 11);
         public static double ChainSwap => Math.Max(0.01, (double?)Ink["sheets"]?["chainSwap"] ?? 0.05);
@@ -51,6 +78,13 @@ namespace Game.Runtime
         /// <summary>한 이펙트의 최대 화면 폭 비율 (폭주 제외)</summary>
         public static double MaxScreenShare => (double?)Ink["size"]?["maxScreen"] ?? 0.35;
         /// <summary>작은 타격 불꽃의 최대 폭 = 몸 높이 × 이 값</summary>
+        /// <summary>u0.19.2 시트 그림 크기 배율 (범위를 뜻하는 keepArea 그림은 1)</summary>
+        public static double SheetScale(string codeKey)
+        {
+            var z = Ink["size"]; if (z == null) return 1;
+            if (z["keepArea"] is JArray keep) foreach (var k in keep) if ((string)k == codeKey) return 1;
+            return (double?)z["fx"] ?? 1;
+        }
         public static double HitBodyShare => (double?)Ink["size"]?["hit"] ?? 0.6;
 
         /// <summary>u0.19.1 줄 이펙트의 잉크 규칙: 검은 펜 외곽선 + (원소 색 몸통) + 심지. 모든 줄 이펙트가 이 표를 쓴다</summary>

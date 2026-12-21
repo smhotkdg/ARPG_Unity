@@ -1,0 +1,15 @@
+{
+  "key": "shield_mummy_se_windup",
+  "pivot": [
+    0.5523,
+    0.9936
+  ],
+  "src": "monsters/shield_mummy_act",
+  "rect": [
+    419,
+    104,
+    313,
+    388
+  ],
+  "stroke": 5.0
+}

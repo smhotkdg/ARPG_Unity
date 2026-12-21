@@ -1,0 +1,15 @@
+{
+  "key": "skill_execute",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    779,
+    267,
+    235,
+    234
+  ],
+  "stroke": 7.0
+}

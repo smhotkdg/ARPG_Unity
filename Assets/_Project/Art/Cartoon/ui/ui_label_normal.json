@@ -1,0 +1,15 @@
+{
+  "key": "ui_label_normal",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/labels",
+  "rect": [
+    15,
+    14,
+    226,
+    67
+  ],
+  "stroke": 3.0
+}

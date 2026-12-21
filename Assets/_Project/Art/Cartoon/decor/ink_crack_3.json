@@ -1,0 +1,15 @@
+{
+  "key": "ink_crack_3",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "tiles/marks",
+  "rect": [
+    338,
+    93,
+    22,
+    15
+  ],
+  "stroke": 23.0
+}

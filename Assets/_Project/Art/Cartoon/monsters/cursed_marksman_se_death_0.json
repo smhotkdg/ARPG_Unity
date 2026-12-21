@@ -1,0 +1,15 @@
+{
+  "key": "cursed_marksman_se_death_0",
+  "pivot": [
+    0.2419,
+    0.9929
+  ],
+  "src": "monsters/cursed_marksman_act",
+  "rect": [
+    808,
+    143,
+    304,
+    347
+  ],
+  "stroke": 6.0
+}

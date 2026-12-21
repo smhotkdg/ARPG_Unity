@@ -244,6 +244,65 @@ namespace Game.Runtime
             s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0, 0.5f), Coords.PPU, 0, SpriteMeshType.FullRect, new Vector4(4, 4, 4, 4));
             s.name = key; code[key] = s; return s;
         }
+        /// <summary>u0.19.2 다크 UI 배너 뒤 띠: 가운데가 진하고 가장자리로 사라지는 검은 띠 (4:1). 밝은 종이 월드 위 배너 글자가 읽히게</summary>
+        public static Sprite CampBackdrop()
+        {
+            // u0.19.2 캠프 장면 배경 (그림 ui_dark_town_bg가 오기 전): 위는 밤하늘처럼 어둡고, 가운데 아래(캐릭터 발밑)에 모닥불 빛, 가장자리는 어둡게
+            const string key = "ink_camp_backdrop";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int W = 384, H = 216;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = key };
+            var px = new Color[W * H];
+            Color top = new Color(0.035f, 0.032f, 0.03f), low = new Color(0.10f, 0.08f, 0.06f), fire = new Color(0.55f, 0.30f, 0.12f);
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+            {
+                float u = x / (W - 1f), v = y / (H - 1f);
+                var c = Color.Lerp(low, top, Mathf.SmoothStep(0.15f, 1f, v));
+                float gx = (u - 0.5f) / 0.34f, gy = (v - 0.36f) / 0.30f;   // 모닥불 빛 (캐릭터 발밑)
+                c += fire * Mathf.Exp(-(gx * gx + gy * gy) * 1.6f) * 0.55f;
+                float ex = (u - 0.5f) * 2, ey = (v - 0.45f) * 2;          // 가장자리 어둡게
+                c *= 1 - Mathf.Clamp01((ex * ex * 0.55f + ey * ey * 0.7f) - 0.25f) * 0.75f;
+                float n = Mathf.PerlinNoise(x * 0.09f, y * 0.09f) * 0.05f + Mathf.PerlinNoise(x * 0.4f, y * 0.4f) * 0.02f;   // 돌 같은 얼룩
+                c.r += n; c.g += n * 0.9f; c.b += n * 0.75f; c.a = 1;
+                px[y * W + x] = c;
+            }
+            t.SetPixels(px); t.Apply(false, false);
+            s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100); s.name = key; code[key] = s; return s;
+        }
+        public static Sprite DarkBand()
+        {
+            const string key = "ink_dark_band";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int W = 256, H = 64;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = key };
+            var px = new Color[W * H];
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+            {
+                float u = Mathf.Abs(x / (W - 1f) * 2 - 1), v = Mathf.Abs(y / (H - 1f) * 2 - 1);
+                var a = (1 - Mathf.SmoothStep(0.6f, 1f, u)) * (1 - Mathf.SmoothStep(0.55f, 1f, v)) * 0.92f;
+                px[y * W + x] = new Color(0.05f, 0.04f, 0.035f, a);
+            }
+            t.SetPixels(px); t.Apply(false, false);
+            s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100); s.name = key; code[key] = s; return s;
+        }
+        /// <summary>u0.19.2 다크 UI 꼬리표 (라벨 바탕): 어두운 채움 + 흰 1px 테(렌더러 색으로 등급 테), 9칸 늘이기. 피벗 = 왼쪽 가운데</summary>
+        public static Sprite DarkTag()
+        {
+            const string key = "ink_dark_tag";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int W = 16, H = 12;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = key };
+            var fill = new Color(0.075f, 0.065f, 0.055f, 0.92f); var px = new Color[W * H];
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+            {
+                var edge = x == 0 || y == 0 || x == W - 1 || y == H - 1;
+                var corner = (x == 0 || x == W - 1) && (y == 0 || y == H - 1);
+                px[y * W + x] = corner ? new Color(1, 1, 1, 0.3f) : edge ? Color.white : fill;
+            }
+            t.SetPixels(px); t.Apply(false, false);
+            s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0, 0.5f), Coords.PPU, 0, SpriteMeshType.FullRect, new Vector4(4, 4, 4, 4));
+            s.name = key; code[key] = s; return s;
+        }
         static int StableHash(string s) { unchecked { int h = 17; foreach (var ch in s) h = h * 31 + ch; return h & 0x7fffffff; } }
 
         /// <summary>이 키가 어디서 왔나 (갤러리·도구용): override · cartoon · generated · code · none</summary>
@@ -333,6 +392,20 @@ namespace Game.Runtime
         }
 
         /// <summary>u0.16.2 PPU를 정해 만든 카툰 그림 (몸통 한 벌: 같은 PPU). 캐시 키에 PPU를 넣는다</summary>
+        /// <summary>u0.19.2 UI 그림 (테마별): 다크 UI면 ui_dark_&lt;이름&gt;(없으면 null — 종이 그림은 어두운 판넬에 맞지 않는다), 종이면 ui_&lt;이름&gt;</summary>
+        public static Sprite UiSprite(string key) => string.IsNullOrEmpty(key) ? null : CartoonSprite(UiKey(key));
+        public static string UiKey(string key) => InkStyle.UiDark && key.StartsWith("ui_") && !key.StartsWith("ui_dark_") ? "ui_dark_" + key.Substring(3) : key;
+        /// <summary>u0.19.2 UI 9칸 늘이기 그림 (Art/Cartoon/ui): border = 그림 px(왼·아래·오른·위), ppu = 그림 px / 월드 단위(uGUI는 Image.pixelsPerUnitMultiplier로 맞춘다). 없으면 null</summary>
+        public static Sprite CartoonSliced(string key, Vector4 border, float ppu = 100, float pivotX = 0.5f, float pivotY = 0.5f)
+        {
+            var ck = $"{key}#9:{border.x},{border.y},{border.z},{border.w}@{ppu}:{pivotX},{pivotY}";
+            if (UnityCache.CacheGet(cartoon, ck, out var s)) return s;
+            var path = CartoonPath(key);
+            if (path == null) { cartoon[ck] = null; return null; }
+            var t = Png(path); t.name = "cartoon_" + key; t.wrapMode = TextureWrapMode.Clamp;
+            s = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(pivotX, pivotY), ppu, 0, SpriteMeshType.FullRect, border);
+            s.name = key; cartoon[ck] = s; return s;
+        }
         public static Sprite CartoonSpritePpu(string key, double ppu)
         {
             var ck = key + "@" + Math.Round(ppu, 3);
@@ -367,10 +440,28 @@ namespace Game.Runtime
         public static Sprite CartoonMonster(string id, string dir, int frame)
         {
             if (!IsCartoon) return null;
-            var d = Textures.Get(id);
-            return CartoonSprite($"{id}_{dir}_{frame}", d != null ? d.H / (double)Coords.PPU : (double?)null);
+            return CartoonSprite($"{id}_{dir}_{frame}", MonsterFit(id));
+        }
+        /// <summary>u0.19.2 몬스터 카툰 그림 키: fx.json ink.actorSize → 없으면 도트 그림 높이</summary>
+        static double? MonsterFit(string id)
+        {
+            var h = Game.Runtime.InkRules.MonsterHeight(id); if (h.HasValue) return h;
+            var d = Textures.Get(id); return d != null ? d.H / (double)Coords.PPU : (double?)null;
         }
         public static bool HasMonsterFrames(string id) => IsCartoon && HasCartoon($"{id}_se_0");
+        /// <summary>u0.19.2 몬스터 동작 그림이 있는가 (&lt;id&gt;_se_hit · windup · death_0 · death_1)</summary>
+        public static bool HasMonsterAct(string id) => IsCartoon && HasCartoon($"{id}_se_hit");
+        /// <summary>u0.19.2 몬스터 동작 그림. 피격 그림을 도트 그림 높이에 맞추고, 나머지는 같은 PPU (시트 한 줄이 같은 배율로 처리돼 있다)</summary>
+        public static Sprite CartoonMonsterAct(string id, string dir, string state)
+        {
+            var hit = CartoonMonster2(id, dir, "hit"); if (hit == null || state == "hit") return hit;
+            return CartoonSpritePpu($"{id}_{dir}_{state}", hit.pixelsPerUnit);
+        }
+        static Sprite CartoonMonster2(string id, string dir, string state)
+        {
+            if (!IsCartoon) return null;
+            return CartoonSprite($"{id}_{dir}_{state}", MonsterFit(id));
+        }
         /// <summary>손 카툰 그림 (hand_open · hand_fist · hand_grip · hand_point). 크기는 코드 주먹에 맞춘다</summary>
         public static Sprite CartoonHand(string pose)
         {

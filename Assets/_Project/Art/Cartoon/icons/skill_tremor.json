@@ -1,0 +1,15 @@
+{
+  "key": "skill_tremor",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_e",
+  "rect": [
+    527,
+    14,
+    225,
+    228
+  ],
+  "stroke": 7.0
+}

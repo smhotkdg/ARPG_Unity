@@ -29,7 +29,11 @@ namespace Game.Runtime
         float freeOrtho;
         /// <summary>자유 배율 모드 (Pixel Perfect 꺼짐)</summary>
         public bool FreeZoomMode => Ppc == null || !Ppc.isActiveAndEnabled;
-        float FreeTarget { get { var z = Feel.FreeZoom; var k = z != null && z.Length > 0 ? z[Mathf.Clamp(zoomIdx, 0, z.Length - 1)] : 1; return 540f / 2 / Coords.PPU / Mathf.Max(0.1f, k) * WideFit(Cam != null ? Cam.aspect : 16f / 9); } }
+        /// <summary>u0.19.2 휠 줌 배율 (FeelSettings.WheelZoomMin~Max)</summary>
+        public float Wheel { get; private set; } = 1;
+        /// <summary>휠 한 칸(+ = 가까이). 바뀐 배율을 돌려준다</summary>
+        public float SetWheel(float v) { Wheel = Mathf.Clamp(v, Feel.WheelZoomMin, Feel.WheelZoomMax); return Wheel; }
+        float FreeTarget { get { var z = Feel.FreeZoom; var k = (z != null && z.Length > 0 ? z[Mathf.Clamp(zoomIdx, 0, z.Length - 1)] : 1) * Wheel; return 540f / 2 / Coords.PPU / Mathf.Max(0.1f, k) * WideFit(Cam != null ? Cam.aspect : 16f / 9); } }
         /// <summary>u0.19.0 16:9보다 좁은 화면(4:3 등)은 세로를 늘려 가로 시야를 16:9와 같게. 넓은 화면은 가로로 더 보인다 (띠 없음)</summary>
         public static float WideFit(float aspect) => aspect >= 16f / 9 - 0.001f ? 1 : (16f / 9) / Mathf.Max(0.5f, aspect);
         /// <summary>u0.19.0 화면 전체를 쓴다: Pixel Perfect를 껐을 때 남는 잘린 화면 칸(rect)을 되돌리고, 바탕은 종이</summary>

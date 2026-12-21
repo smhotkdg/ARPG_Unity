@@ -1,0 +1,15 @@
+{
+  "key": "skill_frostvolley",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    269,
+    11,
+    231,
+    235
+  ],
+  "stroke": 7.0
+}

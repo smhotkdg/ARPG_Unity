@@ -1,0 +1,15 @@
+{
+  "key": "scarab_swarm_se_windup",
+  "pivot": [
+    0.3114,
+    0.9901
+  ],
+  "src": "monsters/scarab_swarm_act",
+  "rect": [
+    414,
+    244,
+    324,
+    249
+  ],
+  "stroke": 8.0
+}

@@ -28,6 +28,10 @@ namespace Game.Runtime
         public readonly Dictionary<FxKind, int> Counts = new Dictionary<FxKind, int>();
         /// <summary>u0.19.1 큰 이펙트 예산 (FxView·InkFx 공용, 최대 12개 · 넘치면 오래된 것부터 0.15초에 사라짐)</summary>
         public readonly BigFxBudget<GameObject> Big = new BigFxBudget<GameObject>();
+        /// <summary>u0.19.2 지금 떠 있는 적 경고 영역 — 플레이어가 안에 있으면 경고 위에 그린다 (GameRunner)</summary>
+        public readonly WarnZones Warns = new WarnZones();
+        /// <summary>(x, y)가 적 경고 안인가 (잉크 스타일에서만 경고가 개체 위에 그려진다)</summary>
+        public bool InWarning(double x, double y, double pad) => InkFx.On && Warns.Contains(x, y, pad);
         readonly List<SpriteRenderer> fadeSr = new List<SpriteRenderer>(8);
         readonly List<LineRenderer> fadeLr = new List<LineRenderer>(4);
         /// <summary>큰 이펙트로 등록 (잉크 화면에서만 예산을 쓴다)</summary>
@@ -137,7 +141,7 @@ namespace Game.Runtime
         // ---------------- 매 프레임 ----------------
         public void Update(double dt, SimFx fx, World w)
         {
-            now += dt;
+            now += dt; Warns.Tick(now);
             Big.Max = InkRules.BigMax; Big.FadeSec = InkRules.BigFade; Big.Tick(dt);
             mine = (float)FxPrefs.Opacity(Settings); Ink.Settings = Settings;
             foreach (var e in fx.Events) { Counts[e.Kind] = (Counts.TryGetValue(e.Kind, out var n) ? n : 0) + 1; try { Handle(e, w); } catch (Exception ex) { Debug.LogException(ex); } }
@@ -210,11 +214,12 @@ namespace Game.Runtime
                         var ed = Part(tp.Edge, "ring", p.X, p.Y, tc, to + 2, ink ? 1 : 0.9); Scale(ed, sx, sy);
                         FxBlend.Apply(tp.Fill, tp.Grow, tp.Edge);
                         var dur = Math.Max(0.05, e.Ms / 1000);
+                        Warns.Circle(e.X, e.Y, e.R, now + dur);
                         Run(go, t => { var k = Math.Min(1, t / dur); if (g) Scale(g, sx * k, sy * k); return t < dur; });
                         break;
                     }
                 case FxKind.TelegraphLine: TelegraphLine(e); break;
-                case FxKind.ClearTelegraph: if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) Pool.Release(tg); telegraphs.Remove(e.Key); } break;
+                case FxKind.ClearTelegraph: Warns.Clear(e.Key); if (telegraphs.TryGetValue(e.Key, out var tg)) { if (tg) Pool.Release(tg); telegraphs.Remove(e.Key); } break;
                 case FxKind.Crack:
                     {
                         var p = S(e.X, e.Y); var d = Img("disc", "fx_hit_ring_crack", p.X, p.Y, e.Color, -29000, 0.7); var dy = YK(d, "disc"); Scale(d, 0.35, 0.35 * dy);
@@ -234,7 +239,7 @@ namespace Game.Runtime
                 case FxKind.ZoomPunch:
                     if (Settings?.ZoomFx == false) break;
                     if (now - lastZoom < (double)FX["zoomCooldown"]) break;
-                    lastZoom = now; Cam?.ZoomPunch(e.A * (double)FX["zoomScale"], e.Ms / 1000); Ink.Impact(); break;
+                    lastZoom = now; Cam?.ZoomPunch(e.A * (double)FX["zoomScale"], e.Ms / 1000); if (e.A >= InkRules.ImpactMinZoom - 1e-9) Ink.Impact(); break;
                 case FxKind.ScreenFlash: Cam?.Flash(Coords.Col(e.Color, (float)e.A), e.Ms / 1000); break;
                 case FxKind.Slash:
                     {
@@ -284,7 +289,8 @@ namespace Game.Runtime
                         var p = S(e.X, e.Y);
                         for (int i = 0; i < e.Count; i++)
                         {
-                            var s = Img("glow", "fx_hit_dust", p.X, p.Y, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2)), 0.55); Scale(s, 0.4, 0.4);
+                            // u0.19.2 잉크: 갈색 먼지 → 옅은 회색 잉크 연기 (흑백 규칙)
+                            var s = Img("glow", "fx_hit_dust", p.X, p.Y, InkFx.On ? InkRules.Debris(e.Color) : e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2)), 0.55); Scale(s, 0.4, 0.4);
                             var a = R(0, Math.PI * 2); var r = R(16, 40) * e.R; var dur = R(0.35, 0.55);
                             double x1 = p.X + Math.Cos(a) * r, y1 = p.Y + Math.Sin(a) * r * 0.5 - 8;
                             Tween(s.gameObject, dur, k => { var c = CubicOut(k); Pos(s, p.X + (x1 - p.X) * c, p.Y + (y1 - p.Y) * c); Scale(s, 0.4 + 0.7 * c, 0.4 + 0.7 * c); Alpha(s, 0.55 * (1 - c)); });
@@ -455,14 +461,17 @@ namespace Game.Runtime
         void DeathBurst(FxEvent e)
         {
             var p = S(e.X, e.Y);
+            // u0.19.2 잉크: 몬스터 색(갈색·초록) 조각 → 흑·회색 잉크 조각(fxp_shard), 수명 짧게 (플레이 점검 C3)
+            bool ink = InkFx.On; var col = ink ? InkRules.Debris(e.Color) : e.Color; var life = ink ? InkRules.DebrisLife : 1.1; var tk = life / 1.1;
             for (int i = 0; i < e.Count; i++)
             {
                 double x0 = p.X + R(-8, 8), y0 = p.Y - R(4, Math.Max(5, e.H));
-                var s = Img("shard", x0, y0, e.Color, Coords.Order(Iso.DepthOf(e.X, e.Y, 2))); var sc = R(0.8, 1.8); Scale(s, sc, sc);
+                var s = Img("shard", "fxp_shard", x0, y0, col, Coords.Order(Iso.DepthOf(e.X, e.Y, 2))); var sc = R(0.8, 1.8); Scale(s, sc, sc);
                 var ang0 = R(0, 360); var a = R(0, Math.PI * 2); var d = R(18, 50);
                 double x1 = x0 + Math.Cos(a) * d, y1 = p.Y + Math.Sin(a) * d * 0.5 + R(-2, 6), up = R(10, 26);
-                Run(s.gameObject, t =>
+                Run(s.gameObject, t0 =>
                 {
+                    var t = t0 / tk;   // 잉크: 같은 움직임을 짧은 수명에 맞춰 빠르게
                     var x = x0 + (x1 - x0) * QuadOut(Math.Min(1, t / 0.42));
                     double y; if (t < 0.16) y = y0 - up * QuadOut(t / 0.16); else y = (y0 - up) + (y1 - (y0 - up)) * Bounce(Math.Min(1, (t - 0.16) / 0.26));
                     Pos(s, x, y);
@@ -491,6 +500,7 @@ namespace Game.Runtime
             FxBlend.Apply(mr, l);
             if (e.Key != 0) { if (telegraphs.TryGetValue(e.Key, out var old) && old) Pool.Release(old); telegraphs[e.Key] = go; }
             var dur = e.Ms / 1000;
+            Warns.Line(e.Key, e.X, e.Y, e.X2, e.Y2, e.R, dur > 0 ? now + dur : double.PositiveInfinity);
             if (dur > 0) Run(go, t => t < dur);
         }
         void LightBeam(FxEvent e, World w)
@@ -536,7 +546,7 @@ namespace Game.Runtime
             foreach (var p in pieces) Pool.Release(p.Go);
             pieces.Clear();
             foreach (var t in telegraphs.Values) if (t) Pool.Release(t);
-            telegraphs.Clear(); numbers.Clear(); lines.Clear(); Corpses.Clear(); Big.Clear();
+            telegraphs.Clear(); Warns.ClearAll(); numbers.Clear(); lines.Clear(); Corpses.Clear(); Big.Clear();
             Ink.Clear();
         }
     }

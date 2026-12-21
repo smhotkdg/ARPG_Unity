@@ -1,0 +1,15 @@
+{
+  "key": "skill_familiar",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    266,
+    522,
+    237,
+    235
+  ],
+  "stroke": 7.0
+}

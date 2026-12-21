@@ -1,0 +1,15 @@
+{
+  "key": "mummy_laborer_ne_death_0",
+  "pivot": [
+    0.4437,
+    0.9921
+  ],
+  "src": "monsters/mummy_laborer_act",
+  "rect": [
+    813,
+    693,
+    294,
+    311
+  ],
+  "stroke": 5.0
+}

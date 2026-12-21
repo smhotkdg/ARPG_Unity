@@ -18,11 +18,18 @@ namespace Game.Runtime.UI
         public List<SocketData> Sockets = new List<SocketData>();
         public List<Vector2> RwLine;
     }
-    public class ChoiceCardData { public string Glyph, Cat, Title, CardName, Tag, Desc, Cost, Key, Kind; public Color IconColor; public bool Synergy; }
+    public class ChoiceCardData { public string Glyph, Cat, Title, CardName, Tag, Desc, Cost, Key, Kind; public Color IconColor; public bool Synergy; public Sprite Icon; public Sprite NewBadge; public Sprite Head; }
     public struct MapIconData { public string Shape; public Vector2 Pos; public float Size; public Color Color; }
 
     public static class ItemArt
     {
+        /// <summary>u0.19.2 빈 장비 칸 실루엣 (Art/Cartoon/ui/ui_slot_*). 카툰이 아니거나 그림이 없으면 null</summary>
+        public static Sprite SlotGhost(string slot)
+        {
+            if (!ArtLib.IsCartoon) return null;
+            var key = slot switch { "weapon" => "machete", "helm" => "helmet", "armor" => "jacket", "shield" => "satchel", "ring1" => "ring", "ring2" => "ring", _ => slot };
+            return ArtLib.CartoonSpritePpu("ui_slot_" + key, 100);
+        }
         public const int CELL = Icons.CELL;
         [ResetOnPlay] static readonly Dictionary<string, Texture2D> tex = new Dictionary<string, Texture2D>();
         public static Texture2D Texture(Item item)

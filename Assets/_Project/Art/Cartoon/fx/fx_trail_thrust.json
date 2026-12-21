@@ -1,0 +1,15 @@
+{
+  "key": "fx_trail_thrust",
+  "pivot": [
+    0.0021,
+    0.5
+  ],
+  "src": "fx/trail",
+  "rect": [
+    27,
+    422,
+    970,
+    52
+  ],
+  "stroke": 28.0
+}

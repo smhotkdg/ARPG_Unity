@@ -1,0 +1,15 @@
+{
+  "key": "relic_locust_khopesh",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic2",
+  "rect": [
+    1047,
+    188,
+    466,
+    137
+  ],
+  "stroke": 3.0
+}

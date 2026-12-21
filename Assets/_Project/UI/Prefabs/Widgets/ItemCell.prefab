@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.83137256, g: 0.6862745, b: 0.21568628, a: 0.85}
+  m_Color: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 0.85}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -284,7 +284,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiStateLook
   Targets: []
-  Color: {r: 1, g: 1, b: 1, a: 1}
+  Color: {r: 0.54901963, g: 0.45490196, b: 0.28235295, a: 1}
   Group: {fileID: 312316534459001159}
   Alpha: 1
 --- !u!1 &1383449121177698159
@@ -359,7 +359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.UiStateLook
   Targets: []
-  Color: {r: 1, g: 1, b: 1, a: 1}
+  Color: {r: 0.54901963, g: 0.45490196, b: 0.28235295, a: 1}
   Group: {fileID: 312316534459001159}
   Alpha: 0.3
 --- !u!1 &2675738018413232485
@@ -500,9 +500,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 1, g: 0.8784314, b: 0.5411765, a: 1}
+  BorderColor: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
   Border: {x: 3, y: 3, z: 3, w: 3}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &5647884820864244024
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,6 +598,10 @@ MonoBehaviour:
   BorderColor: {r: 1, g: 0.2509804, b: 0.2509804, a: 1}
   Border: {x: 3, y: 3, z: 3, w: 3}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &5980026402927920207
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,6 +693,10 @@ MonoBehaviour:
   BorderColor: {r: 1, g: 0.54901963, b: 0.101960786, a: 1}
   Border: {x: 3, y: 3, z: 3, w: 3}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &6599077902569576809
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,6 +860,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &7254290511136542598
 GameObject:
   m_ObjectHideFlags: 0
@@ -923,7 +939,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1073,9 +1089,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 1, g: 1, b: 1, a: 1}
+  BorderColor: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
   Border: {x: 2, y: 2, z: 2, w: 2}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &8552576236960024293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1157,9 +1177,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  BorderColor: {r: 1, g: 1, b: 1, a: 0.55}
+  BorderColor: {r: 0.29411766, g: 0.24313726, b: 0.16862746, a: 1}
   Border: {x: 2, y: 2, z: 2, w: 2}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!225 &312316534459001159
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1188,6 +1212,10 @@ MonoBehaviour:
   Selectable: {fileID: 0}
   Group: {fileID: 0}
   DisabledAlpha: 0.45
+  Box: {fileID: 0}
+  HoverBorder: 1.5
+  Tilt: 1.2
+  PressDown: 1.5
 --- !u!114 &8713877439718458838
 MonoBehaviour:
   m_ObjectHideFlags: 0

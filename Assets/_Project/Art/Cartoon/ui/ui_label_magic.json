@@ -1,0 +1,15 @@
+{
+  "key": "ui_label_magic",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/labels",
+  "rect": [
+    271,
+    14,
+    226,
+    67
+  ],
+  "stroke": 3.0
+}

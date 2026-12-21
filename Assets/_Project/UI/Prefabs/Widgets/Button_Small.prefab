@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Button_Small
       objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.g
+      value: 0.24313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402103516486415013, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
+      propertyPath: m_Color.r
+      value: 0.29411766
+      objectReference: {fileID: 0}
     - target: {fileID: 3781671721899159168, guid: 3dfed8cfe2a7335498ac41c93348ad6f, type: 3}
       propertyPath: m_Padding.m_Top
       value: 6

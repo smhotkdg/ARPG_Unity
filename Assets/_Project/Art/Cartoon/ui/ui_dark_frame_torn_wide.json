@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_frame_torn_wide",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_frames",
+  "rect": [
+    526,
+    194,
+    483,
+    124
+  ],
+  "stroke": 16.0
+}

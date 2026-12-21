@@ -106,15 +106,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7852523298020671681, guid: 8f8ce59dea5d7204f91e5e939bd67c40, type: 3}
       propertyPath: m_fontColor.b
-      value: 1
+      value: 0.6901961
       objectReference: {fileID: 0}
     - target: {fileID: 7852523298020671681, guid: 8f8ce59dea5d7204f91e5e939bd67c40, type: 3}
       propertyPath: m_fontColor.g
-      value: 1
+      value: 0.7921569
       objectReference: {fileID: 0}
     - target: {fileID: 7852523298020671681, guid: 8f8ce59dea5d7204f91e5e939bd67c40, type: 3}
       propertyPath: m_fontColor.r
-      value: 1
+      value: 0.8392157
       objectReference: {fileID: 0}
     - target: {fileID: 7852523298020671681, guid: 8f8ce59dea5d7204f91e5e939bd67c40, type: 3}
       propertyPath: m_fontSizeBase
@@ -167,3 +167,7 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 9
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1

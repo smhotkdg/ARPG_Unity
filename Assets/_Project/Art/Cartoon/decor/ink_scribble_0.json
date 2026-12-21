@@ -1,0 +1,15 @@
+{
+  "key": "ink_scribble_0",
+  "pivot": [
+    0.4457,
+    0.974
+  ],
+  "src": "tiles/scribbles",
+  "rect": [
+    155,
+    722,
+    203,
+    92
+  ],
+  "stroke": 10.0
+}

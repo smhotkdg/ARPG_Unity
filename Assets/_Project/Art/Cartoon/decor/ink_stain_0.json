@@ -1,0 +1,15 @@
+{
+  "key": "ink_stain_0",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "tiles/marks",
+  "rect": [
+    82,
+    106,
+    22,
+    15
+  ],
+  "stroke": 23.0
+}

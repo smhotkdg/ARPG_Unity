@@ -1,0 +1,15 @@
+{
+  "key": "skill_venom",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_e",
+  "rect": [
+    14,
+    269,
+    228,
+    231
+  ],
+  "stroke": 7.0
+}

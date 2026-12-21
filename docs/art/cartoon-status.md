@@ -1,9 +1,9 @@
 # 카툰(잉크 낙서풍) 그림 상태
 
-> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-14 11:30). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
+> `Tools/Art/Process Cartoon Sources`가 만든다 (2026-12-17 14:23). 원본: `ArtSource/cartoon/` · 칸 규칙: `ArtSource/cartoon/layout.json` · 결과: `Assets/_Project/Art/Cartoon/<분류>/<키>.png`
 > 없음 = 게임이 기존 그림을 부드럽게 4배로 키우고 잉크 필터(흑·백·회색 + 펜 외곽선 + 빗금)를 건 것으로 대신 쓴다.
 
-| 합계 | 있음 564 | 없음 94 | 크기가 이상함 0 |
+| 합계 | 있음 862 | 없음 1 | 크기가 이상함 0 |
 |---|---|---|---|
 
 | 분류 | 키 | 상태 | 시트 | 메모 |
@@ -235,93 +235,93 @@
 | weapons | `relic_frost_hook` | 있음 | `weapons/weapons_relic` | 161×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
 | weapons | `relic_scarab_flare` | 있음 | `weapons/weapons_relic` | 125×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
 | weapons | `relic_chain_sabre` | 있음 | `weapons/weapons_relic` | 165×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
-| monsters | `mummy_laborer_se_0` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `mummy_laborer_se_1` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `mummy_laborer_se_2` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `mummy_laborer_ne_0` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `mummy_laborer_ne_1` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `mummy_laborer_ne_2` | 없음 | `monsters/mummy_laborer` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_se_0` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_se_1` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_se_2` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_ne_0` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_ne_1` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `sand_jackal_ne_2` | 없음 | `monsters/sand_jackal` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_se_0` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_se_1` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_se_2` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_ne_0` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_ne_1` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_marksman_ne_2` | 없음 | `monsters/cursed_marksman` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_se_0` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_se_1` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_se_2` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_ne_0` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_ne_1` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `scarab_swarm_ne_2` | 없음 | `monsters/scarab_swarm` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_se_0` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_se_1` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_se_2` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_ne_0` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_ne_1` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `shield_mummy_ne_2` | 없음 | `monsters/shield_mummy` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_se_0` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_se_1` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_se_2` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_ne_0` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_ne_1` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `blast_scarab_ne_2` | 없음 | `monsters/blast_scarab` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_se_0` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_se_1` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_se_2` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_ne_0` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_ne_1` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `tomb_robber_ne_2` | 없음 | `monsters/tomb_robber` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_se_0` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_se_1` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_se_2` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_ne_0` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_ne_1` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| monsters | `cursed_high_priest_ne_2` | 없음 | `monsters/cursed_high_priest` | 시트 없음 → 기존 그림 확대 |
-| paper | `paper_b0` | 없음 | `tiles/paper_b0` | 시트 없음 → 기존 그림 확대 |
-| tiles | `wall_b0` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
-| tiles | `wall_b1` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
-| tiles | `wall_b2` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
-| tiles | `wall_b3` | 없음 | `tiles/walls` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_crack_0` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_crack_1` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_crack_2` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_crack_3` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_stain_0` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_stain_1` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_stain_2` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_stain_3` | 없음 | `tiles/marks` | 시트 없음 → 기존 그림 확대 |
-| decor | `decor_vines` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
-| decor | `decor_roots` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_scribble_0` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
-| decor | `ink_scribble_1` | 없음 | `tiles/scribbles` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_clay_jar` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_rubble_clay_jar` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_supply_crate` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_rubble_supply_crate` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_small_sarcophagus` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| props | `brk_rubble_small_sarcophagus` | 없음 | `props/props_b0` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_spark` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_ring` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_splat` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_smoke` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_bolt` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_chain_link` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_ember` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_drop` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_shard` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_star` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_slash` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_swirl` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_skull` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_leaf` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_scribble` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
-| fx | `fxp_dot` | 없음 | `fx/fx_parts` | 시트 없음 → 기존 그림 확대 |
+| monsters | `mummy_laborer_se_0` | 있음 | `monsters/mummy_laborer` | 189×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `mummy_laborer_se_1` | 있음 | `monsters/mummy_laborer` | 195×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_se_2` | 있음 | `monsters/mummy_laborer` | 191×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_ne_0` | 있음 | `monsters/mummy_laborer` | 176×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `mummy_laborer_ne_1` | 있음 | `monsters/mummy_laborer` | 178×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_ne_2` | 있음 | `monsters/mummy_laborer` | 185×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `sand_jackal_se_0` | 있음 | `monsters/sand_jackal` | 261×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `sand_jackal_se_1` | 있음 | `monsters/sand_jackal` | 275×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_se_2` | 있음 | `monsters/sand_jackal` | 275×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_ne_0` | 있음 | `monsters/sand_jackal` | 264×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `sand_jackal_ne_1` | 있음 | `monsters/sand_jackal` | 278×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `sand_jackal_ne_2` | 있음 | `monsters/sand_jackal` | 277×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `cursed_marksman_se_0` | 있음 | `monsters/cursed_marksman` | 202×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_marksman_se_1` | 있음 | `monsters/cursed_marksman` | 230×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_marksman_se_2` | 있음 | `monsters/cursed_marksman` | 201×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_marksman_ne_0` | 있음 | `monsters/cursed_marksman` | 216×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_marksman_ne_1` | 있음 | `monsters/cursed_marksman` | 259×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_marksman_ne_2` | 있음 | `monsters/cursed_marksman` | 218×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `scarab_swarm_se_0` | 있음 | `monsters/scarab_swarm` | 320×226 · 읽는 순서(격자 안 맞음) · 선 6px (화면 2.3px) |
+| monsters | `scarab_swarm_se_1` | 있음 | `monsters/scarab_swarm` | 320×229 · 읽는 순서(격자 안 맞음) · 선 6px (화면 2.3px) |
+| monsters | `scarab_swarm_se_2` | 있음 | `monsters/scarab_swarm` | 320×158 · 읽는 순서(격자 안 맞음) · 선 65px (화면 24.4px) |
+| monsters | `scarab_swarm_ne_0` | 있음 | `monsters/scarab_swarm` | 320×225 · 읽는 순서(격자 안 맞음) · 선 6px (화면 2.3px) |
+| monsters | `scarab_swarm_ne_1` | 있음 | `monsters/scarab_swarm` | 320×226 · 읽는 순서(격자 안 맞음) · 선 6px (화면 2.3px) |
+| monsters | `scarab_swarm_ne_2` | 있음 | `monsters/scarab_swarm` | 320×168 · 읽는 순서(격자 안 맞음) · 선 68px (화면 25.5px) |
+| monsters | `shield_mummy_se_0` | 있음 | `monsters/shield_mummy` | 167×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_se_1` | 있음 | `monsters/shield_mummy` | 176×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_se_2` | 있음 | `monsters/shield_mummy` | 171×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_0` | 있음 | `monsters/shield_mummy` | 181×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_1` | 있음 | `monsters/shield_mummy` | 201×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_2` | 있음 | `monsters/shield_mummy` | 185×256 · 덩어리 · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `blast_scarab_se_0` | 있음 | `monsters/blast_scarab` | 220×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_se_1` | 있음 | `monsters/blast_scarab` | 222×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_se_2` | 있음 | `monsters/blast_scarab` | 226×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_ne_0` | 있음 | `monsters/blast_scarab` | 206×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_ne_1` | 있음 | `monsters/blast_scarab` | 211×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_ne_2` | 있음 | `monsters/blast_scarab` | 215×256 · 덩어리 · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_se_0` | 있음 | `monsters/tomb_robber` | 237×256 · 읽는 순서(격자 안 맞음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_se_1` | 있음 | `monsters/tomb_robber` | 242×256 · 읽는 순서(격자 안 맞음) · 선 48px (화면 18px) |
+| monsters | `tomb_robber_se_2` | 있음 | `monsters/tomb_robber` | 253×256 · 읽는 순서(격자 안 맞음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_ne_0` | 있음 | `monsters/tomb_robber` | 253×256 · 읽는 순서(격자 안 맞음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_ne_1` | 있음 | `monsters/tomb_robber` | 224×256 · 읽는 순서(격자 안 맞음) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_ne_2` | 있음 | `monsters/tomb_robber` | 247×256 · 읽는 순서(격자 안 맞음) · 선 41px (화면 15.4px) |
+| monsters | `cursed_high_priest_se_0` | 있음 | `monsters/cursed_high_priest` | 198×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_se_1` | 있음 | `monsters/cursed_high_priest` | 216×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_se_2` | 있음 | `monsters/cursed_high_priest` | 217×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_0` | 있음 | `monsters/cursed_high_priest` | 194×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_1` | 있음 | `monsters/cursed_high_priest` | 217×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_2` | 있음 | `monsters/cursed_high_priest` | 218×256 · 덩어리 · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| paper | `paper_b0` | 있음 | `tiles/paper_b0` | 512×512 · 칸 그대로(grid) |
+| tiles | `wall_b0` | 미사용 | `tiles/walls` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| tiles | `wall_b1` | 미사용 | `tiles/walls` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| tiles | `wall_b2` | 미사용 | `tiles/walls` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| tiles | `wall_b3` | 미사용 | `tiles/walls` | 그림 있음 · layout.json에서 disabled를 지우면 쓰인다 |
+| decor | `ink_crack_0` | 있음 | `tiles/marks` | 167×128 · 읽는 순서(격자 안 맞음) · 선 5px (화면 2.5px) |
+| decor | `ink_crack_1` | 있음 | `tiles/marks` | 166×128 · 읽는 순서(격자 안 맞음) · 선 5px (화면 2.5px) |
+| decor | `ink_crack_2` | 있음 | `tiles/marks` | 182×128 · 읽는 순서(격자 안 맞음) · 선 22px (화면 11px) |
+| decor | `ink_crack_3` | 있음 | `tiles/marks` | 175×128 · 읽는 순서(격자 안 맞음) · 선 23px (화면 11.5px) |
+| decor | `ink_stain_0` | 있음 | `tiles/marks` | 175×128 · 읽는 순서(격자 안 맞음) · 선 23px (화면 11.5px) |
+| decor | `ink_stain_1` | 있음 | `tiles/marks` | 186×128 · 읽는 순서(격자 안 맞음) · 선 24px (화면 12px) |
+| decor | `ink_stain_2` | 있음 | `tiles/marks` | 192×59 · 읽는 순서(격자 안 맞음) · 선 6px (화면 3px) |
+| decor | `ink_stain_3` | 있음 | `tiles/marks` | 192×80 · 읽는 순서(격자 안 맞음) · 선 7px (화면 3.5px) |
+| decor | `decor_vines` | 있음 | `tiles/scribbles` | 67×128 · 덩어리 · 선 2px → 굵게 +4 (화면 1→3px) |
+| decor | `decor_roots` | 있음 | `tiles/scribbles` | 192×82 · 덩어리 · 선 5px (화면 2.5px) |
+| decor | `ink_scribble_0` | 있음 | `tiles/scribbles` | 192×89 · 덩어리 · 선 10px (화면 5px) |
+| decor | `ink_scribble_1` | 있음 | `tiles/scribbles` | 192×68 · 덩어리 · 선 13px (화면 6.5px) |
+| props | `brk_clay_jar` | 있음 | `props/props_b0` | 112×192 · 덩어리 · 선 4px → 굵게 +2 (화면 1.7→2.5px) |
+| props | `brk_rubble_clay_jar` | 있음 | `props/props_b0` | 256×178 · 덩어리 · 선 6px (화면 2.5px) |
+| props | `brk_supply_crate` | 있음 | `props/props_b0` | 165×192 · 덩어리 · 선 4px → 굵게 +2 (화면 1.7→2.5px) |
+| props | `brk_rubble_supply_crate` | 있음 | `props/props_b0` | 244×192 · 덩어리 · 선 6px (화면 2.5px) |
+| props | `brk_small_sarcophagus` | 있음 | `props/props_b0` | 171×192 · 덩어리 · 선 4px → 굵게 +2 (화면 1.7→2.5px) |
+| props | `brk_rubble_small_sarcophagus` | 있음 | `props/props_b0` | 191×192 · 덩어리 · 선 4px → 굵게 +2 (화면 1.7→2.5px) |
+| fx | `fxp_spark` | 있음 | `fx/fx_parts` | 128×119 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_ring` | 있음 | `fx/fx_parts` | 128×88 · 읽는 순서(격자 안 맞음) · 선 59px |
+| fx | `fxp_splat` | 있음 | `fx/fx_parts` | 125×128 · 읽는 순서(격자 안 맞음) · 선 6px |
+| fx | `fxp_smoke` | 있음 | `fx/fx_parts` | 128×125 · 읽는 순서(격자 안 맞음) · 선 6px |
+| fx | `fxp_bolt` | 있음 | `fx/fx_parts` | 128×120 · 읽는 순서(격자 안 맞음) · 선 6px |
+| fx | `fxp_chain_link` | 있음 | `fx/fx_parts` | 93×128 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_ember` | 있음 | `fx/fx_parts` | 128×112 · 읽는 순서(격자 안 맞음) · 선 9px |
+| fx | `fxp_drop` | 있음 | `fx/fx_parts` | 89×128 · 읽는 순서(격자 안 맞음) · 선 6px |
+| fx | `fxp_shard` | 있음 | `fx/fx_parts` | 89×128 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_star` | 있음 | `fx/fx_parts` | 96×128 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_slash` | 있음 | `fx/fx_parts` | 128×123 · 읽는 순서(격자 안 맞음) · 선 6px |
+| fx | `fxp_swirl` | 있음 | `fx/fx_parts` | 128×104 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_skull` | 있음 | `fx/fx_parts` | 128×106 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_leaf` | 있음 | `fx/fx_parts` | 128×121 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_scribble` | 있음 | `fx/fx_parts` | 119×128 · 읽는 순서(격자 안 맞음) · 선 7px |
+| fx | `fxp_dot` | 있음 | `fx/fx_parts` | 128×118 · 읽는 순서(격자 안 맞음) · 선 9px |
 | weapons | `wpn_rusty_machete` | 있음 | `weapons/jungle_machete` | 256×50 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
 | weapons | `wpn_field_machete` | 있음 | `weapons/jungle_machete` | 256×54 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
 | weapons | `wpn_jungle_machete_t3` | 있음 | `weapons/jungle_machete` | 256×60 · 덩어리 · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
@@ -675,12 +675,12 @@
 | fx | `fx_ui_burst_star_chain` | 있음 | `fx/ui_burst` | 384×302 · 칸 그대로(grid) · 선 9px |
 | fx | `fx_ui_burst_crossed_bolts` | 있음 | `fx/ui_burst` | 384×382 · 칸 그대로(grid) · 선 11px |
 | fx | `fx_ui_burst_wind_wreath` | 있음 | `fx/ui_burst` | 384×289 · 칸 그대로(grid) · 선 7px |
-| weapons | `relic_shu_whirl_harpoon` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
-| weapons | `relic_set_storm_pick` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
-| weapons | `relic_locust_khopesh` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
-| weapons | `relic_ra_prism_gun` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
-| weapons | `relic_hail_shotgun` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
-| weapons | `relic_blood_river_trident` | 없음 | `weapons/weapons_relic2` | 시트 없음 → 기존 그림 확대 |
+| weapons | `relic_shu_whirl_harpoon` | 있음 | `weapons/weapons_relic2` | 256×48 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_set_storm_pick` | 있음 | `weapons/weapons_relic2` | 144×112 · 칸 그대로(grid) · 선 2px → 굵게 +6 (화면 0.8→3px) · 쥐는 점 magenta |
+| weapons | `relic_locust_khopesh` | 있음 | `weapons/weapons_relic2` | 256×77 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_ra_prism_gun` | 있음 | `weapons/weapons_relic2` | 254×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_hail_shotgun` | 있음 | `weapons/weapons_relic2` | 250×112 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
+| weapons | `relic_blood_river_trident` | 있음 | `weapons/weapons_relic2` | 256×106 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) · 쥐는 점 magenta |
 | icons | `(확인)` | 확인 | `icons/uniques_c` | 1774×887 · 격자 4×2 · 덩어리 8 · 칸별 [1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 8 · 위치 `ArtSource/cartoon/icons/uniques_c.png` |
 | icons | `icon_eye_of_storm_helm` | 있음 | `icons/uniques_c` | 256×253 · 칸 그대로(grid) · 선 9px |
 | icons | `icon_lightning_rod_coat` | 있음 | `icons/uniques_c` | 199×256 · 칸 그대로(grid) · 선 6px |
@@ -690,4 +690,219 @@
 | icons | `icon_prism_gloves` | 있음 | `icons/uniques_c` | 239×256 · 칸 그대로(grid) · 선 7px |
 | icons | `icon_void_lantern` | 있음 | `icons/uniques_c` | 169×256 · 칸 그대로(grid) · 선 7px |
 | icons | `icon_storm_ring` | 있음 | `icons/uniques_c` | 215×256 · 칸 그대로(grid) · 선 8px |
-| weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 108개 기록 · 잠금 0개 그대로 |
+| monsters | `mummy_laborer_se_hit` | 있음 | `monsters/mummy_laborer_act` | 241×256 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_se_windup` | 있음 | `monsters/mummy_laborer_act` | 221×303 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_se_death_0` | 있음 | `monsters/mummy_laborer_act` | 241×254 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_se_death_1` | 있음 | `monsters/mummy_laborer_act` | 281×150 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `mummy_laborer_ne_hit` | 있음 | `monsters/mummy_laborer_act` | 234×256 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_ne_windup` | 있음 | `monsters/mummy_laborer_act` | 223×298 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_ne_death_0` | 있음 | `monsters/mummy_laborer_act` | 232×245 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `mummy_laborer_ne_death_1` | 있음 | `monsters/mummy_laborer_act` | 282×143 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `sand_jackal_se_hit` | 있음 | `monsters/sand_jackal_act` | 261×256 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_se_windup` | 있음 | `monsters/sand_jackal_act` | 262×144 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `sand_jackal_se_death_0` | 있음 | `monsters/sand_jackal_act` | 279×168 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_se_death_1` | 있음 | `monsters/sand_jackal_act` | 283×112 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `sand_jackal_ne_hit` | 있음 | `monsters/sand_jackal_act` | 266×256 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_ne_windup` | 있음 | `monsters/sand_jackal_act` | 260×152 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `sand_jackal_ne_death_0` | 있음 | `monsters/sand_jackal_act` | 278×185 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `sand_jackal_ne_death_1` | 있음 | `monsters/sand_jackal_act` | 291×127 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `cursed_marksman_se_hit` | 있음 | `monsters/cursed_marksman_act` | 215×256 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_se_windup` | 있음 | `monsters/cursed_marksman_act` | 229×272 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_se_death_0` | 있음 | `monsters/cursed_marksman_act` | 235×267 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_se_death_1` | 있음 | `monsters/cursed_marksman_act` | 236×167 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `cursed_marksman_ne_hit` | 있음 | `monsters/cursed_marksman_act` | 221×256 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_ne_windup` | 있음 | `monsters/cursed_marksman_act` | 249×275 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_ne_death_0` | 있음 | `monsters/cursed_marksman_act` | 252×268 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `cursed_marksman_ne_death_1` | 있음 | `monsters/cursed_marksman_act` | 231×171 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `scarab_swarm_se_hit` | 있음 | `monsters/scarab_swarm_act` | 320×226 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `scarab_swarm_se_windup` | 있음 | `monsters/scarab_swarm_act` | 318×245 · 칸 그대로(grid) · 선 8px (화면 3px) |
+| monsters | `scarab_swarm_se_death_0` | 있음 | `monsters/scarab_swarm_act` | 344×291 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `scarab_swarm_se_death_1` | 있음 | `monsters/scarab_swarm_act` | 314×208 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `scarab_swarm_ne_hit` | 있음 | `monsters/scarab_swarm_act` | 320×237 · 칸 그대로(grid) · 선 8px (화면 3px) |
+| monsters | `scarab_swarm_ne_windup` | 있음 | `monsters/scarab_swarm_act` | 335×255 · 칸 그대로(grid) · 선 8px (화면 3px) |
+| monsters | `scarab_swarm_ne_death_0` | 있음 | `monsters/scarab_swarm_act` | 348×310 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `scarab_swarm_ne_death_1` | 있음 | `monsters/scarab_swarm_act` | 317×210 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `shield_mummy_se_hit` | 있음 | `monsters/shield_mummy_act` | 209×256 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `shield_mummy_se_windup` | 있음 | `monsters/shield_mummy_act` | 213×263 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `shield_mummy_se_death_0` | 있음 | `monsters/shield_mummy_act` | 207×244 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `shield_mummy_se_death_1` | 있음 | `monsters/shield_mummy_act` | 244×140 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `shield_mummy_ne_hit` | 있음 | `monsters/shield_mummy_act` | 202×256 · 칸 그대로(grid) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_windup` | 있음 | `monsters/shield_mummy_act` | 217×263 · 칸 그대로(grid) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_death_0` | 있음 | `monsters/shield_mummy_act` | 206×243 · 칸 그대로(grid) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `shield_mummy_ne_death_1` | 있음 | `monsters/shield_mummy_act` | 244×141 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `blast_scarab_se_hit` | 있음 | `monsters/blast_scarab_act` | 262×256 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_se_windup` | 있음 | `monsters/blast_scarab_act` | 276×277 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_se_death_0` | 있음 | `monsters/blast_scarab_act` | 259×298 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_se_death_1` | 있음 | `monsters/blast_scarab_act` | 269×173 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_ne_hit` | 있음 | `monsters/blast_scarab_act` | 280×256 · 칸 그대로(grid) · 선 7px (화면 2.6px) |
+| monsters | `blast_scarab_ne_windup` | 있음 | `monsters/blast_scarab_act` | 278×284 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_ne_death_0` | 있음 | `monsters/blast_scarab_act` | 260×318 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `blast_scarab_ne_death_1` | 있음 | `monsters/blast_scarab_act` | 278×174 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_se_hit` | 있음 | `monsters/tomb_robber_act` | 216×256 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_se_windup` | 있음 | `monsters/tomb_robber_act` | 227×254 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_se_death_0` | 있음 | `monsters/tomb_robber_act` | 252×269 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_se_death_1` | 있음 | `monsters/tomb_robber_act` | 312×189 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_ne_hit` | 있음 | `monsters/tomb_robber_act` | 206×256 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_ne_windup` | 있음 | `monsters/tomb_robber_act` | 225×254 · 칸 그대로(grid) · 선 6px (화면 2.3px) |
+| monsters | `tomb_robber_ne_death_0` | 있음 | `monsters/tomb_robber_act` | 259×269 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `tomb_robber_ne_death_1` | 있음 | `monsters/tomb_robber_act` | 309×195 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| monsters | `cursed_high_priest_se_hit` | 있음 | `monsters/cursed_high_priest_act` | 216×256 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_se_windup` | 있음 | `monsters/cursed_high_priest_act` | 232×349 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_se_death_0` | 있음 | `monsters/cursed_high_priest_act` | 251×253 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_se_death_1` | 있음 | `monsters/cursed_high_priest_act` | 297×130 · 칸 그대로(grid) · 선 4px → 굵게 +4 (화면 1.5→3px) |
+| monsters | `cursed_high_priest_ne_hit` | 있음 | `monsters/cursed_high_priest_act` | 223×256 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_windup` | 있음 | `monsters/cursed_high_priest_act` | 238×352 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_death_0` | 있음 | `monsters/cursed_high_priest_act` | 256×250 · 칸 그대로(grid) · 선 3px → 굵게 +4 (화면 1.1→2.6px) |
+| monsters | `cursed_high_priest_ne_death_1` | 있음 | `monsters/cursed_high_priest_act` | 309×133 · 칸 그대로(grid) · 선 5px → 굵게 +2 (화면 1.9→2.6px) |
+| icons | `(확인)` | 확인 | `icons/skills_a` | 1024×1024 · 격자 4×4 · 덩어리 16 · 칸별 [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/icons/skills_a.png` |
+| icons | `skill_alchemy` | 있음 | `icons/skills_a` | 192×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_arrow` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_axe` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_banner` | 있음 | `icons/skills_a` | 192×190 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_barrage` | 있음 | `icons/skills_a` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_bash` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_berserk` | 있음 | `icons/skills_a` | 192×192 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_blade` | 있음 | `icons/skills_a` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_blood` | 있음 | `icons/skills_a` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_bloodexp` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_bloodreap` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_boom` | 있음 | `icons/skills_a` | 192×190 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_brand` | 있음 | `icons/skills_a` | 190×192 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_chain` | 있음 | `icons/skills_a` | 191×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_charge` | 있음 | `icons/skills_a` | 192×190 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_charge2` | 있음 | `icons/skills_a` | 192×186 · 칸 그대로(grid) · 선 6px |
+| icons | `(확인)` | 확인 | `icons/skills_b` | 1024×1024 · 격자 4×4 · 덩어리 16 · 칸별 [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/icons/skills_b.png` |
+| icons | `skill_cleave` | 있음 | `icons/skills_b` | 192×191 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_counter` | 있음 | `icons/skills_b` | 190×192 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_cry` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_dart` | 있음 | `icons/skills_b` | 192×191 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_disengage` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_ember` | 있음 | `icons/skills_b` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_emberexp` | 있음 | `icons/skills_b` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_execute` | 있음 | `icons/skills_b` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_eye` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_familiar` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_fist` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_flamecleave` | 있음 | `icons/skills_b` | 192×187 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_flare` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_flow` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_frenzy` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_frost` | 있음 | `icons/skills_b` | 192×190 · 칸 그대로(grid) · 선 6px |
+| icons | `(확인)` | 확인 | `icons/skills_c` | 1024×1024 · 격자 4×4 · 덩어리 16 · 칸별 [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/icons/skills_c.png` |
+| icons | `skill_frostshot` | 있음 | `icons/skills_c` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_frostvolley` | 있음 | `icons/skills_c` | 189×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_groundslam` | 있음 | `icons/skills_c` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_haste` | 있음 | `icons/skills_c` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_hook` | 있음 | `icons/skills_c` | 191×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_icecrush` | 있음 | `icons/skills_c` | 192×192 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_incendiary` | 있음 | `icons/skills_c` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_iron` | 있음 | `icons/skills_c` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_ironwill` | 있음 | `icons/skills_c` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_leap` | 있음 | `icons/skills_c` | 191×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_mark` | 있음 | `icons/skills_c` | 192×191 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_medic` | 있음 | `icons/skills_c` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_quake` | 있음 | `icons/skills_c` | 192×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_rage` | 있음 | `icons/skills_c` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_rain` | 있음 | `icons/skills_c` | 192×192 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_reload` | 있음 | `icons/skills_c` | 192×188 · 칸 그대로(grid) · 선 7px |
+| icons | `(확인)` | 확인 | `icons/skills_d` | 1024×1024 · 격자 4×4 · 덩어리 16 · 칸별 [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1] · 빈 칸 0 · 이름 16 · 위치 `ArtSource/cartoon/icons/skills_d.png` |
+| icons | `skill_rend` | 있음 | `icons/skills_d` | 192×191 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_ricochet` | 있음 | `icons/skills_d` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_rush` | 있음 | `icons/skills_d` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_sandwhirl` | 있음 | `icons/skills_d` | 192×189 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_scarab` | 있음 | `icons/skills_d` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_sentry` | 있음 | `icons/skills_d` | 192×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_shield` | 있음 | `icons/skills_d` | 192×189 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_shock` | 있음 | `icons/skills_d` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_smash` | 있음 | `icons/skills_d` | 191×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_storm` | 있음 | `icons/skills_d` | 192×189 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_sun` | 있음 | `icons/skills_d` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_sunstrike` | 있음 | `icons/skills_d` | 192×190 · 칸 그대로(grid) · 선 6px |
+| icons | `skill_sweep` | 있음 | `icons/skills_d` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_taunt` | 있음 | `icons/skills_d` | 192×191 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_thrust` | 있음 | `icons/skills_d` | 192×189 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_tide` | 있음 | `icons/skills_d` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `(확인)` | 확인 | `icons/skills_e` | 1024×1024 · 격자 4×4 · 덩어리 9 · 칸별 [1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0] · 빈 칸 7 · 이름 9 · 위치 `ArtSource/cartoon/icons/skills_e.png` |
+| icons | `skill_tonic` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 8px |
+| icons | `skill_trap` | 있음 | `icons/skills_e` | 188×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_tremor` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_trigger` | 있음 | `icons/skills_e` | 192×190 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_venom` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_venomexp` | 있음 | `icons/skills_e` | 188×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_venomslash` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_venomspear` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 7px |
+| icons | `skill_whirl` | 있음 | `icons/skills_e` | 190×192 · 칸 그대로(grid) · 선 7px |
+| fx | `(확인)` | 확인 | `fx/trail` | 1024×512 · 격자 1×4 · 덩어리 6 · 칸별 [1 1 3 1] · 빈 칸 0 · 이름 4 · 위치 `ArtSource/cartoon/fx/trail.png` |
+| fx | `fx_trail_thin` | 있음 | `fx/trail` | 512×28 · 칸 그대로(grid) · 선 12px |
+| fx | `fx_trail_thick` | 있음 | `fx/trail` | 512×41 · 칸 그대로(grid) · 선 12px |
+| fx | `fx_trail_heavy` | 있음 | `fx/trail` | 512×54 · 칸 그대로(grid) · 선 12px |
+| fx | `fx_trail_thrust` | 있음 | `fx/trail` | 512×29 · 칸 그대로(grid) · 선 28px |
+| ui | `ui_dark_label_normal` | 있음 | `ui/dark_labels` | 256×79 · 칸 그대로(grid) · 선 2px |
+| ui | `ui_dark_label_magic` | 있음 | `ui/dark_labels` | 256×79 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_dark_label_rare` | 있음 | `ui/dark_labels` | 256×79 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_dark_label_unique` | 있음 | `ui/dark_labels` | 256×79 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_dark_label_tablet` | 있음 | `ui/dark_labels` | 256×79 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_dark_label_pile` | 있음 | `ui/dark_labels` | 256×82 · 칸 그대로(grid) · 선 2px |
+| ui | `ui_dark_panel_outer` | 있음 | `ui/dark_panels` | 512×512 · 칸 그대로(grid) · 선 15px |
+| ui | `ui_dark_tooltip_card` | 있음 | `ui/dark_panels` | 512×512 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_dark_button_normal` | 있음 | `ui/dark_buttons` | 256×81 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_dark_button_hover` | 있음 | `ui/dark_buttons` | 256×81 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_dark_button_pressed` | 있음 | `ui/dark_buttons` | 256×81 · 칸 그대로(grid) · 선 11px |
+| ui | `ui_dark_button_disabled` | 있음 | `ui/dark_buttons` | 256×81 · 칸 그대로(grid) · 선 7px |
+| ui | `ui_dark_frame_minimap` | 있음 | `ui/dark_frames` | 512×512 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_dark_frame_torn_wide` | 있음 | `ui/dark_frames` | 512×135 · 칸 그대로(grid) · 선 16px |
+| ui | `ui_dark_banner_boss` | 있음 | `ui/dark_frames` | 512×160 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_dark_banner_combo_small` | 있음 | `ui/dark_frames` | 512×163 · 칸 그대로(grid) · 선 27px |
+| ui | `ui_dark_card_head_new` | 있음 | `ui/dark_card_heads` | 160×160 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_dark_card_head_upgrade` | 있음 | `ui/dark_card_heads` | 256×157 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_dark_card_head_transform` | 있음 | `ui/dark_card_heads` | 256×159 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_label_normal` | 있음 | `ui/labels` | 256×79 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_label_magic` | 있음 | `ui/labels` | 256×79 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_label_rare` | 있음 | `ui/labels` | 256×79 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_label_unique` | 있음 | `ui/labels` | 256×79 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_label_tablet` | 있음 | `ui/labels` | 256×79 · 칸 그대로(grid) · 선 10px |
+| ui | `ui_label_pile` | 있음 | `ui/labels` | 256×82 · 칸 그대로(grid) · 선 3px |
+| ui | `ui_label_hover` | 있음 | `ui/labels` | 256×80 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_tooltip_card` | 있음 | `ui/tooltip` | 397×512 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_tooltip_ribbon` | 있음 | `ui/tooltip` | 512×93 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_tooltip_dividers` | 있음 | `ui/tooltip` | 512×191 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_tooltip_seal` | 있음 | `ui/tooltip` | 512×502 · 칸 그대로(grid) · 선 20px |
+| ui | `ui_panel_outer` | 있음 | `ui/panels` | 512×511 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_panel_inner` | 있음 | `ui/panels` | 512×512 · 칸 그대로(grid) · 선 2px |
+| ui | `ui_button_normal` | 있음 | `ui/buttons` | 256×78 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_button_hover` | 있음 | `ui/buttons` | 256×79 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_button_pressed` | 있음 | `ui/buttons` | 256×80 · 칸 그대로(grid) · 선 2px |
+| ui | `ui_button_disabled` | 있음 | `ui/buttons` | 256×78 · 칸 그대로(grid) |
+| ui | `ui_pickup_health` | 있음 | `ui/pickups` | 109×128 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_pickup_gold_s` | 있음 | `ui/pickups` | 128×85 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_pickup_gold_m` | 있음 | `ui/pickups` | 128×104 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_pickup_gold_l` | 있음 | `ui/pickups` | 128×100 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_slot_helmet` | 있음 | `ui/slots` | 128×95 · 칸 그대로(grid) |
+| ui | `ui_slot_machete` | 있음 | `ui/slots` | 125×128 · 칸 그대로(grid) |
+| ui | `ui_slot_jacket` | 있음 | `ui/slots` | 128×109 · 칸 그대로(grid) |
+| ui | `ui_slot_gloves` | 있음 | `ui/slots` | 128×106 · 칸 그대로(grid) |
+| ui | `ui_slot_belt` | 있음 | `ui/slots` | 128×70 · 칸 그대로(grid) |
+| ui | `ui_slot_boots` | 있음 | `ui/slots` | 128×106 · 칸 그대로(grid) |
+| ui | `ui_slot_ring` | 있음 | `ui/slots` | 106×128 · 칸 그대로(grid) |
+| ui | `ui_slot_amulet` | 있음 | `ui/slots` | 114×128 · 칸 그대로(grid) |
+| ui | `ui_slot_satchel` | 있음 | `ui/slots` | 128×117 · 칸 그대로(grid) |
+| ui | `ui_slot_rune` | 있음 | `ui/slots` | 97×128 · 칸 그대로(grid) |
+| ui | `ui_slot_flask` | 있음 | `ui/slots` | 96×128 · 칸 그대로(grid) |
+| ui | `ui_card_head_new` | 있음 | `ui/card_heads` | 256×154 · 칸 그대로(grid) · 선 9px |
+| ui | `ui_card_head_upgrade` | 있음 | `ui/card_heads` | 256×159 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_card_head_transform` | 있음 | `ui/card_heads` | 256×151 · 칸 그대로(grid) · 선 6px |
+| ui | `ui_orb_frame` | 있음 | `ui/orbs` | 256×256 · 칸 그대로(grid) · 선 7px |
+| ui | `ui_orb_fill_mask` | 있음 | `ui/orbs` | 256×256 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_orb_wave` | 있음 | `ui/orbs` | 256×256 · 칸 그대로(grid) · 선 7px |
+| ui | `ui_orb_glass_hatch` | 있음 | `ui/orbs` | 256×256 · 칸 그대로(grid) |
+| ui | `ui_frame_minimap` | 있음 | `ui/frames` | 512×507 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_frame_torn_wide` | 있음 | `ui/frames` | 512×215 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_frame_torn_tall` | 있음 | `ui/frames` | 357×512 · 칸 그대로(grid) · 선 4px |
+| ui | `ui_frame_tag` | 있음 | `ui/frames` | 512×216 · 칸 그대로(grid) · 선 5px |
+| ui | `ui_stamp_death` | 있음 | `ui/stamps` | 384×216 · 칸 그대로(grid) · 선 7px |
+| ui | `ui_stamp_record` | 있음 | `ui/stamps` | 254×256 · 칸 그대로(grid) · 선 8px |
+| ui | `ui_stamp_cleared` | 있음 | `ui/stamps` | 255×256 · 칸 그대로(grid) · 선 10px |
+| ui | `ui_banner_boss` | 있음 | `ui/stamps` | 384×210 · 칸 그대로(grid) · 선 7px |
+| ui | `ui_banner_combo_small` | 있음 | `ui/stamps` | 384×185 · 칸 그대로(grid) · 선 9px |
+| ui | `ui_stamp_new` | 있음 | `ui/stamps` | 273×256 · 칸 그대로(grid) · 선 10px |
+| weapons | `(쥐는 점)` | 있음 | `weaponAnchors.json` | grips 114개 기록 · 잠금 0개 그대로 |

@@ -1,0 +1,15 @@
+{
+  "key": "brk_small_sarcophagus",
+  "pivot": [
+    0.365,
+    0.9914
+  ],
+  "src": "props/props_b0",
+  "rect": [
+    385,
+    717,
+    255,
+    287
+  ],
+  "stroke": 4.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "ui_card_head_transform",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/card_heads",
+  "rect": [
+    527,
+    14,
+    226,
+    132
+  ],
+  "stroke": 6.0
+}

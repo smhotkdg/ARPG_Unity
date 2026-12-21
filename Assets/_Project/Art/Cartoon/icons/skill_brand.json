@@ -1,0 +1,15 @@
+{
+  "key": "skill_brand",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    12,
+    778,
+    234,
+    236
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "relic_shu_whirl_harpoon",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic2",
+  "rect": [
+    26,
+    214,
+    459,
+    83
+  ],
+  "stroke": 3.0
+}

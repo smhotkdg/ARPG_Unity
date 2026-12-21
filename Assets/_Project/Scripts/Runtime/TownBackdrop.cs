@@ -34,7 +34,8 @@ namespace Game.Runtime
             // 바닥: 타일 세트 바이옴 0 (없으면 코드 그림), 칸 (x,y) → 등각 칸 (−y, −x), 가장자리로 갈수록 흐리게
             var set = WorldConfig.I.Tiles != null ? WorldConfig.I.Tiles.Get(0) : null;
             TileBase[] tiles;
-            if (set != null && set.Floors.Count > 0 && set.Floors.TrueForAll(t => t != null)) tiles = set.Floors.ToArray();
+            if (ArtLib.IsCartoon && set != null && set.CartoonFloors.Count > 0 && set.CartoonFloors.TrueForAll(t => t != null)) tiles = set.CartoonFloors.ToArray();   // u0.20.0 카툰 = 종이 바닥 (월드와 같게)
+            else if (set != null && set.Floors.Count > 0 && set.Floors.TrueForAll(t => t != null)) tiles = set.Floors.ToArray();
             else { tiles = new TileBase[4]; for (int i = 0; i < 4; i++) { var t = ScriptableObject.CreateInstance<Tile>(); t.sprite = ArtLib.Code($"floor_b0_{i}"); t.colliderType = Tile.ColliderType.None; tiles[i] = t; } }
             var R = radius;
             for (int y = -R; y <= R; y++) for (int x = -R; x <= R; x++)
@@ -74,6 +75,27 @@ namespace Game.Runtime
             FxBlend.Apply(portal);
             portal.color = new Color(1, 1, 1, Mathf.Lerp(0.7f, 1, 0.5f + 0.5f * Mathf.Sin(t * Mathf.PI / 0.9f)));
         }
+
+        // ---- u0.20.0 걷는 베이스캠프 (TownWalk가 부른다) ----
+        /// <summary>광장 가운데(모닥불 둘레) 기준 칸 좌표 → 월드</summary>
+        public static Vector3 TileWorld(double tx, double ty) => At(tx, ty);
+        public Transform Root => transform;
+        /// <summary>걷는 캐릭터: 위치·그림·반전·그리는 순서</summary>
+        public void SetHero(Vector3 pos, Sprite sp, bool flip, int order, float scale)
+        {
+            if (!hero) return;
+            if (sp) hero.sprite = sp;
+            hero.flipX = flip; hero.transform.position = pos; hero.transform.localScale = Vector3.one * scale; hero.sortingOrder = order;
+            if (heroShadow) { heroShadow.transform.position = pos; heroShadow.sortingOrder = order - 2; }
+        }
+        /// <summary>출발 포탈을 발굴 갱 입구 자리로</summary>
+        public void SetPortal(Vector3 pos, int order) { if (!portal) return; portal.transform.position = pos; portal.sortingOrder = order; }
+        /// <summary>제자리 물건(모닥불·천막·항아리·석관)의 그리는 순서를 깊이로 — 걷는 캐릭터와 앞뒤가 맞게</summary>
+        public void DepthSort(System.Func<Vector3, int> orderOf)
+        {
+            foreach (var sr in new[] { flame, jar, sarcophagus }) if (sr) sr.sortingOrder = orderOf(sr.transform.position);
+        }
+        public void SetRadius(int r) { if (r == radius) return; radius = r; floor.ClearAllTiles(); floor.transform.position = Vector3.zero; Build(); }
 
         /// <summary>카메라를 배경 가운데(웹 centerOn(640, 360))에 둔다</summary>
         public static void CenterCamera(CameraRig rig)

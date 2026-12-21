@@ -1,0 +1,15 @@
+{
+  "key": "cursed_high_priest_se_windup",
+  "pivot": [
+    0.5602,
+    0.9941
+  ],
+  "src": "monsters/cursed_high_priest_act",
+  "rect": [
+    438,
+    76,
+    276,
+    417
+  ],
+  "stroke": 3.0
+}

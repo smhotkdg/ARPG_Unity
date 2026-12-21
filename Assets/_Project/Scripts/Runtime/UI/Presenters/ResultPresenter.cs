@@ -19,6 +19,8 @@ namespace Game.Runtime.UI
             var v = root.Show<DocScreenView>(ID); if (!v) return;
             var title = data.Outcome == "extract" ? (data.Via == "sealed" ? "탈출 성공 — 무너진 갱" : "탈출 성공") : "사망";
             v.SetTitle(title, data.Outcome == "death" ? "Death" : "Extract");
+            // u0.19.2 카툰 도장: 사망 > 신기록 > 탈출 (그림이 없으면 숨김)
+            v.SetStamp(ArtLib.IsCartoon ? ArtLib.CartoonSprite(data.Outcome == "death" ? "ui_stamp_death" : data.Records.Count > 0 ? "ui_stamp_record" : "ui_stamp_cleared") : null);
             var d = new Doc();
             var t = (long)JsMath.Round(data.TimeMs / 1000);
             if (data.Outcome == "extract") d.Kv("가져온 것 총 가치", $"<b><color=#e8d070><size=18>{JsFmt.Num(data.TotalValue)} 골드</size></color></b>");

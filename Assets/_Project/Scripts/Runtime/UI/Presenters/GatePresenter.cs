@@ -34,7 +34,7 @@ namespace Game.Runtime.UI
             Wire();
             onGo = go; onStay = stay; onOnlyRare = onlyRare; done = false; guard.Restart();
             var mode = info.Mode;
-            var title = mode == "extract" ? "탈출 밧줄 — 지상으로" : mode == "deeper" ? $"심연의 균열 — 지하 {JsFmt.Num(info.NextDepth)}층" : info.ZoneBoss ? "보스방 — 저주받은 대제사장" : $"▼ 지하 {JsFmt.Num(info.Depth)}층 다음 구역";
+            var title = mode == "extract" ? "탈출 밧줄 — 지상으로" : mode == "deeper" ? $"심연의 균열 — 지하 {JsFmt.Num(info.NextDepth)}층" : info.ZoneBoss ? "보스방 — 저주받은 대제사장" : $"지하 {JsFmt.Num(info.Depth)}층 다음 구역";   // ▼는 위 큰 아이콘이 이미 보여 준다
             var sub = mode == "extract" ? $"지하 {JsFmt.Num(info.Depth)}층의 저주받은 대제사장이 쓰러졌다. 지금 올라가면 가진 것을 전부 가져간다."
                 : mode == "deeper" ? "더 내려가면 보상이 커지지만, 죽으면 반입 장비까지 잃는다."
                 : $"{info.ZoneNextName ?? "다음 구역"}(으)로 내려간다 — <b>이 구역으로는 돌아올 수 없다</b>";

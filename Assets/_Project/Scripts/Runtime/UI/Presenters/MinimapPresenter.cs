@@ -39,9 +39,12 @@ namespace Game.Runtime.UI
             var bio = GameData.GetDepth(s.Run.Depth).Biome;
             Color Light(string h, float k) { var c = Coords.Css(h); return new Color(c.r + (1 - c.r) * k, c.g + (1 - c.g) * k, c.b + (1 - c.b) * k); }
             floorC = Light((string)bio["floor"][0], 0.35f); wallC = Coords.Css((string)bio["wall"]);
+            // u0.19.2 카툰: 지도도 종이 위 잉크 (바닥 = 옅은 회색, 벽 = 진한 회색). 갈색·주황 바이옴 색은 도트 모드만
+            if (ArtLib.IsCartoon) { floorC = InkStyle.C(InkStyle.Gray2); wallC = InkStyle.C(InkStyle.Gray1); }
             zoomIdx = System.Array.IndexOf(ZOOMS, (float)(double)cfg["defaultZoom"]); if (zoomIdx < 0) zoomIdx = ZOOMS.Length - 1;
             if (!v) return;
-            v.SetAccent(Coords.Css((string)bio["accent"]));
+            v.SetAccent(ArtLib.IsCartoon ? InkStyle.C(InkStyle.UiDark ? InkStyle.DarkTitle : InkStyle.Ink) : Coords.Css((string)bio["accent"]));
+            v.SetPaperFrame(ArtLib.IsCartoon ? ArtLib.UiSprite("ui_frame_minimap") : null, InkStyle.UiDark);
             v.SetTexture(known);
             v.Zoomed += d => { zoomIdx = Mathf.Clamp(zoomIdx + (d > 0 ? 1 : -1), 0, ZOOMS.Length - 1); Render(); };
             Apply(settings);

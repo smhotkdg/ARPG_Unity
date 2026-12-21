@@ -23,6 +23,7 @@ namespace Game.Runtime.UI
         [SerializeField, Optional] Image bannerRibbon;
         [SerializeField, Optional] Image bannerWreath;
         [SerializeField, Optional] Image bannerBolts;
+        [SerializeField, Optional] Image bannerTag;   // u0.19.2 이미 아는 조합 = 작은 번개 꼬리표 (ui_banner_combo_small), 처음 = 원래 리본
         [SerializeField] Color inkText = new Color(0.08f, 0.08f, 0.08f, 1);
         Color counterBase; bool baseSet; bool art;
 
@@ -51,12 +52,15 @@ namespace Game.Runtime.UI
             banner.localScale = new Vector3(scale, scale, 1);
         }
         /// <summary>그림 장식 켜기(카툰 스타일) · 처음 발견(wind_wreath) · 번개 조합(crossed_bolts)</summary>
+        /// <summary>작은 꼬리표 그림. null이면 원래 리본</summary>
+        public void SetTagArt(Sprite sp) { if (bannerTag) bannerTag.sprite = sp; }
         public void SetArt(bool on, bool first, bool lightning)
         {
             art = on;
+            var small = bannerTag && bannerTag.sprite && !first;
             void Show(Image i, bool v) { if (i && i.gameObject.activeSelf != v) i.gameObject.SetActive(v); }
-            Show(counterBadge, on); Show(counterStars, on); Show(bannerBurst, on); Show(bannerRibbon, on);
-            Show(bannerWreath, on && first); Show(bannerBolts, on && lightning);
+            Show(counterBadge, on); Show(counterStars, on); Show(bannerBurst, on && !small); Show(bannerRibbon, on && !small); Show(bannerTag, on && small);
+            Show(bannerWreath, on && first); Show(bannerBolts, on && lightning && !small);
         }
         public override void PreviewSample()
         {

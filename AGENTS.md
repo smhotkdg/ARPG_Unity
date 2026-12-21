@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-14 · 현재 버전 **u0.19.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-21 · 현재 버전 **u0.20.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -143,7 +143,8 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 모든 화면 작업은 `docs/art/style-guide.md`를 따른다. 코드 값은 `Runtime/InkStyle.cs`이고, 둘을 같이 고친다.
   - 색: 종이 `#F4F1EA` · 바깥 `#E4DFD4` · 잉크 `#1E1B18`. 강조색은 원소·머플러·위험에만 쓴다.
   - 층: 바깥 < 바닥 번짐 < 바닥 < 바닥 장식 < 발밑 원 < 벽·개체(깊이) < 내 이펙트 < 적 경고 < 월드 글자 < 화면 덮개.
-- 카메라 줌은 `FeelSettings.FreeZoom`이다. 기본 줌의 플레이어 키 9~10%는 `VisualRuleTests`가 확인한다.
+- 카메라 줌은 `FeelSettings.FreeZoom` × 휠 배율(`WheelZoomMin~Max`, 세이브 `Extra.wheelZoom`)이다. 기본 줌의 플레이어 키 6.5~7.5%(u0.19.2, 전에는 9~10%)는 `VisualRuleTests`가 확인한다.
+- UI는 다크 그런지(u0.19.2): 판넬·글자 색은 `InkStyle.Dark*`, 실행 중 색은 `InkStyle.ForUi`로 고른다(종이 색을 직접 쓰지 않는다). 9칸 그림 판넬·버튼은 `UiSkin`(그림 키 `ui_*` → 다크면 `ui_dark_*`).
 - 전후 비교는 플레이 중 `Tools/Capture/Visual Scenes - Before` → 코드 변경 → `- After`(고정 시드 190190)로 찍는다.
 
 ## 2-10. 이펙트 규율 (u0.19.1~)
@@ -294,3 +295,6 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.19.0 | 화면 스타일 규칙 한 곳(`style-guide.md` ↔ `InkStyle`), 맵 바깥 = 진한 종이, 벽 = 낮고 이웃 쪽 테 없는 잉크 블록 | 벽·바닥이 캐릭터보다 눈에 띄고 검은 바깥이 종이 느낌을 깼다 |
 | u0.19.0 | 카툰 카메라는 매 프레임 화면 칸 전체 + 좁은 화면은 세로를 늘림 | Pixel Perfect를 끈 뒤 잘린 rect가 남아 위아래 검은 띠가 생겼다 |
 | u0.19.1 | 큰 이펙트 예산 12 + 화면 35% 상한 + 대상당 숫자 3줄, 반응 이름은 월드에 띄우지 않음 | 연쇄가 커지면 덩어리·숫자가 캐릭터를 덮어 무엇이 일어나는지 읽히지 않았다 |
+| u0.19.2 | UI = 다크 그런지(어두운 돌·청동 테·양피지 글자·세리프 제목), 월드는 흑백 잉크 그대로. 프리팹 색은 `Tools/UI/Apply Dark Grunge Look`, 실행 중 색은 `InkStyle.ForUi`·`UiRarity`, 그림은 `ui_dark_*`(`ArtLib.UiKey`) — 없으면 코드 상자 | 사용자 결정: 몬스터·캐릭터 스타일은 좋고 UI는 어두운 ARPG 분위기로. 종이 UI 변환은 되돌릴 수 있게 남김(`Backups/ui-paper-u0.19.2`) |
+| u0.19.2 | Canvas Scaler = Expand(기준 1920×1080보다 작아지지 않음), 적 경고 영역 안의 플레이어만 경고 위 층(`InkStyle.PlayerOverWarn`) | Match 0.5는 좁은 화면(1.41:1)에서 캔버스 폭이 1710이 돼 패널이 잘렸다. 경고 빗금이 겹치면 플레이어가 사라졌다 |
+| u0.20.0 | 베이스캠프 = 걷는 마을(`Runtime/TownWalk`, 값·자리 `Data/town.json`, 그림 `npc_<id>`·`town_<id>` 없으면 회색 몸 그림) + 제목 화면(`title`, 처음 한 번) + 시설 창 왼쪽·창고 오른쪽. 설계 `docs/design/ux-polish-u0.20.md`, 그림 목록 `docs/reports/ui-audit-u0.19.2/resources-u0.20.md` | 시작 화면이 UI 덩어리였다. 장르 관례(걸어가서 말 걸기 · 출발은 장소 · 왼쪽 상대/오른쪽 나)로 게임처럼. 화면 전용이라 Sim·봇 영향 없음 |

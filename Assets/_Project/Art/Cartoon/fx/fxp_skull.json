@@ -1,0 +1,15 @@
+{
+  "key": "fxp_skull",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fx_parts",
+  "rect": [
+    820,
+    578,
+    150,
+    124
+  ],
+  "stroke": 7.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "skill_reload",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    778,
+    780,
+    237,
+    232
+  ],
+  "stroke": 7.0
+}

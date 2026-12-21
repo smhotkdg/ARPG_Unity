@@ -20,8 +20,11 @@ namespace Game.Runtime.UI
         [SerializeField, Optional] ButtonRowView footer;
         [SerializeField, Optional] UiStateSwitch state;
         [SerializeField, Optional] ScrollRect scroll;
+        [SerializeField, Optional] Image stamp;   // u0.19.2 결과 도장 (사망·탈출·신기록)
         public event Action CloseClicked, HelpClicked;
         void Awake() { if (closeButton) closeButton.Clicked += () => CloseClicked?.Invoke(); if (helpButton) helpButton.Clicked += () => HelpClicked?.Invoke(); }
+        /// <summary>도장 그림. null이면 숨긴다</summary>
+        public void SetStamp(Sprite sp) { if (!stamp) return; stamp.sprite = sp; stamp.gameObject.SetActive(sp != null); }
         public void SetTitle(string t, string st = null) { if (Has(title, "title")) UiText.Set(title, t); if (state && st != null) state.Set(st); }
         public void SetSubtitle(string s) { if (subtitle) { UiText.Show(subtitle, !string.IsNullOrEmpty(s)); UiText.Set(subtitle, s); } }
         public void SetBody(IReadOnlyList<Blk> doc, bool scrollTop = false) { if (Has(body, "body")) body.Set(doc); if (scrollTop && scroll) scroll.verticalNormalizedPosition = 1; }

@@ -73,6 +73,9 @@ namespace Game.Runtime.UI
         }
         public T Show<T>(string id) where T : ViewBase { var v = Get<T>(id); if (v) { v.gameObject.SetActive(true); v.transform.SetAsLastSibling(); } return v; }
         public void Hide(string id) { if (open.TryGetValue(id, out var v) && v) v.gameObject.SetActive(false); }
+        /// <summary>u0.19.2: 패널·모달 층에 켜진 화면이 있는가 (알림 층 배너가 그 위에 겹치지 않게). 할당 없음</summary>
+        public bool Covered => AnyActive(panelLayer) || AnyActive(modalLayer);
+        static bool AnyActive(RectTransform l) { if (!l) return false; for (int i = 0; i < l.childCount; i++) if (l.GetChild(i).gameObject.activeSelf) return true; return false; }
         public bool IsShown(string id) => open.TryGetValue(id, out var v) && v && v.gameObject.activeSelf;
         /// <summary>매번 새로 만드는 화면 (확인 창·감정 등). 닫을 때 Destroy</summary>
         public T Spawn<T>(string id) where T : ViewBase
@@ -137,7 +140,19 @@ namespace Game.Runtime.UI
         static readonly Regex SIZE = new Regex(@"<size=(\d+(?:\.\d+)?)>", RegexOptions.Compiled);
         public static string Fix(string s) => string.IsNullOrEmpty(s) || s.IndexOf("<size=", System.StringComparison.Ordinal) < 0 ? s ?? "" :
             SIZE.Replace(s, m => $"<size={(float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) * UiRoot.K).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)}>");
-        public static void Set(TMP_Text t, string s) { if (t == null) return; s = Fix(s); if (t.text != s) t.text = s; }
+        public static void Set(TMP_Text t, string s) { if (t == null) return; s = Fix(s); s = Paper(s); if (t.text != s) t.text = s; }
+        static readonly Regex COLOR = new Regex(@"<color=#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?>", RegexOptions.Compiled);
+        /// <summary>u0.19.2 종이 UI: 리치 텍스트 색(어두운 바탕용)을 종이 위에서 읽히는 색으로 (InkStyle.OnPaper). (UI는 그림 스타일과 상관없이 종이)</summary>
+        public static string Paper(string s)
+        {
+            if (string.IsNullOrEmpty(s) || s.IndexOf("<color=#", System.StringComparison.Ordinal) < 0) return s;
+            return COLOR.Replace(s, m =>
+            {
+                var rgb = System.Convert.ToUInt32(m.Groups[1].Value, 16);
+                var o = InkStyle.ForUi(Coords.Col(rgb, 1));
+                return "<color=#" + ColorUtility.ToHtmlStringRGB(o) + m.Groups[2].Value + ">";
+            });
+        }
         public static void Show(GameObject go, bool on) { if (go != null && go.activeSelf != on) go.SetActive(on); }
         public static void Show(Component c, bool on) { if (c != null) Show(c.gameObject, on); }
     }

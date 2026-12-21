@@ -1,0 +1,15 @@
+{
+  "key": "skill_rage",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    265,
+    780,
+    236,
+    233
+  ],
+  "stroke": 7.0
+}

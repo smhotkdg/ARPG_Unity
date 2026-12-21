@@ -1,0 +1,15 @@
+{
+  "key": "mummy_laborer_se_hit",
+  "pivot": [
+    0.6575,
+    0.9921
+  ],
+  "src": "monsters/mummy_laborer_act",
+  "rect": [
+    45,
+    179,
+    294,
+    313
+  ],
+  "stroke": 5.0
+}

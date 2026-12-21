@@ -86,8 +86,10 @@ namespace Game.Core.Tests
         {
             var c = new CascadeCounter();
             Assert.IsFalse(c.Look().show);
-            Assert.IsTrue(c.Hop(1, 0)); var (show, a, _) = c.Look(); Assert.IsTrue(show); Assert.AreEqual(1, a, 1e-9);
+            Assert.IsTrue(c.Hop(1, 0)); Assert.IsFalse(c.Look().show, "깊이 1(첫 타격)은 숨긴다");
             c.Tick(0.1); Assert.IsFalse(c.Hop(2, 0), "같은 단계는 튀지 않음");
+            var (show, a, _) = c.Look(); Assert.IsTrue(show, "깊이 2부터 보인다"); Assert.AreEqual(1, a, 1e-9);
+            c.Tick(0.05); Assert.Greater(c.Look().scale, 1.0, "처음 보일 때 튄다");
             c.Tick(0.1); Assert.IsTrue(c.Hop(3, 1), "단계가 오르면 튄다");
             Assert.AreEqual(3, c.Depth);
             c.Tick(0.05); Assert.Greater(c.Look().scale, 1.0);
@@ -137,6 +139,22 @@ namespace Game.Core.Tests
         {
             var snd = (Newtonsoft.Json.Linq.JObject)Db.Raw("sfx")["sounds"];
             foreach (var k in new[] { "zap_hop", "chain_bind", "spread", "overload", "combo_found" }) Assert.IsNotNull(snd[k], k);
+        }
+
+        [Test] public void 경고_영역_안에_선_플레이어를_찾는다()
+        {
+            // u0.19.2 C5: 원·줄 경고 영역, 시간이 지나면 빠지고 key로 지운다
+            var z = new WarnZones();
+            z.Circle(5, 5, 2, 1.0);
+            Assert.IsTrue(z.Contains(6, 5, 0)); Assert.IsFalse(z.Contains(7.5, 5, 0)); Assert.IsTrue(z.Contains(7.2, 5, 0.3), "몸 반폭만큼 넓혀 본다");
+            z.Line(7, 0, 0, 10, 0, 1, double.PositiveInfinity);
+            Assert.IsTrue(z.Contains(9, 0.4, 0)); Assert.IsFalse(z.Contains(9, 0.8, 0)); Assert.IsFalse(z.Contains(11, 0, 0), "줄 끝 밖");
+            z.Line(7, 0, 3, 10, 3, 1, double.PositiveInfinity);
+            Assert.IsFalse(z.Contains(9, 0.4, 0), "같은 key는 바꾼다"); Assert.AreEqual(2, z.Count);
+            z.Tick(1.0); Assert.IsFalse(z.Contains(6, 5, 0), "시간이 지난 원은 빠진다");
+            z.Clear(7); Assert.AreEqual(0, z.Count);
+            Assert.That(InkStyle.PlayerOverWarn, Is.GreaterThan(InkStyle.EnemyWarn + 2), "경고 테두리(+2) 위");
+            Assert.That(InkStyle.PlayerOverWarn + 4, Is.LessThan(InkStyle.WorldText), "손 궤적(+4)까지 월드 글자 아래");
         }
     }
 }

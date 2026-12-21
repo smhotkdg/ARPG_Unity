@@ -1,0 +1,15 @@
+{
+  "key": "blast_scarab_se_0",
+  "pivot": [
+    0.4091,
+    0.9938
+  ],
+  "src": "monsters/blast_scarab",
+  "rect": [
+    86,
+    95,
+    340,
+    397
+  ],
+  "stroke": 5.0
+}

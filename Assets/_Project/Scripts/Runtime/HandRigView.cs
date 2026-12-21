@@ -78,7 +78,7 @@ namespace Game.Runtime
             glowImg.enabled = false; weaponImg.enabled = false; offImg.enabled = false;
             v.Extras.AddRange(new[] { weaponImg, offImg, offHand, mainHand });
             trailParts = WorldConfig.I.Prefabs.Spawn("Fx_WeaponTrail", fxParent, "trail").GetComponent<TrailParts>();
-            trailA = trailParts.Outer; trailB = trailParts.Core; trailA.positionCount = 0; trailB.positionCount = 0;
+            trailA = trailParts.Outer; trailB = trailParts.Core; trailA.positionCount = 0; trailB.positionCount = 0; trailMat0 = trailA.sharedMaterial; trailTex0 = trailA.textureMode;
             cur = HandAnims.RestPose("none", null);
             overlay = new CartoonOverlay(v, parts.Face, parts.FaceMask, parts.Scarf);
             if (parts.Face) v.Extras.Add(parts.Face);
@@ -557,6 +557,7 @@ namespace Game.Runtime
         }
 
         static JObject TRAIL = (JObject)Db.Raw("fx")["weaponTrail"];
+        Material trailMat0, inkTrailMat; LineTextureMode trailTex0;
         void DrawTrail()
         {
             var sec = Rd("trailSec"); var now = clock;
@@ -565,6 +566,10 @@ namespace Game.Runtime
             var cfg = WeaponId != null ? TRAIL?[WeaponId] : null;
             var col = cfg != null ? Coords.Css((string)cfg["color"]) : F.TrailDefaultColor; var width = cfg != null ? (double)cfg["width"] : F.TrailDefaultWidth;
             var order = v.Parts.Group.sortingOrder + 4;
+            // u0.19.2 잉크 모드: 붓 획 그림(fx_trail_*)을 띠에 입힌다. 새 끝(무기 끝)이 굵고 오래된 끝이 가늘다
+            var inkSp = FxSheets.On ? FxSheets.Get(InkRules.TrailKey(WeaponId, width) ?? "") : null;
+            if (inkSp != null) { InkTrail(inkSp, width, sec, now, order); trailB.positionCount = 0; return; }
+            if (trailA.sharedMaterial == inkTrailMat && inkTrailMat != null) { trailA.sharedMaterial = trailMat0; trailA.textureMode = trailTex0; }
             void Fill(LineRenderer l, double wMul, Color c, float aMul)
             {
                 l.sortingOrder = order;
@@ -581,6 +586,28 @@ namespace Game.Runtime
                 var gr = new Gradient(); gr.SetKeys(new[] { new GradientColorKey(c, 0), new GradientColorKey(c, 1) }, keys.ToArray()); l.colorGradient = gr;
             }
             Fill(trailA, F.TrailOuterWidth, col, F.TrailOuterAlpha); Fill(trailB, F.TrailCoreWidth, Color.white, F.TrailCoreAlpha);
+        }
+
+        void InkTrail(Sprite sp, double width, double sec, double now, int order)
+        {
+            if (inkTrailMat == null) inkTrailMat = new Material(Shader.Find("Sprites/Default")) { name = "InkTrail" };
+            inkTrailMat.mainTexture = sp.texture;
+            var l = trailA; if (l.sharedMaterial != inkTrailMat) l.sharedMaterial = inkTrailMat;
+            l.textureMode = LineTextureMode.Stretch; l.sortingOrder = order;
+            int n = trail.Count; l.positionCount = n;
+            var wc = new AnimationCurve(); var keys = new List<GradientAlphaKey>(8);
+            double mul = InkRules.TrailWidthMul, minK = InkRules.TrailMinK;
+            for (int i = 0; i < n; i++)
+            {
+                var src = trail[n - 1 - i];   // 0 = 무기 끝(최신) = 그림 왼쪽(굵은 시작)
+                l.SetPosition(i, src.p);
+                var k = 1 - (now - src.t) / sec; var u = i / (float)(n - 1);
+                wc.AddKey(u, Coords.U(Math.Max(1, width * mul * (minK + (1 - minK) * k))));
+            }
+            for (int i = 0; i < 8; i++) { var u = i / 7f; var idx = Mathf.Clamp(Mathf.RoundToInt(u * (n - 1)), 0, n - 1); var k = 1 - (now - trail[n - 1 - idx].t) / sec; keys.Add(new GradientAlphaKey((float)k, u)); }
+            l.widthCurve = wc; l.widthMultiplier = 1;
+            var ink = Coords.Col(InkStyle.Ink);
+            var gr = new Gradient(); gr.SetKeys(new[] { new GradientColorKey(ink, 0), new GradientColorKey(ink, 1) }, keys.ToArray()); l.colorGradient = gr;
         }
 
         // ---------------- 조회 ----------------

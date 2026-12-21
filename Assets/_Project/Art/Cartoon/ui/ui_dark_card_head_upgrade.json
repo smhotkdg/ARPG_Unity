@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_card_head_upgrade",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_card_heads",
+  "rect": [
+    283,
+    13,
+    202,
+    122
+  ],
+  "stroke": 4.0
+}

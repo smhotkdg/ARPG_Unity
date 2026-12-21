@@ -1,0 +1,15 @@
+{
+  "key": "sand_jackal_se_0",
+  "pivot": [
+    0.4456,
+    0.9934
+  ],
+  "src": "monsters/sand_jackal",
+  "rect": [
+    64,
+    116,
+    384,
+    376
+  ],
+  "stroke": 4.0
+}

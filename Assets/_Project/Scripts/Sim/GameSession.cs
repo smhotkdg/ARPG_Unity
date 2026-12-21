@@ -569,7 +569,8 @@ namespace Game.Sim
         public event Action<double, List<Choice>> LevelUpRequested;
         void MaybeShowLevelUp()
         {
-            if (Modal || PendingLevelUps <= 0 || World.Player.Dead || Leaving) return;
+            // u0.19.2 출구 확인창(Gate)이 떠 있으면 레벨업 창은 그 뒤로 미룬다 — 두 창이 겹쳐 떴다 (플레이 점검 A4)
+            if (Modal || Gate || PendingLevelUps <= 0 || World.Player.Dead || Leaving) return;
             PendingLevelUps--;
             var level = Run.Level - PendingLevelUps;
             var choices = Progression.RollChoices(rng, Run.BuildState());

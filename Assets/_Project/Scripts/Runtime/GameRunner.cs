@@ -58,6 +58,7 @@ namespace Game.Runtime
             if (CameraRig == null) CameraRig = (Camera.main != null ? Camera.main : new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>()).gameObject.GetComponent<CameraRig>() ?? Camera.main.gameObject.AddComponent<CameraRig>();
             CameraRig.Setup();
             CameraRig.SetZoom(ViewZoom);
+            CameraRig.SetWheel(Profile.Settings.Extra.TryGetValue("wheelZoom", out var wz) ? (float)(double)wz : 1);
             Audio = new AudioBank(transform);
             Input.Build(Profile.Settings);
             Input.Pressed += OnPressed; Input.Released += OnReleased;
@@ -91,9 +92,20 @@ namespace Game.Runtime
             Status = "베이스캠프";
             if (townBackdrop == null) townBackdrop = TownBackdrop.Create(transform);
             TownBackdrop.CenterCamera(CameraRig);
-            Ui?.ShowTown(openBulk);
+            // u0.20.0 걷는 베이스캠프 (카툰만 — 도트는 옛 캠프 화면)
+            town?.Destroy(); town = ArtLib.IsCartoon && WalkTown ? new TownWalk(this, townBackdrop) : null;
+            Ui?.ShowTown(openBulk, town != null);
+            if (town == null) return;
+            System.Action enter = () => { if (town == null) return; town.Enabled = true; Ui?.Notify.Banner("베이스캠프", "원정대의 마지막 야영지 — 북쪽 발굴 갱으로 내려간다", 2400, null, "ui_frame_torn_wide"); };
+            // u0.20.0 제목 화면: 게임을 켰을 때 한 번 (자동 확인·튜토리얼 끔에서는 건너뛴다)
+            if (!titleShown && Ui != null && !SmokeTest.Requested && !UI.TutorialsPresenter.Disabled) { titleShown = true; town.Enabled = false; Ui.ShowTitle(enter); }
+            else enter();
         }
-        TownBackdrop townBackdrop;
+        [ResetOnPlay] static bool titleShown;
+        TownBackdrop townBackdrop; TownWalk town;
+        /// <summary>u0.20.0 베이스캠프를 걷는 마을로 (끄면 u0.19.2 캠프 장면 UI)</summary>
+        [KeepOnPlay("설정 스위치 (테스트가 끈다)")] public static bool WalkTown = true;
+        public TownWalk Town => town;
 
         /// <summary>베이스캠프의 출발 버튼 (web TownScene.depart)</summary>
         public void Depart()
@@ -131,6 +143,8 @@ namespace Game.Runtime
             var run = Departure.Depart(Profile, out var autoKit);
             if (run == null) { Status = "출발할 수 없습니다 (임시 보관함)"; return; }
             if (autoKit) Ui?.Notify.Toast("반입 장비가 없어 기본 보급을 장착했습니다");
+            town?.Destroy(); town = null;
+            if (Ui?.Title != null) { Ui.Title.Destroy(); Ui.Title = null; }   // u0.20.0 제목 화면이 떠 있는 채로 원정이 시작되면(테스트·디버그) 걷어낸다
             if (townBackdrop != null) { Destroy(townBackdrop.gameObject); townBackdrop = null; }
             if (weaponBase != null) Departure.EquipWeapon(run, weaponBase);
             Run = run; LastResult = null;
@@ -149,7 +163,7 @@ namespace Game.Runtime
             s.Picked += _ => Rig?.FaceEvent("pickup");
             s.World.PlayerDamaged += _ => Rig?.FaceEvent("hit");
             s.LevelUpRequested += (lvl, ch) => { Rig?.FaceEvent("levelUp"); PendingLevel = lvl; PendingChoices = ch; Ui?.ShowLevelUp(lvl, ch); };
-            s.Banner += (t, sub, ms, c) => { Status = $"{t} {sub}"; Ui?.Notify.Banner(t, sub, ms, c); };
+            s.Banner += (t, sub, ms, c) => { Status = $"{t} {sub}"; Ui?.Notify.Banner(t, sub, ms, c, s.IsBossMap ? "ui_banner_boss" : "ui_frame_torn_wide"); };   // u0.19.2 보스 층 배너 = 리본, 나머지 = 찢은 종이
             s.Toast += (t, ms) => { Status = t; Ui?.Notify.Toast(t, ms); };
             s.EquipmentChanged += SyncEquipment;
             s.GateRequested += kind => { if (Ui != null) Ui.ShowGate(kind); else if (kind == "zone") s.GotoNextMap(); else if (kind == "deeper") s.GoDeeper(); else s.FinishRun("extract", "boss"); };
@@ -205,7 +219,10 @@ namespace Game.Runtime
         Action ResolveClick(double wx, double wy, bool hidden)
         {
             var s = Session;
-            if (hidden) { var h = Entities.ItemAtScreen(wx, wy, "sprite"); return h != null ? () => s.WalkPickup(h) : (Action)null; }
+            // u0.20.0 전투 중: 몬스터가 커서 아래(자석 포함)에 있으면 아이템보다 몬스터가 먼저. 줍기는 아이템 그림을 정확히(pickPx) 눌렀을 때만
+            var combat = Entities.CombatView && !Entities.ShowAllLabels;
+            if (combat && s.Ctrl.Hovered != null) return null;
+            if (hidden) { var h = Entities.ItemAtScreen(wx, wy, "sprite", combat ? EntityViews.CombatClick("pickPx", 14) : 0); return h != null ? () => s.WalkPickup(h) : (Action)null; }
             var gi = Entities.ItemAtScreen(wx, wy, "label");
             if (gi != null) return () => { dragPicked.Clear(); dragPicked.Add(gi.Id); s.WalkPickup(gi); };
             // 접힌 더미 라벨: 걸어가서 주변 패널을 연다
@@ -239,6 +256,14 @@ namespace Game.Runtime
             }
             else if (!c.PointerDown) dragPicked.Clear();
         }
+        /// <summary>u0.19.2 마우스 휠 = 카메라 줌 (UI 위·창이 떠 있을 때는 무시). 배율은 세이브 Extra.wheelZoom</summary>
+        void WheelZoom()
+        {
+            var m = Mouse.current; if (m == null || PointerOverUi || (Session != null && (Session.Modal || Session.Gate)) || (Session == null && town == null)) return;   // u0.20.0 걷는 마을에서도
+            var dy = m.scroll.ReadValue().y; if (dy == 0) return;
+            var f = Tune.Feel; var w = CameraRig.SetWheel(CameraRig.Wheel + (dy > 0 ? f.WheelZoomStep : -f.WheelZoomStep));
+            Profile.Settings.Extra["wheelZoom"] = Math.Round(w, 2); Persist();
+        }
         /// <summary>web updateCursor: 라벨(손) → 상호작용(문) → 몬스터(검) → 숨은 아이템(손) → 기본</summary>
         void UpdateCursor()
         {
@@ -246,10 +271,12 @@ namespace Game.Runtime
             var k = "default";
             if (!Session.Modal && !Session.Paused && !PointerOverUi)
             {
-                if (Entities.ItemAtScreen(wx, wy, "label") != null || Entities.PileAtScreen(wx, wy) != null) k = "item";
+                var combat = Entities.CombatView && !Entities.ShowAllLabels;
+                if (combat && c.Hovered != null) k = "attack";   // u0.20.0 전투 중에는 몬스터가 먼저 (ResolveClick과 같은 순서)
+                else if (Entities.ItemAtScreen(wx, wy, "label") != null || Entities.PileAtScreen(wx, wy) != null) k = "item";
                 else if (InteractAt(wx, wy) != null || Session.Dig?.SiteUnder(c.PointerTile) != null) k = "interact";
                 else if (c.Hovered != null) k = "attack";
-                else if (Entities.ItemAtScreen(wx, wy, "sprite") != null) k = "item";
+                else if (Entities.ItemAtScreen(wx, wy, "sprite", combat ? EntityViews.CombatClick("pickPx", 14) : 0) != null) k = "item";
             }
             CursorArt.Set(Tune.Feel.CursorReact ? k : "default");
         }
@@ -302,13 +329,35 @@ namespace Game.Runtime
             if (Mouse.current != null) c.PointerWorld = CameraRig.ScreenToWorldPx(Mouse.current.position.ReadValue());
             c.PointerTile = Iso.ScreenToTile(c.PointerWorld.X, c.PointerWorld.Y);
             c.Hovered = Session.World.MonsterAtScreen(c.PointerWorld.X, c.PointerWorld.Y);
+            // u0.20.0 전투 중 자석: 커서가 몬스터 그림을 살짝 벗어나도 magnetPx 안이면 그 몬스터를 노린다
+            if (c.Hovered == null && Entities != null && Entities.CombatView) c.Hovered = MonsterNear(c.PointerWorld.X, c.PointerWorld.Y, EntityViews.CombatClick("magnetPx", 28));
+        }
+        Game.Sim.Monster MonsterNear(double sx, double sy, double px)
+        {
+            Game.Sim.Monster best = null; var bd = px * px;
+            foreach (var m in Session.World.Monsters)
+            {
+                if (m.Dead || m.Breakable != null) continue;
+                var p = Iso.TileToScreen(m.X, m.Y); double dx = p.X - sx, dy = p.Y - m.View.Height * 0.5 - sy;
+                // 몸 가운데까지 거리에서 몸 반지름만큼 빼고 잰다
+                var r = Math.Max(16, m.Radius * 50); var d = Math.Max(0, Math.Sqrt(dx * dx + dy * dy) - r); d *= d;
+                if (d < bd) { bd = d; best = m; }
+            }
+            return best;
         }
         int SkillIndex(string action) => action.StartsWith("skill") ? int.Parse(action.Substring(5)) - 1 : -1;
         void OnPressed(string action, string key)
         {
             if (Ui != null && Ui.CapturingKey) return;
             if (action == "codex" && (Session == null || (!Session.Modal && !Session.Gate))) { Ui?.Codex.Toggle(); return; }
-            if (Session == null) return;
+            if (Session == null)
+            {
+                // u0.20.0 걷는 베이스캠프: E = 가까운 시설과 대화, I = 창고·장비
+                if (town == null || DebugHud.Typing) return;
+                if (action == "interact") town.Interact();
+                else if (action == "inventory" || action == "nearby") Ui?.Town?.ToggleStash();
+                return;
+            }
             if (action == "skillInfo") { if (!Session.Modal && !Session.Gate && LastResult == null) Ui?.SkillInfo?.Toggle(); return; }
             if (action == "map") { Ui?.Minimap?.ToggleBig(); return; }
             if (action == "inventory" || action == "nearby") { if (!Session.Modal && !Session.Gate && LastResult == null) Ui?.Inventory?.Toggle(); return; }
@@ -361,13 +410,18 @@ namespace Game.Runtime
             }
             Platform.PlatformServices.Current.Tick();
             World.HitstopScale = Tune.Feel.HitstopScale;   // u0.12.0 FeelSettings (플레이 중 바로 반영)
-            if (Session == null) { CursorArt.Set("default"); Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return; }
+            if (Session == null)
+            {
+                if (town != null) { town.Update(Time.deltaTime); WheelZoom(); } else CursorArt.Set("default");
+                Audio.Update(Time.deltaTime, Profile.Settings); Ui?.Update(); return;
+            }
             var dtReal = Session.Paused ? 0 : Time.deltaTime * TimeScale;
             if (LastResult == null)
             {
                 using (PM_Input.Auto()) PollInput();
                 using (PM_Sim.Auto()) Session.Update(dtReal);
                 if (Session != null && Entities != null) using (PM_Cursor.Auto()) { UpdateDragPickup(); UpdateCursor(); }
+                WheelZoom();
             }
             var w = Session.World;
             using (PM_Player.Auto()) SyncPlayer(dtReal);
@@ -429,6 +483,8 @@ namespace Game.Runtime
             else PlayerView.SetFacing(p.View.FacingSx);
             PlayerView.Lift = Session.Ctrl.Lift;
             PlayerView.SetPosition(p.X, p.Y, nowMs, PlayerDepthBias(w, p));
+            // u0.19.2 경고(빨간 빗금) 안에 서 있으면 플레이어를 경고 위에 — 겹치면 캐릭터가 사라졌다. 몬스터는 그대로 아래
+            if (Fx != null && Fx.InWarning(p.X, p.Y, WarnPad)) PlayerView.Parts.Group.sortingOrder = InkStyle.PlayerOverWarn;
             PlayerView.SetAlpha(p.View.Alpha);
             PlayerMark(p);
             if (Rig != null) PlayerView.Tick(dt, Rig.BodySx, Rig.BodySy, Rig.BodyAngle); else PlayerView.Tick(dt);
@@ -436,6 +492,8 @@ namespace Game.Runtime
 
         // ---------------- u0.19.0 플레이어 강조 ----------------
         /// <summary>몬스터와 겹치면(0.9칸 안, 앞쪽에 있는 몬스터) 플레이어를 그 위에 그린다. 할당 없음</summary>
+        /// <summary>경고 안인지 볼 때 몸 반폭만큼 넓힌다 (타일)</summary>
+        const double WarnPad = 0.3;
         public static double PlayerDepthBias(World w, Player p)
         {
             double bias = 1, mine = Iso.DepthOf(p.X, p.Y, 1);

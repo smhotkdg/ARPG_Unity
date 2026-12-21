@@ -55,7 +55,7 @@ namespace Game.Runtime.UI
             foreach (var p in texts.Values) p.ReleaseAll();
             foreach (var p in grids.Values) p.ReleaseAll();
             kv?.ReleaseAll(); rows?.ReleaseAll(); cards?.ReleaseAll(); opts?.ReleaseAll(); bars?.ReleaseAll(); cells?.ReleaseAll(); tables?.ReleaseAll(); cols?.ReleaseAll(); tabs?.ReleaseAll(); btns?.ReleaseAll(); column?.ReleaseAll();
-            textData.Clear();
+            textData.Clear(); made.Clear();
         }
         public void Set(IReadOnlyList<Blk> blocks)
         {
@@ -63,10 +63,14 @@ namespace Game.Runtime.UI
             if (blocks == null) return;
             foreach (var b in blocks) Add(b);
         }
+        readonly List<(string style, RectTransform rt)> made = new List<(string, RectTransform)>();
+        /// <summary>u0.19.2 마지막 Set으로 만든 글줄 (모양 이름, 위치) — 툴팁 머리띠·구분선 자리 찾기</summary>
+        public IReadOnlyList<(string style, RectTransform rt)> Made => made;
         void Add(Blk b)
         {
             var c = Make(b);
             if (!c) return;
+            made.Add((b.Style, (RectTransform)c.transform));
             var tt = c.GetComponent<TutorialTarget>();
             if (tt) tt.Key = b.Target;
         }

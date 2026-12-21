@@ -1,0 +1,15 @@
+{
+  "key": "cursed_high_priest_se_0",
+  "pivot": [
+    0.4408,
+    0.9948
+  ],
+  "src": "monsters/cursed_high_priest",
+  "rect": [
+    74,
+    19,
+    364,
+    473
+  ],
+  "stroke": 3.0
+}

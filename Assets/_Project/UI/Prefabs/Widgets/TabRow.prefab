@@ -32,7 +32,7 @@ RectTransform:
   m_Children:
   - {fileID: 7104754140600071333}
   - {fileID: 6067127234475634006}
-  - {fileID: 8395914224897415548}
+  - {fileID: 1972713243963616484}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -80,7 +80,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.ButtonRowView
   buttonTemplate: {fileID: 2442455737791949708}
   primaryTemplate: {fileID: 1679478315347571327}
-  dangerTemplate: {fileID: 4033034158559135317}
+  dangerTemplate: {fileID: 6348963371704857549}
 --- !u!1001 &2123630592099910092
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -464,7 +464,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc153041ffce09c48b2854f16442c1bb, type: 3}
---- !u!114 &4033034158559135317 stripped
+--- !u!224 &1972713243963616484 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6232766189198405197, guid: fc153041ffce09c48b2854f16442c1bb, type: 3}
+  m_PrefabInstance: {fileID: 5557239551737758377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6348963371704857549 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1514136782319104356, guid: fc153041ffce09c48b2854f16442c1bb, type: 3}
   m_PrefabInstance: {fileID: 5557239551737758377}
@@ -475,8 +480,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ef4df75a9a3abc4c95bf1f95247c044, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.UI.ButtonView
---- !u!224 &8395914224897415548 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6232766189198405197, guid: fc153041ffce09c48b2854f16442c1bb, type: 3}
-  m_PrefabInstance: {fileID: 5557239551737758377}
-  m_PrefabAsset: {fileID: 0}

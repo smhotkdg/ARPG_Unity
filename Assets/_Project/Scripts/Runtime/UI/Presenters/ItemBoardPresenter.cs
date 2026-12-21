@@ -78,7 +78,7 @@ namespace Game.Runtime.UI
                     if (!sv) continue;
                     var slot = sv.Slot; var it = eq.Get(slot);
                     if (it == null && slot == "shield" && Weapons.IsTwoHanded(eq.Get("weapon"))) { sv.SetEmpty("양손 무기", true); continue; }
-                    if (it == null) { sv.SetEmpty(Slots.SLOT_NAMES.Get(slot), false); continue; }
+                    if (it == null) { sv.SetEmpty(Slots.SLOT_NAMES.Get(slot), false, ItemArt.SlotGhost(slot)); continue; }
                     var d = Data(it);
                     var cell = sv.SetItem(d); if (!cell) continue;
                     Bind(cell, it, d, "equip", null, slot);

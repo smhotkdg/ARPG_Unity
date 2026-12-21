@@ -1,0 +1,15 @@
+{
+  "key": "fxp_smoke",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fx_parts",
+  "rect": [
+    547,
+    37,
+    186,
+    182
+  ],
+  "stroke": 6.0
+}

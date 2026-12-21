@@ -13,7 +13,8 @@ namespace Game.Runtime
         [Tooltip("커서 쪽 앞당기기 최대 (웹 px)")] public Vector2 LookAhead = new Vector2(90, 55);
         [Tooltip("앞당기기 속도 (초당)")] public float LookAheadSpeed = 5;
         [Tooltip("화면 크기 단계 (Pixel Perfect 기준 해상도): 0 = 보통, 1 = 크게")] public Vector2Int[] ZoomLevels = { new Vector2Int(960, 540), new Vector2Int(640, 360) };
-        [Tooltip("u0.14.0 자유 배율 (Pixel Perfect 끔 — 카툰): 단계별 확대 배율. 1 = 세로 540 웹 px가 화면에 들어온다. u0.19.0 기본(0번) = 플레이어 키가 화면 높이의 9~10% (VisualRuleTests)")] public float[] FreeZoom = { 0.955f, 1.4f };
+        [Tooltip("u0.14.0 자유 배율 (Pixel Perfect 끔 — 카툰): 단계별 확대 배율. 1 = 세로 540 웹 px가 화면에 들어온다. u0.19.0 기본(0번) = 플레이어 키가 화면 높이의 9~10% (VisualRuleTests)")] public float[] FreeZoom = { 0.72f, 1.06f };   // u0.19.2 플레이 점검: 너무 가까웠다 → 0.955에서 0.72 (플레이어 키 약 7%)
+        [Tooltip("u0.19.2 휠 줌: 단계 배율에 곱하는 값의 범위와 한 칸 크기 (1 = 단계 그대로). 작을수록 멀리")] public float WheelZoomMin = 0.7f, WheelZoomMax = 1.6f, WheelZoomStep = 0.1f;
         [Tooltip("자유 배율이 바뀔 때 부드럽게 따라가는 속도 (초당)")] public float FreeZoomLerp = 8;
 
         [Header("흔들림")]
@@ -52,5 +53,8 @@ namespace Game.Runtime
         [Tooltip("공격 직전 늘어나기 (세로 배율 +)")] public float MonsterWindupStretch = 0.14f;
         [Tooltip("사망: 작아지며 사라지는 시간 (초)")] public float MonsterPoofSec = 0.28f;
         [Tooltip("이동 프레임 바꾸는 간격 (초)")] public float MonsterStepSec = 0.16f;
+        [Tooltip("u0.19.2 맞았을 때 피격 그림(<id>_<dir>_hit)을 보이는 시간 (초)")] public float MonsterHitFrameSec = 0.16f;
+        [Tooltip("u0.19.2 사망 그림: 쓰러지는 그림(death_0) 시간 (초)")] public float MonsterDeathFrameSec = 0.14f;
+        [Tooltip("u0.19.2 사망 그림: 누운 그림(death_1)까지 합친 전체 시간 (초, 끝 40%에서 흐려진다)")] public float MonsterDeathSec = 0.9f;
     }
 }

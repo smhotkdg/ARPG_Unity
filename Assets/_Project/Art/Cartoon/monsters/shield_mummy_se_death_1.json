@@ -1,0 +1,15 @@
+{
+  "key": "shield_mummy_se_death_1",
+  "pivot": [
+    0.5602,
+    0.988
+  ],
+  "src": "monsters/shield_mummy_act",
+  "rect": [
+    1164,
+    288,
+    359,
+    205
+  ],
+  "stroke": 5.0
+}

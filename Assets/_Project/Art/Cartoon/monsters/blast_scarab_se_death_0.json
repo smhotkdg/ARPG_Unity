@@ -1,0 +1,15 @@
+{
+  "key": "blast_scarab_se_death_0",
+  "pivot": [
+    0.5734,
+    0.9928
+  ],
+  "src": "monsters/blast_scarab_act",
+  "rect": [
+    810,
+    148,
+    299,
+    344
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "brk_supply_crate",
+  "pivot": [
+    0.5398,
+    0.9913
+  ],
+  "src": "props/props_b0",
+  "rect": [
+    731,
+    210,
+    243,
+    283
+  ],
+  "stroke": 4.0
+}

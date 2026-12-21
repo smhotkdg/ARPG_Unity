@@ -1,0 +1,15 @@
+{
+  "key": "tomb_robber_ne_hit",
+  "pivot": [
+    0.5945,
+    0.9919
+  ],
+  "src": "monsters/tomb_robber_act",
+  "rect": [
+    71,
+    702,
+    243,
+    303
+  ],
+  "stroke": 6.0
+}

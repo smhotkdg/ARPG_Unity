@@ -1,0 +1,15 @@
+{
+  "key": "skill_ironwill",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    11,
+    522,
+    233,
+    236
+  ],
+  "stroke": 7.0
+}

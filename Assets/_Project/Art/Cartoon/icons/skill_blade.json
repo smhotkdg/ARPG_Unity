@@ -1,0 +1,15 @@
+{
+  "key": "skill_blade",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    777,
+    267,
+    236,
+    235
+  ],
+  "stroke": 7.0
+}

@@ -68,6 +68,7 @@ namespace Game.Runtime
             var src = Get(key); var code = ArtLib.Code(codeKey);
             if (src == null) { fitted[ck] = null; return null; }
             var w = code != null ? code.bounds.size.x : src.bounds.size.x; if (w <= 0) w = src.bounds.size.x;
+            w *= (float)InkRules.SheetScale(codeKey);   // u0.19.2 시트 그림을 한 단계 작게 (범위 그림 제외)
             var r = src.rect;
             s = Sprite.Create(src.texture, r, new Vector2(src.pivot.x / r.width, src.pivot.y / r.height), r.width / w, 0, SpriteMeshType.FullRect);
             s.name = key; fitted[ck] = s; return s;

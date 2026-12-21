@@ -13,10 +13,12 @@ namespace Game.Runtime.UI
         [SerializeField] Image fill;
         [SerializeField, Optional] TMP_Text text;
         [SerializeField, Optional] UiStateSwitch state;
+        [SerializeField, Tooltip("u0.19.2 값 0~1을 채움 그림의 이 구간에 맞춘다 (잉크 구슬: 병목 위·바닥 여백을 빼고 몸통만)")] Vector2 fillRange = new Vector2(0, 1);
         public void Set(float v)
         {
             if (!Has(fill, "fill")) return;
             v = Mathf.Clamp01(float.IsNaN(v) ? 0 : v);
+            if (v > 0 && fillRange != new Vector2(0, 1)) v = Mathf.Lerp(fillRange.x, fillRange.y, v);
             if (Mathf.Abs(fill.fillAmount - v) > 0.001f) fill.fillAmount = v;
         }
         public void SetText(string s) { if (text) UiText.Set(text, s); }

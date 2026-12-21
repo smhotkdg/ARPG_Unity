@@ -1,0 +1,15 @@
+{
+  "key": "ui_banner_boss",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/stamps",
+  "rect": [
+    8,
+    633,
+    495,
+    269
+  ],
+  "stroke": 7.0
+}

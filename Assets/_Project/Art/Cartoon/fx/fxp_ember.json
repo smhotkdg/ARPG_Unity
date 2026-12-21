@@ -1,0 +1,15 @@
+{
+  "key": "fxp_ember",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fx_parts",
+  "rect": [
+    300,
+    311,
+    168,
+    147
+  ],
+  "stroke": 9.0
+}

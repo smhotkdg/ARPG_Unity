@@ -1,0 +1,15 @@
+{
+  "key": "ui_frame_tag",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/frames",
+  "rect": [
+    530,
+    669,
+    474,
+    198
+  ],
+  "stroke": 5.0
+}

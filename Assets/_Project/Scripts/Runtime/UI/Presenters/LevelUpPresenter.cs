@@ -68,11 +68,13 @@ namespace Game.Runtime.UI
                 var inf = Progression.ChoiceInfo(c); var def = GameData.GetSkill(inf.SkillId); var card = inf.Card;
                 var d = new ChoiceCardData
                 {
-                    Glyph = SkillArt.Glyph(inf.SkillId), IconColor = SkillArt.BgOf(inf.SkillId),
+                    Glyph = SkillArt.Glyph(inf.SkillId), Icon = SkillArt.Icon(inf.SkillId), NewBadge = c.Type == "newSkill" && ArtLib.IsCartoon ? ArtLib.CartoonSprite("ui_stamp_new") : null, IconColor = SkillArt.BgOf(inf.SkillId),
                     Cat = (CAT_NAMES.TryGetValue(c.Type, out var cn) ? cn : c.Type) + (c.Type == "newSkill" && c.Replace ? " · 슬롯 교체" : ""),
                     Title = def.Name, Synergy = synergy.Contains(inf.SkillId), Key = $"[{i + 1}]",
                     Kind = card?.Kind == "variant" ? "Variant" : KIND.TryGetValue(c.Type, out var k) ? k : "Owned",
                 };
+                // u0.19.2 카드 종류를 머리 도장으로 (위 작은 글자만으로는 차이가 읽히지 않았다)
+                if (ArtLib.IsCartoon) d.Head = ArtLib.UiSprite(d.Kind == "Variant" ? "ui_card_head_transform" : d.Kind == "NewSkill" ? "ui_card_head_new" : "ui_card_head_upgrade");
                 if (card != null)
                 {
                     d.CardName = card.Kind == "variant" ? $"◆ {card.Name} <color=#9a917e><size=11>(변형 · 택1)</size></color>" : $"{card.Name} <color=#9a917e><size=11>{JsFmt.Num(run.Cards.Get(card.Id, 0) + 1)}/{JsFmt.Num(card.Max ?? 3)}</size></color>";
@@ -100,7 +102,7 @@ namespace Game.Runtime.UI
             {
                 var id = run.Slots[i]; if (id == null) continue;
                 var def = GameData.GetSkill(id);
-                list.Add(new ChoiceCardData { Glyph = SkillArt.Glyph(id), IconColor = SkillArt.BgOf(id), Title = def.Name, Tag = $"슬롯 {i + 1} · 카드 {JsFmt.Num(Skills.CardCount(id, run.Cards))}장", Kind = "Slot" });
+                list.Add(new ChoiceCardData { Glyph = SkillArt.Glyph(id), Icon = SkillArt.Icon(id), IconColor = SkillArt.BgOf(id), Title = def.Name, Tag = $"슬롯 {i + 1} · 카드 {JsFmt.Num(Skills.CardCount(id, run.Cards))}장", Kind = "Slot" });
                 var si = i; cardActs.Add(() => Done(c, si));
             }
             v.SetCards(list);

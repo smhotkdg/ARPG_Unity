@@ -68,7 +68,16 @@ namespace Game.Runtime.UI
         {
             if (!IsOpen || !v) return;
             var rows = s.NearbyRows();
-            var sig = string.Join(",", rows.Select(r => r.Id));
+            // u0.19.2 골드 더미는 한 줄로 합친다 (더미마다 한 줄이라 목록이 골드로 덮였다). 누르면 골드를 모두 줍는다
+            var goldIds = rows.Where(r => r.Item == null && r.Glyph == "◎").Select(r => r.Id).ToList();
+            if (goldIds.Count > 1)
+            {
+                double sum = 0; foreach (var id in goldIds) sum += s.Loot.ById(id)?.Drop.Amount ?? 0;
+                var first = rows.First(r => r.Id == goldIds[0]);
+                rows = rows.Where(r => !goldIds.Contains(r.Id)).ToList();
+                rows.Insert(0, new NearbyRow { Id = first.Id, Name = $"{JsFmt.Num(sum)} 골드 ({goldIds.Count}더미)", Color = first.Color, Size = "", Glyph = "◎" });
+            }
+            var sig = string.Join(",", rows.Select(r => r.Id)) + "/" + goldIds.Count;
             if (!force && sig == nearbySig) return;
             nearbySig = sig;
             v.ClearNearby(rows.Count == 0);
@@ -81,7 +90,12 @@ namespace Game.Runtime.UI
                 ptr.Down += e =>
                 {
                     if (e.Button != 0) return;
-                    if (rr.Item == null) { s.NearbyClick(rr.Id, e.Ctrl, e.Shift); RefreshNearby(true); return; }
+                    if (rr.Item == null)
+                    {
+                        if (rr.Glyph == "◎" && goldIds.Count > 1) foreach (var id in goldIds) s.NearbyClick(id, false, false);
+                        else s.NearbyClick(rr.Id, e.Ctrl, e.Shift);
+                        RefreshNearby(true); return;
+                    }
                     board.StartExternalDrag(new ItemBoardPresenter.Src
                     {
                         Item = rr.Item, From = "ext",

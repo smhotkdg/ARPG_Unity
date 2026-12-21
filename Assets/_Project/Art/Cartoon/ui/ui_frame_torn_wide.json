@@ -1,0 +1,15 @@
+{
+  "key": "ui_frame_torn_wide",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/frames",
+  "rect": [
+    525,
+    155,
+    487,
+    202
+  ],
+  "stroke": 5.0
+}

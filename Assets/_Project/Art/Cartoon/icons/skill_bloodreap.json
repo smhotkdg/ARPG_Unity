@@ -1,0 +1,15 @@
+{
+  "key": "skill_bloodreap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    524,
+    523,
+    232,
+    234
+  ],
+  "stroke": 6.0
+}

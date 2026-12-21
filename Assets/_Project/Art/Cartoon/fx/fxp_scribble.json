@@ -1,0 +1,15 @@
+{
+  "key": "fxp_scribble",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fx_parts",
+  "rect": [
+    312,
+    819,
+    143,
+    154
+  ],
+  "stroke": 7.0
+}

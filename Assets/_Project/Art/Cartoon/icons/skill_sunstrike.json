@@ -1,0 +1,15 @@
+{
+  "key": "skill_sunstrike",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_d",
+  "rect": [
+    778,
+    524,
+    234,
+    232
+  ],
+  "stroke": 6.0
+}

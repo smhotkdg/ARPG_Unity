@@ -1,0 +1,15 @@
+{
+  "key": "skill_incendiary",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    523,
+    266,
+    234,
+    236
+  ],
+  "stroke": 7.0
+}

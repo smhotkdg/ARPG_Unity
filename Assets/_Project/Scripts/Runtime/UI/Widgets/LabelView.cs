@@ -18,7 +18,7 @@ namespace Game.Runtime.UI
         public void SetState(string s) { if (state) state.Set(s); }
         public void SetAlpha(float a) { if (group) group.alpha = a; }
         /// <summary>데이터에서 온 글자색 (희귀도 등)</summary>
-        public void SetColor(Color c) { if (text) text.color = c; }
+        public void SetColor(Color c) { if (text) text.color = InkStyle.ForUi(c); }   // u0.19.2 테마 바탕 위 색
         public override void PreviewSample() => Set("예시 글자");
     }
 }

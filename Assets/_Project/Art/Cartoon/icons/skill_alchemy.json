@@ -1,0 +1,15 @@
+{
+  "key": "skill_alchemy",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    12,
+    12,
+    232,
+    232
+  ],
+  "stroke": 7.0
+}

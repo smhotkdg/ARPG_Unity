@@ -1,0 +1,15 @@
+{
+  "key": "skill_bash",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    269,
+    267,
+    230,
+    233
+  ],
+  "stroke": 7.0
+}

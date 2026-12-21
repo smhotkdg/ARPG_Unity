@@ -1,0 +1,15 @@
+{
+  "key": "mummy_laborer_ne_0",
+  "pivot": [
+    0.5272,
+    0.9935
+  ],
+  "src": "monsters/mummy_laborer",
+  "rect": [
+    125,
+    622,
+    262,
+    382
+  ],
+  "stroke": 4.0
+}

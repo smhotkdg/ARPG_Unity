@@ -1,0 +1,15 @@
+{
+  "key": "fxp_drop",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "fx/fx_parts",
+  "rect": [
+    578,
+    294,
+    124,
+    180
+  ],
+  "stroke": 6.0
+}

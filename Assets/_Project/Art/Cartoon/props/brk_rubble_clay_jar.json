@@ -1,0 +1,15 @@
+{
+  "key": "brk_rubble_clay_jar",
+  "pivot": [
+    0.46,
+    0.9872
+  ],
+  "src": "props/props_b0",
+  "rect": [
+    372,
+    300,
+    278,
+    192
+  ],
+  "stroke": 6.0
+}

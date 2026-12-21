@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_banner_boss",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_frames",
+  "rect": [
+    14,
+    682,
+    483,
+    148
+  ],
+  "stroke": 8.0
+}

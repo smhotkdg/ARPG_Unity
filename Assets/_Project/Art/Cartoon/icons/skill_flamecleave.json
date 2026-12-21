@@ -1,0 +1,15 @@
+{
+  "key": "skill_flamecleave",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    777,
+    524,
+    238,
+    232
+  ],
+  "stroke": 7.0
+}

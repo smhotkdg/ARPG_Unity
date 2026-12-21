@@ -1,0 +1,15 @@
+{
+  "key": "scarab_swarm_se_death_0",
+  "pivot": [
+    0.2614,
+    0.9917
+  ],
+  "src": "monsters/scarab_swarm_act",
+  "rect": [
+    785,
+    196,
+    351,
+    296
+  ],
+  "stroke": 7.0
+}

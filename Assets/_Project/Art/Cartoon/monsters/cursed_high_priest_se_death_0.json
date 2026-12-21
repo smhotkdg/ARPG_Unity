@@ -1,0 +1,15 @@
+{
+  "key": "cursed_high_priest_se_death_0",
+  "pivot": [
+    0.4898,
+    0.9918
+  ],
+  "src": "monsters/cursed_high_priest_act",
+  "rect": [
+    810,
+    191,
+    299,
+    301
+  ],
+  "stroke": 3.0
+}

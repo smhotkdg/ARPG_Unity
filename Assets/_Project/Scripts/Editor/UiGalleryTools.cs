@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Game.Runtime;
 using Game.Runtime.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -54,7 +55,11 @@ namespace Game.EditorTools
         }
 
         [MenuItem("Tools/UI/Capture Gallery")]
-        public static void CaptureAll()
+        public static void CaptureAll() => CaptureAll(SHOTS);
+        /// <summary>u0.19.2 종이 UI 전후 비교 (뒤 배경 = 지금 그림 스타일의 맵 바깥 색)</summary>
+        [MenuItem("Tools/UI/Capture Gallery - Before (u0.19.2)")] public static void CaptureBefore() => CaptureAll("docs/screenshots/u0.19.2/gallery_before");
+        [MenuItem("Tools/UI/Capture Gallery - After (u0.19.2)")] public static void CaptureAfter() => CaptureAll("docs/screenshots/u0.19.2/gallery_after");
+        public static void CaptureAll(string SHOTS)
         {
             var screens = AssetDatabase.LoadAssetAtPath<UiScreens>(UiPrefabPaths.SCREENS);
             var samples = UiSamples.All();
@@ -79,11 +84,11 @@ namespace Game.EditorTools
             if (!prefab) return false;
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
             var camGo = new GameObject("UiShotCam") { hideFlags = HideFlags.HideAndDontSave };
-            var cam = camGo.AddComponent<Camera>(); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.16f, 0.14f, 0.13f, 1);
+            var cam = camGo.AddComponent<Camera>(); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = ArtLib.IsCartoon ? InkStyle.C(InkStyle.OutsidePaper) : new Color(0.16f, 0.14f, 0.13f, 1);
             cam.orthographic = true; cam.targetTexture = rt; cam.cullingMask = 1 << 5; cam.transform.position = new Vector3(0, 0, -10);
             var cvGo = new GameObject("UiShotCanvas", typeof(RectTransform)) { hideFlags = HideFlags.HideAndDontSave, layer = 5 };
             var cv = cvGo.AddComponent<Canvas>(); cv.renderMode = RenderMode.ScreenSpaceCamera; cv.worldCamera = cam; cv.planeDistance = 5;
-            var sc = cvGo.AddComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1920, 1080); sc.matchWidthOrHeight = 0.5f;
+            var sc = cvGo.AddComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1920, 1080); sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;   // u0.19.2: UiRoot와 같게 — 기준(1920×1080)보다 작아지지 않는다
             var prevRt = RenderTexture.active;
             try
             {

@@ -1,0 +1,15 @@
+{
+  "key": "fx_trail_thick",
+  "pivot": [
+    0.0021,
+    0.5
+  ],
+  "src": "fx/trail",
+  "rect": [
+    29,
+    155,
+    966,
+    74
+  ],
+  "stroke": 12.0
+}

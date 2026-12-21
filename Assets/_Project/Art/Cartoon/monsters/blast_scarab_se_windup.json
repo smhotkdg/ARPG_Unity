@@ -1,0 +1,15 @@
+{
+  "key": "blast_scarab_se_windup",
+  "pivot": [
+    0.6273,
+    0.9923
+  ],
+  "src": "monsters/blast_scarab_act",
+  "rect": [
+    417,
+    173,
+    318,
+    319
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "skill_chain",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_a",
+  "rect": [
+    268,
+    780,
+    231,
+    232
+  ],
+  "stroke": 7.0
+}

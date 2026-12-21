@@ -1,0 +1,15 @@
+{
+  "key": "skill_ricochet",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_d",
+  "rect": [
+    268,
+    13,
+    232,
+    230
+  ],
+  "stroke": 7.0
+}

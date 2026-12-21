@@ -1,0 +1,15 @@
+{
+  "key": "ui_button_pressed",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/buttons",
+  "rect": [
+    526,
+    16,
+    227,
+    68
+  ],
+  "stroke": 2.0
+}

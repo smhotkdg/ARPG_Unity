@@ -1,0 +1,15 @@
+{
+  "key": "skill_eye",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    10,
+    523,
+    236,
+    233
+  ],
+  "stroke": 8.0
+}

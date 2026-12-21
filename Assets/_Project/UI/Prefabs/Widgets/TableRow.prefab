@@ -77,7 +77,7 @@ MonoBehaviour:
   - {fileID: 3064587114511312439}
   - {fileID: 3213887883260107979}
   - {fileID: 2511847926998653114}
-  Color: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  Color: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   Group: {fileID: 0}
   Alpha: 1
 --- !u!1 &3595818529950513371
@@ -156,7 +156,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -331,6 +331,10 @@ MonoBehaviour:
   BorderColor: {r: 0, g: 0, b: 0, a: 0}
   Border: {x: 0, y: 0, z: 0, w: 0}
   Radius: 0
+  Wobble: 0
+  Shadow: 0
+  Hatch: 0
+  HatchFill: 1
 --- !u!1 &4562047183646040702
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,7 +411,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -683,7 +687,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -843,7 +847,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1003,7 +1007,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  m_fontColor: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1164,7 +1168,7 @@ MonoBehaviour:
   - {fileID: 3064587114511312439}
   - {fileID: 3213887883260107979}
   - {fileID: 2511847926998653114}
-  Color: {r: 0.6039216, g: 0.5686275, b: 0.49411765, a: 1}
+  Color: {r: 0.5568628, g: 0.5176471, b: 0.44705883, a: 1}
   Group: {fileID: 0}
   Alpha: 1
 --- !u!1 &7801951122119579535
@@ -1244,6 +1248,6 @@ MonoBehaviour:
   - {fileID: 3064587114511312439}
   - {fileID: 3213887883260107979}
   - {fileID: 2511847926998653114}
-  Color: {r: 0.9098039, g: 0.8784314, b: 0.8, a: 1}
+  Color: {r: 0.8392157, g: 0.7921569, b: 0.6901961, a: 1}
   Group: {fileID: 0}
   Alpha: 1

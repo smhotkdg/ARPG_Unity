@@ -1,0 +1,15 @@
+{
+  "key": "skill_medic",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_c",
+  "rect": [
+    776,
+    522,
+    239,
+    236
+  ],
+  "stroke": 7.0
+}

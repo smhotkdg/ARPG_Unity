@@ -1,0 +1,15 @@
+{
+  "key": "ui_tooltip_ribbon",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/tooltip",
+  "rect": [
+    528,
+    214,
+    480,
+    84
+  ],
+  "stroke": 4.0
+}

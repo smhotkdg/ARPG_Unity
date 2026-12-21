@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_tooltip_card",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_panels",
+  "rect": [
+    536,
+    24,
+    464,
+    464
+  ],
+  "stroke": 4.0
+}

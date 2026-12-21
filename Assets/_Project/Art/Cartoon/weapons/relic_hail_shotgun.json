@@ -1,0 +1,15 @@
+{
+  "key": "relic_hail_shotgun",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic2",
+  "rect": [
+    549,
+    671,
+    438,
+    194
+  ],
+  "stroke": 3.0
+}

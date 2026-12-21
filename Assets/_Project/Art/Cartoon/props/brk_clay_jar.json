@@ -1,0 +1,15 @@
+{
+  "key": "brk_clay_jar",
+  "pivot": [
+    0.4919,
+    0.9921
+  ],
+  "src": "props/props_b0",
+  "rect": [
+    80,
+    180,
+    181,
+    312
+  ],
+  "stroke": 4.0
+}

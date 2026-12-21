@@ -13,15 +13,16 @@ namespace Game.Runtime.UI
         public const string ID = "town";
         static readonly (string id, string icon, string label)[] TABS =
         {
-            ("runes", "𓂀", "석판 보관함"), ("smith", "⚒", "정비 작업대"), ("vendor", "⚖", "보급관"), ("collector", "♜", "개인 수집가"),
+            ("stash", "▣", "창고 · 장비"), ("runes", "𓂀", "석판 보관함"), ("smith", "⚒", "정비 작업대"), ("vendor", "⚖", "보급관"), ("collector", "♜", "개인 수집가"),
             ("quests", "✉", "후원 재단"), ("facilities", "▲", "시설"), ("gamble", "⚄", "암시장"), ("appraiser", "⌕", "감정사"), ("museum", "⌂", "박물관"),
         };
-        static readonly Dictionary<string, string> TAB_TUT = new Dictionary<string, string> { ["runes"] = "tablets", ["smith"] = "smith", ["vendor"] = "vendor", ["collector"] = "collector", ["quests"] = "quests", ["facilities"] = "facilities", ["appraiser"] = "appraiser", ["museum"] = "museum" };
+        static readonly Dictionary<string, string> TAB_TUT = new Dictionary<string, string> { ["stash"] = "stash", ["runes"] = "tablets", ["smith"] = "smith", ["vendor"] = "vendor", ["collector"] = "collector", ["quests"] = "quests", ["facilities"] = "facilities", ["appraiser"] = "appraiser", ["museum"] = "museum" };
         static readonly string[] PICK_TABS = { "smith", "vendor", "gamble", "museum" };
 
         readonly UiRoot root; readonly GameRunner g; readonly TownView v;
         readonly ItemBoardPresenter board;
-        string tab = "runes", lastTab;
+        // u0.19.2 캠프 장면: null = 아무것도 열지 않은 장면, "stash" = 창고만, 나머지 = 창고 + 시설 패널
+        string tab, lastTab;
         EquipItem selected;
         float warnAt = -10;
         public readonly ItemCtx Ctx;
@@ -30,9 +31,11 @@ namespace Game.Runtime.UI
         static Rng R => GlobalRng.Instance;
         static string N(double val) => JsFmt.Num(val);
 
-        public TownPresenter(UiRoot root, GameRunner g, bool openBulk)
+        /// <summary>u0.20.0 걷는 마을: 장면(배경·표지·아래 버튼)을 감추고, 시설은 월드의 사람·물건이 연다 (TownWalk)</summary>
+        readonly bool walk;
+        public TownPresenter(UiRoot root, GameRunner g, bool openBulk, bool walk = false)
         {
-            this.root = root; this.g = g;
+            this.root = root; this.g = g; this.walk = walk;
             v = root.Show<TownView>(ID);
             Ctx = new ItemCtx { Profile = P, Equipment = P.Loadout, KeyOf = a => Keybinds.KeyLabel(Keybinds.KeymapOf(P.Settings.ControlMode ?? "action", P.Settings.Keybinds).Get(a)) };
             if (P.Vendor.Stock.Count == 0 && P.Stats.Runs == 0) Hideout.RefreshStock(P, R);
@@ -64,12 +67,14 @@ namespace Game.Runtime.UI
                 v.Kit.Bind(() => { var n = Extraction.GrantBasicKit(P); Persist(); Sfx("ui"); Toast(n > 0 ? $"기본 보급 {n}개 지급" : "빈 자리가 없습니다"); Render(); });
                 v.Kit.SetTip("짧은 검·누빈 작업복·버클러. 빈 반입 슬롯에만 장착합니다(보급품: 가치 없음 · 판매·분해·납품·기증 불가 · 창고 보관 불가).");
                 v.TabClicked += i => { var tid = TABS[i].id; if (tab != tid) { tab = tid; selected = null; Sfx("ui"); Render(true); if (TAB_TUT.TryGetValue(tid, out var tt)) TutorialsPresenter.Show(tt); else if (tid == "gamble") TutorialsPresenter.Show(HideoutPanels.GambleTutorial); } };
+                v.CloseClicked += CloseTab;
+                v.SetScene(ArtLib.UiSprite("ui_town_bg") ?? ArtLib.CampBackdrop(), Hero());
                 v.StashHelpClicked += () => TutorialsPresenter.Help("stash");
                 v.PanelHelpClicked += () => { var id = tab == "gamble" ? HideoutPanels.GambleTutorial : TAB_TUT.TryGetValue(tab, out var t) ? t : null; if (id != null) TutorialsPresenter.Help(id); };
             }
             UiStack.Instance.Clear();
             Render(true);
-            Later(0.4f, () => { TutorialsPresenter.Show("camp"); TutorialsPresenter.Show("stash"); });
+            Later(0.4f, CampTutorial);   // 창고 안내는 창고를 처음 열 때 (TAB_TUT)
             if (openBulk) Later(0.25f, OpenBulk);
         }
         void Later(float sec, Action fn) => later.Add((Time.unscaledTime + sec, fn));
@@ -78,9 +83,28 @@ namespace Game.Runtime.UI
         void Persist() => g.Persist();
         void OpenBulk() { Sfx("ui"); g.Ui?.Bulk.Show(P, Sfx, Persist, Toast, () => Render()); Later(0, () => TutorialsPresenter.Show("cleanup")); }
 
+        /// <summary>u0.20.0 제목 화면이 떠 있으면 걷힐 때까지 기다린다</summary>
+        void CampTutorial() { if (g.Ui?.Title != null) { Later(0.3f, CampTutorial); return; } TutorialsPresenter.Show("camp"); }
+        void CloseTab() { if (tab == null) return; tab = null; selected = null; Sfx("ui"); TooltipPresenter.Instance?.Hide(); Render(true); }
+        // ---- u0.20.0 걷는 마을이 부른다 ----
+        public bool IsOpen => tab != null;
+        public void Close() => CloseTab();
+        public string Badge(string id) => TabBadge(id);
+        public void ToggleStash() { if (tab == "stash") CloseTab(); else Open("stash"); }
+        public void Open(string id)
+        {
+            if (tab == id || !TABS.Any(t => t.id == id)) return;
+            tab = id; selected = null; Sfx("ui"); Render(true);
+            if (TAB_TUT.TryGetValue(id, out var tt)) TutorialsPresenter.Show(tt); else if (id == "gamble") TutorialsPresenter.Show(HideoutPanels.GambleTutorial);
+        }
+        /// <summary>캠프 가운데 캐릭터: 카툰 몸 숨쉬기 프레임 (body_s_idle_N), 없으면 null</summary>
+        static Sprite Hero(int f = 0) => ArtLib.IsCartoon ? ArtLib.CartoonSprite("body_s_idle_" + f) ?? ArtLib.CartoonSprite("body_s_0") : null;
+        int heroF = -1;
+
         public void Update()
         {
             board.Update();
+            if (v && tab == null) { var f = (int)(Time.unscaledTime * 6) % 9; if (f != heroF) { heroF = f; v.SetHeroFrame(Hero(f)); } }
             if (later.Count == 0) return;
             var now = Time.unscaledTime;
             foreach (var x in later.Where(x => now >= x.at).ToList()) { later.Remove(x); x.fn(); }
@@ -91,8 +115,8 @@ namespace Game.Runtime.UI
         {
             if (!v) return;
             var p = P; var st = p.Stats;
-            v.SetHeader("저주받은 원정대\n<size=13><color=#9a917e>다크 고고학 핵앤슬래시 (Unity u0.12.0 · 웹 v0.19.1)</color></size>",
-                $"{(p.Title != null ? $"<b><color=#ffd84a>「{p.Title}」</color></b> " : "")}런 {N(st.Runs)} · 탈출 {N(st.Extracts)} · 사망 {N(st.Deaths)} · 보스 {N(st.BossKills)} · 최고 지하 {N(st.MaxDepth)}층 · 도감 {Resonance.CodexCount(p)}/{Resonance.CodexTotal()}");
+            v.SetHeader("저주받은 원정대\n<size=13><color=#9a917e>다크 고고학 핵앤슬래시</color></size>",
+                $"{(p.Title != null ? $"<b><color=#ffd84a>「{p.Title}」</color></b> " : "")}런 {N(st.Runs)} · 탈출 {N(st.Extracts)} · 사망 {N(st.Deaths)} · 보스 {N(st.BossKills)} · 최고 지하 {N(st.MaxDepth)}층 · 도감 {Resonance.CodexCount(p)}/{Resonance.CodexTotal()} · 골드 <b><color=#e8d070>{N(p.Gold)}</color></b>");
             v.SetStashInfo($"은행 골드 <b><color=#e8d070>{N(p.Gold)}</color></b>", string.Join(" · ", Salvage.MATERIAL_IDS.Select(m => $"{Salvage.MaterialName(m)} <b>{N(p.Materials.Get(m, 0))}</b>")),
                 $"창고 <color=#9a917e><size=11>{p.Stash.Cols}×{p.Stash.Rows}</size></color>");
             v.SetOverflow(p.Overflow.Count > 0 ? Overflow() : null);
@@ -100,8 +124,11 @@ namespace Game.Runtime.UI
             board.Render();
             // 시설 탭 · 패널
             v.SetTabs(TABS.Select(t => (t.icon, t.label, TabBadge(t.id), tab == t.id)).ToList());
-            if (tab != "runes") { if (!UiStack.Instance.Has("town-tab")) UiStack.Instance.Push(new UiEntry { Id = "town-tab", Close = () => { tab = "runes"; selected = null; Render(true); } }); }
+            if (tab != null) { if (!UiStack.Instance.Has("town-tab")) UiStack.Instance.Push(new UiEntry { Id = "town-tab", Close = () => { tab = null; selected = null; Render(true); } }); }
             else UiStack.Instance.Remove("town-tab");
+            v.SetCamp(tab == null, tab != null && tab != "stash", walk);
+            RenderButtons();
+            if (tab == null || tab == "stash") { lastTab = tab; RenderFooter(p); return; }
             var hc = new HideoutCtx
             {
                 P = p, Ctx = Ctx, Rerender = Render, Selected = () => selected, Select = it => selected = it, Toast = Toast, Sfx = Sfx, Persist = Persist,
@@ -124,13 +151,17 @@ namespace Game.Runtime.UI
             }
             v.SetPanel(TABS.First(x => x.id == tab).label, tab == "gamble" || TAB_TUT.ContainsKey(tab), d, scrollTop || lastTab != tab);
             lastTab = tab;
-            RenderButtons();
+            RenderFooter(p);
+        }
+        void RenderFooter(Profile p)
+        {
             var sys = new List<BtnData> { new BtnData("전체 화면 (F11)", () => Screen.fullScreen = !Screen.fullScreen) };
             if (!Application.isEditor) sys.Add(new BtnData("게임 종료", Application.Quit));
             v.SetSystem(sys);
             var action = p.Settings.ControlMode == "action";
             string K(string a) => Ctx.KeyOf(a);
             var sk = string.Join("/", Enumerable.Range(1, 4).Select(i => K("skill" + i)));
+            if (walk) { v.SetHelp($"<b>베이스캠프</b> · 골드 <b><color=#e8d070>{N(p.Gold)}</color></b>    클릭·WASD 이동 · 사람·물건 클릭 또는 {K("interact")} 대화 · {K("inventory")} 창고 · {K("codex")} 도감 · 북쪽 갱 입구 = 출발 · Esc 메뉴"); return; }
             v.SetHelp(action
                 ? $"조작: WASD 이동 · 좌클릭(유지) 공격 · {K("dash")} 구르기 · {sk} 스킬 · {K("pickup")} 줍기 · {K("nearby")} 주변 · {K("inventory")} 가방 · {K("codex")} 도감 · Esc 메뉴"
                 : $"조작: 좌클릭 이동/공격 · Shift+클릭 제자리 공격 · {K("dash")} 구르기 · {sk} 스킬 · {K("pickup")} 줍기 · {K("nearby")} 주변 · {K("inventory")} 가방 · {K("codex")} 도감 · Esc 메뉴");
@@ -252,7 +283,7 @@ namespace Game.Runtime.UI
             var p = P;
             d.T($"은행 골드 <b>{N(p.Gold)}</b>", "Gold");
             var it = selected != null && (p.Stash.Get(selected.Uid) != null || p.Loadout.Values.Contains(selected)) ? selected : null;
-            if (it == null) d.T("왼쪽 창고·반입 장비에서 아이템을 <b>클릭</b>해 선택하세요.", "Hint");
+            if (it == null) d.T("오른쪽 창고·반입 장비에서 아이템을 <b>클릭</b>해 선택하세요.", "Hint");
             else d.Row(HideoutPanels.Chips(Ctx, it));
             bool first = true;
             void Act(string title, string desc, string why, Func<bool, SmithResult> run, JsDict<double> altCost = null, string altBase = "none")

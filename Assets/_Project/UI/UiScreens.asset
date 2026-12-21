@@ -79,3 +79,6 @@ MonoBehaviour:
   - Id: Cascade
     Prefab: {fileID: 2070045772843123326, guid: e52864e04bea63f47ac9c0d10f0eb9fc, type: 3}
     Layer: 0
+  - Id: title
+    Prefab: {fileID: 2495286417537219117, guid: 71f05ca4d9c323f49b229086288c9f10, type: 3}
+    Layer: 2

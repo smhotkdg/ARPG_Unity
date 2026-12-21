@@ -292,5 +292,23 @@ namespace Game.Sim.Tests
             foreach (var id in new[] { "camp", "stash", "tablets", "run_start", "levelup", "death", "boss_choice", "cleanup" })
                 Assert.That(t[id], Is.Not.Null, id);
         }
+
+        [Test] public void 출구_확인창이_떠_있으면_레벨업_창을_미룬다()
+        {
+            // u0.19.2 A4: 확인창(Gate) 위에 레벨업 창이 겹쳐 떴다
+            Items.ResetUid(); Actor.ResetIds();
+            var profile = Save.DefaultProfile(); var run = Departure.Depart(profile, out _);
+            GlobalRng.Instance.Reseed(11);
+            var s = new GameSession(run, profile); int asked = 0;
+            s.LevelUpRequested += (l, ch) => asked++;
+            s.Gate = true;
+            s.GainXp(StatCalc.XpToNext(s.Run.Level) - s.Run.Xp + 0.01);
+            s.Update(0.016);
+            Assert.AreEqual(0, asked, "확인창이 떠 있는 동안은 열지 않는다");
+            Assert.IsFalse(s.Modal);
+            s.Gate = false; s.Update(0.016);
+            Assert.AreEqual(1, asked, "확인창이 닫히면 연다");
+            Assert.IsTrue(s.Modal);
+        }
     }
 }

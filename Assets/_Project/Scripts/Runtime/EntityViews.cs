@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    public class EntityViews
+    public partial class EntityViews
     {
         readonly Transform root;
         readonly GameSession s;
@@ -29,7 +29,7 @@ namespace Game.Runtime
         double now;
         public bool ShowAllLabels;
 
-        public class LootView { public GroundItem G; public LootParts Parts; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; public bool PaperTag; }
+        public class LootView { public GroundItem G; public LootParts Parts; public SpriteRenderer Sprite; public TMPro.TextMeshPro Label; public SpriteRenderer LabelBg; public double T; public bool PaperTag; public Vector3 LabelBase; }
 
         // u0.12.0: 화면 오브젝트는 등록표(WorldPrefabs) 프리팹에서 — 투사체·함정·깃발·설치물은 풀로 다시 쓴다
         readonly FxPool pool;
@@ -92,8 +92,17 @@ namespace Game.Runtime
             if (c.Moving) { c.T += dt; c.Step += dt; } else { c.T = 0; }
             v.Bob = c.Moving ? Math.Abs(Math.Sin(c.T * F.MonsterBounceHz * Math.PI)) * F.MonsterBouncePx : 0;
             if (!ArtLib.HasMonsterFrames(m.Def.Id)) return;
-            int frame = m.Windup > 0 ? 2 : c.Moving ? ((int)(c.Step / Math.Max(0.04, F.MonsterStepSec)) % 2 == 0 ? 1 : 0) : 0;
-            var spr = ArtLib.CartoonMonster(m.Def.Id, c.Dir, frame); if (spr != null) v.Body.sprite = spr;
+            var step = (int)(c.Step / Math.Max(0.04, F.MonsterStepSec)) % 2 == 0;
+            Sprite spr;
+            if (ArtLib.HasMonsterAct(m.Def.Id))
+            {
+                // u0.19.2 동작 시트: 0 서기 · 1·2 걷기(왼발·오른발) · 맞으면 hit · 예비동작 windup
+                if (v.ShowHit) spr = ArtLib.CartoonMonsterAct(m.Def.Id, c.Dir, "hit");
+                else if (m.Windup > 0) spr = ArtLib.CartoonMonsterAct(m.Def.Id, c.Dir, "windup");
+                else spr = ArtLib.CartoonMonster(m.Def.Id, c.Dir, c.Moving ? (step ? 1 : 2) : 0);
+            }
+            else spr = ArtLib.CartoonMonster(m.Def.Id, c.Dir, m.Windup > 0 ? 2 : c.Moving ? (step ? 1 : 0) : 0);
+            if (spr != null) v.Body.sprite = spr;
         }
 
         public void Sync(double dt, FxView fx)
@@ -118,7 +127,7 @@ namespace Game.Runtime
             goneBuf.Clear(); foreach (var k in Monsters.Keys) if (!alive.Contains(k)) goneBuf.Add(k);
             foreach (var m in goneBuf)
             {
-                var v = Monsters[m]; Monsters.Remove(m); cmotion.Remove(m);
+                var v = Monsters[m]; var deadDir = cmotion.TryGetValue(m, out var cm) ? cm.Dir : "se"; Monsters.Remove(m); cmotion.Remove(m);
                 var corpse = fx.Corpses.FirstOrDefault(e => e.Actor == m && e.Kind == FxKind.Corpse);
                 var rubble = fx.Corpses.FirstOrDefault(e => e.Actor == m && e.Kind == FxKind.Rubble);
                 fx.Corpses.RemoveAll(e => e.Actor == m);
@@ -126,6 +135,13 @@ namespace Game.Runtime
                 {
                     v.Body.sprite = ArtLib.Code("brk_rubble_" + m.Breakable.Type); v.SetHp(0);
                     dying.Add((v.Root, 8, v));
+                }
+                else if (corpse != null && ArtLib.HasMonsterAct(m.Def.Id))
+                {
+                    // u0.19.2 사망 그림: 쓰러짐 → 누움 → 흐려짐 (연기는 그림에 있다)
+                    var F = Tune.Feel; v.SetHp(0);
+                    v.DieFrames(ArtLib.CartoonMonsterAct(m.Def.Id, deadDir, "death_0"), ArtLib.CartoonMonsterAct(m.Def.Id, deadDir, "death_1"), F.MonsterDeathFrameSec, F.MonsterDeathSec);
+                    dying.Add((v.Root, F.MonsterDeathSec + 0.05, v)); poofing.Add(v);
                 }
                 else if (corpse != null && ArtLib.IsCartoon) { var sec = Tune.Feel.MonsterPoofSec; v.Poof(sec); fx.Poof(m.X, m.Y, m.IsBoss ? 2 : 1); dying.Add((v.Root, sec + 0.05, v)); poofing.Add(v); }
                 else if (corpse != null) StartCorpse(v, corpse);
@@ -252,6 +268,7 @@ namespace Game.Runtime
         }
         void Labels(double dt)
         {
+            LabelState((float)dt);   // u0.19.2 화면 크기 배율·전투 상태 (EntityViews.Labels.cs)
             var showAll = ShowAllLabels || s.Profile.Settings.AlwaysLabels;
             if (showAll != lastShowAll) { lastShowAll = showAll; labelsDirty = true; }
             // u0.8.0: 착지한 아이템 id 목록이 바뀌었는지 — 문자열 대신 해시 (매 프레임 할당 없음)
@@ -266,6 +283,8 @@ namespace Game.Runtime
         }
         void UpdateReveal(double dt)
         {
+            // u0.20.0 전투 중에는 커서를 대도 더미 라벨이 펼쳐지지 않는다 (몬스터를 노리는 커서 아래에 글자가 튀어나와 클릭을 가로챘다)
+            if (lastCombat && !ShowAllLabels) { if (Revealed != null) { Revealed = null; hideT = 0; labelsDirty = true; } return; }
             var R = LabelLayout.LABELS.RevealRadius; var c = s.Ctrl.PointerWorld;
             GroundItem near = null; var bd = R * R;
             foreach (var lv in Loot.Values)
@@ -284,7 +303,6 @@ namespace Game.Runtime
             hideT += dt;
             if (hideT >= LabelLayout.LABELS.HideDelay) { Revealed = null; hideT = 0; labelsDirty = true; }
         }
-        static (double w, double h) LabelSize(TMPro.TextMeshPro t) { var b = WorldText.SizePx(t); return (b.x + 10, b.y + 4); }
         void Relayout(Rect4 v)
         {
             labelsDirty = false; LayoutCount++;
@@ -293,10 +311,11 @@ namespace Game.Runtime
             foreach (var lv in Loot.Values)
             {
                 var gi = lv.G; if (!gi.Landed || gi.Drop.Type == "globe" || lv.Label == null) continue;
-                var p = Iso.TileToScreen(gi.X, gi.Y); var (w, h) = LabelSize(lv.Label);
-                inputs.Add(new LabelInput { Id = gi.Id, Tx = gi.X, Ty = gi.Y, Sx = p.X, Sy = p.Y, W = w, H = h, Rank = s.Loot.Candidate(gi).Rank, Notable = gi.Notable });
+                var p = Iso.TileToScreen(gi.X, gi.Y); var (w, h) = LabelSizeK(lv.Label); var rank = s.Loot.Candidate(gi).Rank;
+                inputs.Add(new LabelInput { Id = gi.Id, Tx = gi.X, Ty = gi.Y, Sx = p.X, Sy = p.Y, W = w, H = h, Rank = rank, Notable = LabelNotable(gi, rank) });
             }
-            var res = LabelLayout.LayoutLabels(inputs, new LabelOptions { ShowAll = lastShowAll, Revealed = Revealed, CollapsedSize = new Rect4(0, 0, 150, 19), Viewport = v });
+            var res = LabelLayout.LayoutLabels(inputs, new LabelOptions { ShowAll = lastShowAll, Revealed = Revealed, CollapsedSize = CollapsedSize(), Viewport = v });
+            DropPlainPiles(res);   // u0.19.2 전투 중 레어 없는 더미 라벨은 숨김 (EntityViews.Labels.cs)
             layout = res;
             pileOf.Clear(); foreach (var pl in res.Piles) foreach (var m in pl.Members) pileOf[m] = pl.Id;
             if (Revealed != null && !res.Piles.Any(pl => pl.Id == Revealed)) Revealed = null;
@@ -317,16 +336,21 @@ namespace Game.Runtime
             foreach (var id in collapsedTexts.Keys.Where(id => !keep.Contains(id)).ToList()) { var (t, bg) = collapsedTexts[id]; if (t) UnityEngine.Object.Destroy(t.gameObject); if (bg) UnityEngine.Object.Destroy(bg.gameObject); collapsedTexts.Remove(id); }
             foreach (var c in res.Collapsed)
             {
-                var text = $"유물 더미 · {JsFmt.Num(c.Count ?? 0)}개{(c.Notable > 0 ? $" (희귀 {JsFmt.Num(c.Notable.Value)})" : "")} ▾";
+                var cartoon = ArtLib.IsCartoon; var text = PileText(c, cartoon);
                 if (!collapsedTexts.TryGetValue(c.Id, out var ct))
                 {
-                    var t = WorldText.Make(root, text, 13, Coords.Css("#e8d8b0"), InkStyle.WorldText + 5, shadow: false);
-                    var bg = pool.Spawn("LabelBg", null, "pileBg").GetComponent<SpriteRenderer>(); bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f); bg.sortingOrder = InkStyle.WorldText + 4;
+                    var t = WorldText.Make(root, text, 13, cartoon ? InkStyle.C(InkStyle.UiDark ? InkStyle.DarkText : InkStyle.Ink) : Coords.Css("#e8d8b0"), InkStyle.WorldText + 5, shadow: false);
+                    if (collapsedBase == Vector3.zero) collapsedBase = t.transform.localScale;
+                    t.transform.localScale = collapsedBase * labelK;
+                    var bg = pool.Spawn("LabelBg", null, "pileBg").GetComponent<SpriteRenderer>(); bg.sortingOrder = InkStyle.WorldText + 4;
+                    if (cartoon) PilePaper(bg); else bg.color = new Color(30 / 255f, 22 / 255f, 12 / 255f, 0.9f);
                     collapsedTexts[c.Id] = ct = (t, bg);
                 }
                 WorldText.Set(ct.t, text);
                 ct.t.transform.position = Coords.Screen(c.X + c.W / 2, c.Y + c.H / 2);
-                ct.bg.transform.position = Coords.Screen(c.X, c.Y + c.H / 2); ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
+                ct.bg.transform.position = Coords.Screen(c.X, c.Y + c.H / 2);
+                if (ct.bg.drawMode == SpriteDrawMode.Sliced) { ct.bg.transform.localScale = Vector3.one; ct.bg.size = new Vector2(Coords.U(c.W), Coords.U(c.H)); }
+                else ct.bg.transform.localScale = new Vector3(Coords.U(c.W), Coords.U(c.H), 1);
             }
             if (labelLines == null) labelLines = Gfx.Make(root, "labelLines", InkStyle.WorldText + 3);
             labelLines.Clear();
@@ -335,10 +359,11 @@ namespace Game.Runtime
                 double fx = l.X + l.W / 2, fy = l.Y + l.H;
                 if (JsMath.Hypot(fx - l.AnchorX, fy - l.AnchorY) > 16) labelLines.Line(fx, fy, l.AnchorX, l.AnchorY - 4, 1, 0xd8c8a0, 0.45);
             }
+            Beacons(labelLines, res);   // u0.19.2 전투 중 레어 이상 빛기둥 (EntityViews.Labels.cs)
             labelLines.Apply();
         }
         /// <summary>web Loot.itemAtScreen: 보이는 라벨 위(label) / 라벨이 숨은 아이템 그림 근처(sprite) / 둘 다(any)</summary>
-        public GroundItem ItemAtScreen(double sx, double sy, string mode = "any")
+        public GroundItem ItemAtScreen(double sx, double sy, string mode = "any", double radius = 0)
         {
             var pad = LabelLayout.LABELS.ClickPadY;
             if (mode != "sprite")
@@ -351,7 +376,7 @@ namespace Game.Runtime
                 }
                 if (mode == "label") return null;
             }
-            var R = (double)Controls.CONTROLS["spritePickRadius"];
+            var R = radius > 0 ? radius : (double)Controls.CONTROLS["spritePickRadius"];
             GroundItem best = null; var bd = R * R;
             foreach (var lv in Loot.Values)
             {
@@ -378,6 +403,7 @@ namespace Game.Runtime
             var parts = pool.Spawn("Loot", null, "loot").GetComponent<LootParts>();
             var sr = parts.Icon;
             sr.sprite = ArtLib.Code(tex);
+            if (ArtLib.IsCartoon && (type == "gold" || type == "globe")) { var pk = PickupSprite(g, sr.sprite); if (pk) sr.sprite = pk; }   // u0.19.2 그림 골드·회복 병 (EntityViews.Labels.cs)
             // 장비·석판·소모품은 아이템 아이콘 그대로 (web ensureIconTexture)
             if ((type == "item" || type == "rune" || type == "consumable") && g.Drop.Item != null) sr.sprite = UI.ItemArt.Sprite(g.Drop.Item);
             sr.transform.localScale = Vector3.one * (float)g.Scale;
@@ -385,22 +411,10 @@ namespace Game.Runtime
             var lv = new LootView { G = g, Parts = parts, Sprite = sr };
             var hasLabel = !string.IsNullOrEmpty(g.Text);
             parts.SetLabel(hasLabel ? g.Text : null, Coords.Css(g.Css ?? "#ffffff"));
-            if (hasLabel) { lv.Label = parts.Label; lv.LabelBg = parts.LabelBg; if (ArtLib.IsCartoon) PaperLabel(lv); }
+            if (hasLabel) { lv.Label = parts.Label; lv.LabelBg = parts.LabelBg; if (ArtLib.IsCartoon) PaperLabel(lv); ScaleLabel(lv); }
             return lv;
         }
 
-        /// <summary>u0.19.1 카툰 라벨 = 종이 꼬리표 (흰 종이 + 1px 잉크 테 + 검은 글자) + 앞에 등급 점. 골드 = 동전 점 + 숫자</summary>
-        void PaperLabel(LootView lv)
-        {
-            var g = lv.G; string dot; string text = g.Text;
-            if (g.Drop.Type == "gold") { dot = Hex(InkStyle.Coin); text = JsFmt.Num(g.Drop.Amount ?? 0); }
-            else if (g.Drop.Type == "crystal") dot = Hex(0x7A4FB0);
-            else dot = Hex(InkStyle.RarityColor(g.ColorKey ?? "common"));
-            WorldText.Set(lv.Label, $"<color=#{dot}>●</color> {text}", InkStyle.C(InkStyle.Ink), null);
-            WorldText.ShadowOff(lv.Label);
-            var bg = lv.LabelBg; bg.sprite = ArtLib.PaperTag(); bg.drawMode = SpriteDrawMode.Sliced; bg.color = Color.white;
-            lv.PaperTag = true;
-        }
         static string Hex(uint c) => c.ToString("X6");
 
         void SyncPortals()

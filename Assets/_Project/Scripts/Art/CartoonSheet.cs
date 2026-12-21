@@ -49,6 +49,8 @@ namespace Game.Art
     public sealed class CellOut
     {
         public Img Image; public double PivotX, PivotY; public IRect Src; public bool Empty;
+        /// <summary>원본 → 결과 배율 (u0.19.2 한 줄 같은 배율용)</summary>
+        public double K;
     }
 
     public static class CartoonSheet
@@ -221,7 +223,7 @@ namespace Game.Art
 
         /// <summary>한 칸 처리: (투명 여백 자르기) → 발 피벗 → 목표 크기로 축소.
         /// fit: "height"(키 = target.h, 폭은 비율, 단 target.w를 넘으면 폭에 맞춤) · "box"(target 상자 안에 비율 유지) · "exact"(자르지 않고 target 크기로 — 타일)</summary>
-        public static CellOut ProcessCell(Img sheet, IRect area, string fit, int tw, int th, string pivot = "foot", int pad = 2, bool cleanHalo = false)
+        public static CellOut ProcessCell(Img sheet, IRect area, string fit, int tw, int th, string pivot = "foot", int pad = 2, bool cleanHalo = false, double? forceK = null)
         {
             if (fit == "exact")
             {
@@ -236,18 +238,19 @@ namespace Game.Art
                 var cb = OpaqueBounds(region);
                 if (!cb.HasValue) return new CellOut { Empty = true, Src = area };
                 var cr = cb.Value; var clean = Crop(region, new IRect(cr.X - pad, cr.Y - pad, cr.W + pad * 2, cr.H + pad * 2));
-                return Finish(clean, new IRect(area.X + cr.X, area.Y + cr.Y, cr.W, cr.H), fit, tw, th, pivot, pad);
+                return Finish(clean, new IRect(area.X + cr.X, area.Y + cr.Y, cr.W, cr.H), fit, tw, th, pivot, pad, forceK);
             }
             var b = OpaqueBounds(sheet, area);
             if (!b.HasValue) return new CellOut { Empty = true, Src = area };
             var r = b.Value;
             var img = Crop(sheet, new IRect(r.X - pad, r.Y - pad, r.W + pad * 2, r.H + pad * 2));
-            return Finish(img, r, fit, tw, th, pivot, pad);
+            return Finish(img, r, fit, tw, th, pivot, pad, forceK);
         }
-        static CellOut Finish(Img img, IRect r, string fit, int tw, int th, string pivot, int pad)
+        static CellOut Finish(Img img, IRect r, string fit, int tw, int th, string pivot, int pad, double? forceK = null)
         {
             double k;
-            if (fit == "box") k = Math.Min((double)tw / img.W, (double)th / img.H);
+            if (forceK.HasValue) k = forceK.Value;   // u0.19.2 한 줄을 첫 칸 배율로 (쓰러진 자세가 키에 맞춰 부풀지 않게)
+            else if (fit == "box") k = Math.Min((double)tw / img.W, (double)th / img.H);
             else { k = (double)th / img.H; if (tw > 0 && img.W * k > tw) k = (double)tw / img.W; }
             int ow = Math.Max(1, (int)Math.Round(img.W * k)), oh = Math.Max(1, (int)Math.Round(img.H * k));
             var outImg = Resize(img, ow, oh);
@@ -255,7 +258,7 @@ namespace Game.Art
             if (pivot == "foot") { var f = Foot(img); px = f.x / img.W; py = Math.Min(1, (f.y - 0.5) / img.H); }
             else if (pivot == "bottom") { px = 0.5; py = 1 - (double)pad / img.H; }
             else if (pivot == "left") { px = (double)pad / img.W; py = 0.5; }   // u0.18.1 이어 붙이는 조각(사슬·번개·광선): 왼쪽 가운데
-            return new CellOut { Image = outImg, PivotX = px, PivotY = py, Src = r };
+            return new CellOut { Image = outImg, PivotX = px, PivotY = py, Src = r, K = k };
         }
 
         // ---------------- u0.16.1 번짐(글로우) 지우기 ----------------

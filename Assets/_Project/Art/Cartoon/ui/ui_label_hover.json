@@ -1,0 +1,15 @@
+{
+  "key": "ui_label_hover",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/labels",
+  "rect": [
+    525,
+    109,
+    229,
+    69
+  ],
+  "stroke": 6.0
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "u0.20.0 걷는 베이스캠프 (docs/design/ux-polish-u0.20.md §3). 화면 전용 — Sim·봇과 무관. at = 광장 가운데(모닥불 둘레)에서 화면 px [오른쪽, 아래]. kind: npc(사람 — 그림 npc_<id>, 없으면 몸 그림을 회색으로) · object(물건 — 그림 art) · gate(발굴 갱 입구 = 출발). tab = 베이스캠프 시설 탭 id",
+  "walk": { "_comment": "speed 칸/초 · rx·ry·cy = 걸을 수 있는 타원(화면 px) · talk = 대화 거리(칸) · stepPx = 걸음 한 칸 거리(그림 프레임 넘김) · keep = 시설과 떨어지는 거리(칸) · hoverPx = 마우스를 대면 잡히는 반지름(px)", "speed": 4.6, "rx": 390, "ry": 250, "cy": -10, "talk": 1.7, "stepPx": 22, "keep": 0.7, "hoverPx": 46 },
+  "spawn": [0, 70],
+  "npcTint": [0.38, 0.36, 0.34],
+  "stations": [
+    { "id": "depart", "kind": "gate", "name": "발굴 갱 입구", "desc": "아래로 — 원정 출발", "glyph": "▼", "at": [0, -235] },
+    { "id": "stash", "tab": "stash", "kind": "object", "name": "창고", "desc": "창고 · 반입 장비 (I)", "glyph": "▣", "at": [112, 112], "art": "brk_supply_crate", "scale": 1.5 },
+    { "id": "quests", "tab": "quests", "kind": "npc", "name": "후원 재단 연락관", "desc": "의뢰 받기 · 완료 보고", "glyph": "✉", "at": [-112, 122] },
+    { "id": "smith", "tab": "smith", "kind": "npc", "name": "정비공", "desc": "정비 작업대 — 각인 홈 · 품질 · 재굴림", "glyph": "⚒", "at": [-262, -38] },
+    { "id": "vendor", "tab": "vendor", "kind": "npc", "name": "보급관", "desc": "보급품 사고팔기", "glyph": "⚖", "at": [-282, 64] },
+    { "id": "gamble", "tab": "gamble", "kind": "npc", "name": "암상인", "desc": "암시장 — 봉인 상자 · 도박", "glyph": "⚄", "at": [-168, -150] },
+    { "id": "runes", "tab": "runes", "kind": "npc", "name": "해독가", "desc": "석판 보관함 — 석판 합성 · 석판 가방", "glyph": "𓂀", "at": [262, -38] },
+    { "id": "appraiser", "tab": "appraiser", "kind": "npc", "name": "감정사", "desc": "유물 감정", "glyph": "⌕", "at": [282, 64] },
+    { "id": "museum", "tab": "museum", "kind": "npc", "name": "박물관 학예사", "desc": "유물 기증 · 전시", "glyph": "⌂", "at": [168, -150] },
+    { "id": "collector", "tab": "collector", "kind": "npc", "name": "개인 수집가", "desc": "찾는 장비 · 석판 납품", "glyph": "♜", "at": [250, 168] },
+    { "id": "facilities", "tab": "facilities", "kind": "npc", "name": "캠프 감독관", "desc": "캠프 시설 올리기", "glyph": "▲", "at": [-250, 168] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "key": "sand_jackal_se_death_0",
+  "pivot": [
+    0.4294,
+    0.9884
+  ],
+  "src": "monsters/sand_jackal_act",
+  "rect": [
+    783,
+    282,
+    354,
+    211
+  ],
+  "stroke": 5.0
+}

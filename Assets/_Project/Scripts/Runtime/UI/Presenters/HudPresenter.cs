@@ -138,7 +138,7 @@ namespace Game.Runtime.UI
             {
                 lmbId = mkey;
                 var n = Skills.CardCount(main, run.Cards);
-                V.Main.SetLook(SkillArt.Glyph(main), GameData.GetSkill(main).Name, "좌클릭", SkillArt.BgOf(main));
+                V.Main.SetLook(SkillArt.Glyph(main), GameData.GetSkill(main).Name, "좌클릭", SkillArt.BgOf(main), SkillArt.Icon(main));
                 V.Main.SetRank(n > 0 ? JsFmt.Num(n) : "");
                 V.Main.SetTip($"주력: {GameData.GetSkill(main).Name} — {Skills.DescribeSkill(main, run.Cards, p.EquipCards)}\n\n강화 출처\n· 카드 {JsFmt.Num(n)}장");
             }
@@ -155,7 +155,7 @@ namespace Game.Runtime.UI
                 if (id != null)
                 {
                     var def = GameData.GetSkill(id); var n = Skills.CardCount(id, run.Cards);
-                    v.SetLook(SkillArt.Glyph(id), def.Name, sl.KeyLabel, SkillArt.BgOf(id));
+                    v.SetLook(SkillArt.Glyph(id), def.Name, sl.KeyLabel, SkillArt.BgOf(id), SkillArt.Icon(id));
                     v.SetRank(n > 0 ? JsFmt.Num(n) : "");
                     v.SetTip(locked ? $"{def.Name} — 지금 무기로는 쓸 수 없습니다 ({(def.Tag == "ranged" ? "원거리 전용" : "근접 무기 전용")})"
                         : $"{def.Name} (기력 {JsFmt.Num(def.Mana ?? 0)}) — {Skills.DescribeSkill(id, run.Cards, p.EquipCards)}{CascadeTip(def)}\n\n강화 출처\n· 카드 {JsFmt.Num(n)}장");

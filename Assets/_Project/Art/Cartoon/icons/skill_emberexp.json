@@ -1,0 +1,15 @@
+{
+  "key": "skill_emberexp",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "icons/skills_b",
+  "rect": [
+    523,
+    268,
+    234,
+    233
+  ],
+  "stroke": 7.0
+}

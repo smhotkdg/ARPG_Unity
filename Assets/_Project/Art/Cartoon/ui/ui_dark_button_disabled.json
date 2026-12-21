@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_button_disabled",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_buttons",
+  "rect": [
+    781,
+    13,
+    230,
+    70
+  ],
+  "stroke": 7.0
+}

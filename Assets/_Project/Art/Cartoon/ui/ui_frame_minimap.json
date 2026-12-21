@@ -1,0 +1,15 @@
+{
+  "key": "ui_frame_minimap",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/frames",
+  "rect": [
+    61,
+    63,
+    390,
+    386
+  ],
+  "stroke": 5.0
+}

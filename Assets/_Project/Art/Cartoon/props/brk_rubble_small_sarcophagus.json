@@ -1,0 +1,15 @@
+{
+  "key": "brk_rubble_small_sarcophagus",
+  "pivot": [
+    0.4022,
+    0.9909
+  ],
+  "src": "props/props_b0",
+  "rect": [
+    719,
+    734,
+    268,
+    270
+  ],
+  "stroke": 4.0
+}

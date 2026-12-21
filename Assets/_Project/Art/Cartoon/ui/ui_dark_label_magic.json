@@ -1,0 +1,15 @@
+{
+  "key": "ui_dark_label_magic",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/dark_labels",
+  "rect": [
+    270,
+    14,
+    228,
+    68
+  ],
+  "stroke": 6.0
+}

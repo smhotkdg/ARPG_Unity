@@ -30,7 +30,9 @@ namespace Game.Runtime
         readonly bool flying;
         readonly float bob = UnityEngine.Random.value * Mathf.PI * 2;
         Color? baseTint, statusTint;
-        double flashLeft;
+        double flashLeft, hitLeft;
+        /// <summary>u0.19.2 방금 맞았다 (카툰 몬스터 피격 그림)</summary>
+        public bool ShowHit => hitLeft > 0;
         /// <summary>리그가 더하는 몸 밀림(px, 화면)</summary>
         public Vector2 RigOffset;
         public double Lift;
@@ -154,7 +156,7 @@ namespace Game.Runtime
         {
             OnFlash?.Invoke();
             SetFlash(Body, 1); foreach (var e in Extras) TintFill(e, true);
-            flashLeft = ms / 1000;
+            flashLeft = ms / 1000; hitLeft = Tune.Feel.MonsterHitFrameSec;
         }
         public void SetStatusTint(uint? t)
         {
@@ -251,7 +253,15 @@ namespace Game.Runtime
             Body.transform.localRotation = Rot(an);
         }
         /// <summary>흰색 번쩍임 시간만 흘린다 — 죽은 뒤(시체·사라지는 중)에도 불러야 흰색이 풀린다</summary>
-        public void TickFlash(double dt) { if (flashLeft > 0) { flashLeft -= dt; if (flashLeft <= 0) RestoreTint(); } }
+        public void TickFlash(double dt) { if (hitLeft > 0) hitLeft -= dt; if (flashLeft > 0) { flashLeft -= dt; if (flashLeft <= 0) RestoreTint(); } }
+        /// <summary>u0.19.2 카툰 사망 그림: 쓰러짐(d0) → 누움(d1) → 끝 40%에서 흐려진다</summary>
+        public void DieFrames(Sprite d0, Sprite d1, double frameSec, double totalSec)
+        {
+            KillBody(); hitLeft = 0;
+            if (d0 != null) Body.sprite = d0;
+            if (d1 != null) Add(frameSec * 1000, Lin, k => { }, done: () => Body.sprite = d1);
+            Add(totalSec * 400, Lin, k => SetAlpha(1 - k), delayMs: totalSec * 600);
+        }
         public static Quaternion Rot(double phaserDeg) => Quaternion.Euler(0, 0, (float)-phaserDeg);
 
         /// <summary>방패 미라: 방패가 향한 방향(타일 각도, 라디안)</summary>

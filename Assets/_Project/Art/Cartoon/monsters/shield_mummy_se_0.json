@@ -1,0 +1,15 @@
+{
+  "key": "shield_mummy_se_0",
+  "pivot": [
+    0.4716,
+    0.9945
+  ],
+  "src": "monsters/shield_mummy",
+  "rect": [
+    111,
+    43,
+    291,
+    449
+  ],
+  "stroke": 4.0
+}

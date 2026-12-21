@@ -37,6 +37,6 @@ namespace Game.Runtime.UI
         }
         public void SetOnlyRare(bool show, string label, bool value) { if (!onlyRare) return; UiText.Show(onlyRare, show); if (show) onlyRare.Set(label, value); }
         public void SetArm(float k) { if (armBar) { UiText.Show(armBar, k < 1); armBar.Set(k); } if (armDim) armDim.alpha = k < 1 ? 0.45f : 1; }
-        public override void PreviewSample() { Set("zone", "▼ 지하 1층 다음 구역", "부서진 성소(으)로 내려간다", "▼", "열지 않은 드문 오브젝트: <b>2</b>\n탐험률: <b>64%</b>", "⚠ 바닥에 남은 아이템 <b>3개</b>", "내려간다"); SetArm(1); }
+        public override void PreviewSample() { Set("zone", "지하 1층 다음 구역", "부서진 성소(으)로 내려간다", "▼", "열지 않은 드문 오브젝트: <b>2</b>\n탐험률: <b>64%</b>", "⚠ 바닥에 남은 아이템 <b>3개</b>", "내려간다"); SetArm(1); }
     }
 }

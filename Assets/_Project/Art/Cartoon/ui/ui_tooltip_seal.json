@@ -1,0 +1,15 @@
+{
+  "key": "ui_tooltip_seal",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/tooltip",
+  "rect": [
+    720,
+    721,
+    96,
+    94
+  ],
+  "stroke": 20.0
+}

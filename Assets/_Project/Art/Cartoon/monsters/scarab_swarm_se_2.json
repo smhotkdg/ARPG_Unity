@@ -1,0 +1,15 @@
+{
+  "key": "scarab_swarm_se_2",
+  "pivot": [
+    0.5932,
+    0.9219
+  ],
+  "src": "monsters/scarab_swarm",
+  "rect": [
+    1066,
+    286,
+    61,
+    28
+  ],
+  "stroke": 65.0
+}

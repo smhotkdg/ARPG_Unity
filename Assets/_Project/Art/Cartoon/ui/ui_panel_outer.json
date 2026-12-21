@@ -1,0 +1,15 @@
+{
+  "key": "ui_panel_outer",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/panels",
+  "rect": [
+    13,
+    13,
+    485,
+    484
+  ],
+  "stroke": 5.0
+}

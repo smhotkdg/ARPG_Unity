@@ -1,0 +1,15 @@
+{
+  "key": "relic_blood_river_trident",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "weapons/weapons_relic2",
+  "rect": [
+    1042,
+    671,
+    476,
+    195
+  ],
+  "stroke": 3.0
+}

@@ -1,0 +1,15 @@
+{
+  "key": "ui_tooltip_card",
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "src": "ui/tooltip",
+  "rect": [
+    69,
+    14,
+    374,
+    483
+  ],
+  "stroke": 5.0
+}
