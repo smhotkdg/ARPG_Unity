@@ -56,6 +56,12 @@ namespace Game.Runtime
         public const int WallSeamEvery = 4;
         /// <summary>장식 소품 사이 최소 거리(칸) — 방당 최대 3개 정도</summary>
         public const int DecorSpacing = 6;
+        /// <summary>u0.20.0 벽 색: 회색으로 가라앉혀 길 모양만 (캐릭터보다 먼저 눈에 들어왔다). 플레이어 앞 반투명은 이 색 × 알파</summary>
+        public static readonly Color WallTint = new Color(0.82f, 0.8f, 0.77f, 0.6f);
+        /// <summary>u0.20.0 깨지는 물건(항아리·상자) 색: 몬스터만큼 하얗게 튀었다 → 회색, 커서를 대면 원래 색</summary>
+        public static readonly Color BreakableTint = new Color(0.8f, 0.79f, 0.77f, 0.9f);
+        /// <summary>u0.20.0 플레이어 주변 빛: 화면 가운데에서 LightInner(반지름 비율)부터 어두워져 가장자리(LightOuter)에서 LightAlpha. 색 = 잉크</summary>
+        public const float LightInner = 0.3f, LightOuter = 1.0f, LightAlpha = 0.7f;
         /// <summary>장식 소품 색 (회색 톤: 깨지는 소품만 진하게)</summary>
         public static readonly Color DecorTint = new Color(0.8f, 0.8f, 0.8f, 0.85f);
         /// <summary>바닥 연필 균열·얼룩 비율 (천 칸당). 화면당 3~5개</summary>

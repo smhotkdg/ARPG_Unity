@@ -72,6 +72,7 @@ namespace Game.Runtime
                         sp = ArtLib.InkWall(bi, mask, seam, false);
                     }
                     var sr = Make(prefabs, "Wall", parts.Walls, $"w{x}_{y}", sp, Coords.Tile(x, y), Coords.OrderAt(x, y, 0.4));
+                    if (cartoon) sr.color = InkStyle.WallTint;   // u0.20.0 벽은 회색으로 가라앉힌다
                     walls[y * map.Width + x] = sr; if (inkWalls) wallKind[sr] = kind;
                 }
             WallCount = walls.Count;
@@ -175,7 +176,8 @@ namespace Game.Runtime
             var p = w.Player; int px = (int)System.Math.Round(p.X), py = (int)System.Math.Round(p.Y);
             if (px == lastPx && py == lastPy) return;
             lastPx = px; lastPy = py;
-            foreach (var sr in faded) if (sr) { sr.color = Color.white; Ghost(sr, false); }
+            var baseC = ArtLib.IsCartoon ? InkStyle.WallTint : Color.white;
+            foreach (var sr in faded) if (sr) { sr.color = baseC; Ghost(sr, false); }
             faded.Clear();
             for (int dy = -1; dy <= 4; dy++)
                 for (int dx = -1; dx <= 4; dx++)
@@ -184,7 +186,7 @@ namespace Game.Runtime
                     if (walls.TryGetValue((py + dy) * w.Map.Width + (px + dx), out var sr))
                     {
                         // u0.19.0 잉크 벽: 면은 비우고 선만 (반투명) — 플레이어가 가려지지 않게
-                        if (Ghost(sr, true)) sr.color = new Color(1, 1, 1, 0.6f); else sr.color = new Color(1, 1, 1, 0.35f);
+                        var a = Ghost(sr, true) ? 0.6f : 0.35f; sr.color = new Color(baseC.r, baseC.g, baseC.b, baseC.a * a);
                         faded.Add(sr);
                     }
                 }

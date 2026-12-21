@@ -285,6 +285,22 @@ namespace Game.Runtime
             t.SetPixels(px); t.Apply(false, false);
             s = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100); s.name = key; code[key] = s; return s;
         }
+        /// <summary>u0.20.0 플레이어 주변 빛: 가운데 투명 → 가장자리 잉크색 (InkStyle.Light*). 화면 크기로 늘여 쓴다</summary>
+        public static Sprite PlayerLight()
+        {
+            const string key = "ink_player_light";
+            if (code.TryGetValue(key, out var s) && s != null) return s;
+            const int N = 256;
+            var t = new Texture2D(N, N, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = key };
+            var px = new Color[N * N]; var ink = InkStyle.C(InkStyle.Ink);
+            for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+            {
+                float dx = (x + 0.5f) / N * 2 - 1, dy = (y + 0.5f) / N * 2 - 1, d = Mathf.Sqrt(dx * dx + dy * dy);
+                px[y * N + x] = new Color(ink.r, ink.g, ink.b, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(InkStyle.LightInner, InkStyle.LightOuter, d)) * InkStyle.LightAlpha);
+            }
+            t.SetPixels(px); t.Apply(false, false);
+            s = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N); s.name = key; code[key] = s; return s;
+        }
         /// <summary>u0.19.2 다크 UI 꼬리표 (라벨 바탕): 어두운 채움 + 흰 1px 테(렌더러 색으로 등급 테), 9칸 늘이기. 피벗 = 왼쪽 가운데</summary>
         public static Sprite DarkTag()
         {

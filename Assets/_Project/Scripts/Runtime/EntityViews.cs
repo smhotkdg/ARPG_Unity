@@ -122,6 +122,7 @@ namespace Game.Runtime
                 if (m.Stagger != null && !m.IsBoss) v.SetStagger(stg ? 1 : m.Stagger.Value / m.Stagger.Max, stg, nowMs);
                 v.SetAlpha(m.View.Alpha);
                 if (ArtLib.IsCartoon) CartoonMonster(m, v, dt);
+                if (m.Breakable != null && ArtLib.IsCartoon) v.SetBaseTint(m == s.Ctrl.Hovered ? (Color?)null : InkStyle.BreakableTint);   // u0.20.0 깨지는 물건은 회색, 커서를 대면 원래 색
                 v.Tick(dt);
             }
             goneBuf.Clear(); foreach (var k in Monsters.Keys) if (!alive.Contains(k)) goneBuf.Add(k);

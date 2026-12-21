@@ -16,6 +16,9 @@ namespace Game.Runtime
         public static bool ImpactFrame(Settings s) => Bool(s, "impactFrame", true);
         public static void SetImpactFrame(Settings s, bool on) => Put(s, "impactFrame", on);
 
+        /// <summary>u0.20.0 플레이어 주변 빛 (가장자리 어둡게)</summary>
+        public static bool PlayerLight(Settings s) => Bool(s, "playerLight", true);
+        public static void SetPlayerLight(Settings s, bool on) => Put(s, "playerLight", on);
         static double Num(Settings s, string k, double d) => s?.Extra != null && s.Extra.TryGetValue(k, out var t) && t != null && (t.Type == JTokenType.Float || t.Type == JTokenType.Integer) ? (double)t : d;
         static string Str(Settings s, string k, string d) => s?.Extra != null && s.Extra.TryGetValue(k, out var t) && t?.Type == JTokenType.String ? (string)t : d;
         static bool Bool(Settings s, string k, bool d) => s?.Extra != null && s.Extra.TryGetValue(k, out var t) && t?.Type == JTokenType.Boolean ? (bool)t : d;

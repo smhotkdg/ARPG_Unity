@@ -486,7 +486,7 @@ namespace Game.Runtime
             // u0.19.2 경고(빨간 빗금) 안에 서 있으면 플레이어를 경고 위에 — 겹치면 캐릭터가 사라졌다. 몬스터는 그대로 아래
             if (Fx != null && Fx.InWarning(p.X, p.Y, WarnPad)) PlayerView.Parts.Group.sortingOrder = InkStyle.PlayerOverWarn;
             PlayerView.SetAlpha(p.View.Alpha);
-            PlayerMark(p);
+            PlayerMark(p); PlayerLight();
             if (Rig != null) PlayerView.Tick(dt, Rig.BodySx, Rig.BodySy, Rig.BodyAngle); else PlayerView.Tick(dt);
         }
 
@@ -523,6 +523,23 @@ namespace Game.Runtime
             playerMark.transform.position = Coords.Tile(p.X, p.Y);
         }
         public SpriteRenderer PlayerMarkRenderer => playerMark;
+        SpriteRenderer playerLight;
+        /// <summary>u0.20.0 플레이어 주변 빛: 카메라 화면을 덮는 한 장 (가운데 투명 → 가장자리 잉크). 월드 글자 아래, 큰 지도·설정 끔이면 숨김</summary>
+        void PlayerLight()
+        {
+            var on = ArtLib.IsCartoon && FxPrefs.PlayerLight(Profile.Settings) && Ui?.Minimap?.BigOpen != true;
+            if (!on) { if (playerLight) playerLight.enabled = false; return; }
+            if (!playerLight)
+            {
+                playerLight = WorldConfig.I.Prefabs.Spawn("Fx_Sprite", worldRoot, "PlayerLight").GetComponent<SpriteRenderer>();
+                playerLight.sprite = ArtLib.PlayerLight(); playerLight.sortingOrder = InkStyle.WorldText - 1;
+            }
+            var cam = CameraRig.Cam; if (!cam) return;
+            playerLight.enabled = true;
+            var h = cam.orthographicSize * 2 * 1.08f; var pos = cam.transform.position;
+            playerLight.transform.position = new Vector3(pos.x, pos.y, 0);
+            playerLight.transform.localScale = new Vector3(h * cam.aspect, h, 1);
+        }
 
         // ---------------- 디버그 HUD에서 ----------------
         public void PickChoice(Choice c, int? slot)

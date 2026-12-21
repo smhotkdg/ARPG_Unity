@@ -165,6 +165,13 @@ namespace Game.Runtime
             statusTint = c;
             if (flashLeft <= 0) RestoreTint();
         }
+        /// <summary>u0.20.0 기본 색 바꾸기 (깨지는 물건: 평소 회색, 커서를 대면 원래 색)</summary>
+        public void SetBaseTint(Color? t)
+        {
+            if (baseTint == t) return;
+            baseTint = t;
+            if (flashLeft <= 0) RestoreTint();
+        }
         void RestoreTint()
         {
             SetFlash(Body, 0); foreach (var e in Extras) SetFlash(e, 0);
