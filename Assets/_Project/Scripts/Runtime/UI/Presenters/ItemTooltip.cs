@@ -65,6 +65,30 @@ namespace Game.Runtime.UI
         }
 
         /// <summary>툴팁 줄 (클래스, 리치 텍스트)</summary>
+        /// <summary>u0.21.0 세트 툴팁: 조각 효과(굴림 범위) · 세트 이름(입은 수/전체) · 조각 목록(입은 것 초록) · 보너스(열린 것 초록)</summary>
+        static void SetLines(EquipItem it, Equipment eq, Action<string, string> add)
+        {
+            var piece = Sets.Piece(it.SetId); var set = Sets.SetOf(it.SetId); if (piece == null || set == null) return;
+            const string ON = "#46d84a", OFF = "#7a7268";
+            var pe = Sets.PieceEffects(it); var mul = it.Ancient == true ? Ancient.Mul : 1;
+            for (int i = 0; i < pe.Count; i++)
+            {
+                var v = piece.Effects[i].Value;
+                add("tt-mod unique", $"<color={ON}>{StatCalc.DescribeEffect(pe[i])}</color> <color=#9a917e><size=10>[{JsFmt.Num(JsMath.Round(v[0] * mul))}–{JsFmt.Num(JsMath.Round(v[v.Length - 1] * mul))}]</size></color>");
+            }
+            var counts = Sets.Counts(eq); var n = counts.TryGetValue(set.Id, out var c) ? c : 0;
+            var worn = new HashSet<string>();
+            if (eq != null) foreach (var sl in Slots.SLOTS) { var e = eq.Get(sl); if (e?.SetId != null) worn.Add(e.SetId); }
+            add("tt-mod unique", $"<color={ON}><b>{set.Name}</b></color> <color=#9a917e>({n}/{set.Pieces.Count} 착용)</color>");
+            foreach (var p in set.Pieces) add("tt-mod unique", $"<size=11><color={(worn.Contains(p.Id) ? ON : OFF)}>  {(worn.Contains(p.Id) ? "●" : "○")} {p.Name}</color></size>");
+            foreach (var b in set.Bonuses.OrderBy(x => x.Key))
+            {
+                var on = int.TryParse(b.Key, out var need) && n >= need;
+                add("tt-mod unique", $"<size=11><color={(on ? ON : OFF)}>({b.Key}개) {string.Join(" · ", b.Value.Select(StatCalc.DescribeEffect))}</color></size>");
+            }
+            if (!string.IsNullOrEmpty(set.Flavor)) add("tt-flavor", $"\"{set.Flavor}\"");
+        }
+
         public static List<(string cls, string text)> Lines(Item item, ItemCtx ctx, TooltipOpts opts = null)
         {
             opts = opts ?? new TooltipOpts();
@@ -127,13 +151,21 @@ namespace Game.Runtime.UI
                 var c = GameData.CARDS.FirstOrDefault(x => x.Id == sm.Card); var own = c != null && owned.Contains(c.Skill);
                 Add("tt-mod skillmod link" + (own ? "" : " off"), $"{(c != null ? SkIc(c.Skill, !own) : "✦")} {Skills.DescribeCard(sm.Card, sm.Stacks)} {(c != null ? (own ? OWN : NOOWN) : "")}");
             }
+            if (it.Ancient == true) Add("tt-mod unique", $"<color=#ffd36a><b>고대의</b> — 모든 고유 수치 ×{JsFmt.Num(Ancient.Mul)}</color>");   // u0.21.0
             if (it.UniqueId != null)
             {
                 var u = GameData.GetUnique(it.UniqueId);
-                foreach (var e in u.Effects) { var lk = Linked(e, owned, "tt-mod unique"); if (lk != null) h.AddRange(lk); else Add("tt-mod unique", StatCalc.DescribeEffect(e)); }
+                var ue = Items.UniqueEffects(it);   // u0.21.0 굴림값 (범위는 작게)
+                for (int ui = 0; ui < ue.Count; ui++)
+                {
+                    var e = ue[ui]; var rg = Items.UniqueRange(it, ui);
+                    var rt = rg != null ? $" <color=#9a917e><size=10>[{JsFmt.Num(rg.Value.lo)}–{JsFmt.Num(rg.Value.hi)}]</size></color>" : "";
+                    var lk = Linked(e, owned, "tt-mod unique"); if (lk != null) h.AddRange(lk); else Add("tt-mod unique", StatCalc.DescribeEffect(e) + rt);
+                }
                 foreach (var line in CascadeText.Mechanics(u)) Add("tt-mod unique", line);   // u0.16.0 연쇄 동작·조합
                 Add("tt-flavor", $"\"{u.Flavor}\"");
             }
+            if (it.SetId != null) SetLines(it, opts.Equipment ?? ctx.Equipment, Add);   // u0.21.0 세트
             if (it.Sockets > 0)
                 foreach (var r in it.Socketed) { var rd = GameData.GetRune(r); foreach (var e in (b.Slot == "weapon" ? rd.Weapon : rd.Armor)) Add("tt-mod rune", $"{rd.Name}: {StatCalc.DescribeEffect(e)}"); }
             if (it.Runeword != null)

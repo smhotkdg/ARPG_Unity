@@ -7,7 +7,7 @@
 - core TS ↔ C# 대응표: [docs/core-map.md](docs/core-map.md) · 게임·뷰 계층 대응표: [docs/game-map.md](docs/game-map.md)
 - 게임 기획·설계 결정의 원본: 웹 저장소의 `AGENTS.md` (§6 Decision Log), `CHANGELOG.md`
 
-> 마지막 갱신: 2026-12-21 · 현재 버전 **u0.20.1** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
+> 마지막 갱신: 2026-12-21 · 현재 버전 **u0.21.0** (웹 기준 v0.19.1) · UI 고치는 법: [docs/ui-guide.md](docs/ui-guide.md) · 게임 고치는 법: [docs/how-to-modify.md](docs/how-to-modify.md) · 진행 상황: [docs/progress.md](docs/progress.md) · 막힌 것: [docs/reports/blocked.md](docs/reports/blocked.md)
 
 ---
 
@@ -156,6 +156,14 @@ docs/                core-map.md (TS ↔ C# 대응표)
 - 피해 숫자 쌓기는 `Fx/NumberStacks`, 합치기 창은 `combat.json` `damageNumbers.mergeWindow`다.
 - 이 테스트 어셈블리는 GoldenData 사본을 읽는다. 화면 값 테스트는 `Db.DataDir`를 실제 `Data/`로 바꾼다(FxSheetTests·InkDisciplineTests).
 
+## 2-11. 파밍 (u0.21.0~)
+
+- 세트 `Data/sets.json`(조각·보너스·`ancient` 설정) → `Core/Sets`(`Sets`·`Ancient`). 등급 가중치 `depths.json rarity.set`, 옵션 상한 `affixMul`.
+- 유니크 굴림·고대의: `Items.RollUnique`·`UniqueEffects`(굴림 없는 옛 아이템은 기준값). 새 장비 필드는 비면 저장하지 않는다.
+- 줍기·쏟아짐 값 `controls.json`(`goldPickupRadius`·`autoPickupRadius`·`dropStagger`), 라벨·빛기둥 `labels.json view`(`shownRank`·`beams`).
+- 석판 합성 `blacksmith.json runeUpgrade`(`Blacksmith.UpgradeRune`). 고대 주문은 `runewords.json`에 한 줄 — 같은 슬롯·같은 석판 순서는 하나뿐(`LootU021Tests`).
+- 골든 고정 데이터에 없는 파일은 `Db.TryRaw`로 읽는다(없으면 기능이 꺼진다).
+
 ## 3. Core 이식 원칙 (U1)
 
 - **동작이 TS와 완전히 같아야 한다.** 리팩터링·개선은 이식이 끝난 뒤 따로. TS 쪽 버그·애매한 동작도 그대로 옮기고 CHANGELOG "발견한 것"에 적는다.
@@ -298,3 +306,4 @@ bash tools/simcheck/build-runtime.sh         # Runtime·Editor를 Unity DLL에 �
 | u0.19.2 | UI = 다크 그런지(어두운 돌·청동 테·양피지 글자·세리프 제목), 월드는 흑백 잉크 그대로. 프리팹 색은 `Tools/UI/Apply Dark Grunge Look`, 실행 중 색은 `InkStyle.ForUi`·`UiRarity`, 그림은 `ui_dark_*`(`ArtLib.UiKey`) — 없으면 코드 상자 | 사용자 결정: 몬스터·캐릭터 스타일은 좋고 UI는 어두운 ARPG 분위기로. 종이 UI 변환은 되돌릴 수 있게 남김(`Backups/ui-paper-u0.19.2`) |
 | u0.19.2 | Canvas Scaler = Expand(기준 1920×1080보다 작아지지 않음), 적 경고 영역 안의 플레이어만 경고 위 층(`InkStyle.PlayerOverWarn`) | Match 0.5는 좁은 화면(1.41:1)에서 캔버스 폭이 1710이 돼 패널이 잘렸다. 경고 빗금이 겹치면 플레이어가 사라졌다 |
 | u0.20.0 | 베이스캠프 = 걷는 마을(`Runtime/TownWalk`, 값·자리 `Data/town.json`, 그림 `npc_<id>`·`town_<id>` 없으면 회색 몸 그림) + 제목 화면(`title`, 처음 한 번) + 시설 창 왼쪽·창고 오른쪽. 설계 `docs/design/ux-polish-u0.20.md`, 그림 목록 `docs/reports/ui-audit-u0.19.2/resources-u0.20.md` | 시작 화면이 UI 덩어리였다. 장르 관례(걸어가서 말 걸기 · 출발은 장소 · 왼쪽 상대/오른쪽 나)로 게임처럼. 화면 전용이라 Sim·봇 영향 없음 |
+| u0.21.0 | 파밍 = 고전 핵앤슬래시 관례(평소 이름 표시 · 등급별 빛기둥 · 쏟아짐 · 석판 3→1 합성 · 고대 주문 30 · 세트 `set` · 고대의 ×1.3 · 유니크 ±15% · 깊이별 옵션 상한). 새 규칙은 `sets.json`·`depths.json` 새 칸이 있을 때만 켜진다. 설계 `docs/design/loot-u0.21.md` | 사용자 결정: 줍기가 불편하고 룬·룬워드·세트 파밍 경험을 원함. 골든 고정 데이터에는 새 칸이 없어 골든·RNG가 그대로 |

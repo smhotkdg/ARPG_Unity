@@ -28,6 +28,36 @@ namespace Game.Core
         static bool Pay(Profile p, double cost) { if (p.Gold < cost) return false; p.Gold -= cost; return true; }
         static string N(double v) => JsFmt.Num(v);
 
+        // ---------- u0.21.0 석판 합성 (같은 석판 3 → 다음 순번 1) ----------
+        public class RuneUpgradeInfo { public string Next; public double Count, Gold, Crystals; }
+        public static RuneUpgradeInfo RuneUpgradeCost(string runeId, Profile p = null)
+        {
+            var cfg = BLACKSMITH["runeUpgrade"]; if (cfg == null) return null;
+            var r = GameData.GetRune(runeId);
+            var next = GameData.RUNES.FirstOrDefault(x => x.Order == r.Order + 1);
+            if (next == null) return null;
+            return new RuneUpgradeInfo { Next = next.Id, Count = (double)cfg["count"], Gold = JsMath.Round(((double?)cfg["gold"]?[r.Tier] ?? 0) * CostMul(p)), Crystals = (double?)cfg["crystals"]?[r.Tier] ?? 0 };
+        }
+        public static string CanUpgradeRune(Profile p, string runeId)
+        {
+            var c = RuneUpgradeCost(runeId, p); if (c == null) return "가장 높은 석판입니다";
+            if (p.RuneStorage.Get(runeId, 0) < c.Count) return $"같은 석판 {N(c.Count)}개가 필요합니다";
+            if (p.Gold < c.Gold) return $"골드가 부족합니다 ({N(c.Gold)})";
+            if (p.Crystals < c.Crystals) return $"심연 파편이 부족합니다 ({N(c.Crystals)})";
+            return null;
+        }
+        public static SmithResult UpgradeRune(Profile p, string runeId)
+        {
+            var why = CanUpgradeRune(p, runeId); if (why != null) return Fail(why);
+            var c = RuneUpgradeCost(runeId, p);
+            p.Gold -= c.Gold; p.Crystals -= c.Crystals;
+            p.RuneStorage[runeId] = p.RuneStorage.Get(runeId, 0) - c.Count;
+            if (p.RuneStorage[runeId] <= 0) p.RuneStorage.Remove(runeId);
+            p.RuneStorage[c.Next] = p.RuneStorage.Get(c.Next, 0) + 1;
+            var n = GameData.GetRune(c.Next);
+            return new SmithResult { Ok = true, Msg = $"{n.Glyph} {n.Name} 석판을 만들었다", Runes = new List<string> { c.Next } };
+        }
+
         // ---------- 각인 홈 파기 ----------
         public static double SocketPunchCost(EquipItem item, Profile p = null) => JsMath.Round(B("socketPunch", "baseCost") * Math.Pow(B("socketPunch", "growth"), item.Sockets) * CostMul(p));
         public static string CanPunch(EquipItem item)

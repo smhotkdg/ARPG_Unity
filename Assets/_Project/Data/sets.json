@@ -1,0 +1,717 @@
+{
+  "_comment": "u0.21.0 세트 장비 (등급 set, 초록). pieces: 조각(base = items.json 바탕, effects value = [최소, 최대] — 만들 때 굴림 URolls). bonuses: 같은 세트를 N개 입으면 열리는 효과(누적). minDepth: 이 층부터 드랍. 드랍 확률은 depths.json rarity.set",
+  "sets": [
+    {
+      "id": "foreman",
+      "name": "발굴반장의 작업복",
+      "minDepth": 1,
+      "flavor": "반장은 장비를 한 벌로 맞춰 입어야 일이 된다고 믿었다.",
+      "pieces": [
+        {
+          "id": "foreman_cap",
+          "name": "발굴반장의 모자",
+          "base": "miners_cap",
+          "effects": [
+            {
+              "stat": "maxHp",
+              "value": [
+                15,
+                25
+              ]
+            },
+            {
+              "stat": "magicFind",
+              "value": [
+                8,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foreman_gloves",
+          "name": "발굴반장의 장갑",
+          "base": "work_gloves",
+          "effects": [
+            {
+              "stat": "attackSpeedPct",
+              "value": [
+                5,
+                8
+              ]
+            },
+            {
+              "stat": "armor",
+              "value": [
+                8,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foreman_boots",
+          "name": "발굴반장의 군화",
+          "base": "hobnail_boots",
+          "effects": [
+            {
+              "stat": "moveSpeedPct",
+              "value": [
+                5,
+                8
+              ]
+            },
+            {
+              "stat": "maxHp",
+              "value": [
+                12,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "goldFind",
+            "value": 25
+          }
+        ],
+        "3": [
+          {
+            "stat": "damagePct",
+            "value": 15
+          },
+          {
+            "stat": "itemQuantity",
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "tomb_raider",
+      "name": "모래 무덤 도굴꾼",
+      "minDepth": 1,
+      "flavor": "무덤을 연 자는 모두 같은 옷을 입고 있었다. 누가 먼저였는지는 모른다.",
+      "pieces": [
+        {
+          "id": "raider_vest",
+          "name": "도굴꾼의 조끼",
+          "base": "leather_vest",
+          "effects": [
+            {
+              "stat": "armor",
+              "value": [
+                15,
+                25
+              ]
+            },
+            {
+              "stat": "maxHp",
+              "value": [
+                20,
+                35
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raider_ring",
+          "name": "도굴꾼의 터키석",
+          "base": "turquoise_ring",
+          "effects": [
+            {
+              "stat": "magicFind",
+              "value": [
+                10,
+                18
+              ]
+            },
+            {
+              "stat": "goldFind",
+              "value": [
+                10,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raider_scarab",
+          "name": "도굴꾼의 스카라베",
+          "base": "scarab_amulet",
+          "effects": [
+            {
+              "stat": "critChance",
+              "value": [
+                3,
+                5
+              ]
+            },
+            {
+              "stat": "allRes",
+              "value": [
+                5,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raider_boots",
+          "name": "도굴꾼의 장화",
+          "base": "desert_boots",
+          "effects": [
+            {
+              "stat": "moveSpeedPct",
+              "value": [
+                6,
+                9
+              ]
+            },
+            {
+              "stat": "dashCdPct",
+              "value": [
+                8,
+                12
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "magicFind",
+            "value": 20
+          }
+        ],
+        "3": [
+          {
+            "stat": "moveSpeedPct",
+            "value": 8
+          },
+          {
+            "stat": "critChance",
+            "value": 4
+          }
+        ],
+        "4": [
+          {
+            "stat": "uniqueFind",
+            "value": 40
+          },
+          {
+            "stat": "itemQuantity",
+            "value": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "flooded_priest",
+      "name": "침수 신전의 사제",
+      "minDepth": 2,
+      "flavor": "물이 차오를 때 사제들은 기도를 멈추지 않았다.",
+      "pieces": [
+        {
+          "id": "priest_hood",
+          "name": "사제의 두건",
+          "base": "desert_keffiyeh",
+          "effects": [
+            {
+              "stat": "maxMana",
+              "value": [
+                15,
+                25
+              ]
+            },
+            {
+              "stat": "coldRes",
+              "value": [
+                10,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "id": "priest_robe",
+          "name": "사제의 젖은 옷",
+          "base": "oilskin_coat",
+          "effects": [
+            {
+              "stat": "armor",
+              "value": [
+                18,
+                28
+              ]
+            },
+            {
+              "stat": "manaRegen",
+              "value": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "priest_pendant",
+          "name": "사제의 은 펜던트",
+          "base": "silver_pendant",
+          "effects": [
+            {
+              "stat": "coldSkillPct",
+              "value": [
+                8,
+                14
+              ]
+            },
+            {
+              "stat": "maxMana",
+              "value": [
+                10,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "id": "priest_shield",
+          "name": "사제의 가죽 방패",
+          "base": "leather_shield",
+          "effects": [
+            {
+              "stat": "armor",
+              "value": [
+                15,
+                25
+              ]
+            },
+            {
+              "stat": "allRes",
+              "value": [
+                6,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "coldRes",
+            "value": 20
+          },
+          {
+            "stat": "maxMana",
+            "value": 20
+          }
+        ],
+        "3": [
+          {
+            "stat": "coldSkillPct",
+            "value": 20
+          },
+          {
+            "stat": "manaRegen",
+            "value": 2
+          }
+        ],
+        "4": [
+          {
+            "stat": "freezeOnHitChance",
+            "value": 15
+          },
+          {
+            "stat": "frostShardOnKill",
+            "value": 30
+          },
+          {
+            "stat": "coldDamage",
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "sun_hunter",
+      "name": "태양 사냥꾼",
+      "minDepth": 2,
+      "flavor": "해가 지기 전에 사냥을 끝내라. 해가 진 뒤의 사냥감은 사냥꾼을 노린다.",
+      "pieces": [
+        {
+          "id": "hunter_rifle",
+          "name": "태양 사냥꾼의 소총",
+          "base": "lever_rifle",
+          "effects": [
+            {
+              "stat": "damagePct",
+              "value": [
+                20,
+                30
+              ]
+            },
+            {
+              "stat": "fireDamage",
+              "value": [
+                4,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hunter_gloves",
+          "name": "태양 사냥꾼의 장갑",
+          "base": "leather_gloves",
+          "effects": [
+            {
+              "stat": "attackSpeedPct",
+              "value": [
+                6,
+                10
+              ]
+            },
+            {
+              "stat": "critChance",
+              "value": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hunter_helmet",
+          "name": "태양 사냥꾼의 헬멧",
+          "base": "pith_helmet",
+          "effects": [
+            {
+              "stat": "maxHp",
+              "value": [
+                20,
+                30
+              ]
+            },
+            {
+              "stat": "fireRes",
+              "value": [
+                12,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hunter_band",
+          "name": "태양 사냥꾼의 가락지",
+          "base": "gold_band",
+          "effects": [
+            {
+              "stat": "rangedSkillDamagePct",
+              "value": [
+                8,
+                12
+              ]
+            },
+            {
+              "stat": "goldFind",
+              "value": [
+                10,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "rangedSkillDamagePct",
+            "value": 15
+          }
+        ],
+        "3": [
+          {
+            "stat": "fireDamage",
+            "value": 8
+          },
+          {
+            "stat": "critChance",
+            "value": 6
+          }
+        ],
+        "4": [
+          {
+            "stat": "lightLanceChance",
+            "value": 15
+          },
+          {
+            "stat": "fireSkillPct",
+            "value": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "jackal_legion",
+      "name": "재칼 군단",
+      "minDepth": 3,
+      "flavor": "군단은 쓰러진 자를 지나치지 않았다.",
+      "pieces": [
+        {
+          "id": "legion_khopesh",
+          "name": "군단의 낫칼",
+          "base": "khopesh_t3",
+          "effects": [
+            {
+              "stat": "damagePct",
+              "value": [
+                25,
+                35
+              ]
+            },
+            {
+              "stat": "bleedChance",
+              "value": [
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "legion_duster",
+          "name": "군단의 외투",
+          "base": "canvas_duster",
+          "effects": [
+            {
+              "stat": "armor",
+              "value": [
+                25,
+                40
+              ]
+            },
+            {
+              "stat": "maxHp",
+              "value": [
+                30,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "id": "legion_gloves",
+          "name": "군단의 놋쇠 장갑",
+          "base": "brass_gloves",
+          "effects": [
+            {
+              "stat": "attackSpeedPct",
+              "value": [
+                8,
+                12
+              ]
+            },
+            {
+              "stat": "lifeOnKill",
+              "value": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "legion_boots",
+          "name": "군단의 등반화",
+          "base": "climbing_boots",
+          "effects": [
+            {
+              "stat": "moveSpeedPct",
+              "value": [
+                8,
+                11
+              ]
+            },
+            {
+              "stat": "lowHpDamagePct",
+              "value": [
+                10,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "bleedChance",
+            "value": 15
+          }
+        ],
+        "3": [
+          {
+            "stat": "meleeSkillDamagePct",
+            "value": 20
+          },
+          {
+            "stat": "lifeOnKill",
+            "value": 4
+          }
+        ],
+        "4": [
+          {
+            "stat": "lowHpDamagePct",
+            "value": 50
+          },
+          {
+            "stat": "arterialDamagePct",
+            "value": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "abyss_dynasty",
+      "name": "심연 왕가",
+      "minDepth": 4,
+      "flavor": "왕가는 지상을 버리고 아래로 내려갔다. 왕관은 아직 따뜻하다.",
+      "pieces": [
+        {
+          "id": "dynasty_crown",
+          "name": "심연 왕의 투구",
+          "base": "leaders_pith",
+          "effects": [
+            {
+              "stat": "skillDamagePct",
+              "value": [
+                10,
+                15
+              ]
+            },
+            {
+              "stat": "maxHp",
+              "value": [
+                30,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dynasty_idol",
+          "name": "심연 왕가의 우상",
+          "base": "idol_necklace",
+          "effects": [
+            {
+              "stat": "cooldownReduction",
+              "value": [
+                5,
+                8
+              ]
+            },
+            {
+              "stat": "allRes",
+              "value": [
+                8,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dynasty_ring",
+          "name": "심연 왕가의 뼈 반지",
+          "base": "bone_ring",
+          "effects": [
+            {
+              "stat": "cursedDamagePct",
+              "value": [
+                15,
+                25
+              ]
+            },
+            {
+              "stat": "critDamage",
+              "value": [
+                15,
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dynasty_shield",
+          "name": "심연 왕가의 철판",
+          "base": "iron_plate_shield",
+          "effects": [
+            {
+              "stat": "armor",
+              "value": [
+                30,
+                45
+              ]
+            },
+            {
+              "stat": "damageReductionPct",
+              "value": [
+                4,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "bonuses": {
+        "2": [
+          {
+            "stat": "allRes",
+            "value": 12
+          }
+        ],
+        "3": [
+          {
+            "stat": "skillDamagePct",
+            "value": 20
+          },
+          {
+            "stat": "cooldownReduction",
+            "value": 8
+          }
+        ],
+        "4": [
+          {
+            "stat": "cursedDamagePct",
+            "value": 50
+          },
+          {
+            "stat": "hailstormOnKill",
+            "value": 20
+          },
+          {
+            "stat": "skillDamagePct",
+            "value": 15
+          }
+        ]
+      }
+    }
+  ],
+  "ancient": {
+    "_comment": "u0.21.0 고대의: 유니크·세트가 이 확률(깊이 1~4층, 마지막 값이 더 깊은 층)로 '고대의'가 되어 모든 수치 ×mul. uniqueSpread: 유니크 효과(3 이상 수치)가 기준값 ±이 비율로 굴려진다. 이 항목이 없으면 굴림·고대의 모두 꺼진다(골든 고정 데이터)",
+    "mul": 1.3,
+    "chance": [
+      0.04,
+      0.06,
+      0.08,
+      0.1
+    ],
+    "uniqueSpread": 0.15
+  }
+}

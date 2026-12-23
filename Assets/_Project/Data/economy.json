@@ -19,6 +19,7 @@
       "normal": 4,
       "magic": 15,
       "rare": 45,
+      "set": 120,
       "unique": 150
     },
     "perSocket": 6,

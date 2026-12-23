@@ -13,7 +13,7 @@ namespace Game.Runtime.UI
         {
             ["exit"] = ("#7fc0ff", 5, "tri"), ["bossDoor"] = ("#c080ff", 6, "tri"), ["sealed"] = ("#9fe6ff", 5, "ring"),
             ["rope"] = ("#ffc070", 6, "up"), ["rift"] = ("#b070ff", 5.5f, "diamond"), ["item"] = ("#ffe14a", 2.6f, "square"),
-            ["unique"] = ("#ff9a2a", 3, "square"), ["elite"] = ("#ff6a3a", 3.2f, "dot"), ["boss"] = ("#d060ff", 5.5f, "dot"),
+            ["unique"] = ("#ff9a2a", 3.6f, "diamond"), ["rune"] = ("#ff8c1a", 3, "diamond"), ["elite"] = ("#ff6a3a", 3.2f, "dot"), ["boss"] = ("#d060ff", 5.5f, "dot"),
             ["rare"] = ("#ffd860", 4, "diamond"), ["dig"] = ("#c89a5a", 4, "ring"),
         };
         static readonly float[] ZOOMS = { 0.6f, 0.8f, 1, 1.4f, 2 };

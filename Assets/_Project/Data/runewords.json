@@ -392,6 +392,689 @@
         }
       ],
       "description": "모래 위를 걷는 자는 발자국을 남기지 않는다"
+    },
+    {
+      "id": "sand_fang",
+      "name": "모래 송곳니",
+      "slot": "weapon",
+      "sockets": 2,
+      "runes": [
+        "scorpion",
+        "bull"
+      ],
+      "effects": [
+        {
+          "stat": "bleedChance",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "damagePct",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "bleedSkillPct",
+          "value": [
+            15,
+            25
+          ]
+        }
+      ],
+      "description": "베인 상처에서 모래가 흘러내린다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "jackal_hunt",
+      "name": "재칼의 사냥",
+      "slot": "weapon",
+      "sockets": 3,
+      "runes": [
+        "jackal",
+        "falcon",
+        "bull"
+      ],
+      "effects": [
+        {
+          "stat": "lowHpDamagePct",
+          "value": [
+            40,
+            60
+          ]
+        },
+        {
+          "stat": "attackSpeedPct",
+          "value": [
+            12,
+            18
+          ]
+        },
+        {
+          "stat": "lifeOnKill",
+          "value": [
+            4,
+            7
+          ]
+        }
+      ],
+      "description": "쓰러져 가는 먹잇감일수록 이빨이 깊이 박힌다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "temple_flood",
+      "name": "범람하는 신전",
+      "slot": "weapon",
+      "sockets": 3,
+      "runes": [
+        "moon",
+        "sheaf",
+        "eye"
+      ],
+      "effects": [
+        {
+          "stat": "coldSkillPct",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "manaOnKill",
+          "value": [
+            4,
+            7
+          ]
+        },
+        {
+          "stat": "frostShardOnKill",
+          "value": [
+            25,
+            35
+          ]
+        }
+      ],
+      "description": "물에 잠긴 신전의 찬 기운이 칼날에 맺힌다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "kings_judgement",
+      "name": "왕의 심판",
+      "slot": "weapon",
+      "sockets": 4,
+      "runes": [
+        "kings_spear",
+        "pillar",
+        "jackal",
+        "bull"
+      ],
+      "effects": [
+        {
+          "stat": "critChance",
+          "value": [
+            8,
+            12
+          ]
+        },
+        {
+          "stat": "critDamage",
+          "value": [
+            40,
+            60
+          ]
+        },
+        {
+          "stat": "execCritDamagePct",
+          "value": [
+            30,
+            50
+          ]
+        },
+        {
+          "stat": "damagePct",
+          "value": [
+            30,
+            45
+          ]
+        }
+      ],
+      "description": "왕 앞에 무릎 꿇은 자에게 두 번째 기회는 없다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "feathered_storm",
+      "name": "깃털 폭풍",
+      "slot": "weapon",
+      "sockets": 5,
+      "runes": [
+        "feathered_serpent",
+        "storm",
+        "falcon",
+        "wing",
+        "storm"
+      ],
+      "effects": [
+        {
+          "stat": "attackSpeedPct",
+          "value": [
+            18,
+            25
+          ]
+        },
+        {
+          "stat": "lightSkillPct",
+          "value": [
+            25,
+            35
+          ]
+        },
+        {
+          "stat": "hailstormOnKill",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "moveSpeedPct",
+          "value": [
+            10,
+            14
+          ]
+        }
+      ],
+      "description": "깃털 뱀이 날개를 펴면 하늘이 무너진다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "eye_of_scribe",
+      "name": "서기관의 눈",
+      "slot": "helm",
+      "sockets": 2,
+      "runes": [
+        "eye",
+        "scales"
+      ],
+      "effects": [
+        {
+          "stat": "maxMana",
+          "value": [
+            25,
+            40
+          ]
+        },
+        {
+          "stat": "magicFind",
+          "value": [
+            25,
+            35
+          ]
+        },
+        {
+          "stat": "manaRegen",
+          "value": [
+            1,
+            2
+          ]
+        }
+      ],
+      "description": "무덤 벽의 글자를 모두 읽은 눈",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "golden_visage",
+      "name": "황금의 얼굴",
+      "slot": "helm",
+      "sockets": 3,
+      "runes": [
+        "kings_face",
+        "golden_mask",
+        "scales"
+      ],
+      "effects": [
+        {
+          "stat": "magicFind",
+          "value": [
+            60,
+            90
+          ]
+        },
+        {
+          "stat": "itemQuantity",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "xpPct",
+          "value": [
+            10,
+            15
+          ]
+        }
+      ],
+      "description": "왕의 얼굴을 쓴 자에게 무덤이 보물을 내어 준다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "sandstone_wall",
+      "name": "사암 성벽",
+      "slot": "armor",
+      "sockets": 3,
+      "runes": [
+        "pillar",
+        "bull",
+        "pillar"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": [
+            40,
+            60
+          ]
+        },
+        {
+          "stat": "damageReductionPct",
+          "value": [
+            8,
+            12
+          ]
+        },
+        {
+          "stat": "maxHp",
+          "value": [
+            40,
+            60
+          ]
+        }
+      ],
+      "description": "천 년을 버틴 성벽의 무게",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "life_tree_bark",
+      "name": "생명의 나무껍질",
+      "slot": "armor",
+      "sockets": 4,
+      "runes": [
+        "life_tree",
+        "ankh",
+        "sheaf",
+        "ankh"
+      ],
+      "effects": [
+        {
+          "stat": "hpRegenPct",
+          "value": [
+            100,
+            150
+          ]
+        },
+        {
+          "stat": "maxHp",
+          "value": [
+            60,
+            90
+          ]
+        },
+        {
+          "stat": "potionHealPct",
+          "value": [
+            20,
+            30
+          ]
+        }
+      ],
+      "description": "베어도 다시 자라는 껍질",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "abyss_shroud",
+      "name": "심연의 수의",
+      "slot": "armor",
+      "sockets": 5,
+      "runes": [
+        "abyss_gate",
+        "wave",
+        "moon",
+        "wing",
+        "abyss_gate"
+      ],
+      "effects": [
+        {
+          "stat": "skillDamagePct",
+          "value": [
+            25,
+            35
+          ]
+        },
+        {
+          "stat": "allRes",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "cooldownReduction",
+          "value": [
+            10,
+            15
+          ]
+        },
+        {
+          "stat": "manaRegen",
+          "value": [
+            3,
+            5
+          ]
+        }
+      ],
+      "description": "심연으로 내려간 사제들이 입었던 옷. 돌아온 옷만 있다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "tomb_door",
+      "name": "무덤 문",
+      "slot": "shield",
+      "sockets": 2,
+      "runes": [
+        "pillar",
+        "scarab"
+      ],
+      "effects": [
+        {
+          "stat": "armor",
+          "value": [
+            30,
+            45
+          ]
+        },
+        {
+          "stat": "reflectPct",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "goldFind",
+          "value": [
+            20,
+            30
+          ]
+        }
+      ],
+      "description": "도굴꾼을 막던 돌문을 떼어 냈다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "sun_aegis",
+      "name": "태양 방패",
+      "slot": "shield",
+      "sockets": 4,
+      "runes": [
+        "sun_disc",
+        "wing",
+        "pillar",
+        "flame"
+      ],
+      "effects": [
+        {
+          "stat": "allRes",
+          "value": [
+            15,
+            22
+          ]
+        },
+        {
+          "stat": "fireRes",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "healAura",
+          "value": [
+            3,
+            5
+          ]
+        },
+        {
+          "stat": "cursedDamagePct",
+          "value": [
+            20,
+            30
+          ]
+        }
+      ],
+      "description": "태양 원반이 저주받은 것을 태운다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "potter_hands",
+      "name": "도공의 손",
+      "slot": "gloves",
+      "sockets": 2,
+      "runes": [
+        "falcon",
+        "flame"
+      ],
+      "effects": [
+        {
+          "stat": "attackSpeedPct",
+          "value": [
+            10,
+            15
+          ]
+        },
+        {
+          "stat": "fireDamage",
+          "value": [
+            6,
+            10
+          ]
+        }
+      ],
+      "description": "가마의 불을 맨손으로 다루던 장인",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "embalmer_grip",
+      "name": "방부사의 손",
+      "slot": "gloves",
+      "sockets": 3,
+      "runes": [
+        "scorpion",
+        "ankh",
+        "jackal"
+      ],
+      "effects": [
+        {
+          "stat": "poisonSkillPct",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "toxicBlastDamagePct",
+          "value": [
+            25,
+            40
+          ]
+        },
+        {
+          "stat": "lifeOnKill",
+          "value": [
+            3,
+            5
+          ]
+        }
+      ],
+      "description": "죽은 자를 다루던 손은 산 자에게도 독하다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "dune_walker",
+      "name": "사구를 걷는 자",
+      "slot": "boots",
+      "sockets": 2,
+      "runes": [
+        "scarab",
+        "falcon"
+      ],
+      "effects": [
+        {
+          "stat": "moveSpeedPct",
+          "value": [
+            10,
+            14
+          ]
+        },
+        {
+          "stat": "goldFind",
+          "value": [
+            25,
+            40
+          ]
+        }
+      ],
+      "description": "모래 언덕 너머의 무덤을 먼저 찾는다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "serpent_path",
+      "name": "뱀의 길",
+      "slot": "boots",
+      "sockets": 2,
+      "runes": [
+        "feathered_serpent",
+        "wing"
+      ],
+      "effects": [
+        {
+          "stat": "moveSpeedPct",
+          "value": [
+            15,
+            20
+          ]
+        },
+        {
+          "stat": "dashDistancePct",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "allRes",
+          "value": [
+            5,
+            10
+          ]
+        }
+      ],
+      "description": "깃털 뱀이 지나간 자리에 길이 난다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "fate_knot",
+      "name": "운명의 매듭",
+      "slot": "ring",
+      "sockets": 2,
+      "runes": [
+        "fate_thread",
+        "scales"
+      ],
+      "effects": [
+        {
+          "stat": "uniqueFind",
+          "value": [
+            40,
+            60
+          ]
+        },
+        {
+          "stat": "magicFind",
+          "value": [
+            20,
+            30
+          ]
+        }
+      ],
+      "description": "끊어진 운명의 실을 다시 묶었다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "flame_seal",
+      "name": "불꽃 인장",
+      "slot": "ring",
+      "sockets": 2,
+      "runes": [
+        "flame",
+        "flame"
+      ],
+      "effects": [
+        {
+          "stat": "fireSkillPct",
+          "value": [
+            15,
+            25
+          ]
+        },
+        {
+          "stat": "fireDamage",
+          "value": [
+            5,
+            8
+          ]
+        }
+      ],
+      "description": "두 번 새긴 불꽃은 꺼지지 않는다",
+      "since": "u0.21.0"
+    },
+    {
+      "id": "dawn_pendant",
+      "name": "새벽의 목걸이",
+      "slot": "amulet",
+      "sockets": 2,
+      "runes": [
+        "dawn_star",
+        "eye"
+      ],
+      "effects": [
+        {
+          "stat": "cooldownReduction",
+          "value": [
+            10,
+            14
+          ]
+        },
+        {
+          "stat": "maxMana",
+          "value": [
+            20,
+            30
+          ]
+        },
+        {
+          "stat": "manaRegen",
+          "value": [
+            1,
+            2
+          ]
+        }
+      ],
+      "description": "밤이 가장 긴 곳에서 새벽별을 본다",
+      "since": "u0.21.0"
     }
-  ]
+  ],
+  "_comment_u021": "u0.21.0 고대 주문 11 → 30 (since: u0.21.0). 효과는 이미 있는 능력치만. 같은 슬롯·같은 석판 순서는 하나뿐"
 }

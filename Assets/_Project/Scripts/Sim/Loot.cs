@@ -19,6 +19,8 @@ namespace Game.Sim
         public bool AutoBlocked;
         /// <summary>스프라이트 배율·회전 (웹 finishSpawn)</summary>
         public double Scale = 1, Rot;
+        /// <summary>u0.21.0 쏟아짐: 튀어나오기 전까지 기다리는 시간 (보이는 연출만)</summary>
+        public double Delay;
     }
 
     public class LootModel
@@ -41,16 +43,24 @@ namespace Game.Sim
         static Dictionary<string, string> RARITY_CSS = new Dictionary<string, string>
         {
             ["normal"] = "#d8d8d8", ["magic"] = "#6f8cff", ["rare"] = "#ffe14a", ["unique"] = "#c8853c", ["relic"] = "#ff5ad0",
-            ["runeword"] = "#d4af37", ["rune"] = "#ff8c1a", ["socket"] = "#a8a8a8", ["consumable"] = "#5fd08a",
+            ["runeword"] = "#d4af37", ["rune"] = "#ff8c1a", ["socket"] = "#a8a8a8", ["consumable"] = "#5fd08a", ["set"] = "#46d84a",
         };
         public static string RarityCss(string key) => key != null && RARITY_CSS.TryGetValue(key, out var c) ? c : "#d8d8d8";
 
-        public void SpawnDrops(double x, double y, List<Drop> drops, List<AvoidCircle> avoid = null)
+        /// <summary>stagger: u0.21.0 보스·고블린 쏟아짐 — i번째 드랍은 i × stagger초 늦게 튀어나온다 (controls.json dropStagger)</summary>
+        public void SpawnDrops(double x, double y, List<Drop> drops, List<AvoidCircle> avoid = null, double stagger = 0)
         {
             avoid = avoid ?? new List<AvoidCircle>();
             var spots = LabelLayout.SpreadDrops(x, y, drops.Count, Items.Select(g => new Vec(g.X, g.Y)).ToList(), (px, py) => w.Map.WalkableR(px, py, 0.2) && !Portals.InAvoid(px, py, avoid));
-            for (int i = 0; i < drops.Count; i++) Spawn(drops[i], spots[i], new Vec(x, y));
+            // 쏟아질 때는 좋은 것이 마지막에 (등급 낮은 것부터 튀어나와 끝에 터진다)
+            var order = Enumerable.Range(0, drops.Count).ToList();
+            if (stagger > 0) order = order.OrderBy(i => DropRank(drops[i])).ThenBy(i => i).ToList();
+            for (int n = 0; n < order.Count; n++) { var i = order[n]; var gi = Spawn(drops[i], spots[i], new Vec(x, y)); gi.LandLeft += n * stagger; gi.Delay = n * stagger; }
         }
+        static double DropRank(Drop d) => d.Type == "item" || d.Type == "rune" || d.Type == "consumable" ? Controls.PICK_RANK.Get(Game.Core.Items.ItemColorKey(d.Item), 1) : Controls.PICK_RANK.Get(d.Type, 0);
+        /// <summary>u0.21.0 범주별 쏟아짐 간격 (controls.json dropStagger, 없으면 0)</summary>
+        public static double StaggerFor(string category) => (double?)Controls.CONTROLS["dropStagger"]?[category ?? ""] ?? 0;
+        static double CR(string k, double d) => (double?)Controls.CONTROLS[k] ?? d;
 
         /// <summary>한 줄 표시 이름 (★ 빌드 연결 표시는 Runtime이 덧붙인다)</summary>
         public GroundItem Spawn(Drop drop, Vec at, Vec from = null)
@@ -71,7 +81,7 @@ namespace Game.Sim
                         if (ei.Unid == true) text = "? " + text;
                     }
                     css = RarityCss(key);
-                    notable = new[] { "rare", "unique", "runeword", "rune" }.Contains(key);
+                    notable = new[] { "rare", "unique", "runeword", "rune", "relic", "set" }.Contains(key);
                     scale = drop.Type == "item" ? 0.5 : 0.7; rot = drop.Type == "item" ? -0.9 : 0;
                     break;
                 case "gold": text = $"{JsFmt.Num(drop.Amount ?? 0)} 골드"; css = "#e8d070"; break;
@@ -96,13 +106,29 @@ namespace Game.Sim
             else if (d.Type != "globe")
             {
                 w.Fx.Sfx("drop");
-                if (gi.ColorKey != null && new[] { "rare", "unique", "rune", "runeword" }.Contains(gi.ColorKey))
-                {
-                    w.Fx.Sfx(gi.ColorKey == "unique" ? "dropUnique" : gi.ColorKey == "rune" ? "dropRune" : "dropRare");
-                    w.Fx.Shake(0.002, 80);
-                }
+                var snd = DropSound(gi);
+                if (snd != null) { w.Fx.Sfx(snd); w.Fx.Shake(snd == "dropGreat" ? 0.004 : 0.002, snd == "dropGreat" ? 160 : 80); }
             }
             Landed?.Invoke(gi);
+        }
+
+        /// <summary>u0.21.0 드랍 소리 단계: 레어 → 석판 → 유니크·세트 → 대박(유물·고대 주문·상급 석판·고대의)</summary>
+        public static string DropSound(GroundItem gi)
+        {
+            var k = gi.ColorKey; if (k == null) return null;
+            if (Great(gi)) return "dropGreat";
+            if (k == "unique" || k == "set") return "dropUnique";
+            if (k == "rune") return "dropRune";
+            if (k == "rare") return "dropRare";
+            return null;
+        }
+        /// <summary>대박 드랍: 유물·고대 주문·상급 석판·고대의 장비</summary>
+        public static bool Great(GroundItem gi)
+        {
+            var k = gi.ColorKey;
+            if (k == "relic" || k == "runeword") return true;
+            if (gi.Drop.Item is RuneItem ri) return GameData.GetRune(ri.RuneId)?.Tier == "greater";
+            return gi.Drop.Item is EquipItem e && e.Ancient == true;
         }
 
         public void Remove(GroundItem gi)
@@ -153,7 +179,7 @@ namespace Game.Sim
                     if (gi.AutoBlocked) { if (d > 1.6) gi.AutoBlocked = false; }
                     else if (d < (double)Controls.CONTROLS["autoPickupRadius"]) { if (!OnAutoPickup(gi)) gi.AutoBlocked = true; continue; }
                 }
-                if (gi.Drop.Type == "gold" && gi.Landed && JsMath.Hypot(gi.X - p.X, gi.Y - p.Y) < 1.0)
+                if (gi.Drop.Type == "gold" && gi.Landed && JsMath.Hypot(gi.X - p.X, gi.Y - p.Y) < CR("goldPickupRadius", 1.0))
                 {
                     GoldPicked?.Invoke(gi.Drop.Amount ?? 0);
                     w.Fx.FloatingText(gi.X, gi.Y, 10, $"+{JsFmt.Num(gi.Drop.Amount ?? 0)}", "#e8d070", 13);

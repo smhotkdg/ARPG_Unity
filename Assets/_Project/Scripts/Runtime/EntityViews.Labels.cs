@@ -91,28 +91,41 @@ namespace Game.Runtime
         /// <summary>늘 보이는 라벨인가 (커서를 대면 더미 전체가 보이는 것은 그대로)</summary>
         bool LabelNotable(GroundItem gi, double rank)
         {
-            if (!gi.Notable) return false;
+            // u0.21.0 평소에는 마법·홈 달린 흰 장비·해독 노트까지 늘 보인다 (전에는 레어 이상만, 나머지는 커서를 대야 보였다). 홈 없는 흰 장비·골드는 커서를 대면
+            if (!gi.Notable && !(gi.Drop.Type != "gold" && rank >= LV("shownRank", 2))) return false;
             if (gi.Drop.Type == "gold" && GoldOnHover) return false;
             if (lastCombat && (CombatHidesAll || rank < LV("combatMinRank", 6))) return false;
             return true;
         }
 
-        /// <summary>전투 중 글자 대신 보이는 빛기둥: 레어 이상(combatMinRank)이고 라벨이 안 보이는 아이템 위에 등급 색 세로 줄 (검은 테)</summary>
+        /// <summary>빛기둥: 전투 중에는 라벨 대신 레어 이상(combatMinRank), u0.21.0부터 평소에도 석판·유니크 이상(beams.minRank)은 라벨과 함께.
+        /// 높이는 등급별(beams.px), 대박(유물·고대 주문·상급 석판·고대의)은 굵고 번진 기둥</summary>
         void Beacons(Gfx g, LayoutResult res)
         {
-            if (!lastCombat || lastShowAll || lastModal) return;
-            var min = LV("combatMinRank", 6); var hPx = LV("beaconPx", 34) * labelK;
+            if (lastModal) return;
+            var bm = LabelView?["beams"];
+            var combat = lastCombat && !lastShowAll;
+            var min = combat ? LV("combatMinRank", 6) : (double?)bm?["minRank"] ?? 7;
             foreach (var lv in Loot.Values)
             {
-                var gi = lv.G; if (!gi.Landed || lv.Label == null || lv.Label.gameObject.activeSelf) continue;
+                var gi = lv.G; if (!gi.Landed || lv.Label == null) continue;
+                if (combat && lv.Label.gameObject.activeSelf) continue;
                 if (s.Loot.Candidate(gi).Rank < min) continue;
-                var c = InkStyle.UiDark ? InkStyle.UiRarity(gi.Drop.Type == "rune" ? "rune" : gi.ColorKey ?? "rare") : Coords.Css(gi.Css ?? "#ffe14a");
+                var great = LootModel.Great(gi);
+                var key = gi.Drop.Type == "rune" ? "rune" : gi.ColorKey ?? "rare";
+                var hPx = ((double?)bm?["px"]?[great ? "great" : key] ?? LV("beaconPx", 34)) * labelK;
+                var c = InkStyle.UiDark ? InkStyle.UiRarity(key) : Coords.Css(gi.Css ?? "#ffe14a");
                 var col = ((uint)(c.r * 255) << 16) | ((uint)(c.g * 255) << 8) | (uint)(c.b * 255);
                 var p = Iso.TileToScreen(gi.X, gi.Y); double x = p.X, y0 = p.Y - 6, y1 = y0 - hPx;
-                g.Line(x, y0, x, y1, 4.5 * labelK, 0x0E0C0A, 0.75);
-                g.Line(x, y0, x, y1, 2.2 * labelK, col, 0.95);
-                g.FillCircle(x, y1, 3.6 * labelK, 0x0E0C0A, 0.8);
-                g.FillCircle(x, y1, 2.4 * labelK, col, 1);
+                // 바닥 빛 웅덩이: 라벨 묶음이 기둥을 가려도 어느 것이 좋은 물건인지 바닥에서 보인다
+                double gr = (great ? 22 : 14) * labelK, gi2 = (great ? 12 : 8) * labelK;
+                g.FillEllipse(x, p.Y, gr * 2, gr, col, great ? 0.45 : 0.32, 28);
+                g.FillEllipse(x, p.Y, gi2 * 2, gi2, col, great ? 0.6 : 0.45, 20);
+                if (great) { g.Line(x, y0, x, y1 - 10 * labelK, 14 * labelK, col, 0.18); g.Line(x, y0, x, y1, 8 * labelK, col, 0.3); }
+                g.Line(x, y0, x, y1, (great ? 7.5 : 5.5) * labelK, 0x0E0C0A, 0.6);
+                g.Line(x, y0, x, y1, (great ? 5 : 3.6) * labelK, col, 1);
+                g.FillCircle(x, y1, (great ? 5 : 3.6) * labelK, 0x0E0C0A, 0.8);
+                g.FillCircle(x, y1, (great ? 3.6 : 2.4) * labelK, col, 1);
             }
         }
 

@@ -84,7 +84,8 @@ namespace Game.Core
                 var def = !string.IsNullOrEmpty(a.AffixId) ? AffixById(a.AffixId) : null;
                 outL.Add(new Effect(a.Stat, a.Value) { Proc = def?.Proc, Convert = def?.Convert });
             }
-            if (!string.IsNullOrEmpty(item.UniqueId)) outL.AddRange(GameData.GetUnique(item.UniqueId).Effects);
+            if (!string.IsNullOrEmpty(item.UniqueId)) outL.AddRange(Items.UniqueEffects(item));   // u0.21.0 굴림·고대의
+            if (!string.IsNullOrEmpty(item.SetId)) outL.AddRange(Sets.PieceEffects(item));   // u0.21.0 세트 조각
             if (b.Implicit?.Stats != null) outL.AddRange(b.Implicit.Stats);   // u0.17.0 무기 고정 특성
             var weaponTable = b.Slot == "weapon";
             foreach (var r in item.Socketed) outL.AddRange(weaponTable ? GameData.GetRune(r).Weapon : GameData.GetRune(r).Armor);
@@ -120,6 +121,7 @@ namespace Game.Core
                 }
             }
             if (input.Buffs != null) all.AddRange(input.Buffs);
+            all.AddRange(Sets.ActiveBonuses(equipment));   // u0.21.0 세트 보너스
             var res = Resonance.ActiveResonances(equipment);
             foreach (var r in res) all.AddRange(r.Effects);
             var per = GameData.SKILL_CONFIG.PerLevel;

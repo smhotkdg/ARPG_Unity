@@ -36,6 +36,12 @@
     "rowsPerPurchase": 1,
     "maxPurchases": 6
   },
+  "runeUpgrade": {
+    "_comment": "u0.21.0 석판 합성: 같은 석판 count개 → 다음 순번 석판 1개 (실패 없음, 24번은 불가). 비용 = 지금 석판 등급의 gold 골드 + crystals 심연 파편",
+    "count": 3,
+    "gold": { "lesser": 120, "middle": 450, "greater": 1500 },
+    "crystals": { "lesser": 0, "middle": 2, "greater": 6 }
+  },
   "mainReroll": {
     "_comment": "무기 주력 스킬 재굴림: 같은 무기 종류 후보 안에서 현재와 다른 주력으로. 비용 = baseCost × growth^(이 무기의 재굴림 횟수)",
     "baseCost": 200,

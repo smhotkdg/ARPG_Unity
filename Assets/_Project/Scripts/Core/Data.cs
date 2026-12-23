@@ -74,6 +74,12 @@ namespace Game.Core
                 return j;
             }
         }
+        /// <summary>u0.21.0 없어도 되는 데이터: 파일이 없으면 null (골든 고정 데이터에는 새 파일이 없다)</summary>
+        public static JObject TryRaw(string name)
+        {
+            lock (cache) { if (cache.TryGetValue(name, out var j)) return j; }
+            try { return Raw(name); } catch (Exception) { lock (cache) cache[name] = null; return null; }
+        }
         /// <summary>읽어 둔 JSON을 버린다 (DataReload가 부른다)</summary>
         public static void ClearCache() { lock (cache) cache.Clear(); }
         public static T Get<T>(string name, string path = null)
@@ -105,6 +111,8 @@ namespace Game.Core
     {
         public double Depth;
         public JsDict<double> Rarity;
+        /// <summary>u0.21.0 이 층에서 나온 마법·레어 옵션 상한 배율 (없으면 1)</summary>
+        public double? AffixMul;
         public double MaxSockets;
         public JsDict<double> RuneTierWeights;
         public double HealthGlobeMul, FragmentMul, GoldMul;

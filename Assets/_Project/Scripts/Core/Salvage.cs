@@ -21,7 +21,7 @@ namespace Game.Core
         static bool T(double v) => v != 0 && !double.IsNaN(v);
         public static string FormatMaterials(JsDict<double> c) => string.Join(" · ", MATERIAL_IDS.Where(m => c.ContainsKey(m) && T(c[m])).Select(m => $"{MaterialName(m)} {JsFmt.Num(c[m])}"));
 
-        static string TierKey(EquipItem it) => !string.IsNullOrEmpty(it.Runeword) ? "runeword" : it.Rarity == "unique" ? "unique" : it.Rarity;
+        static string TierKey(EquipItem it) => !string.IsNullOrEmpty(it.Runeword) ? "runeword" : it.Rarity == "unique" || it.Rarity == "set" ? "unique" : it.Rarity;
 
         /// <summary>분해 미리보기 (재료는 범위, 석판은 회수 개수)</summary>
         public static SalvagePreviewResult SalvagePreview(Item it0)
@@ -79,7 +79,7 @@ namespace Game.Core
                 if (f.UnrelatedOnly && RelatedToBuild(p, it)) continue;
                 if (f.NoSocketsOnly && it.Sockets > 0) { Ex("각인 홈"); continue; }
                 if (it.Locked == true) { Ex("잠금"); continue; }
-                if (!string.IsNullOrEmpty(it.Runeword) || it.Rarity == "unique") { Ex("고대 주문·유니크"); continue; }
+                if (!string.IsNullOrEmpty(it.Runeword) || it.Rarity == "unique" || it.Rarity == "set") { Ex("고대 주문·유니크"); continue; }
                 if (p.Collector.Any(r => r.Type != "runes" && r.Type != "bulk" && Hideout.RequestMatches(r, it)) || p.Collector.Any(r => r.Type == "bulk" && BulkMatches(r, it))) { Ex("수집가 요청"); continue; }
                 o.Targets.Add(it);
             }

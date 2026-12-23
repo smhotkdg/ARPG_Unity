@@ -371,7 +371,7 @@ namespace Game.Sim
                 avoid.Add(new AvoidCircle { X = portalSpots.Value.a.X, Y = portalSpots.Value.a.Y, R = 1.4 });
                 avoid.Add(new AvoidCircle { X = portalSpots.Value.b.X, Y = portalSpots.Value.b.Y, R = 1.4 });
             }
-            if (drops.Count > 0) Loot.SpawnDrops(m.X, m.Y, drops, avoid);
+            if (drops.Count > 0) Loot.SpawnDrops(m.X, m.Y, drops, avoid, LootModel.StaggerFor(cat));
             if (m.IsElite) Run.ElitesKilled++;
             if (m.IsBoss && Weapons.WeaponTag(Run.Equipment) == "ranged") Run.BossKilledWithBow = true;
             if (m.IsBoss) OnBossKilled(m);
@@ -524,8 +524,10 @@ namespace Game.Sim
         /// <summary>걸어가서 줍기</summary>
         public void WalkPickup(GroundItem gi)
         {
-            if (Iso.Dist(World.Player.Pos, new Vec(gi.X, gi.Y)) <= LabelLayout.LABELS.ReachRadius) { TryPickup(gi, "bag", true); return; }
-            Ctrl.MoveTo(new Vec(gi.X, gi.Y), () => TryPickup(gi));
+            var reach = LabelLayout.LABELS.ReachRadius;
+            if (Iso.Dist(World.Player.Pos, new Vec(gi.X, gi.Y)) <= reach) { TryPickup(gi, "bag", true); return; }
+            // u0.21.0 손이 닿는 거리(reachRadius)에 들어오면 멈추지 않고 바로 줍는다 (전에는 1.1까지 걸어간 뒤 1.3 안인지 다시 봤다)
+            Ctrl.MoveTo(new Vec(gi.X, gi.Y), () => TryPickup(gi, "bag", Iso.Dist(World.Player.Pos, new Vec(gi.X, gi.Y)) <= reach + 0.05), reach * 0.9);
         }
         /// <summary>G 빠른 줍기</summary>
         public void QuickPickup()
@@ -536,7 +538,7 @@ namespace Game.Sim
             var t = Controls.QuickPickTarget(Loot.Items.Where(g => g.Landed).Select(g => Loot.Candidate(g)).ToList(), p.Pos);
             if (t == null) return;
             var gi = Loot.ById(t.Id);
-            if (t.Walk) Ctrl.MoveTo(new Vec(gi.X, gi.Y), () => TryPickup(gi));
+            if (t.Walk) { var reach = LabelLayout.LABELS.ReachRadius; Ctrl.MoveTo(new Vec(gi.X, gi.Y), () => TryPickup(gi, "bag", Iso.Dist(World.Player.Pos, new Vec(gi.X, gi.Y)) <= reach + 0.05), reach * 0.9); }
             else TryPickup(gi, "bag", true);
         }
         public void DropItemToGround(Item item)

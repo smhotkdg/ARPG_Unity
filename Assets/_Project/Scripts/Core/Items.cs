@@ -39,7 +39,7 @@ namespace Game.Core
         public static int NextUid() => uidCounter++;
         /// <summary>테스트용: uid 카운터 되돌리기</summary>
         public static void ResetUid(int next = 1) => uidCounter = next;
-        public static string[] RARITIES = { "normal", "magic", "rare", "unique" };
+        public static string[] RARITIES = { "normal", "magic", "rare", "set", "unique" };   // u0.21.0 set (가중치가 0이면 빠진다)
 
         public static JObject GAMBLE = Db.Raw("gamble");
 
@@ -62,13 +62,17 @@ namespace Game.Core
             var b = GameData.GetDepth(depth).Rarity;
             var mf = 1 + Math.Max(0, magicFind) / 100;
             var uf = 1 + Math.Max(0, uniqueFind) / 100;
-            return new JsDict<double> { ["normal"] = b.Get("normal"), ["magic"] = b.Get("magic") * mf, ["rare"] = b.Get("rare") * mf, ["unique"] = b.Get("unique") * mf * uf };
+            var o = new JsDict<double> { ["normal"] = b.Get("normal"), ["magic"] = b.Get("magic") * mf, ["rare"] = b.Get("rare") * mf, ["unique"] = b.Get("unique") * mf * uf };
+            // u0.21.0 세트: 데이터에 가중치가 있고 이 깊이에 조각이 있을 때만 (골든 고정 데이터에는 없다 → 결과·RNG 그대로)
+            var sw = b.Get("set", 0) * mf;
+            if (sw > 0 && Sets.Pool(depth).Count > 0) o["set"] = sw;
+            return o;
         }
         public static string RollRarity(Rng rng, double depth = 1, double magicFind = 0, string min = "normal", double uniqueFind = 0)
         {
             var w = RarityWeights(depth, magicFind, uniqueFind);
             var minIdx = Array.IndexOf(RARITIES, min ?? "normal");
-            var entries = RARITIES.Where((_, i) => i >= minIdx).Select(r => new KeyValuePair<string, double>(r, w[r]));
+            var entries = RARITIES.Where((r, i) => i >= minIdx && w.ContainsKey(r)).Select(r => new KeyValuePair<string, double>(r, w[r]));
             return rng.Weighted(entries);
         }
 
@@ -148,17 +152,27 @@ namespace Game.Core
             var depth = opts.Depth ?? 1;
             var rarity = opts.Rarity ?? RollRarity(rng, depth, opts.MagicFind ?? 0, opts.MinRarity ?? "normal", opts.UniqueFind ?? 0);
             var quality = opts.Quality ?? RollQuality(rng);
+            if (rarity == "set")
+            {
+                var sp = rng.Pick(Sets.Pool(depth));
+                var st = Sets.CreatePiece(rng, sp, quality);
+                AssignMainSkill(rng, st);
+                RollAncient(rng, st, depth);
+                return st;
+            }
             if (rarity == "unique")
             {
                 var u = rng.Pick(UniquePool(depth));
                 var it0 = CreateItem(u.Base, "unique");
                 it0.UniqueId = u.Id; it0.Name = u.Name; it0.Quality = quality;
                 AssignMainSkill(rng, it0);
+                RollUnique(rng, it0, depth);
                 return it0;
             }
             var b = opts.BaseId != null ? GameData.GetBase(opts.BaseId) : WeaponForms.PickBase(rng, depth, opts.Boss);
             var it = CreateItem(b.Id, rarity);
             it.Quality = quality;
+            if (depth > 1 && GameData.GetDepth(depth).AffixMul is double amv && amv > 1) it.Ilvl = depth;   // u0.21.0
             AssignMainSkill(rng, it);
             if (rarity == "normal")
             {
@@ -178,6 +192,50 @@ namespace Game.Core
             return it;
         }
 
+        // ---------- u0.21.0 같은 이름, 다른 수치 ----------
+        /// <summary>굴림·고대의가 켜져 있는가 (sets.json ancient — 골든 고정 데이터에는 없어 RNG를 쓰지 않는다)</summary>
+        public static bool RollsOn => Db.TryRaw("sets")?["ancient"] != null;
+        /// <summary>유니크 효과 하나가 굴림 대상인가: 발동·변환·부여가 아니고 3 이상인 수치</summary>
+        static bool Rollable(Effect e) => e.Proc == null && e.Convert == null && e.Grant == null && Math.Abs(e.Value) >= 3;
+        static double Spread => (double?)Db.TryRaw("sets")?["ancient"]?["uniqueSpread"] ?? 0.15;
+        /// <summary>유니크 효과 굴림(±spread)과 고대의 판정</summary>
+        public static void RollUnique(Rng rng, EquipItem it, double depth)
+        {
+            if (!RollsOn || string.IsNullOrEmpty(it.UniqueId)) return;
+            it.URolls = GameData.GetUnique(it.UniqueId).Effects.Select(e => Rollable(e) ? Math.Round(rng.Next(), 3) : 0.5).ToList();
+            RollAncient(rng, it, depth);
+        }
+        static void RollAncient(Rng rng, EquipItem it, double depth)
+        {
+            if (!RollsOn) return;
+            if (rng.Chance(Ancient.Chance(depth))) { it.Ancient = true; it.Name = "고대의 " + it.Name; }
+        }
+        /// <summary>유니크 효과: 굴림(URolls 0~1 → 기준값 × (1 − spread ~ 1 + spread)) × 고대의 배율. 굴림이 없으면(옛 세이브) 기준값 그대로</summary>
+        public static List<Effect> UniqueEffects(EquipItem it)
+        {
+            var defs = GameData.GetUnique(it.UniqueId).Effects;
+            if (it.URolls == null && it.Ancient != true) return defs;
+            var sp = Spread; var mul = it.Ancient == true ? Ancient.Mul : 1;
+            var outL = new List<Effect>();
+            for (int i = 0; i < defs.Count; i++)
+            {
+                var e = defs[i];
+                if (!Rollable(e)) { outL.Add(e); continue; }
+                var r = it.URolls != null && i < it.URolls.Count ? it.URolls[i] : 0.5;
+                var c = new Effect(e.Stat, JsMath.Round(e.Value * (1 - sp + 2 * sp * r) * mul));
+                outL.Add(c);
+            }
+            return outL;
+        }
+        /// <summary>유니크 효과 하나의 가능한 범위 (툴팁)</summary>
+        public static (double lo, double hi)? UniqueRange(EquipItem it, int i)
+        {
+            if (it.URolls == null) return null;
+            var e = GameData.GetUnique(it.UniqueId).Effects[i]; if (!Rollable(e)) return null;
+            var sp = Spread; var mul = it.Ancient == true ? Ancient.Mul : 1;
+            return (JsMath.Round(e.Value * (1 - sp) * mul), JsMath.Round(e.Value * (1 + sp) * mul));
+        }
+
         /// <summary>마법·레어 옵션 굴림 (기존 옵션은 지운다). minLines: 레어 최소 줄 수(감정사)</summary>
         public static void RollAffixes(Rng rng, EquipItem it, string rarity, double minLines = 0, double skillModBonus = 0)
         {
@@ -186,7 +244,9 @@ namespace Game.Core
             double lo = range[0], hi = range[1];
             var n = rng.Int(Math.Min(hi, Math.Max(lo, minLines)), hi);
             var affs = PickAffixes(rng, b.Id, n, rarity == "magic" ? 1 : 3);
-            it.Affixes = affs.Select(a => new AffixRoll { AffixId = a.Id, Stat = a.Stat, Value = rng.Int(a.Min, a.Max) }).ToList();
+            // u0.21.0 깊은 층 장비는 옵션 상한이 올라간다 (굴림 횟수는 같다 — 범위만 넓어짐)
+            var am = it.Ilvl != null ? GameData.GetDepth(it.Ilvl.Value).AffixMul ?? 1 : 1;
+            it.Affixes = affs.Select(a => new AffixRoll { AffixId = a.Id, Stat = a.Stat, Value = rng.Int(a.Min, am > 1 && a.Max >= 3 ? Math.Round(a.Max * am) : a.Max) }).ToList();
             it.SkillMod = null; it.SkillMod2 = null;
             var sm = GameData.SKILL_MOD;
             if (sm.Rarities.Contains(rarity) && rng.Chance(Math.Min(1, sm.Chance + skillModBonus)))
@@ -314,6 +374,7 @@ namespace Game.Core
             if (!string.IsNullOrEmpty(e.Runeword)) return "runeword";
             if (e.Rarity == "normal") return e.Sockets > 0 ? "socket" : "normal";
             if (e.Rarity == "unique" && IsRelic(e)) return "relic";   // u0.16.0
+            if (e.Rarity == "set") return "set";   // u0.21.0
             return e.Rarity;
         }
 
@@ -356,7 +417,7 @@ namespace Game.Core
             return !string.IsNullOrEmpty(e.MainSkill) ? $"{b} [{GameData.GetSkill(e.MainSkill).Name}]" : b;
         }
 
-        public static JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["relic"] = "유물", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
+        public static JsDict<string> RARITY_NAMES = new JsDict<string> { ["normal"] = "일반", ["magic"] = "마법", ["rare"] = "레어", ["unique"] = "유니크", ["set"] = "세트", ["relic"] = "유물", ["runeword"] = "고대 주문", ["socket"] = "각인 홈", ["rune"] = "석판" };
 
         // ---------- 가치 (골드 환산) ----------
         public static double RuneValue(string runeId)

@@ -78,7 +78,7 @@ namespace Game.Sim
             foreach (var gi in s.Loot.Items)
             {
                 var rank = s.Loot.Candidate(gi).Rank;
-                if (rank >= 6 && IsRevealed(gi.X, gi.Y)) o.Add(new MinimapIcon { Kind = rank >= 8 ? "unique" : "item", X = gi.X, Y = gi.Y });
+                if (rank >= 6 && IsRevealed(gi.X, gi.Y)) o.Add(new MinimapIcon { Kind = rank >= 8 ? "unique" : gi.Drop.Type == "rune" ? "rune" : "item", X = gi.X, Y = gi.Y });   // u0.21.0 석판 따로
             }
             if (s.Breakables != null) foreach (var m in s.Breakables.RareLeft()) if (IsRevealed(m.X, m.Y)) o.Add(new MinimapIcon { Kind = "rare", X = m.X, Y = m.Y });
             foreach (var d in s.Dig.MinimapSites()) o.Add(new MinimapIcon { Kind = "dig", X = d.X, Y = d.Y });

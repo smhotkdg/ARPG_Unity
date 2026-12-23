@@ -330,6 +330,18 @@ namespace Game.Runtime.UI
             var ec = Blacksmith.StashExpandCost(p);
             Act("창고 확장", ec != null ? $"{N(ec.Value)} 골드 · 창고 {p.Stash.Cols}×{p.Stash.Rows} → ×{p.Stash.Rows + (int)(double)Blacksmith.BLACKSMITH["stashExpand"]["rowsPerPurchase"]}" : "",
                 ec == null ? "최대 확장" : Gold(ec.Value), _ => Blacksmith.ExpandStash(p));
+            // u0.21.0 석판 합성: 같은 석판 3개 → 다음 순번 1개 (실패 없음). 석판 맞추기(도박)는 운에 거는 쪽
+            d.T("석판 합성", "Section");
+            var any = false;
+            foreach (var r in GameData.RUNES.OrderBy(x => x.Order))
+            {
+                var have = p.RuneStorage.Get(r.Id, 0); var uc = Blacksmith.RuneUpgradeCost(r.Id, p);
+                if (uc == null || have < uc.Count) continue;
+                any = true; var nx = GameData.GetRune(uc.Next); var id = r.Id;
+                Act($"{r.Glyph} {r.Name} ×{N(uc.Count)} → {nx.Glyph} {nx.Name}", $"보유 {N(have)} · {N(uc.Gold)} 골드{(uc.Crystals > 0 ? $" + 심연 파편 {N(uc.Crystals)}" : "")}",
+                    Blacksmith.CanUpgradeRune(p, id), _ => Blacksmith.UpgradeRune(p, id));
+            }
+            if (!any) d.T("같은 석판을 3개 모으면 다음 순번 석판 1개로 합성할 수 있다 (하급 → 중급 → 상급).", "Hint");
         }
 
         void RenderButtons()

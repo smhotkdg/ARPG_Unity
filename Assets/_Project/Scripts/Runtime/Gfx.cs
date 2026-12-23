@@ -22,6 +22,12 @@ namespace Game.Runtime
             mesh = new Mesh(); mesh.MarkDynamic(); parts.Filter.mesh = mesh;
         }
         public int Order { set => mr.sortingOrder = value; }
+        /// <summary>u0.21.0 흰 텍스처를 물린다: 기본 스프라이트 재질은 _MainTex가 비면 색이 어둡게 나왔다 (빛기둥처럼 원래 색이 보여야 하는 것만)</summary>
+        public Gfx White()
+        {
+            var mpb = new MaterialPropertyBlock(); mr.GetPropertyBlock(mpb); mpb.SetTexture("_MainTex", Texture2D.whiteTexture); mr.SetPropertyBlock(mpb);
+            return this;
+        }
         public void Clear() { v.Clear(); c.Clear(); t.Clear(); }
         public void Apply()
         {

@@ -237,12 +237,14 @@ namespace Game.Runtime
                 var p = Iso.TileToScreen(g.X, g.Y);
                 if (!g.Landed && g.From != null)
                 {
-                    var fp = Iso.TileToScreen(g.From.X, g.From.Y); var k = Math.Min(1, lv.T / 0.38);
-                    var x = fp.X + (p.X - fp.X) * k; var top = Math.Min(fp.Y, p.Y) - 40;
+                    // u0.21.0 쏟아짐: 차례(Delay)가 오기 전에는 숨겨 두고, 좋은 것일수록 높이 튄다
+                    var fp = Iso.TileToScreen(g.From.X, g.From.Y); var t0 = lv.T - g.Delay; var k = Math.Max(0, Math.Min(1, t0 / LootModel.LAND_TIME));
+                    lv.Sprite.enabled = t0 >= 0;
+                    var x = fp.X + (p.X - fp.X) * k; var top = Math.Min(fp.Y, p.Y) - (LootModel.Great(g) ? 90 : g.Notable && g.Drop.Type != "gold" ? 60 : 40);
                     var y = k < 0.5 ? fp.Y + (top - fp.Y) * (1 - (1 - k * 2) * (1 - k * 2)) : top + (p.Y - top) * ((k * 2 - 1) * (k * 2 - 1));
                     lv.Sprite.transform.position = Coords.Screen(x, y); lv.Sprite.transform.rotation = ActorView.Rot(g.Rot * 180 / Math.PI + 360 * k);
                 }
-                else { lv.Sprite.transform.position = Coords.Screen(p.X, p.Y); lv.Sprite.transform.rotation = ActorView.Rot(g.Rot * 180 / Math.PI); }
+                else { lv.Sprite.enabled = true; lv.Sprite.transform.position = Coords.Screen(p.X, p.Y); lv.Sprite.transform.rotation = ActorView.Rot(g.Rot * 180 / Math.PI); }
                 lv.Sprite.sortingOrder = Coords.Order(Iso.DepthOf(g.X, g.Y, 0.2));
             }
             foreach (var k in Loot.Keys.Where(k => !seen.Contains(k)).ToList())
@@ -257,7 +259,7 @@ namespace Game.Runtime
         public int? Revealed; double hideT; LayoutResult layout = new LayoutResult { Piles = new List<Pile>(), Labels = new List<PlacedLabel>(), Collapsed = new List<PlacedLabel>() };
         readonly Dictionary<int, int> pileOf = new Dictionary<int, int>();
         readonly Dictionary<int, (TMPro.TextMeshPro t, SpriteRenderer bg)> collapsedTexts = new Dictionary<int, (TMPro.TextMeshPro, SpriteRenderer)>();
-        Gfx labelLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; long lastSig = long.MinValue;
+        Gfx labelLines, beamLines; bool labelsDirty = true; Vec layoutCam = new Vec(-1e9, -1e9); bool lastShowAll; long lastSig = long.MinValue;
         public int LayoutCount;
         public LayoutResult Layout => layout;
 
@@ -360,8 +362,10 @@ namespace Game.Runtime
                 double fx = l.X + l.W / 2, fy = l.Y + l.H;
                 if (JsMath.Hypot(fx - l.AnchorX, fy - l.AnchorY) > 16) labelLines.Line(fx, fy, l.AnchorX, l.AnchorY - 4, 1, 0xd8c8a0, 0.45);
             }
-            Beacons(labelLines, res);   // u0.19.2 전투 중 레어 이상 빛기둥 (EntityViews.Labels.cs)
             labelLines.Apply();
+            // u0.19.2 전투 중 / u0.21.0 평소 빛기둥 — 라벨 아래 층(글자를 가로지르지 않게), 흰 텍스처(원래 색)
+            if (beamLines == null) beamLines = Gfx.Make(root, "beamLines", InkStyle.WorldText - 2).White();
+            beamLines.Clear(); Beacons(beamLines, res); beamLines.Apply();
         }
         /// <summary>web Loot.itemAtScreen: 보이는 라벨 위(label) / 라벨이 숨은 아이템 그림 근처(sprite) / 둘 다(any)</summary>
         public GroundItem ItemAtScreen(double sx, double sy, string mode = "any", double radius = 0)

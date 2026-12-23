@@ -200,6 +200,14 @@ namespace Game.Core
         public double? Seed;
         public List<string> HintSkills;
         public bool? Corrupted;
+        /// <summary>u0.21.0 세트 장비 id (sets.json) — 등급 "set"</summary>
+        public string SetId;
+        /// <summary>u0.21.0 고대의: 유니크·세트의 상위 변종 (수치 ×ancient.mul)</summary>
+        public bool? Ancient;
+        /// <summary>u0.21.0 유니크·세트 효과 굴림 (0~1, 효과 순서대로) — 비면 고정값(옛 세이브)</summary>
+        public List<double> URolls;
+        /// <summary>u0.21.0 나온 층 (옵션 상한 배율 depths.json affixMul) — 비면 1층과 같음</summary>
+        public double? Ilvl;
         public EquipItem() { Kind = "equip"; }
     }
     public class RuneItem : Item
